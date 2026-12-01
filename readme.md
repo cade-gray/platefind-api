@@ -111,8 +111,9 @@ psql -U gorm -d platefind_db -f migrations/001_add_svg_code_to_plates.sql
 
 - `001_add_svg_code_to_plates.sql` — adds the nullable `svg_code TEXT` column
   that stores each plate's SVG markup.
-- `002_plate_svgs.sql` — fills `svg_code` for all 51 US plates. Generated; see
-  Plate artwork below.
+- `002_plate_svgs.sql` — fills `svg_code` for all 51 US plates and refreshes
+  their design name, description and reasoning from `us-license-plates-imp.csv`.
+  Generated; see Plate artwork below.
 - `003_canada_plates.sql` — inserts the 10 provinces and 3 territories with
   their artwork. Generated from `ca-license-plates-imp.csv`; safe to re-run,
   and it refreshes their design text and `svg_code` each time.
@@ -133,6 +134,11 @@ python3 scripts/build_plate_svgs.py
 | `migrations/002_plate_svgs.sql` | the `UPDATE` statements that load the US art |
 | `migrations/003_canada_plates.sql` | the `INSERT`s that add the Canadian plates |
 
+Every design was drawn side by side with a photo or official image of the
+current standard passenger plate. When a state or province issues a new design,
+update its row in the CSV and its entry in the generator together; the script
+refuses to run if the two disagree on the design name.
+
 Edit the generator, never the SQL or the SVG files — they are overwritten on
 every run. The script fails if the set of designs drifts from the rows in
 `us-license-plates-imp.csv` or `ca-license-plates-imp.csv`.
@@ -148,8 +154,8 @@ psql -U gorm -d platefind_db -f migrations/002_plate_svgs.sql
 psql -U gorm -d platefind_db -f migrations/003_canada_plates.sql
 ```
 
-002 matches on `state` and finishes by listing any plate still missing artwork —
-an empty result means all 51 landed. 003 finishes by listing the 13 Canadian
+002 matches on `state`, overwrites the artwork and design text, and finishes by
+listing any plate still missing artwork — an empty result means all 51 landed. 003 finishes by listing the 13 Canadian
 rows, each of which should show `has_svg = t`.
 
 Each design is a 300x150 viewBox, the true 2:1 proportion of a 12x6in plate,
