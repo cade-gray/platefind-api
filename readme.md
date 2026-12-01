@@ -1,7 +1,7 @@
 # platefind-api
 
-A Go REST API that serves the US and Canadian license plate catalog behind
-**PlateFind** — each plate's state or province, design name, description, the reasoning behind the design, and the
+A Go REST API that serves the US, Canadian and Mexican license plate catalog
+behind **PlateFind** — each plate's state or province, design name, description, the reasoning behind the design, and the
 SVG artwork for it. Built with Gin and GORM, backed by PostgreSQL, containerized
 for deployment to a VPS.
 
@@ -86,8 +86,11 @@ Running without Docker works too — export the same `DB_*` variables and
 `CREATE_SQLS.sql` holds the full schema (database, tables, `updated_at`
 triggers, and the `gorm` role). Seed data for the US plates lives in
 `us-license-plates-imp.csv`; the Canadian provinces and territories are in
-`ca-license-plates-imp.csv` and reach the database through migration 003.
-Provinces go in the same `state` column, with `country = 'Canada'`.
+`ca-license-plates-imp.csv` and reach the database through migration 003, and
+Mexico's 31 states and Mexico City are in `mx-license-plates-imp.csv`, loaded by
+migration 004. Provinces and Mexican states go in the same `state` column, with
+`country` set to `'Canada'` or `'Mexico'`. Mexican names keep their accents
+(`Nuevo León`, `Ciudad de México`), so the CSV and the database are UTF-8.
 
 ```sql
 CREATE DATABASE platefind_db;
@@ -111,11 +114,14 @@ psql -U gorm -d platefind_db -f migrations/001_add_svg_code_to_plates.sql
 
 - `001_add_svg_code_to_plates.sql` — adds the nullable `svg_code TEXT` column
   that stores each plate's SVG markup.
-- `002_plate_svgs.sql` — fills `svg_code` for all 51 US plates. Generated; see
-  Plate artwork below.
+- `002_plate_svgs.sql` — fills `svg_code` for all 51 US plates and refreshes
+  their design name, description and reasoning from `us-license-plates-imp.csv`.
+  Generated; see Plate artwork below.
 - `003_canada_plates.sql` — inserts the 10 provinces and 3 territories with
   their artwork. Generated from `ca-license-plates-imp.csv`; safe to re-run,
   and it refreshes their design text and `svg_code` each time.
+- `004_mexico_plates.sql` — the same for Mexico's 31 states and Mexico City,
+  generated from `mx-license-plates-imp.csv`.
 
 ## Plate artwork
 
@@ -132,10 +138,21 @@ python3 scripts/build_plate_svgs.py
 | `plate-svgs/preview.html` | every plate on one page, grouped by country |
 | `migrations/002_plate_svgs.sql` | the `UPDATE` statements that load the US art |
 | `migrations/003_canada_plates.sql` | the `INSERT`s that add the Canadian plates |
+| `migrations/004_mexico_plates.sql` | the `INSERT`s that add the Mexican plates |
+
+Every design was drawn side by side with a photo or official image of the
+current standard passenger plate. When a state or province issues a new design,
+update its row in the CSV and its entry in the generator together; the script
+refuses to run if the two disagree on the design name.
 
 Edit the generator, never the SQL or the SVG files — they are overwritten on
 every run. The script fails if the set of designs drifts from the rows in
-`us-license-plates-imp.csv` or `ca-license-plates-imp.csv`.
+`us-license-plates-imp.csv`, `ca-license-plates-imp.csv` or
+`mx-license-plates-imp.csv`.
+
+The Mexican designs were drawn from the current private-car plates shown on
+worldlicenseplates.com. They share a layout -- white face, tall condensed
+`XXX-000-X` serial -- and differ in their header and footer bands.
 
 The Northwest Territories and Nunavut issue plates cut in the shape of a polar
 bear, so those two designs pass a `shape` outline that replaces the rounded
@@ -146,11 +163,12 @@ Load the artwork (safe to re-run; it only overwrites `svg_code`):
 ```sh
 psql -U gorm -d platefind_db -f migrations/002_plate_svgs.sql
 psql -U gorm -d platefind_db -f migrations/003_canada_plates.sql
+psql -U gorm -d platefind_db -f migrations/004_mexico_plates.sql
 ```
 
-002 matches on `state` and finishes by listing any plate still missing artwork —
-an empty result means all 51 landed. 003 finishes by listing the 13 Canadian
-rows, each of which should show `has_svg = t`.
+002 matches on `state`, overwrites the artwork and design text, and finishes by
+listing any plate still missing artwork — an empty result means all 51 landed. 003 finishes by listing the 13 Canadian
+rows and 004 the 32 Mexican ones, each of which should show `has_svg = t`.
 
 Each design is a 300x150 viewBox, the true 2:1 proportion of a 12x6in plate,
 with `width`/`height` at 100% so it fills whatever box the UI gives it. There
@@ -250,11 +268,12 @@ Verify with `docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' <container>`
 main.go                 # Entry point, DB connection, route registration
 routes/plates.go        # Plate model and /plates handlers
 migrations/             # Incremental SQL migrations
-scripts/build_plate_svgs.py # Draws every plate; emits the SVGs, 002_*.sql and 003_*.sql
+scripts/build_plate_svgs.py # Draws every plate; emits the SVGs and the 002-004 migrations
 plate-svgs/             # Generated artwork, one SVG per plate + preview.html
 CREATE_SQLS.sql         # Full schema + role setup
 us-license-plates-imp.csv  # US seed data
 ca-license-plates-imp.csv  # Canadian seed data (loaded by migration 003)
+mx-license-plates-imp.csv  # Mexican seed data (loaded by migration 004)
 Dockerfile              # Multi-stage build
 compose.yaml            # Local Compose config
 .github/workflows/      # CI/CD pipeline
