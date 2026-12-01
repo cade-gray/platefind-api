@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw every US plate design as a self-contained SVG.
+"""Draw every US and Canadian plate design as a self-contained SVG.
 
 Source of truth for the `plates.svg_code` column. Run it and commit what it
 writes:
@@ -8,8 +8,9 @@ writes:
 
 Outputs
   plate-svgs/<slug>.svg          one file per plate, for eyeballing and editing
-  migrations/002_plate_svgs.sql  UPDATE statements keyed on `state`
-  plate-svgs/preview.html        all 51 on one page
+  migrations/002_plate_svgs.sql  UPDATE statements for the 51 US rows
+  migrations/003_canada_plates.sql  INSERTs the 13 provinces/territories
+  plate-svgs/preview.html        every plate on one page
 
 Every SVG is a 300x150 (2:1, the real 12x6 in plate ratio) viewBox with no
 external references, so it can be inlined anywhere. Gradient and clip ids are
@@ -31,6 +32,12 @@ W, H = 300, 150
 SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif"
 CONDENSED = "'Helvetica Neue',Arial,sans-serif"
 SERIF = "Georgia,'Times New Roman',serif"
+
+US = "United States"
+
+
+def country_of(spec):
+    return spec.get("country", US)
 
 # ---------------------------------------------------------------- primitives
 
@@ -146,9 +153,13 @@ def build(spec):
         f'height="100%" preserveAspectRatio="xMidYMid meet" role="img" '
         f'aria-label="{esc(spec["state"])} license plate: {esc(spec["design"])}">'
     ]
-    clip = f'<clipPath id="{slug}-clip"><rect width="{W}" height="{H}" rx="15"/></clipPath>'
+    # Most plates are the 12x6 rounded rectangle; the territories' bear plates
+    # pass their outline as `shape`, which then stands in for it everywhere.
+    shape = spec.get("shape")
+    outline = f'<path d="{shape}"' if shape else f'<rect width="{W}" height="{H}" rx="15"'
+    clip = f'<clipPath id="{slug}-clip">{outline}/></clipPath>'
     parts.append(f"<defs>{clip}{defs}</defs>")
-    parts.append(f'<rect width="{W}" height="{H}" rx="15" fill="{spec["face"]}"/>')
+    parts.append(f'{outline} fill="{spec["face"]}"/>')
     art = spec.get("art", "")
     if art:
         # scenery runs to the edges; the clip keeps it inside the rounded corners
@@ -188,14 +199,24 @@ def build(spec):
 
     parts.append(spec.get("over", ""))
     rim = spec.get("rim", "rgba(0,0,0,.30)")
-    parts.append(
-        f'<rect x="4.5" y="4.5" width="291" height="141" rx="11" fill="none" '
-        f'stroke="{rim}" stroke-width="2" opacity="{spec.get("rim_opacity", ".45")}"/>'
-    )
-    parts.append(
-        f'<rect x=".9" y=".9" width="298.2" height="148.2" rx="14.2" fill="none" '
-        f'stroke="rgba(0,0,0,.32)" stroke-width="1.8"/>'
-    )
+    rim_opacity = spec.get("rim_opacity", ".45")
+    if shape:
+        # an inset copy of a free-form outline is hard to compute, so stroke the
+        # outline wide and let the clip keep only the inner half of the stroke
+        parts.append(
+            f'<path d="{shape}" fill="none" stroke="{rim}" stroke-width="{spec.get("rim_width", 5)}" '
+            f'opacity="{rim_opacity}" clip-path="url(#{slug}-clip)"/>'
+        )
+        parts.append(f'<path d="{shape}" fill="none" stroke="rgba(0,0,0,.32)" stroke-width="1.8"/>')
+    else:
+        parts.append(
+            f'<rect x="4.5" y="4.5" width="291" height="141" rx="11" fill="none" '
+            f'stroke="{rim}" stroke-width="2" opacity="{rim_opacity}"/>'
+        )
+        parts.append(
+            f'<rect x=".9" y=".9" width="298.2" height="148.2" rx="14.2" fill="none" '
+            f'stroke="rgba(0,0,0,.32)" stroke-width="1.8"/>'
+        )
     parts.append("</svg>")
     svg = "".join(parts)
     # ids are namespaced at author time; assert it so a copy-paste slip is loud
@@ -1206,6 +1227,647 @@ SPECS.append(dict(
 ))
 
 
+# ------------------------------------------------------------------- Canada
+# Provinces and territories. Same 300x150 box as the states; the two
+# territories that issue bear-shaped plates pass their outline as `shape`.
+
+CANADA = "Canada"
+
+
+def maple_leaf(x, y, s, fill, opacity=None):
+    """Eleven-point maple leaf with a short stem, as on the national flag."""
+    body = (
+        '<path d="M50 2 L58 18 L66 14 L62 40 L77 24 L81 33 L95 29 L89 45 L98 51 '
+        'L73 71 L77 81 L53 77 L53 98 L47 98 L47 77 L23 81 L27 71 L2 51 L11 45 '
+        'L5 29 L19 33 L23 24 L38 40 L34 14 L42 18 Z"/>'
+    )
+    return g(x, y, s, fill, body, opacity)
+
+
+def canada_flag(x, y, w, opacity=None):
+    """The national flag at width `w`: red pales either side of a white square."""
+    h = w / 2
+    op = f' opacity="{opacity}"' if opacity is not None else ""
+    return (
+        f'<g{op}><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff" '
+        f'stroke="rgba(0,0,0,.25)" stroke-width=".6"/>'
+        f'<rect x="{x}" y="{y}" width="{w / 4}" height="{h}" fill="#d52b1e"/>'
+        f'<rect x="{x + w * 0.75}" y="{y}" width="{w / 4}" height="{h}" fill="#d52b1e"/>'
+        + maple_leaf(x + w * 0.3, y + h * 0.1, w * 0.004, "#d52b1e")
+        + "</g>"
+    )
+
+
+def fleur_de_lis(x, y, s, fill, opacity=None):
+    body = (
+        '<path d="M50 2 C63 16 67 34 57 56 L43 56 C33 34 37 16 50 2 Z"/>'
+        '<path d="M57 54 C66 30 92 28 95 46 C97 59 85 66 78 58 C85 54 83 45 75 45 '
+        'C67 45 63 53 61 62 Z"/>'
+        '<path d="M43 54 C34 30 8 28 5 46 C3 59 15 66 22 58 C15 54 17 45 25 45 '
+        'C33 45 37 53 39 62 Z"/>'
+        '<rect x="28" y="58" width="44" height="8" rx="2"/>'
+        '<path d="M45 66 L55 66 L58 86 C53 82 47 82 42 86 Z"/>'
+        '<path d="M42 66 C30 70 27 84 35 94 C36 83 40 76 47 72 Z"/>'
+        '<path d="M58 66 C70 70 73 84 65 94 C64 83 60 76 53 72 Z"/>'
+    )
+    return g(x, y, s, fill, body, opacity)
+
+
+def crown(x, y, s, fill, opacity=None):
+    """St Edward's crown, reduced to the silhouette that reads at plate size."""
+    body = (
+        '<path d="M10 70 L5 28 L28 48 L38 16 L50 40 L62 16 L72 48 L95 28 L90 70 Z"/>'
+        '<rect x="8" y="74" width="84" height="12" rx="3"/>'
+        '<circle cx="5" cy="24" r="5"/><circle cx="38" cy="12" r="5"/>'
+        '<circle cx="62" cy="12" r="5"/><circle cx="95" cy="24" r="5"/>'
+        '<path d="M50 0 L55 8 L50 16 L45 8 Z"/>'
+    )
+    return g(x, y, s, fill, body, opacity)
+
+
+def bison(x, y, s, fill, opacity=None):
+    """Plains bison facing left: the shoulder hump and low head carry the read."""
+    body = (
+        '<path d="M8 54 C5 42 10 32 20 30 C28 18 46 12 58 18 C70 20 84 24 92 34 '
+        'C97 42 95 54 90 60 L92 84 L84 84 L81 66 L70 68 L68 84 L60 84 L59 68 '
+        'C48 70 40 68 34 66 L32 84 L24 84 L23 64 C17 66 11 64 9 60 Z"/>'
+        '<path d="M17 32 C12 26 14 20 19 18 C19 23 21 27 24 30 Z"/>'
+        '<path d="M8 56 C6 64 10 70 16 70 C14 64 14 60 15 57 Z"/>'
+        '<path d="M92 38 C99 42 99 52 97 60 L94 59 C96 52 95 46 90 43 Z"/>'
+    )
+    return g(x, y, s, fill, body, opacity)
+
+
+def schooner(x, y, s, fill, opacity=None):
+    """The Bluenose under full sail: two gaff mainsails and a pair of jibs."""
+    body = (
+        '<path d="M2 68 L98 64 C92 76 82 80 72 80 L18 80 C10 78 5 74 2 68 Z"/>'
+        '<rect x="34" y="6" width="2.4" height="62"/><rect x="62" y="10" width="2.4" height="56"/>'
+        '<path d="M8 64 L33 64 L33 8 L12 18 Z"/>'
+        '<path d="M38 64 L61 63 L61 12 L40 20 Z"/>'
+        '<path d="M66 62 L66 14 L86 60 Z"/>'
+        '<path d="M70 62 L70 26 L97 62 Z" fill-opacity=".8"/>'
+        '<path d="M0 86 q8 -4 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t4 0" fill="none" '
+        f'stroke="{fill}" stroke-width="3" stroke-linecap="round"/>'
+    )
+    return g(x, y, s, fill, body, opacity)
+
+
+def prospector(x, y, s, opacity=None):
+    """The 1990-base sourdough: facing out, kneeling, a gold pan at his waist.
+
+    Drawn in the plate's cartoon style -- flat orange clothing with a black
+    keyline -- in a 100x130 box.
+    """
+    op = f' opacity="{opacity}"' if opacity is not None else ""
+    orange, line = "#e8622a", "#1a1a1a"
+    return (
+        f'<g transform="translate({x},{y}) scale({s})" stroke="{line}" stroke-width="2.4" '
+        f'stroke-linejoin="round"{op}>'
+        # pick lying at his knee
+        f'<path d="M4 98 L14 128 L9 129 L0 100 Z" fill="{line}"/>'
+        f'<path d="M2 114 L34 120 L33 125 L1 119 Z" fill="{line}"/>'
+        # kneeling legs, then the torso and arms
+        f'<path d="M26 94 L20 124 L36 125 L40 98 Z" fill="{orange}"/>'
+        f'<path d="M62 98 L68 125 L84 123 L76 94 Z" fill="{orange}"/>'
+        f'<path d="M28 50 C32 44 68 44 72 50 L80 92 L20 92 Z" fill="{orange}"/>'
+        f'<path d="M28 52 L15 84 L26 90 L37 64 Z" fill="{orange}"/>'
+        f'<path d="M72 52 L85 84 L74 90 L63 64 Z" fill="{orange}"/>'
+        # the pan, gold glinting in it
+        '<ellipse cx="50" cy="90" rx="30" ry="12" fill="#f2c230"/>'
+        '<ellipse cx="46" cy="88" rx="13" ry="4" fill="#fbe38a" stroke="none"/>'
+        # face, beard, hat
+        '<path d="M38 22 h24 v14 C62 46 38 46 38 36 Z" fill="#f4dcc2"/>'
+        '<path d="M37 32 C36 52 64 52 63 32 C58 40 42 40 37 32 Z" fill="#3b2a1f"/>'
+        f'<circle cx="45" cy="29" r="1.6" fill="{line}" stroke="none"/>'
+        f'<circle cx="55" cy="29" r="1.6" fill="{line}" stroke="none"/>'
+        f'<path d="M36 22 C36 6 64 6 64 22 Z" fill="{orange}"/>'
+        f'<ellipse cx="50" cy="22" rx="27" ry="5" fill="{orange}"/>'
+        '</g>'
+    )
+
+
+def pitcher_plant(x, y, s, flower="#8e2443", leaf="#5c7d3a", opacity=None):
+    """Newfoundland's pitcher plant: a nodding flower over a rosette of pitchers."""
+    op = f' opacity="{opacity}"' if opacity is not None else ""
+    return (
+        f'<g transform="translate({x},{y}) scale({s})"{op}>'
+        f'<path d="M50 96 C50 70 52 46 50 30" fill="none" stroke="{leaf}" stroke-width="3"/>'
+        f'<g fill="{flower}">'
+        '<path d="M28 34 C28 18 72 18 72 34 C62 30 38 30 28 34 Z"/>'
+        '<ellipse cx="32" cy="42" rx="5" ry="10" transform="rotate(18 32 42)"/>'
+        '<ellipse cx="44" cy="45" rx="5" ry="11" transform="rotate(6 44 45)"/>'
+        '<ellipse cx="56" cy="45" rx="5" ry="11" transform="rotate(-6 56 45)"/>'
+        '<ellipse cx="68" cy="42" rx="5" ry="10" transform="rotate(-18 68 42)"/>'
+        '</g>'
+        f'<g fill="{leaf}">'
+        '<path d="M34 98 C26 86 24 72 30 64 C36 70 40 84 42 98 Z"/>'
+        '<path d="M66 98 C74 86 76 72 70 64 C64 70 60 84 58 98 Z"/>'
+        '<path d="M44 98 C40 84 42 74 46 70 C50 78 50 88 50 98 Z"/>'
+        '</g></g>'
+    )
+
+
+def inuksuk(x, y, s, fill, opacity=None):
+    body = (
+        '<rect x="28" y="62" width="14" height="36" rx="2"/>'
+        '<rect x="58" y="62" width="14" height="36" rx="2"/>'
+        '<rect x="24" y="48" width="52" height="12" rx="2"/>'
+        '<rect x="2" y="33" width="96" height="13" rx="2"/>'
+        '<rect x="34" y="18" width="32" height="13" rx="2"/>'
+        '<rect x="40" y="2" width="20" height="15" rx="3"/>'
+    )
+    return g(x, y, s, fill, body, opacity)
+
+
+def pei_crest(x, y, s, opacity=None):
+    """Island shield: a gold lion on red above an oak sheltering three saplings."""
+    op = f' opacity="{opacity}"' if opacity is not None else ""
+    tree = ('<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" fill="#5b3a1e"/>'
+            '<circle cx="{cx}" cy="{cy}" r="{r}" fill="#2f7d32"/>')
+    trees = "".join(
+        tree.format(tx=cx - r * 0.15, ty=cy, tw=r * 0.3, th=r * 1.2, cx=cx, cy=cy, r=r)
+        for cx, cy, r in ((24, 70, 7), (36, 70, 7), (48, 70, 7), (70, 58, 17))
+    )
+    return (
+        f'<g transform="translate({x},{y}) scale({s})"{op}>'
+        '<path d="M4 4 H96 V52 C96 78 74 94 50 100 C26 94 4 78 4 52 Z" fill="#ffffff" '
+        'stroke="#1d5e2c" stroke-width="3"/>'
+        '<path d="M5.5 5.5 H94.5 V30 H5.5 Z" fill="#c8102e"/>'
+        '<path d="M28 24 C30 14 40 12 46 16 L62 14 C68 12 72 16 70 22 L62 24 L60 18 '
+        'L48 22 L40 24 Z" fill="#f2c230"/>'
+        + trees +
+        '<path d="M10 80 C30 74 70 74 90 80 L86 86 C62 82 38 82 14 86 Z" fill="#2f7d32"/>'
+        '</g>'
+    )
+
+
+def bc_sun(cx, base, r, opacity=".22"):
+    """The sun setting into the sea from the BC flag: half disc, rays, waves."""
+    rays = "".join(
+        f'<rect x="{cx - 1.6:.1f}" y="{base - r * 1.75:.1f}" width="3.2" height="{r * 0.55:.1f}" '
+        f'transform="rotate({a} {cx} {base})"/>'
+        for a in range(-80, 81, 20)
+    )
+    waves = "".join(
+        f'<path d="M{cx - r * 2.2:.1f} {base + 4 + i * 9} q{r * 0.275:.1f} -5 {r * 0.55:.1f} 0 '
+        + " ".join(f"t{r * 0.55:.1f} 0" for _ in range(7))
+        + f'" fill="none" stroke="#1d4f9c" stroke-width="4"/>'
+        for i in range(3)
+    )
+    return (
+        f'<g opacity="{opacity}"><g fill="#e8a317">'
+        f'<path d="M{cx - r} {base} a{r} {r} 0 0 1 {r * 2} 0 Z"/>{rays}</g>{waves}</g>'
+    )
+
+
+def fit_path(d, x0, y0, x1, y1):
+    """Scale a path traced in a reference photo's pixel space into the plate
+    box. (x0, y0)-(x1, y1) is the outline's bounding box in that photo; it is
+    scaled uniformly to fit 300x150 and centred. Absolute commands only."""
+    k = min(W / (x1 - x0), H / (y1 - y0))
+    ox = (W - (x1 - x0) * k) / 2
+    oy = (H - (y1 - y0) * k) / 2
+    return re.sub(
+        r"(-?\d+(?:\.\d+)?)[ ,](-?\d+(?:\.\d+)?)",
+        lambda m: f"{(float(m.group(1)) - x0) * k + ox:.1f} {(float(m.group(2)) - y0) * k + oy:.1f}",
+        d,
+    )
+
+
+def tall_serial(cx, baseline, body, size, fill, length, stretch, weight="600"):
+    """Embossed dies are far taller than they are wide: squeeze the run to
+    `length` and stretch it vertically by `stretch` about its baseline."""
+    return (
+        f'<g transform="translate(0 {baseline}) scale(1 {stretch})">'
+        + text(cx, 0, body, size, fill, weight=weight, family=CONDENSED,
+               extra=f'textLength="{length}" lengthAdjust="spacingAndGlyphs"')
+        + "</g>"
+    )
+
+
+def split_serial(left, right, baseline, size, fill, stretch, weight="600"):
+    """Two die groups either side of a separator graphic.
+    `left`/`right` are (text, centre x, run length)."""
+    return "".join(
+        tall_serial(cx, baseline, body, size, fill, length, stretch, weight)
+        for body, cx, length in (left, right)
+    )
+
+
+def wild_rose(x, y, s, stroke="#c8102e", opacity=None):
+    """Alberta's wild rose as screened on the plate: an outline, not a fill."""
+    op = f' opacity="{opacity}"' if opacity is not None else ""
+    petals = "".join(
+        f'<path d="M50 50 C38 34 40 16 50 12 C60 16 62 34 50 50 Z" transform="rotate({a} 50 50)"/>'
+        for a in range(0, 360, 72)
+    )
+    return (
+        f'<g transform="translate({x},{y}) scale({s})" fill="#ffffff" stroke="{stroke}" '
+        f'stroke-width="3.2" stroke-linejoin="round"{op}>{petals}'
+        '<circle cx="50" cy="50" r="7"/>'
+        '<path d="M80 70 C92 70 100 80 98 92 C86 90 80 82 80 70 Z"/>'
+        '<path d="M18 74 C8 78 2 90 6 98 C16 96 22 86 18 74 Z"/></g>'
+    )
+
+
+def bc_flag(x, y, w):
+    """The BC flag in miniature: Union flag over the setting sun and the sea."""
+    h = w * 0.6
+    top = h * 0.42
+    stripes = "".join(
+        f'<rect x="{x}" y="{y + top + i * (h - top) / 6:.2f}" width="{w}" '
+        f'height="{(h - top) / 6:.2f}" fill="{"#1d4fae" if i % 2 == 0 else "#ffffff"}"/>'
+        for i in range(6)
+    )
+    sun = (f'<path d="M{x + w * 0.3:.1f} {y + top + 1:.1f} a{w * 0.2:.1f} {w * 0.2:.1f} 0 0 1 '
+           f'{w * 0.4:.1f} 0 Z" fill="#f2b51c"/>')
+    union = (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{top:.2f}" fill="#1d3f8c"/>'
+        f'<path d="M{x} {y} L{x + w} {y + top:.2f} M{x + w} {y} L{x} {y + top:.2f}" '
+        f'stroke="#ffffff" stroke-width="{w * 0.08:.2f}"/>'
+        f'<rect x="{x + w * 0.44:.2f}" y="{y}" width="{w * 0.12:.2f}" height="{top:.2f}" fill="#ffffff"/>'
+        f'<rect x="{x}" y="{y + top * 0.36:.2f}" width="{w}" height="{top * 0.28:.2f}" fill="#ffffff"/>'
+        f'<rect x="{x + w * 0.47:.2f}" y="{y}" width="{w * 0.06:.2f}" height="{top:.2f}" fill="#d52b1e"/>'
+        f'<rect x="{x}" y="{y + top * 0.42:.2f}" width="{w}" height="{top * 0.16:.2f}" fill="#d52b1e"/>'
+    )
+    # the flag on the plate is drawn waving, so skew it a touch
+    return (f'<g transform="skewY(-8) translate(0 {x * 0.14:.1f})">'
+            f'{stripes}{sun}{union}</g>')
+
+
+def galley(x, y, s, fill, opacity=None):
+    """The lymphad from New Brunswick's arms: a single-masted galley with oars."""
+    body = (
+        '<path d="M6 60 L94 60 C88 74 76 80 62 80 L36 80 C22 80 12 74 6 60 Z"/>'
+        '<rect x="47" y="10" width="5" height="52"/>'
+        '<path d="M22 22 C40 16 60 16 78 22 L74 50 C58 46 42 46 26 50 Z"/>'
+        '<path d="M52 2 L70 8 L52 12 Z"/>'
+        '<path d="M20 80 L12 96 M34 80 L28 96 M48 80 L44 96 M62 80 L60 96 M76 80 L76 96" '
+        f'stroke="{fill}" stroke-width="4"/>'
+    )
+    return g(x, y, s, fill, body, opacity)
+
+
+def wheat_sheaf(x, y, h, fill="#c9a23a"):
+    """Three upright stalks of wheat, as Saskatchewan sets between the serial
+    groups: bare stems below, paired grains up the top half."""
+    out = []
+    for dx, lean in ((-7, -4), (0, 0), (7, 4)):
+        top, bottom = y, y + h
+        out.append(f'<path d="M{x + dx * 0.5:.1f} {bottom} L{x + dx + lean:.1f} {top + 4}" '
+                   f'stroke="{fill}" stroke-width="1.3" fill="none"/>')
+        for k in range(6):
+            gy = top + 4 + k * h * 0.075
+            gx = x + dx + lean * (1 - k / 12)
+            for side in (-1, 1):
+                out.append(f'<ellipse cx="{gx + side * 1.9:.1f}" cy="{gy:.1f}" rx="1.5" ry="3.2" '
+                           f'transform="rotate({side * 24} {gx + side * 1.9:.1f} {gy:.1f})" fill="{fill}"/>')
+    return "".join(out)
+
+
+def outlined_schooner(x, y, s, sail="#a9cdee", line="#2853b8"):
+    """The Bluenose as screened on the plate: pale sails with a blue keyline."""
+    return (f'<g stroke="{line}" stroke-width="{1.6 / s:.2f}" stroke-linejoin="round">'
+            + schooner(x, y, s, sail) + "</g>")
+
+
+# The two territories' bears, traced from reference images on a grid and
+# kept in those images' pixel coordinates so they can be re-traced later.
+# They face opposite ways, as the real plates do.
+
+# NWT, walking right: open jaw, ears laid back, four squared-off feet.
+# Traced from the 2010-series passenger sample (960x480).
+BEAR_NWT = fit_path(
+    "M95 55 C180 35 300 38 400 32 C460 28 490 50 540 46 C600 40 700 30 760 30 "
+    "C780 28 795 25 808 32 C818 38 822 55 835 70 C860 100 880 140 912 160 "
+    "C922 166 918 180 905 184 C880 190 855 188 838 196 C850 205 860 215 848 222 "
+    "C820 226 790 222 770 232 C748 245 742 275 752 310 C762 345 790 380 850 405 "
+    "C880 418 895 440 882 455 L705 455 C700 440 698 425 690 410 C670 392 600 386 530 388 "
+    "C522 400 525 445 515 455 L380 455 C372 440 378 410 360 395 C340 385 315 385 298 395 "
+    "C292 410 294 445 285 455 L200 455 C195 440 198 410 186 400 C180 410 182 445 172 455 "
+    "L45 455 C35 445 45 420 60 405 C70 385 74 360 74 330 C72 280 64 220 64 160 "
+    "C64 110 70 70 95 55 Z",
+    40, 25, 918, 457,
+)
+
+# Nunavut, walking left: low head, a front paw reaching forward, rounded
+# notches between the feet. Traced from the Government of Nunavut's 2025
+# release image (965x467).
+BEAR_NU = fit_path(
+    "M62 155 C70 140 95 112 118 96 C135 84 165 72 205 68 C260 63 340 66 440 63 "
+    "C470 62 490 55 520 52 C600 44 700 40 780 42 C825 46 860 62 885 95 "
+    "C905 125 910 165 900 205 C885 240 858 255 858 285 C858 320 880 350 895 380 "
+    "C905 400 908 428 890 428 L800 428 C790 428 788 410 782 395 C778 380 760 372 752 388 "
+    "C748 400 752 428 735 428 L660 428 C645 428 640 410 638 395 C634 370 610 352 585 352 "
+    "C570 352 560 362 560 380 C560 400 568 428 548 428 L455 428 C440 428 432 415 440 400 "
+    "C446 388 432 372 418 365 C390 352 330 350 300 356 C265 362 240 385 220 415 "
+    "C214 424 205 428 190 428 L85 428 C68 428 62 415 72 405 C120 360 205 310 228 270 "
+    "C238 250 232 215 220 200 C210 188 190 185 165 184 C130 182 95 178 75 172 "
+    "C60 167 55 160 62 155 Z",
+    55, 38, 917, 430,
+)
+
+AB_RED, AB_BLUE = "#c0243a", "#2a4fae"
+
+SPECS.append(dict(
+    slug="alberta", state="Alberta", country=CANADA, design="Wild Rose Country",
+    face="#fbfbfb",
+    art=wild_rose(200, 8, 0.3),
+    name=None,
+    serial=None,
+    serial_extra=[
+        # the government wordmark, set left of the rose
+        text(130, 34, "Alberta", 30, AB_BLUE, weight="500", ls=-0.8),
+        tall_serial(150, 121, "DBS-1234", 56, AB_RED, length=262, stretch=1.62),
+    ],
+    slogan="Wild Rose Country", slogan_fill=AB_BLUE, slogan_size=14, slogan_ls=0.2,
+    slogan_weight="500", slogan_y=141,
+    rim="#9aa0a6", rim_opacity=".5",
+))
+
+BC_INK = "#173f8a"
+
+SPECS.append(dict(
+    slug="british-columbia", state="British Columbia", country=CANADA,
+    design="Beautiful British Columbia",
+    face="#fbfbf8",
+    art=bc_flag(133, 78, 34),
+    name="Beautiful British Columbia", name_fill="#2a6fc4", name_size=20, name_ls=0,
+    name_weight="400", name_family=SERIF, name_y=34,
+    serial=None,
+    serial_extra=[split_serial(("B21", 80, 112), ("4DK", 236, 110), 124, 58, BC_INK, 1.62, "500")],
+    slogan=None,
+    rim="#8a9098", rim_opacity=".45",
+))
+
+MB_INK = "#23306e"
+
+SPECS.append(dict(
+    slug="manitoba", state="Manitoba", country=CANADA, design="Friendly Manitoba",
+    face="#fbfbf6",
+    art=(
+        # spruce on both banks, the river winding through, wheat in front
+        "".join(fir(cx, base, h, h * 0.42, "#2a9a6a", ".85")
+                for cx, base, h in ((8, 124, 66), (23, 122, 50), (37, 124, 36),
+                                    (264, 124, 36), (278, 122, 50), (293, 124, 66)))
+        + '<path d="M0 112 C70 104 120 120 160 110 C200 100 250 114 300 106 L300 126 L0 126 Z" '
+          'fill="#a9d4ee"/>'
+        + '<path d="M60 116 C110 110 150 122 190 112" fill="none" stroke="#ffffff" '
+          'stroke-width="2" opacity=".8"/>'
+        + '<path d="M0 124 C80 118 220 128 300 120 L300 150 L0 150 Z" fill="#eab84a"/>'
+        + "".join(f'<path d="M{x} 148 l3 -18" stroke="#b9842a" stroke-width="1.4"/>'
+                  for x in range(4, 300, 9))
+        + bison(264, 13, 0.27, "#141414")
+    ),
+    name=None,
+    serial=None,
+    serial_extra=[
+        text(133, 33, "Friendly", 18, "#263f99", weight="400", style="italic",
+             family=SERIF, anchor="end"),
+        text(135, 33, "Manitoba", 26, "#263f99", weight="700", family=SERIF, anchor="start"),
+        # the maple leaf stands in for the dot on the i
+        maple_leaf(187, 8.6, 0.08, "#d52b1e"),
+        split_serial(("KBD", 80, 110), ("417", 222, 104), 107, 56, MB_INK, 1.55, "500"),
+    ],
+    slogan=None,
+    rim="#6b6f76", rim_opacity=".35",
+))
+
+NB_RED, NB_NAVY = "#d2283a", "#1b2f6e"
+
+SPECS.append(dict(
+    slug="new-brunswick", state="New Brunswick", country=CANADA, design="Standard Plate",
+    defs=linear("new-brunswick-sky", [("0", "#6fb0e6", None), ("1", "#ffffff", None)],
+                x1="0", y1="0", x2="0.4", y2="1"),
+    face="#fbfbfb",
+    art=(
+        # sky sweeping down to a gold arc across the top
+        '<path d="M0 0 H300 V14 C200 12 110 26 0 48 Z" fill="url(#new-brunswick-sky)"/>'
+        '<path d="M0 50 C100 30 200 16 300 16" fill="none" stroke="#e9a93a" stroke-width="6"/>'
+        '<path d="M0 56 C100 36 200 22 300 22" fill="none" stroke="#f2cf72" stroke-width="2"/>'
+    ),
+    name=None,
+    serial=None,
+    serial_extra=[
+        galley(140, 2, 0.2, "#c8202e"),
+        text(132, 22, "New", 9, NB_NAVY, weight="500", family=SERIF, anchor="end"),
+        text(168, 22, "Nouveau", 9, NB_NAVY, weight="500", family=SERIF, anchor="start"),
+        text(150, 41, "Brunswick", 24, NB_NAVY, weight="400", family=SERIF),
+        text(150, 49, "CANADA", 6.5, NB_NAVY, weight="600", ls=2.4),
+        split_serial(("KEX", 82, 120), ("512", 224, 118), 130, 56, NB_RED, 1.75, "500"),
+    ],
+    slogan=None,
+    rim="#9aa0a6", rim_opacity=".35",
+))
+
+NL_BLUE = "#2457c8"
+
+SPECS.append(dict(
+    slug="newfoundland-and-labrador", state="Newfoundland and Labrador", country=CANADA,
+    design="Pitcher Plant",
+    face="#fbfbfb",
+    art=pitcher_plant(176, 92, 0.2, flower="#e0603a", leaf="#4f8a3a"),
+    name=None,
+    serial=None,
+    serial_extra=[
+        split_serial(("JWZ", 84, 112), ("417", 236, 108), 100, 58, NL_BLUE, 1.6, "500"),
+        text(158, 120, "Newfoundland", 16, "#4a4a4a", weight="500", family=SERIF),
+        text(158, 128, "&", 7, "#4a4a4a", weight="500", family=SERIF),
+        text(158, 141, "Labrador", 16, "#4a4a4a", weight="500", family=SERIF),
+    ],
+    slogan=None,
+    rim="#9aa0a6", rim_opacity="0",
+))
+
+NT_INK = "#1c2c6e"
+
+SPECS.append(dict(
+    slug="northwest-territories", state="Northwest Territories", country=CANADA,
+    design="Polar Bear",
+    shape=BEAR_NWT,
+    defs=linear("northwest-territories-sky",
+                [("0", "#7fb0dc", None), ("0.26", "#ffffff", None), ("0.6", "#ffffff", None),
+                 ("0.8", "#86b6e2", None), ("1", "#1a2f6e", None)]),
+    face="url(#northwest-territories-sky)",
+    art=(
+        # spruce in silhouette along the bottom edge
+        "".join(fir(cx, 150, h, h * 0.4, "#0e1630")
+                for cx, h in ((14, 36), (22, 26), (30, 32), (40, 22)))
+    ),
+    name=None,
+    serial=None,
+    serial_extra=[
+        text(110, 34, "SPECTACULAR", 18, NT_INK, family=CONDENSED,
+             extra='textLength="123" lengthAdjust="spacingAndGlyphs"'),
+        tall_serial(126, 97, "351204", 48, NT_INK, length=200, stretch=1.73, weight="500"),
+        text(127, 115, "NORTHWEST TERRITORIES", 14, NT_INK, family=CONDENSED,
+             extra='textLength="182" lengthAdjust="spacingAndGlyphs"'),
+    ],
+    slogan=None,
+    rim=NT_INK, rim_opacity=".85", rim_width=4,
+))
+
+NS_BLUE = "#2853b8"
+
+SPECS.append(dict(
+    slug="nova-scotia", state="Nova Scotia", country=CANADA, design="Bluenose Plate",
+    face="#fbfbfb",
+    art=outlined_schooner(110, 32, 0.86),
+    name="NOVA SCOTIA", name_fill=NS_BLUE, name_size=22, name_ls=0.4, name_y=31,
+    serial=None,
+    serial_extra=[split_serial(("GBT", 58, 94), ("472", 246, 94), 118, 56, NS_BLUE, 1.6, "500")],
+    slogan="CANADA'S OCEAN PLAYGROUND", slogan_fill=NS_BLUE, slogan_size=12.5, slogan_ls=1,
+    slogan_y=139,
+    rim=NS_BLUE, rim_opacity="0",
+))
+
+NU_BLUE, NU_YELLOW = "#2a3f9a", "#f5e01a"
+
+SPECS.append(dict(
+    slug="nunavut", state="Nunavut", country=CANADA, design="Polar Bear",
+    shape=BEAR_NU,
+    face="#e6e7e9",
+    art=(
+        star(228, 38, 6.5, "#2a62a8")
+        # the two sticker boxes printed under the number
+        + '<g fill="none" stroke="#6b6e74" stroke-width=".7">'
+          '<rect x="143" y="103" width="31" height="22"/><rect x="211" y="103" width="31" height="22"/></g>'
+    ),
+    name=None,
+    serial=None,
+    serial_extra=[
+        text(181, 31, "ᓄᓇᕗᑦ", 11, "#2a62a8", weight="700"),
+        text(170, 46, "Nunavut", 22, "#2a62a8", weight="400", family=SERIF),
+        tall_serial(107, 97, "017", 40, NU_BLUE, length=75, stretch=1.42, weight="600"),
+        # taller than it is wide on the plate, with a dark keyline
+        f'<g transform="translate(153 51) scale(0.36 0.43)" stroke="#5a1015" stroke-width="2.5">'
+        + inuksuk(0, 0, 1, "#d0262b") + "</g>",
+        tall_serial(232, 97, "345", 40, NU_BLUE, length=82, stretch=1.42, weight="600"),
+    ],
+    slogan=None,
+    # yellow edge, a navy keyline, then a thin yellow halo inside it
+    over=(
+        f'<g fill="none" clip-path="url(#nunavut-clip)">'
+        f'<path d="{BEAR_NU}" stroke="{NU_YELLOW}" stroke-width="17"/>'
+        f'<path d="{BEAR_NU}" stroke="#23367f" stroke-width="13"/>'
+        f'<path d="{BEAR_NU}" stroke="{NU_YELLOW}" stroke-width="9"/></g>'
+    ),
+    rim=NU_YELLOW, rim_opacity="0",
+))
+
+ON_BLUE = "#1d4fae"
+
+SPECS.append(dict(
+    slug="ontario", state="Ontario", country=CANADA, design="Yours to Discover",
+    face="#f4f5f6",
+    name="ONTARIO", name_fill=ON_BLUE, name_size=23, name_ls=1, name_weight="400",
+    name_family=SERIF, name_y=31,
+    serial=None,
+    serial_extra=[
+        split_serial(("CPBK", 86, 132), ("123", 240, 94), 123, 57, ON_BLUE, 1.85, "500"),
+        crown(156, 78, 0.21, ON_BLUE),
+    ],
+    slogan="YOURS TO DISCOVER", slogan_fill=ON_BLUE, slogan_size=12, slogan_ls=1,
+    slogan_weight="400", slogan_family=SERIF, slogan_y=137,
+    rim="#9aa0a6", rim_opacity=".45",
+))
+
+PE_GREEN = "#1d8a4a"
+
+SPECS.append(dict(
+    slug="prince-edward-island", state="Prince Edward Island", country=CANADA,
+    design="Island Crest",
+    face="#ffffff",
+    art=pei_crest(128, 54, 0.44) + canada_flag(18, 127, 30),
+    name="PRINCE EDWARD ISLAND", name_fill=PE_GREEN, name_size=18, name_ls=0.4,
+    name_weight="500", name_y=29,
+    serial=None,
+    serial_extra=[split_serial(("614", 56, 96), ("JRM", 236, 104), 114, 56, PE_GREEN, 1.6, "500")],
+    slogan="CANADA", slogan_fill=PE_GREEN, slogan_size=20, slogan_ls=2.4, slogan_weight="500",
+    slogan_y=142,
+    # the heavy green frame is part of the design
+    over=f'<rect x="3.5" y="3.5" width="293" height="143" rx="13" fill="none" '
+         f'stroke="{PE_GREEN}" stroke-width="5"/>',
+    rim=PE_GREEN, rim_opacity="0",
+))
+
+QC_NAVY = "#0b1470"
+
+SPECS.append(dict(
+    slug="quebec", state="Quebec", country=CANADA, design="Je me souviens",
+    face="#ffffff",
+    name=None,
+    serial=None,
+    serial_extra=[
+        # the flag square: a white fleur-de-lis on navy, set before the name
+        f'<rect x="91" y="9" width="23" height="23" rx="1.5" fill="{QC_NAVY}"/>',
+        fleur_de_lis(94.5, 11.5, 0.16, "#ffffff"),
+        text(119, 31, "Québec", 24, QC_NAVY, anchor="start"),
+        # tall, narrow embossed digits that run nearly edge to edge
+        tall_serial(150, 114, "AFM 27K", 56, QC_NAVY, length=262, stretch=1.6, weight="600"),
+    ],
+    slogan="Je me souviens", slogan_fill=QC_NAVY, slogan_size=17, slogan_ls=0.2,
+    slogan_y=138,
+    # the heavy navy frame is part of the design, not a rim
+    over=f'<rect x="5.5" y="5.5" width="289" height="139" rx="11" fill="none" '
+         f'stroke="{QC_NAVY}" stroke-width="6"/>',
+    rim=QC_NAVY, rim_opacity="0",
+))
+
+SK_GREEN, SK_TEAL = "#1c7a5a", "#1f9a86"
+
+SPECS.append(dict(
+    slug="saskatchewan", state="Saskatchewan", country=CANADA, design="Land of Living Skies",
+    face="#fbfbf8",
+    art=wheat_sheaf(156, 44, 60),
+    name="Saskatchewan", name_fill=SK_GREEN, name_size=26, name_ls=0, name_weight="400",
+    name_family=SERIF, name_y=32,
+    serial=None,
+    serial_extra=[split_serial(("512", 76, 100), ("HBK", 232, 108), 109, 56, SK_TEAL, 1.7, "500")],
+    slogan="Land of Living Skies", slogan_fill=SK_GREEN, slogan_size=18, slogan_ls=0,
+    slogan_weight="400", slogan_family=SERIF, slogan_style="italic", slogan_y=139,
+    rim="#9aa0a6", rim_opacity=".4",
+))
+
+
+def klondike_rules(red="#d0262b", orange="#e8822a"):
+    """The paired rules either side of 'The Klondike', each ending in a diamond."""
+    out = []
+    for x0, x1, dx in ((14, 64, 70), (236, 286, 230)):
+        out.append(f'<rect x="{x0}" y="19.5" width="{x1 - x0}" height="2.4" fill="{red}"/>')
+        out.append(f'<rect x="{x0}" y="24" width="{x1 - x0}" height="1.6" fill="{orange}"/>')
+        out.append(f'<rect x="{dx - 3.4}" y="19.4" width="6.8" height="6.8" fill="{red}" '
+                   f'transform="rotate(45 {dx} 22.8)"/>')
+    return "".join(out)
+
+
+SPECS.append(dict(
+    slug="yukon", state="Yukon", country=CANADA, design="The Klondike",
+    face="#fbfbf9",
+    art=(
+        klondike_rules()
+        + '<rect y="116" width="300" height="34" fill="#4a8fd6"/>'
+        + '<rect y="118.5" width="300" height="1.6" fill="#ffffff" opacity=".9"/>'
+        # printed month box; the year sticker goes opposite it
+        + '<rect x="12" y="124" width="38" height="18" rx="2" fill="#1f5fae"/>'
+        + text(31, 138, "SEP", 12, "#ffffff", ls=0.6)
+        + prospector(9, 34, 0.7)
+    ),
+    name="The Klondike", name_fill="#d0262b", name_size=20, name_ls=0.4, name_y=29,
+    name_family=SERIF,
+    serial=None,
+    serial_extra=[
+        tall_serial(188, 98, "JBK37", 50, "#141414", length=190, stretch=1.6, weight="500"),
+        # the red script name sits on a white drop shadow
+        text(151.6, 142.4, "Yukon", 29, "#ffffff", family=SERIF, style="italic"),
+        text(150, 141, "Yukon", 29, "#d0262b", family=SERIF, style="italic"),
+    ],
+    slogan=None,
+    rim="#1a1a1a", rim_opacity=".85",
+))
+
+
 # -------------------------------------------------------------------- output
 
 SQL_HEADER = """-- Plate artwork for every US state plus the District of Columbia.
@@ -1243,6 +1905,7 @@ SELECT state, country
 
 
 def write_sql(built):
+    built = [(spec, svg) for spec, svg in built if country_of(spec) == US]
     rows = []
     for i, (spec, svg) in enumerate(built):
         assert "$svg$" not in svg, f"{spec['slug']}: markup collides with the dollar quote"
@@ -1255,6 +1918,78 @@ def write_sql(built):
         fh.write(SQL_HEADER + "\n".join(rows) + "\n" + SQL_FOOTER)
 
 
+CA_SQL_PATH = os.path.join(ROOT, "migrations", "003_canada_plates.sql")
+
+CA_SQL_HEADER = """-- Canadian plates: all ten provinces and three territories.
+--
+-- GENERATED by scripts/build_plate_svgs.py from ca-license-plates-imp.csv --
+-- edit those, not this file.
+--
+-- Unlike 002, the rows do not exist yet, so this inserts them. It is safe to
+-- re-run: a province already in the table is not inserted twice, and every
+-- run refreshes the design text and svg_code from the generator.
+--
+--     psql -d platefind_db -f migrations/003_canada_plates.sql
+--
+-- Each SVG is dollar-quoted because the markup contains single quotes.
+
+BEGIN;
+
+CREATE TEMP TABLE canada_plates (
+    state TEXT, country TEXT, design_name TEXT,
+    design_description TEXT, design_reasoning TEXT, svg TEXT
+) ON COMMIT DROP;
+
+INSERT INTO canada_plates VALUES
+"""
+
+CA_SQL_FOOTER = """;
+
+INSERT INTO plates (state, country, design_name, design_description, design_reasoning, svg_code)
+SELECT c.state, c.country, c.design_name, c.design_description, c.design_reasoning, c.svg
+  FROM canada_plates AS c
+ WHERE NOT EXISTS (
+       SELECT 1 FROM plates AS p WHERE p.state = c.state AND p.country = c.country);
+
+UPDATE plates AS p
+   SET design_name = c.design_name,
+       design_description = c.design_description,
+       design_reasoning = c.design_reasoning,
+       svg_code = c.svg
+  FROM canada_plates AS c
+ WHERE p.state = c.state
+   AND p.country = c.country;
+
+COMMIT;
+
+-- Should list all 13 with has_svg = t.
+SELECT state, svg_code IS NOT NULL AS has_svg
+  FROM plates
+ WHERE country = 'Canada'
+ ORDER BY state;
+"""
+
+
+def sql_str(value):
+    return "'" + str(value).replace("'", "''") + "'"
+
+
+def write_canada_sql(built, seeds):
+    rows = []
+    canada = [(spec, svg) for spec, svg in built if country_of(spec) == CANADA]
+    for i, (spec, svg) in enumerate(canada):
+        assert "$svg$" not in svg, f"{spec['slug']}: markup collides with the dollar quote"
+        seed = seeds[spec["state"]]
+        assert seed["design_name"] == spec["design"], (
+            f"{spec['state']}: CSV calls it {seed['design_name']!r}, artwork says {spec['design']!r}")
+        cells = [sql_str(seed[k]) for k in
+                 ("state", "country", "design_name", "design_description", "design_reasoning")]
+        comma = "," if i < len(canada) - 1 else ""
+        rows.append(f"  ({', '.join(cells)},\n   $svg${svg}$svg$){comma}")
+    with open(CA_SQL_PATH, "w") as fh:
+        fh.write(CA_SQL_HEADER + "\n".join(rows) + CA_SQL_FOOTER)
+
+
 PREVIEW = """<!doctype html>
 <meta charset="utf-8"><title>PlateFind artwork</title>
 <style>
@@ -1264,22 +1999,26 @@ PREVIEW = """<!doctype html>
  .grid{{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
  figure{{margin:0}} .p{{aspect-ratio:2/1;border-radius:10px;overflow:hidden}}
  figcaption{{margin-top:7px;font-size:12.5px;color:#93a0b2}}
+ h2{{font-size:15px;margin:28px 0 12px;color:#c3ccd8}}
  b{{display:block;color:#e7ecf3;font-size:13.5px;font-weight:600}}
 </style>
 <h1>PlateFind plate artwork</h1>
 <p>{n} designs &middot; generated by scripts/build_plate_svgs.py</p>
-<div class="grid">{cards}</div>
+{sections}
 """
 
 
 def write_preview(built):
-    cards = "".join(
-        f'<figure><div class="p">{svg}</div>'
-        f'<figcaption><b>{esc(s["state"])}</b>{esc(s["design"])}</figcaption></figure>'
-        for s, svg in built
-    )
+    sections = []
+    for country in (US, CANADA):
+        cards = "".join(
+            f'<figure><div class="p">{svg}</div>'
+            f'<figcaption><b>{esc(s["state"])}</b>{esc(s["design"])}</figcaption></figure>'
+            for s, svg in built if country_of(s) == country
+        )
+        sections.append(f'<h2>{esc(country)}</h2><div class="grid">{cards}</div>')
     with open(os.path.join(SVG_DIR, "preview.html"), "w") as fh:
-        fh.write(PREVIEW.format(n=len(built), cards=cards))
+        fh.write(PREVIEW.format(n=len(built), sections="".join(sections)))
 
 
 def main():
@@ -1294,26 +2033,30 @@ def main():
         with open(os.path.join(SVG_DIR, f"{spec['slug']}.svg"), "w") as fh:
             fh.write(svg + "\n")
 
-    # the CSV is the roster; drifting from it is the bug worth catching
-    csv_path = os.path.join(ROOT, "us-license-plates-imp.csv")
-    if os.path.exists(csv_path):
-        import csv
-        with open(csv_path, newline="") as fh:
-            wanted = {row["state"] for row in csv.DictReader(fh)}
-        missing = sorted(wanted - seen)
-        extra = sorted(seen - wanted)
+    # each country's CSV is its roster; drifting from it is the bug worth catching
+    import csv
+    seeds = {}
+    for country, name in ((US, "us-license-plates-imp.csv"), (CANADA, "ca-license-plates-imp.csv")):
+        with open(os.path.join(ROOT, name), newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        seeds.update({row["state"]: row for row in rows})
+        wanted = {row["state"] for row in rows}
+        drawn = {spec["state"] for spec in SPECS if country_of(spec) == country}
+        missing = sorted(wanted - drawn)
+        extra = sorted(drawn - wanted)
         if missing:
             raise SystemExit(f"no artwork for: {', '.join(missing)}")
         if extra:
-            raise SystemExit(f"artwork for states not in the CSV: {', '.join(extra)}")
+            raise SystemExit(f"artwork not in {name}: {', '.join(extra)}")
 
     write_sql(built)
+    write_canada_sql(built, seeds)
     write_preview(built)
     sizes = sorted(len(svg) for _, svg in built)
     print(f"{len(built)} plates -> {SVG_DIR}")
     print(f"  svg bytes: min {sizes[0]}, median {sizes[len(sizes) // 2]}, max {sizes[-1]}, "
           f"total {sum(sizes) / 1024:.1f} KiB")
-    print(f"  sql: {os.path.relpath(SQL_PATH, ROOT)}")
+    print(f"  sql: {os.path.relpath(SQL_PATH, ROOT)}, {os.path.relpath(CA_SQL_PATH, ROOT)}")
     print(f"  preview: {os.path.relpath(os.path.join(SVG_DIR, 'preview.html'), ROOT)}")
 
 
