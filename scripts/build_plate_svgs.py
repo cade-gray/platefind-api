@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw every US and Canadian plate design as a self-contained SVG.
+"""Draw every US, Canadian and Mexican plate design as a self-contained SVG.
 
 Source of truth for the `plates.svg_code` column. Run it and commit what it
 writes:
@@ -10,6 +10,7 @@ Outputs
   plate-svgs/<slug>.svg          one file per plate, for eyeballing and editing
   migrations/002_plate_svgs.sql  UPDATE statements for the 51 US rows
   migrations/003_canada_plates.sql  INSERTs the 13 provinces/territories
+  migrations/004_mexico_plates.sql  INSERTs the 31 states and Mexico City
   plate-svgs/preview.html        every plate on one page
 
 Every SVG is a 300x150 (2:1, the real 12x6 in plate ratio) viewBox with no
@@ -2388,6 +2389,291 @@ SPECS.append(dict(
 ))
 
 
+# ------------------------------------------------------------------- Mexico
+# The 31 states and Mexico City. Each was drawn from the current private-car
+# plate shown on worldlicenseplates.com (as of 2026). Mexican plates share a
+# layout -- white face, tall condensed XXX-000-X serial -- and differ in their
+# header and footer graphics, so the bands below are shared.
+
+MEXICO = "Mexico"
+MX_INK = "#16181d"
+
+
+def mx_serial(body, fill=MX_INK, baseline=106, length=238):
+    # Mexican dies are thinner than US ones
+    return tall_serial(150, baseline, body, 52, fill, length=length, stretch=1.62, weight="400")
+
+
+def band(y, h, fill, opacity=None):
+    op = f' opacity="{opacity}"' if opacity is not None else ""
+    return f'<rect y="{y}" width="300" height="{h}" fill="{fill}"{op}/>'
+
+
+def triangle_band(y, h, colors, step=18):
+    """A run of alternating triangles, as on Aguascalientes' 2023 footer."""
+    out = []
+    for i, x in enumerate(range(-step, 300 + step, step)):
+        c = colors[i % len(colors)]
+        out.append(f'<polygon points="{x},{y + h} {x + step / 2},{y} {x + step},{y + h}" fill="{c}"/>')
+        out.append(f'<polygon points="{x + step / 2},{y} {x + step},{y + h} {x + step * 1.5},{y}" '
+                   f'fill="{colors[(i + 2) % len(colors)]}" opacity=".7"/>')
+    return "".join(out)
+
+
+def folk_band(y, h, colors, step=14):
+    """Stepped diamonds in bright colours, a folk-textile footer."""
+    out = [band(y, h, colors[0])]
+    for i, x in enumerate(range(0, 300 + step, step)):
+        c = colors[1 + i % (len(colors) - 1)]
+        cy = y + h / 2
+        out.append(f'<polygon points="{x},{cy} {x + step / 2},{y + 1.5} {x + step},{cy} {x + step / 2},{y + h - 1.5}" fill="{c}"/>')
+        out.append(f'<rect x="{x + step / 2 - 1.2}" y="{cy - 1.2}" width="2.4" height="2.4" fill="#ffffff"/>')
+    return "".join(out)
+
+
+def ornament_band(y, h, fill, ink="#ffffff"):
+    """A dark band with a repeating scroll ornament (Estado de México, Campeche)."""
+    out = [band(y, h, fill)]
+    cy = y + h / 2
+    for x in range(6, 300, 16):
+        out.append(f'<path d="M{x} {cy} q4 -{h * 0.32:.1f} 8 0 t8 0" fill="none" stroke="{ink}" stroke-width="1.4" opacity=".8"/>')
+        out.append(f'<circle cx="{x + 8}" cy="{cy}" r="1.3" fill="{ink}" opacity=".8"/>')
+    return "".join(out)
+
+
+def city_silhouette(y, fill, accent):
+    """Domes, towers and arcades along a footer (San Luis Potosí)."""
+    out = [f'<g fill="{fill}">']
+    x = 0
+    k = 0
+    while x < 300:
+        kind = k % 4
+        if kind == 0:
+            out.append(f'<rect x="{x}" y="{y - 10}" width="14" height="{150 - y + 10}"/>'
+                       f'<path d="M{x} {y - 10} a7 7 0 0 1 14 0 Z"/>')
+            x += 16
+        elif kind == 1:
+            out.append(f'<rect x="{x}" y="{y - 18}" width="6" height="{150 - y + 18}"/>'
+                       f'<path d="M{x} {y - 18} l3 -6 l3 6 Z"/>')
+            x += 8
+        elif kind == 2:
+            out.append(f'<rect x="{x}" y="{y - 4}" width="20" height="{150 - y + 4}"/>')
+            x += 21
+        else:
+            out.append(f'<rect x="{x}" y="{y - 8}" width="10" height="{150 - y + 8}"/>')
+            x += 12
+        k += 1
+    out.append("</g>")
+    out.append(band(146, 4, accent))
+    return "".join(out)
+
+
+def mx_mark(cx, cy, r, colors):
+    """A small stacked-chevron government mark (Chiapas 'Humanismo que transforma')."""
+    out = []
+    for i, c in enumerate(colors):
+        dx = (i - (len(colors) - 1) / 2) * r * 0.9
+        out.append(f'<path d="M{cx + dx - r * 0.45:.1f} {cy - r * 0.4:.1f} l{r * 0.45:.1f} {r * 0.4:.1f} '
+                   f'l{-r * 0.45:.1f} {r * 0.4:.1f}" fill="none" stroke="{c}" stroke-width="{r * 0.28:.1f}" '
+                   f'stroke-linecap="round" stroke-linejoin="round"/>')
+    return "".join(out)
+
+
+def mx(slug, state, design, serial, art="", header=None, footer=None, face="#fbfbfb",
+       ink=MX_INK, rim="#8a9098", rim_opacity=".45", serial_baseline=106, **kw):
+    """A Mexican plate: header text in `header` = (text, size, fill, y, extra kw),
+    footer the same, `art` drawn under everything."""
+    spec = dict(slug=slug, state=state, country=MEXICO, design=design, face=face, art=art,
+                name=None, slogan=None, serial=None,
+                serial_extra=[mx_serial(serial, ink, serial_baseline)], rim=rim, rim_opacity=rim_opacity)
+    for key, part in (("name", header), ("slogan", footer)):
+        if part:
+            text_, size, fill, y = part[:4]
+            spec[key] = text_
+            spec[f"{key}_size"], spec[f"{key}_fill"], spec[f"{key}_y"] = size, fill, y
+            spec[f"{key}_ls"] = 0.8
+            for k2, v in (part[4] if len(part) > 4 else {}).items():
+                spec[f"{key}_{k2}"] = v
+    spec.update(kw)
+    SPECS.append(spec)
+
+
+mx("aguascalientes", "Aguascalientes", "Gigante de México", "AKK-180-E",
+   art=triangle_band(124, 20, ("#e84a8a", "#3f8fd6", "#f2c230", "#7a4fc4")) + band(144, 6, "#e84a8a"),
+   header=("Aguascalientes", 17, "#1f5fbf", 26, {"weight": "700", "family": SERIF, "ls": 0}),
+   footer=("Gigante de México", 7, "#ffffff", 138, {"style": "italic"}))
+
+mx("baja-california", "Baja California", "Baja California 2022", "BMA-335-A",
+   art=('<rect width="300" height="30" fill="#c8203c"/><rect y="30" width="300" height="4" fill="#e8708a"/>'
+        '<rect y="124" width="300" height="26" fill="#c8203c"/><rect y="120" width="300" height="4" fill="#e8708a"/>'),
+   header=("BAJA CALIFORNIA", 15, "#ffffff", 22),
+   footer=("02 Baja California México", 9, "#ffffff", 140), serial_baseline=110)
+
+mx("baja-california-sur", "Baja California Sur", "Baja California Sur 2024", "CZZ-511-A",
+   art=('<rect width="300" height="30" fill="#0f8a7a"/><rect y="30" width="300" height="3" fill="#2a5fae"/>'
+        '<rect y="140" width="300" height="10" fill="#0f8a7a"/>'),
+   header=("BAJA CALIFORNIA SUR", 14, "#ffffff", 22), serial_baseline=112)
+
+mx("campeche", "Campeche", "Campeche 2026", "DKT-753-B",
+   art=ornament_band(126, 24, "#d94a7a"),
+   header=None)
+SPECS[-1]["serial_extra"].append(
+    "".join(text(84 + i * 19, 28, ch, 17, c, weight="800")
+            for i, (ch, c) in enumerate(zip("CAMPECHE", ("#e84a3a", "#f2a12a", "#2fa84a", "#1f8fd6",
+                                                         "#7a4fc4", "#e84a8a", "#f2c230", "#2fa8a0")))))
+
+mx("chiapas", "Chiapas", "Humanismo que Transforma", "DLY-294-K",
+   art=mx_mark(150, 132, 9, ("#d6336c", "#2f9a5a", "#d6336c")),
+   header=("CHIAPAS", 13, "#d6336c", 22, {"x": 170}),
+   footer=("HUMANISMO QUE TRANSFORMA", 6, "#d6336c", 146))
+
+mx("chihuahua", "Chihuahua", "Chihuahua 2022", "ERR-211-A", ink="#1c2f6e",
+   art=('<rect x="40" y="8" width="220" height="22" rx="3" fill="#2a4fa8"/>'
+        '<rect y="132" width="300" height="8" fill="#2a4fa8"/>'),
+   header=("CHIHUAHUA", 16, "#ffffff", 25, {"ls": 2}),
+   footer=("TRANSPORTE PRIVADO AUTOMÓVIL", 5.5, "#ffffff", 138))
+
+mx("coahuila", "Coahuila", "Pa' Delante", "FAA-887-C", face="#eef2f6",
+   art=('<circle cx="98" cy="20" r="11" fill="none" stroke="#1f7a3a" stroke-width="4" '
+        'stroke-dasharray="52 18" transform="rotate(40 98 20)"/>'
+        '<rect x="122" y="126" width="56" height="12" rx="2" fill="#1f7a3a"/>'),
+   header=("COAHUILA", 17, "#1f5a32", 27, {"x": 160, "ls": 1.6}),
+   footer=("PA'DELANTE", 7, "#ffffff", 135))
+
+mx("colima", "Colima", "Colima 2022", "FSR-246-A",
+   art=('<path d="M170 150 L230 116 L300 116 L300 150 Z" fill="#2a5fae"/>'
+        '<path d="M206 150 L248 126 L300 126 L300 150 Z" fill="#ffffff"/>'
+        '<path d="M232 150 L262 134 L300 134 L300 150 Z" fill="#d6333f"/>'),
+   header=("COLIMA", 13, "#2a2d36", 22, {"family": SERIF}))
+
+mx("ciudad-de-mexico", "Ciudad de México", "Ciudad de México", "Z95-BER", face="#eef0f2",
+   art=('<rect x="112" y="10" width="14" height="14" rx="2" fill="#2f7a4a"/>'
+        '<rect x="132" y="10" width="14" height="14" rx="2" fill="#8a8f97"/>'
+        '<rect x="152" y="10" width="14" height="14" rx="2" fill="#2f7a4a"/>'
+        '<rect x="172" y="10" width="14" height="14" rx="2" fill="#8a8f97"/>'),
+   footer=("09 CIUDAD DE MÉXICO", 11, MX_INK, 136))
+
+mx("durango", "Durango", "Durango 2023", "GFF-030-C", ink="#3a3f47",
+   art="".join(text(128 + i * 15, 30, ch, 20, c, weight="800")
+               for i, (ch, c) in enumerate(zip("DGO.", ("#d6333f", "#2a5fae", "#2f9a5a", "#f2a12a"))))
+       + '<rect y="142" width="300" height="8" fill="#2f9a5a" opacity=".5"/>',
+   footer=("DURANGO", 11, "#3a3f47", 134, {"family": SERIF}))
+
+mx("guanajuato", "Guanajuato", "Gobierno de la Gente", "GKB-533-G",
+   art='<rect y="122" width="300" height="28" fill="#1f3a8a"/>',
+   header=("GUANAJUATO", 16, "#1f3a8a", 25, {"family": SERIF, "ls": 1.4}),
+   footer=("GOBIERNO DE LA GENTE", 11, "#ffffff", 138), serial_baseline=110)
+
+mx("guerrero", "Guerrero", "Guerrero 2025", "GZT-104-J", face="#7a1f2e", ink="#f4f1ea",
+   art='<rect y="130" width="300" height="20" fill="#d98aa0"/>',
+   header=("GUERRERO", 10, "#f4f1ea", 20),
+   footer=("TRANSPORTE PRIVADO AUTOMÓVIL", 6, "#7a1f2e", 143), rim="#ffffff", rim_opacity=".5")
+
+mx("hidalgo", "Hidalgo", "Hidalgo 2023", "HPP-338-C",
+   art='<rect y="122" width="300" height="28" fill="#8a1c2e"/>',
+   header=("HIDALGO", 11, "#8a1c2e", 21),
+   footer=("HIDALGO", 16, "#ffffff", 141, {"ls": 2}), serial_baseline=110)
+
+mx("jalisco", "Jalisco", "Jalisco 2025", "JWN-340-A",
+   art="".join(f'<rect x="{112 + i * 16}" y="8" width="12" height="16" rx="2" fill="{c}"/>'
+               for i, c in enumerate(("#2a5fae", "#d6333f", "#f2a12a", "#2fa8a0", "#7a4fc4"))),
+   footer=("JALISCO", 13, "#2a5fae", 136, {"ls": 2}))
+
+mx("estado-de-mexico", "Estado de México", "Estado de México 2024", "MLM-797-B",
+   art=ornament_band(124, 26, "#8a1c2e"),
+   header=("ESTADO DE MÉXICO", 10, "#8a1c2e", 22), serial_baseline=112)
+
+mx("michoacan", "Michoacán", "Michoacán 2022", "PUL-682-B",
+   art='<rect width="300" height="30" fill="#b3194a"/><rect y="30" width="300" height="3" fill="#e8708a"/>',
+   header=("GOBIERNO DE MICHOACÁN", 9, "#ffffff", 20),
+   footer=("Michoacán", 15, "#b3194a", 138, {"family": SERIF, "style": "italic", "ls": 0}),
+   serial_baseline=112)
+
+mx("morelos", "Morelos", "La Tierra que nos Une", "RDK-178-E", face="#1f4a32", ink="#d9efe0",
+   art='<rect y="0" width="300" height="150" fill="url(#morelos-sheen)"/>',
+   defs=linear("morelos-sheen", [("0", "#2f6a48", None), ("1", "#143a26", None)]),
+   header=("MORELOS", 11, "#d9efe0", 21, {"x": 230}),
+   footer=("LA TIERRA QUE NOS UNE", 8, "#d9efe0", 140), rim="#d9efe0", rim_opacity=".5")
+
+mx("nayarit", "Nayarit", "Nayarit 2022", "REE-488-A",
+   art=folk_band(122, 22, ("#f6f2e8", "#d6333f", "#2a5fae", "#f2a12a", "#2fa84a", "#e84a8a"))
+       + '<rect x="118" y="134" width="64" height="12" rx="2" fill="#2a5fae"/>',
+   header=("Nayarit", 12, "#2a5fae", 21, {"family": SERIF, "style": "italic", "ls": 0}),
+   footer=("NAYARIT", 9, "#ffffff", 143.5, {"ls": 1.6}), serial_baseline=110)
+
+mx("nuevo-leon", "Nuevo León", "Nuevo León 2022", "SYY-677-A",
+   art='<path d="M150 8 l8 4 v8 c0 6 -4 9 -8 11 c-4 -2 -8 -5 -8 -11 v-8 Z" fill="#c9a23a"/>',
+   footer=("NUEVO LEÓN", 12, "#2a2d36", 138, {"x": 214, "ls": 1.2}))
+
+mx("oaxaca", "Oaxaca", "Oaxaca 2023", "THH-070-A",
+   art=folk_band(124, 26, ("#ffffff", "#d6336c", "#2a5fae", "#f2a12a", "#2fa84a", "#7a4fc4")),
+   header=("OAXACA", 15, "#d6336c", 24, {"ls": 2}), serial_baseline=110)
+
+mx("puebla", "Puebla", "Pensar en Grande", "UEE-625-B", ink="#3a3f47",
+   art='<rect y="122" width="300" height="28" fill="#8a1c46"/>',
+   header=("PUEBLA", 15, "#b3194a", 24, {"ls": 2}),
+   footer=("Pensar en Grande", 14, "#ffffff", 141, {"family": SERIF, "style": "italic", "ls": 0}),
+   serial_baseline=110)
+
+mx("queretaro", "Querétaro", "Querétaro 2022", "UMD-050-D", face="#f4f7fb",
+   art=('<rect y="122" width="300" height="28" fill="#1f3a8a"/>'
+        '<rect x="12" y="10" width="14" height="16" rx="2" fill="#2a6fd0"/>' + text(19, 22.5, "T", 11, "#ffffff")),
+   footer=("QUERÉTARO", 15, "#ffffff", 140, {"ls": 1.6}), serial_baseline=110)
+
+mx("quintana-roo", "Quintana Roo", "Quintana Roo 2026", "URH-462-P",
+   art=('<circle cx="100" cy="19" r="8" fill="none" stroke="#8a1c2e" stroke-width="3"/>'
+        '<rect y="140" width="300" height="10" fill="#8a3a2a"/>'),
+   header=("Quintana Roo", 15, "#8a1c2e", 24, {"x": 160, "family": SERIF, "ls": 0}))
+
+mx("san-luis-potosi", "San Luis Potosí", "San Luis Potosí 2022", "VER-050-B",
+   art=city_silhouette(132, "#8cc46a", "#2a6fd0"),
+   header=("SAN LUIS POTOSÍ", 13, "#2f9a3a", 23, {"ls": 1.2}), serial_baseline=110)
+
+mx("sinaloa", "Sinaloa", "Sinaloa 2023", "VLW-829-D",
+   art=('<path d="M150 128 l6 2 v6 c0 4 -3 6 -6 8 c-3 -2 -6 -4 -6 -8 v-6 Z" fill="#c8202e"/>'
+        '<rect x="20" y="8" width="10" height="10" fill="#c8202e"/>'),
+   footer=("SINALOA          MÉXICO", 10, "#2a2d36", 140, {"ls": 1.4}))
+
+mx("sonora", "Sonora", "Sonora 2017", "VZW-607-A",
+   art=('<path d="M90 30 C130 20 180 34 220 22" fill="none" stroke="#2a5fae" stroke-width="3"/>'
+        '<path d="M0 146 C60 132 120 144 170 136 L170 150 L0 150 Z" fill="#2a5fae" opacity=".8"/>'
+        '<path d="M220 150 C250 136 280 138 300 132 L300 150 Z" fill="#f08a2a"/>'),
+   header=("SONORA", 14, "#2a2d36", 21, {"ls": 2.4}))
+
+mx("tabasco", "Tabasco", "Tabasco 2026", "WNZ-900-C",
+   art=('<g fill="#a8443a">' + "".join(
+        f'<rect x="{x + (8 if r % 2 else 0)}" y="{120 + r * 8}" width="14" height="6" rx="1"/>'
+        for r in range(4) for x in range(-8, 300, 16)) + "</g>"),
+   header=("TABASCO", 14, "#8a1c2e", 23, {"ls": 2}), serial_baseline=108)
+
+mx("tamaulipas", "Tamaulipas", "Tamaulipas 2025", "XBA-181-D", ink="#2a2d36",
+   art=('<path d="M0 132 C80 118 200 140 300 124 L300 150 L0 150 Z" fill="#c8202e"/>'
+        '<path d="M0 142 C90 130 200 150 300 136 L300 150 L0 150 Z" fill="#1f3a8a"/>'),
+   header=("Tamaulipas", 13, "#c8202e", 22, {"family": SERIF, "ls": 0}))
+
+mx("tlaxcala", "Tlaxcala", "Tlaxcala 2023", "XVW-646-C",
+   art=('<rect y="122" width="300" height="16" fill="#8a1c46"/>'
+        '<rect y="138" width="300" height="12" fill="#1f2a6a"/>'),
+   header=("TLAXCALA", 10, "#2a2d36", 21, {"ls": 1.6}),
+   footer=("TLAXCALA", 12, "#ffffff", 134, {"ls": 1.6}), serial_baseline=110)
+
+mx("veracruz", "Veracruz", "Veracruz 2019", "YFJ-800-A",
+   art='<path d="M120 128 l6 -6 l6 6 l-6 6 Z" fill="#2f9a5a"/>',
+   header=("VERACRUZ", 16, "#1f3a8a", 24, {"ls": 1.6}),
+   footer=("VERACRUZ", 10, "#1f3a8a", 135, {"x": 162}))
+
+mx("yucatan", "Yucatán", "Yucatán 2025", "ZAV-415-F",
+   art=('<rect x="106" y="9" width="88" height="17" rx="3" fill="#8a1c2e"/>'
+        '<rect y="140" width="300" height="4" fill="#c9a23a"/><rect y="144" width="300" height="6" fill="#8a1c2e"/>'),
+   header=("YUCATÁN", 11, "#ffffff", 21.5, {"ls": 1.6}))
+
+mx("zacatecas", "Zacatecas", "Zacatecas 2022", "ZHA-784-C",
+   defs=linear("zacatecas-hill", [("0", "#f08ab0", None), ("1", "#d6336c", None)]),
+   art=ridge([(0, 150), (0, 136), (40, 128), (70, 120), (96, 126), (120, 112), (150, 118), (180, 110),
+              (210, 124), (250, 120), (300, 132), (300, 150)], "url(#zacatecas-hill)"),
+   header=("ZACATECAS", 14, "#8a1c2e", 23, {"ls": 2}), serial_baseline=106)
+
+
 # -------------------------------------------------------------------- output
 
 SQL_HEADER = """-- Plate artwork for every US state plus the District of Columbia.
@@ -2503,20 +2789,36 @@ SELECT state, svg_code IS NOT NULL AS has_svg
 """
 
 
-def write_canada_sql(built, seeds):
+def write_insert_sql(built, seeds, country, path, header, footer):
+    """A migration that inserts a country's plates (the rows don't exist yet)
+    and refreshes their text and artwork on every run."""
     rows = []
-    canada = [(spec, svg) for spec, svg in built if country_of(spec) == CANADA]
-    for i, (spec, svg) in enumerate(canada):
+    plates = [(spec, svg) for spec, svg in built if country_of(spec) == country]
+    for i, (spec, svg) in enumerate(plates):
         assert "$svg$" not in svg, f"{spec['slug']}: markup collides with the dollar quote"
         seed = seeds[spec["state"]]
         assert seed["design_name"] == spec["design"], (
             f"{spec['state']}: CSV calls it {seed['design_name']!r}, artwork says {spec['design']!r}")
         cells = [sql_str(seed[k]) for k in
                  ("state", "country", "design_name", "design_description", "design_reasoning")]
-        comma = "," if i < len(canada) - 1 else ""
+        comma = "," if i < len(plates) - 1 else ""
         rows.append(f"  ({', '.join(cells)},\n   $svg${svg}$svg$){comma}")
-    with open(CA_SQL_PATH, "w") as fh:
-        fh.write(CA_SQL_HEADER + "\n".join(rows) + CA_SQL_FOOTER)
+    with open(path, "w") as fh:
+        fh.write(header + "\n".join(rows) + footer)
+
+
+MX_SQL_PATH = os.path.join(ROOT, "migrations", "004_mexico_plates.sql")
+MX_SQL_HEADER = (CA_SQL_HEADER
+    .replace("-- Canadian plates: all ten provinces and three territories.",
+             "-- Mexican plates: all 31 states and Mexico City.")
+    .replace("ca-license-plates-imp.csv", "mx-license-plates-imp.csv")
+    .replace("a province already in the table", "a state already in the table")
+    .replace("003_canada_plates.sql", "004_mexico_plates.sql")
+    .replace("canada_plates", "mexico_plates"))
+MX_SQL_FOOTER = (CA_SQL_FOOTER
+    .replace("canada_plates", "mexico_plates")
+    .replace("-- Should list all 13 with has_svg = t.", "-- Should list all 32 with has_svg = t.")
+    .replace("WHERE country = 'Canada'", "WHERE country = 'Mexico'"))
 
 
 PREVIEW = """<!doctype html>
@@ -2539,7 +2841,7 @@ PREVIEW = """<!doctype html>
 
 def write_preview(built):
     sections = []
-    for country in (US, CANADA):
+    for country in (US, CANADA, MEXICO):
         cards = "".join(
             f'<figure><div class="p">{svg}</div>'
             f'<figcaption><b>{esc(s["state"])}</b>{esc(s["design"])}</figcaption></figure>'
@@ -2565,7 +2867,8 @@ def main():
     # each country's CSV is its roster; drifting from it is the bug worth catching
     import csv
     seeds = {}
-    for country, name in ((US, "us-license-plates-imp.csv"), (CANADA, "ca-license-plates-imp.csv")):
+    for country, name in ((US, "us-license-plates-imp.csv"), (CANADA, "ca-license-plates-imp.csv"),
+                          (MEXICO, "mx-license-plates-imp.csv")):
         with open(os.path.join(ROOT, name), newline="") as fh:
             rows = list(csv.DictReader(fh))
         seeds.update({row["state"]: row for row in rows})
@@ -2579,13 +2882,14 @@ def main():
             raise SystemExit(f"artwork not in {name}: {', '.join(extra)}")
 
     write_sql(built, seeds)
-    write_canada_sql(built, seeds)
+    write_insert_sql(built, seeds, CANADA, CA_SQL_PATH, CA_SQL_HEADER, CA_SQL_FOOTER)
+    write_insert_sql(built, seeds, MEXICO, MX_SQL_PATH, MX_SQL_HEADER, MX_SQL_FOOTER)
     write_preview(built)
     sizes = sorted(len(svg) for _, svg in built)
     print(f"{len(built)} plates -> {SVG_DIR}")
     print(f"  svg bytes: min {sizes[0]}, median {sizes[len(sizes) // 2]}, max {sizes[-1]}, "
           f"total {sum(sizes) / 1024:.1f} KiB")
-    print(f"  sql: {os.path.relpath(SQL_PATH, ROOT)}, {os.path.relpath(CA_SQL_PATH, ROOT)}")
+    print(f"  sql: {', '.join(os.path.relpath(x, ROOT) for x in (SQL_PATH, CA_SQL_PATH, MX_SQL_PATH))}")
     print(f"  preview: {os.path.relpath(os.path.join(SVG_DIR, 'preview.html'), ROOT)}")
 
 
