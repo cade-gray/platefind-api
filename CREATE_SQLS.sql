@@ -11,6 +11,8 @@ CREATE TABLE plates (
     design_description VARCHAR(255),
     design_reasoning TEXT,
     svg_code TEXT,
+    stack_order INTEGER NOT NULL DEFAULT 1,
+    popularity_rank INTEGER,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );

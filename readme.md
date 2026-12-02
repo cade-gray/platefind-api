@@ -32,11 +32,24 @@ for deployment to a VPS.
   "design_name": "Standard White Plate",
   "design_description": "White background with county code, 'Sweet Home Alabama' text at bottom",
   "design_reasoning": "References the iconic Lynyrd Skynyrd song to promote state tourism...",
-  "svg_code": "<svg viewBox=\"0 0 300 150\">...</svg>"
+  "svg_code": "<svg viewBox=\"0 0 300 150\">...</svg>",
+  "stack_order": 1,
+  "popularity_rank": 1
 }
 ```
 
 `svg_code` is `null` for any plate whose design has not been drawn yet.
+
+A state can have many plates. The app shows each state as a stack:
+`stack_order` puts its plates in order, with `1` for the standard plate on top,
+and `popularity_rank` is the plate's place in the state's latest published
+count, or `null` when the state publishes no ranking. `/plates` returns them
+sorted by country, state and `stack_order`.
+
+Besides the 50 states and D.C., the US list includes the other US issuers:
+Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa, the Northern
+Mariana Islands, the federal fleet (`U.S. Government`), diplomatic plates and
+tribal plates. The app groups D.C. and these into one "Other U.S." stack.
 
 ## Getting Started
 
@@ -122,6 +135,9 @@ psql -U gorm -d platefind_db -f migrations/001_add_svg_code_to_plates.sql
   and it refreshes their design text and `svg_code` each time.
 - `004_mexico_plates.sql` — the same for Mexico's 31 states and Mexico City,
   generated from `mx-license-plates-imp.csv`.
+- `005_plate_stacks.sql` — adds `stack_order` and `popularity_rank`, then
+  inserts every US specialty plate (`us-specialty-plates-imp.csv`) and the other
+  US issuers (`us-other-issuers-imp.csv`) with their artwork. Safe to re-run.
 
 ## Plate artwork
 
@@ -139,6 +155,8 @@ python3 scripts/build_plate_svgs.py
 | `migrations/002_plate_svgs.sql` | the `UPDATE` statements that load the US art |
 | `migrations/003_canada_plates.sql` | the `INSERT`s that add the Canadian plates |
 | `migrations/004_mexico_plates.sql` | the `INSERT`s that add the Mexican plates |
+| `migrations/005_plate_stacks.sql` | the new columns, plus the `INSERT`s for every US specialty plate and other US issuer |
+| `plate-svgs/specialty/<slug>.svg` | one file per specialty or other-issuer plate |
 
 Every design was drawn side by side with a photo or official image of the
 current standard passenger plate. When a state or province issues a new design,
@@ -149,6 +167,26 @@ Edit the generator, never the SQL or the SVG files — they are overwritten on
 every run. The script fails if the set of designs drifts from the rows in
 `us-license-plates-imp.csv`, `ca-license-plates-imp.csv` or
 `mx-license-plates-imp.csv`.
+
+### Specialty plates
+
+`us-specialty-plates-imp.csv` lists every specialty plate in the "Top License
+Plates by State" research doc, in each state's order, with its rank and count
+where the state publishes one. There are over 400, so they are not drawn one by
+one. `scripts/specialty_plates.py` composes each from a theme picked by its name
+(a school or team, a veteran branch, an animal, a cause, a place) on one shared
+layout: state name across the top, a picture on the left, a short serial on the
+right, the plate's name along the bottom. School and team plates use their
+colours and initials only, never a logo.
+
+That means the specialty art is a stand-in, not a likeness: it has not been
+checked against photos the way the standard plates have. To replace one with a
+hand-drawn design, add it to `OVERRIDES` in `scripts/specialty_plates.py`.
+
+Each specialty plate's SVG ids are prefixed with the state slug plus its design
+slug (`alabama-god-bless-america-clip`), and the script fails if two plates share
+a slug. The app draws a whole state's stack into one document, so a shared id
+would make one plate pick up another's clip or gradient.
 
 The Mexican designs were drawn from the current private-car plates shown on
 worldlicenseplates.com. They share a layout -- white face, tall condensed
@@ -164,6 +202,7 @@ Load the artwork (safe to re-run; it only overwrites `svg_code`):
 psql -U gorm -d platefind_db -f migrations/002_plate_svgs.sql
 psql -U gorm -d platefind_db -f migrations/003_canada_plates.sql
 psql -U gorm -d platefind_db -f migrations/004_mexico_plates.sql
+psql -U gorm -d platefind_db -f migrations/005_plate_stacks.sql
 ```
 
 002 matches on `state`, overwrites the artwork and design text, and finishes by
