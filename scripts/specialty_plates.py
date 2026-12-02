@@ -1011,10 +1011,27 @@ def issuer_spec(state, design):
 OVERRIDES = {}
 
 
+def drawn_spec(state, design):
+    """The hand-drawn spec for a plate in scripts/drawn, or None."""
+    import os
+    import sys
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "drawn")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import kit
+    import tn  # noqa: F401  (registers Tennessee)
+    fn = kit.REGISTRY.get((state, design))
+    if not fn:
+        return None
+    k = kit.Kit(plate_slug(state, design), state, design)
+    fn(k)
+    return k.spec()
+
+
 def specs(specialty_rows, issuer_rows):
     out = []
     for row in specialty_rows:
-        spec = specialty_spec(row["state"], row["design_name"])
+        spec = drawn_spec(row["state"], row["design_name"]) or specialty_spec(row["state"], row["design_name"])
         spec.update(OVERRIDES.get((row["state"], row["design_name"]), {}))
         out.append(spec)
     for row in issuer_rows:
