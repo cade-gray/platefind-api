@@ -15,13 +15,18 @@ type Plate struct {
 	DesignDescription string  `json:"design_description" gorm:"column:design_description"`
 	DesignReasoning   string  `json:"design_reasoning" gorm:"column:design_reasoning"`
 	SvgCode           *string `json:"svg_code" gorm:"column:svg_code"`
+	// StackOrder places the plate in its state's stack; 1 is the standard plate on top.
+	StackOrder int `json:"stack_order" gorm:"column:stack_order"`
+	// PopularityRank is the plate's place in the state's latest published count,
+	// or null when the state publishes no ranking.
+	PopularityRank *int `json:"popularity_rank" gorm:"column:popularity_rank"`
 }
 
 func RegisterPlateRoutes(router *gin.Engine, db *gorm.DB) {
 	// get all plates
 	router.GET("/plates", func(c *gin.Context) {
 		var plates []Plate
-		if err := db.Find(&plates).Error; err != nil {
+		if err := db.Order("country, state, stack_order, id").Find(&plates).Error; err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve plates"})
 			return
 		}

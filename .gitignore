@@ -28,4 +28,4 @@ compose.dev.yaml
 *.log
 
 # Environment files
-.env
+.env__pycache__/
