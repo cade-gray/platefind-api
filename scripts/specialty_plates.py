@@ -1019,6 +1019,7 @@ def drawn_spec(state, design):
     if here not in sys.path:
         sys.path.insert(0, here)
     import kit
+    import fl  # noqa: F401  (registers Florida)
     import tn  # noqa: F401  (registers Tennessee)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
