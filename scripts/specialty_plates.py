@@ -1021,6 +1021,7 @@ def drawn_spec(state, design):
     import kit
     import fl  # noqa: F401  (registers Florida)
     import tn  # noqa: F401  (registers Tennessee)
+    import va  # noqa: F401  (registers Virginia)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None

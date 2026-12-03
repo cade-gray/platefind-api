@@ -1,0 +1,133 @@
+# Specialty plate redraw: state-by-state checklist
+
+Every US state's stack in PlateFind should hold its **20 most common specialty
+plates**, each **drawn by hand against an official reference image**. The
+first theme-composed stand-ins in `scripts/specialty_plates.py` didn't look
+like the real plates. Tennessee and Florida are done the new way. Work one or
+two states per branch and PR.
+
+## What every state needs
+
+1. **Roster: the top 20 specialty plates.**
+   - Rank by the state's own numbers: active registrations or sales from the DMV,
+     revenue department or a state dashboard. Fall back to news reports that cite
+     the state. Use the newest data, and note its date and source in
+     `design_reasoning`.
+   - Leave out standard-issue plates (those are in `us-license-plates-imp.csv`),
+     disability plates and fleet, dealer or government plates.
+   - **Never rename an existing row.** Production matches rows on
+     (state, country, design_name), and users' found-plate progress is keyed to
+     those rows. Add new plates and redraw existing ones; don't delete or rename.
+   - When no ranking is published, pick the plates the state names as most
+     popular and leave `popularity_rank` empty (unranked).
+2. **CSV rows** in `us-specialty-plates-imp.csv`:
+   - `stack_order` runs 2, 3, 4, ... (1 is the standard plate).
+   - `popularity_rank` counts the standard plate as #1, so the top specialty
+     plate is 2. Leave it empty when the state publishes no ranking.
+   - `design_description`: what the plate is, plus its rank and count.
+     `design_reasoning`: the source and date.
+3. **Reference images from an official source**: the DMV gallery, plate
+   brochure PDF or plate pages. Save them numbered (`000.jpg`, ...) next to a
+   `roster.json` (`[{"design": ...}]`) in a scratch folder.
+4. **Drawing.** Put each plate in `scripts/drawn/<abbr>.py` using the kit
+   (`kit.py`), shared silhouettes (`shapes.py`) and `@drawn(state, design)`.
+   Then register the module with an import in `drawn_spec()` in
+   `scripts/specialty_plates.py`.
+   - Match the reference's background colours and gradient, header lettering
+     (font style, colour, placement), picture and its position, tagline, serial
+     colour and layout. Include the state's quirks: Tennessee's stacked letters,
+     Florida's split serials and DECAL box, the decal corners.
+   - **Never trace logos or trademarks.** Team, school and charity marks become
+     plain lettering in the school's colours or a generic shape (a generic
+     gator, a basketball with flame, a pirate flag, a castle). Real people
+     become anonymous figures.
+   - Gradient and clip ids come from the kit and are prefixed with the slug;
+     don't hand-write ids.
+5. **Check every drawing against its reference** with
+   `python3 scripts/drawn/compare.py <roster.json> <imgdir> <out.html> <State> [first] [count]`,
+   then screenshot the HTML and fix anything that doesn't read as the same plate.
+6. **Regenerate.** Point `STACK_SQL_PATH` in `scripts/build_plate_svgs.py` at
+   the next migration number, update the header note, then run
+   `python3 scripts/build_plate_svgs.py`.
+   - Migrations 005, 006 and 007 already ran in production. Never edit or
+     regenerate an old migration; each batch gets a new file (008, 009, ...),
+     and each one is a full idempotent upsert.
+   - Never hand-edit generated SQL or SVGs.
+7. **Branch, PR, migration.** Branch from an up-to-date `main`
+   (`feature/<state>-plate-art`). The PR lists the roster with counts, the
+   sources and any gaps, and gives the `psql -d platefind_db -f migrations/NNN_*.sql`
+   line. The owner runs the SQL; the app needs no deploy.
+
+## Finding data and images cheaply
+
+- Respect site blocks. If a server refuses automated downloads (Virginia's
+  ActiveVehicleRegistrations.pdf returns 403), don't work around it; use
+  another source.
+- What worked so far:
+  - Tennessee: Tableau dashboard (`data.tn.gov`), whose bootstrap JSON lists plate
+    names; the plate gallery at tn.gov lists every plate with an image. Per-plate
+    counts only show on hover, so only six plates are ranked.
+  - Florida: the `services.flhsmv.gov/specialtyplates` Excel export of active
+    plates (truncated after "Tampa Bay"), and the FLHSMV brochure PDF, with
+    crops cut by caption in PyMuPDF.
+  - Virginia: `dmv.virginia.gov/vehicles/license-plates/search?page=N` is static
+    HTML with every plate's name and image (about 34 pages). Its counts report PDF
+    refuses automated downloads.
+- What didn't work: image search (results ignored the plate name), plate
+  collector sites (serial formats only) and DMV media APIs (blocked).
+- Prefer one official gallery or brochure per state over per-plate searching.
+
+## States
+
+- [ ] **Alabama**: 5 plates now, theme-composed stand-ins.
+- [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
+- [ ] **Arizona**: 10 plates now, theme-composed stand-ins.
+- [ ] **Arkansas**: 7 plates now, theme-composed stand-ins.
+- [ ] **California**: 13 plates now, theme-composed stand-ins.
+- [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
+- [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
+- [ ] **Delaware**: 1 plates now, theme-composed stand-ins.
+- [ ] **District of Columbia**: 0 plates now, theme-composed stand-ins.
+- [x] **Florida**: 20 drawn (PR #9, migration 007).
+- [ ] **Georgia**: 13 plates now, theme-composed stand-ins.
+- [ ] **Hawaii**: 5 plates now, theme-composed stand-ins.
+- [ ] **Idaho**: 5 plates now, theme-composed stand-ins.
+- [ ] **Illinois**: 4 plates now, theme-composed stand-ins.
+- [ ] **Indiana**: 4 plates now, theme-composed stand-ins.
+- [ ] **Iowa**: 10 plates now, theme-composed stand-ins.
+- [ ] **Kansas**: 19 plates now, theme-composed stand-ins.
+- [ ] **Kentucky**: 5 plates now, theme-composed stand-ins.
+- [ ] **Louisiana**: 10 plates now, theme-composed stand-ins.
+- [ ] **Maine**: 12 plates now, theme-composed stand-ins.
+- [ ] **Maryland**: 3 plates now, theme-composed stand-ins.
+- [ ] **Massachusetts**: 6 plates now, theme-composed stand-ins.
+- [ ] **Michigan**: 19 plates now, theme-composed stand-ins.
+- [ ] **Minnesota**: 11 plates now, theme-composed stand-ins.
+- [ ] **Mississippi**: 7 plates now, theme-composed stand-ins.
+- [ ] **Missouri**: 19 plates now, theme-composed stand-ins.
+- [ ] **Montana**: 6 plates now, theme-composed stand-ins.
+- [ ] **Nebraska**: 9 plates now, theme-composed stand-ins.
+- [ ] **Nevada**: 11 plates now, theme-composed stand-ins.
+- [ ] **New Hampshire**: 3 plates now, theme-composed stand-ins.
+- [ ] **New Jersey**: 19 plates now, theme-composed stand-ins.
+- [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
+- [ ] **New York**: 15 plates now, theme-composed stand-ins.
+- [ ] **North Carolina**: 12 plates now, stand-ins. Blocked: NC's only plate gallery is inside the myNCDMV portal (sign-in), and ncdot.gov has forms only. Needs reference images from the owner or another official source. The newest public counts are from 2014 (WRAL): Blue Ridge Parkway 24,000+, Great Smoky Mountains 19,000+, UNC 7,912, NC State 5,600, ECU 3,195, App State 3,068.
+- [ ] **North Dakota**: 1 plates now, theme-composed stand-ins.
+- [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
+- [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
+- [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
+- [ ] **Pennsylvania**: 4 plates now, theme-composed stand-ins.
+- [ ] **Rhode Island**: 5 plates now, theme-composed stand-ins.
+- [ ] **South Carolina**: 5 plates now, theme-composed stand-ins.
+- [ ] **South Dakota**: 2 plates now, theme-composed stand-ins.
+- [x] **Tennessee**: 102 drawn (PR #8, migration 006). Over the 20 cap; trim later if wanted.
+- [ ] **Texas**: 12 plates now, theme-composed stand-ins.
+- [ ] **Utah**: 11 plates now, theme-composed stand-ins.
+- [ ] **Vermont**: 3 plates now, theme-composed stand-ins.
+- [x] **Virginia**: 20 drawn (migration 008). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
+- [ ] **Washington**: 8 plates now, theme-composed stand-ins.
+- [ ] **West Virginia**: 8 plates now, theme-composed stand-ins.
+- [ ] **Wisconsin**: 10 plates now, theme-composed stand-ins.
+- [ ] **Wyoming**: 10 plates now, theme-composed stand-ins.
+- [ ] **Other U.S. stack** (`us-other-issuers-imp.csv`): D.C. first, then Puerto Rico, Guam, USVI, N. Mariana Islands, American Samoa, U.S. Government, Diplomatic, Tribal. Draw each from its issuer's current plate.
