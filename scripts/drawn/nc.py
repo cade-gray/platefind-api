@@ -45,10 +45,11 @@ def flight_base(k, chars="0000", suffix=None, serial_x=None):
     sea_grass(k)
     k.head("First in Flight", 30, 22, RED, SANS, "800", 0.6, x=160)
     sx = serial_x or (186 if suffix else 200)
-    k.serial(sx, 110, 74, BLUE, chars=chars, sx=.6)
+    # NC dies are hollow: a blue outline around white
+    k.serial(sx, 110, 74, "#ffffff", chars=chars, sx=.6, stroke=BLUE, sw=7)
     if suffix:
         for i, ch in enumerate(suffix):
-            k.over(text(272, 70 + i * 30, ch, 30, BLUE, "700", SANS, sx=.8))
+            k.over(text(272, 70 + i * 30, ch, 30, "#1a3a6a", "700", CONDENSED, sx=.8))
     k.tag("NORTH CAROLINA", 140, 24, RED, SANS, "900", 0.6, stroke="#ffffff", sw=2.4)
 
 
@@ -64,31 +65,51 @@ def pirate_skull(hat="#5a2a8a", bone="#ffffff"):
     return (g(sh.skull(bone, "#141414"), 4, 10, .96) + path("M6 16 C14 0 42 0 50 16 Z", hat) + rect(6, 14, 44, 4, "#e2b53a"))
 
 
-def cat_face(c="#e8a040", edge="#8a5a2a"):
-    """A smiling cat's face, 44x40."""
-    return (poly([(6, 14), (10, 0), (20, 10)], c, stroke=edge, sw=1.2) + poly([(38, 14), (34, 0), (24, 10)], c, stroke=edge, sw=1.2) +
-            ellipse(22, 24, 18, 15, c, ) + path("M12 22 C14 20 18 20 20 22 M24 22 C26 20 30 20 32 22", "none", stroke=edge, sw=1.6) +
-            path("M18 30 C20 33 24 33 26 30", "none", stroke=edge, sw=1.6))
+def curled_cat(c="#f0a43a", edge="#7a4a1a", dark="#c8782a"):
+    """An orange cat curled into a ball, smiling, ears up, 70x64."""
+    return (circle(34, 38, 26, c, stroke=edge, sw=1.6) +
+            path("M14 44 C18 58 44 62 56 50 C50 56 30 58 20 48 Z", dark) +
+            path("M10 40 C6 52 16 62 30 62", "none", stroke=edge, sw=3, cap="round") +
+            poly([(30, 16), (34, 2), (42, 14)], c, stroke=edge, sw=1.4) + poly([(46, 14), (58, 4), (56, 20)], c, stroke=edge, sw=1.4) +
+            ellipse(46, 26, 13, 11, c, ) +
+            path("M38 24 C40 22 43 22 44 24 M48 24 C50 22 53 22 54 24", "none", stroke=edge, sw=1.6, cap="round") +
+            path("M42 31 C45 34 49 34 52 31", "none", stroke=edge, sw=1.6, cap="round"))
 
 
-def sea_turtle(c="#2fbfb0"):
-    """Swimming sea turtle seen from above, facing left, 70x50."""
-    return (ellipse(38, 26, 20, 15, c) + circle(14, 24, 7, c) + ellipse(30, 8, 14, 5, c, rotate=-30) +
-            ellipse(30, 44, 14, 5, c, rotate=30) + ellipse(58, 14, 9, 4, c, rotate=30) + ellipse(58, 38, 9, 4, c, rotate=-30) +
-            path("M28 18 L48 18 M26 26 L52 26 M28 34 L48 34", "none", stroke="#ffffff", sw=1.2, opacity=.6))
+def sea_turtle(c="#36c2b0", dark="#1f9a8a"):
+    """Green sea turtle swimming up-right, faceted shell, 100x70."""
+    shell = [(30, 26), (52, 14), (74, 22), (80, 42), (64, 58), (38, 58), (24, 44)]
+    facets = (poly([(44, 30), (60, 28), (66, 42), (52, 50), (38, 44)], dark, .35) +
+              "".join(line(a[0], a[1], b[0], b[1], dark, .9, .6) for a, b in
+                      (((30, 26), (44, 30)), ((52, 14), (60, 28)), ((80, 42), (66, 42)), ((64, 58), (52, 50)), ((24, 44), (38, 44)))))
+    return (path("M62 26 C74 6 92 0 98 4 C90 12 80 22 70 32 Z", c) +
+            path("M30 52 C14 62 4 70 0 68 C6 58 16 50 28 44 Z", c) +
+            path("M70 50 C80 56 86 64 84 68 C76 64 70 60 64 56 Z", c) +
+            path("M30 30 C22 22 14 20 10 22 C16 28 22 32 28 34 Z", c) +
+            poly(shell, c) + facets +
+            path("M76 30 C82 22 90 20 94 24 C92 30 86 34 78 34 Z", c) + circle(88, 25, 1.4, "#141414"))
 
 
-def tree_frog(c="#4ab040", belly="#f2d27a"):
-    """Tree frog on a branch, facing right, 60x50."""
-    return (line(0, 46, 60, 40, "#6a4a2a", 4) + ellipse(30, 30, 18, 12, c) + circle(44, 18, 9, c) +
-            circle(46, 14, 4, "#d8282a") + circle(47, 14, 1.8, "#141414") + ellipse(30, 36, 12, 5, belly) +
-            "".join(circle(x, y, 3, "#f28a1e") for x, y in ((12, 44), (50, 40), (18, 26))))
+def tree_frog(c="#5ab83a", dark="#2f7a2a", belly="#e8d890", leg="#c8823a"):
+    """Tree frog sitting upright, facing right, red eye, 70x60."""
+    return (path("M8 54 C6 40 14 30 26 26 C30 14 42 8 52 10 C62 12 68 20 66 30 C64 40 56 48 46 52 C36 56 20 58 8 54 Z", c) +
+            path("M26 30 C34 34 42 34 50 30 C46 44 34 50 22 48 Z", dark, .5) +
+            path("M30 40 C38 48 50 48 56 40 C52 52 40 56 30 52 Z", belly) +
+            path("M12 54 C2 50 0 42 6 40 M16 56 C10 60 4 60 2 56", "none", stroke=leg, sw=4, cap="round") +
+            path("M50 50 C56 56 62 56 66 52", "none", stroke=leg, sw=4, cap="round") +
+            circle(52, 16, 7, c) + circle(53, 16, 5, "#d8282a") + ellipse(53, 16, 1.6, 4, "#141414") +
+            path("M60 26 C64 28 66 28 68 26", "none", stroke="#141414", sw=1.2))
 
 
 def storm_flag(red="#cc0000"):
-    """A storm-warning flag swirl, 70x40 (generic)."""
-    return (ellipse(35, 20, 34, 16, "#141414") + ellipse(35, 20, 30, 13, red) +
-            path("M8 20 C20 8 50 8 62 20 C50 14 20 14 8 20 Z", "#ffffff") + circle(42, 20, 5, "#141414"))
+    """Hurricane-warning swirl: a red spiral with a thin white edge around a
+    black eye, inside a tilted black oval, 92x56 (generic)."""
+    body = (ellipse(46, 28, 45, 26, "#141414") + ellipse(46, 28, 40, 21, red) +
+            path("M10 30 C14 14 54 6 78 18 C60 12 30 16 22 28 C16 38 32 46 50 42 C34 50 12 46 10 30 Z", "#ffffff") +
+            path("M14 30 C18 18 52 12 70 20 C54 16 32 20 26 30 C22 38 34 44 46 42 C32 46 16 42 14 30 Z", "#141414") +
+            path("M82 26 C80 40 50 48 30 42 C46 44 64 40 70 30 C74 22 64 16 52 16 C64 12 82 14 82 26 Z", "#ffffff") +
+            ellipse(48, 28, 9, 6, "#141414"))
+    return f'<g transform="rotate(-10 46 28)">{body}</g>'
 
 
 def hornet(c="#1d8cab", purple="#5a2a8a"):
@@ -208,19 +229,22 @@ def app_state(k):
 @nc("Animal Lovers")
 def animal_lovers(k):
     flight_base(k, suffix="IC")
-    k.add(rect(14, 48, 60, 56, "#3a8ad0", rx=3), g(cat_face(), 22, 54, 1.0), text(44, 116, "I Care", 11, "#1f3aa8", "800", SANS))
+    k.add(rect(12, 44, 76, 64, "#4a8fd0"), g(curled_cat(), 16, 44, 1.0))
+    k.over(text(40, 120, "I Care", 13, "#1a3a6a", "800", SANS))
 
 
 @nc("Save the Sea Turtles")
 def sea_turtles(k):
     flight_base(k, suffix="ST")
-    k.add(g(sea_turtle(), 2, 50, 1.25), text(46, 114, "Save the sea turtles!", 7.5, "#141414", "800", SANS))
+    k.add(g(sea_turtle(), 6, 40, 1.0))
+    k.over(text(52, 120, "Save the sea turtles!", 8, "#141414", "800", SANS, style="italic"))
 
 
 @nc("Wildlife Resources")
 def wildlife_resources(k):
     flight_base(k, suffix="WC")
-    k.add(g(tree_frog(), 4, 44, 1.3), text(40, 110, "Wildlife", 16, "#141414", "400", SCRIPT, style="italic"))
+    k.add(g(tree_frog(), 22, 42, 1.05))
+    k.over(text(44, 122, "Wildlife", 22, "#141414", "700", BRUSH, style="italic", stroke="#ffffff", sw=3))
 
 
 @nc("Breast Cancer Awareness")
@@ -233,7 +257,7 @@ def breast_cancer(k):
 @nc("Carolina Hurricanes")
 def hurricanes(k):
     flight_base(k, suffix="CH")
-    k.add(g(storm_flag(), 4, 58, 1.25))
+    k.add(g(storm_flag(), 4, 52, 1.0))
 
 
 @nc("Charlotte Hornets")
