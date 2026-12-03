@@ -3,8 +3,8 @@
 Every US state's stack in PlateFind should hold its **20 most common specialty
 plates**, each **drawn by hand against an official reference image**. The
 first theme-composed stand-ins in `scripts/specialty_plates.py` didn't look
-like the real plates. Tennessee and Florida are done the new way. Work one or
-two states per branch and PR.
+like the real plates. Tennessee, Florida, Virginia, North Carolina and
+Pennsylvania are done the new way. Work one or two states per branch and PR.
 
 ## What every state needs
 
@@ -97,7 +97,7 @@ two states per branch and PR.
 - [ ] **California**: 13 plates now, theme-composed stand-ins.
 - [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
 - [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
-- [ ] **Delaware**: 1 plates now, theme-composed stand-ins.
+- [ ] **Delaware**: 1 plate now, theme-composed stand-ins.
 - [ ] **District of Columbia**: 0 plates now, theme-composed stand-ins.
 - [x] **Florida**: 20 drawn (PR #9, migration 007).
 - [ ] **Georgia**: 13 plates now, theme-composed stand-ins.
@@ -124,7 +124,7 @@ two states per branch and PR.
 - [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
 - [ ] **New York**: 15 plates now, theme-composed stand-ins.
 - [x] **North Carolina**: 20 plates, 18 drawn (migration 008, with VA and PA). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
-- [ ] **North Dakota**: 1 plates now, theme-composed stand-ins.
+- [ ] **North Dakota**: 1 plate now, theme-composed stand-ins.
 - [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
 - [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
 - [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
