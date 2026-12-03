@@ -246,3 +246,41 @@ def breast_cancer(k):
     pic = path("M44 50 C32 50 30 64 36 74 L22 112 L32 114 L44 86 L56 114 L66 112 L52 74 C58 64 56 50 44 50 Z "
                "M44 58 C48 58 50 66 47 72 L44 78 L41 72 C38 66 40 58 44 58 Z", "#e84a8a")
     bell_base(k, "PA BREAST CANCER COALITION", "BC", pic, side="left", tag_size=15)
+
+
+def otter(c="#4e3e2c", light="#cdbb92", dark="#2a2016"):
+    """North American river otter sitting up on a bank, facing out: small
+    flat head, tiny ears, long neck, pale throat, 110x130."""
+    return (path("M34 130 C24 108 28 84 40 70 C42 58 44 46 48 38 C46 30 50 18 62 16 C74 16 80 28 78 36 "
+                 "C82 46 84 58 86 70 C100 86 106 110 104 130 Z", c) +
+            path("M52 40 C52 54 54 66 62 74 C70 66 72 54 72 40 C66 44 58 44 52 40 Z", light) +
+            path("M46 82 C54 92 72 94 82 84 C84 100 80 118 72 130 L52 130 C46 116 44 98 46 82 Z", light, .45) +
+            ellipse(50, 20, 2.4, 2, c) + ellipse(74, 20, 2.4, 2, c) +
+            circle(55, 25, 2.4, dark) + circle(69, 25, 2.4, dark) + circle(55.6, 24.4, .8, "#ffffff") + circle(69.6, 24.4, .8, "#ffffff") +
+            ellipse(62, 34, 9, 5.4, light) + ellipse(62, 31, 3.6, 2.4, dark) +
+            path("M52 35 L40 33 M52 37 L40 39 M72 35 L84 33 M72 37 L84 39", "none", stroke=light, sw=.8) +
+            path("M36 124 C28 126 28 130 36 130 M98 124 C106 126 106 130 98 130", "none", stroke=dark, sw=3.4, cap="round"))
+
+
+@pa("Wild Resource Conservation: River Otter")
+def river_otter(k):
+    k.face = k.lin([(0, "#6aa8e0"), (.45, "#cfe4f2"), (.62, "#f2ead0"), (1, "#e8e0c8")])
+    k.add(path("M0 92 C40 80 80 86 120 82 C160 78 200 86 240 80 L240 100 L0 100 Z", "#8a80b8", .8),
+          circle(150, 96, 13, "#f08a2a"), rect(0, 96, 300, 12, "#2f6a3a"),
+          "".join(pine(x, 104, 12 + (x * 7) % 12, "#1f4a2a") for x in range(0, 200, 7)),
+          path("M0 104 L200 104 C170 116 120 124 60 126 L0 128 Z", k.lin([(0, "#3a7ad0"), (1, "#6aaae8")])),
+          path("M150 150 C170 128 200 120 300 116 L300 150 Z", "#7a6a4a"),
+          "".join(path(f"M{x} 150 C{x - 2} 110 {x + 2} 80 {x} {50 + (x * 3) % 20}", "none", stroke="#5a8a3a", sw=2) +
+                  ellipse(x, 52 + (x * 3) % 20, 2.6, 9, "#7a5a2a") for x in (276, 286, 294)),
+          path("M0 112 C10 100 14 90 12 76 M8 116 C14 104 20 96 22 86", "none", stroke="#5a8a3a", sw=1.6),
+          g(otter(), 184, 20, 1.0))
+    k.add(text(202, 66, "River Otter", 7, "#141414", "700", SERIF))
+    k.head("Conserve Wild Resources", 26, 19, k.lin([(0, "#f2a01e"), (.5, "#e8642a"), (1, "#f2a01e")], x2=1, y2=0),
+           SERIF, "700", 0.2, x=150, stroke="#1f2f6b", sw=.8)
+    k.serial(108, 116, 88, "#2a4fae", chars="000", sx=.56, weight="800", stroke="#0f2a6a", sw=1.4)
+    for i, ch in enumerate("RC"):
+        k.over(text(30, 76 + i * 38, ch, 42, "#2a4fae", "800", SANS, sx=.85, stroke="#0f2a6a", sw=1.4))
+    for i, ch in enumerate("SAMPLE"):
+        k.over(text(184, 52 + i * 11, ch, 11, "none", "800", SANS, stroke="#2a4fae", sw=1))
+    k.tag("PENNSYLVANIA", 136, 26, k.lin([(0, "#f7c23a"), (1, "#e8762a")]), SANS, "900", 0.8, x=152,
+          stroke="#1f2f6b", sw=1.2)

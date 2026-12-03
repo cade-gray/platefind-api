@@ -128,7 +128,7 @@ two states per branch and PR.
 - [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
 - [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
 - [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
-- [x] **Pennsylvania**: 20 drawn (migration 008, with VA and NC). Unranked: PennDOT publishes no counts. Most plates are on the 2025 Liberty Bell base; four keep the blue-band base.
+- [x] **Pennsylvania**: 21 drawn (20 plus the older river otter Wild Resources design, by request) (migration 008, with VA and NC). Unranked: PennDOT publishes no counts. Most plates are on the 2025 Liberty Bell base; four keep the blue-band base.
 - [ ] **Rhode Island**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Carolina**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Dakota**: 2 plates now, theme-composed stand-ins.
