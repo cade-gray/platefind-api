@@ -73,6 +73,13 @@ two states per branch and PR.
   - Virginia: `dmv.virginia.gov/vehicles/license-plates/search?page=N` is static
     HTML with every plate's name and image (about 34 pages). Its counts report PDF
     refuses automated downloads.
+  - North Carolina: no web gallery (it's behind the myNCDMV sign-in), but NCDMV's
+    Special Registration Plate Guidebook PDF (milvets.nc.gov, March 2025) has
+    every plate. Crop the image under each heading. Many images stack three
+    versions (First in Flight, First in Freedom, In God We Trust bases); take
+    the top band.
+  - Wikipedia and Commons have standard and vintage plates only, almost never
+    specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
   collector sites (serial formats only) and DMV media APIs (blocked).
 - Prefer one official gallery or brochure per state over per-plate searching.
@@ -112,7 +119,7 @@ two states per branch and PR.
 - [ ] **New Jersey**: 19 plates now, theme-composed stand-ins.
 - [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
 - [ ] **New York**: 15 plates now, theme-composed stand-ins.
-- [ ] **North Carolina**: 12 plates now, stand-ins. Blocked: NC's only plate gallery is inside the myNCDMV portal (sign-in), and ncdot.gov has forms only. Needs reference images from the owner or another official source. The newest public counts are from 2014 (WRAL): Blue Ridge Parkway 24,000+, Great Smoky Mountains 19,000+, UNC 7,912, NC State 5,600, ECU 3,195, App State 3,068.
+- [x] **North Carolina**: 20 plates, 18 drawn (migration 009). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
 - [ ] **North Dakota**: 1 plates now, theme-composed stand-ins.
 - [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
 - [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.

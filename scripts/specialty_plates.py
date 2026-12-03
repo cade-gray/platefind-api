@@ -1020,6 +1020,7 @@ def drawn_spec(state, design):
         sys.path.insert(0, here)
     import kit
     import fl  # noqa: F401  (registers Florida)
+    import nc  # noqa: F401  (registers North Carolina)
     import tn  # noqa: F401  (registers Tennessee)
     import va  # noqa: F401  (registers Virginia)
     fn = kit.REGISTRY.get((state, design))
