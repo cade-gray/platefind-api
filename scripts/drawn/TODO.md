@@ -136,7 +136,7 @@ two states per branch and PR.
 - [ ] **Texas**: 12 plates now, theme-composed stand-ins.
 - [ ] **Utah**: 11 plates now, theme-composed stand-ins.
 - [ ] **Vermont**: 3 plates now, theme-composed stand-ins.
-- [x] **Virginia**: 20 drawn (migration 008, with NC and PA). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
+- [x] **Virginia**: 21 drawn (20 plus Radford University, by request) (migration 008, with NC and PA). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
 - [ ] **Washington**: 8 plates now, theme-composed stand-ins.
 - [ ] **West Virginia**: 8 plates now, theme-composed stand-ins.
 - [ ] **Wisconsin**: 10 plates now, theme-composed stand-ins.

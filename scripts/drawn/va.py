@@ -236,3 +236,17 @@ def support_troops(k):
     k.head(VA, 33, 26, NAVY, BRUSH, "700", 0.4, "italic", stroke="#ffffff", sw=2)
     number(k, 186)
     k.tag("Support Our Troops!", 141, 15, "#c8202e", BRUSH, "700", 0.4, "italic")
+
+
+@va("Radford University")
+def radford(k):
+    k.face = "#f6f7fa"
+    for x in (14, 258):
+        k.add(rect(x, 14, 28, 8, "#c8202e"))
+    k.head("VIRGINIA", 33, 26, "#1f3a6b", OLDSERIF, "700", 0.6)
+    # a plain red shield with a serif R, not the university's mark
+    k.add(path("M14 58 L56 58 L56 82 C56 96 44 104 35 108 C26 104 14 96 14 82 Z", "#c8202e"),
+          path("M14 94 C24 90 46 90 56 94 C52 100 44 106 35 108 C26 104 18 100 14 94 Z", "#1f3a6b"),
+          text(35, 88, "R", 24, "#ffffff", "700", OLDSERIF))
+    k.serial(178, 110, 70, NAVY, chars=k.number(3, 3), sx=.74, weight="500")
+    k.tag("Radford University", 140, 13, "#c8202e", OLDSERIF, "700", 0.4, x=176)
