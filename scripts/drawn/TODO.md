@@ -78,6 +78,10 @@ two states per branch and PR.
     every plate. Crop the image under each heading. Many images stack three
     versions (First in Flight, First in Freedom, In God We Trust bases); take
     the top band.
+  - Pennsylvania: pa.gov's plate search is a Coveo widget. POST to
+    `/cv-pxy/rest/search/v2?organizationId=commonwealthofpennsylvaniaproductiono8jd9ckm`
+    from the page with `numberOfResults: 500` to get all 462 plates, each with an
+    image URL (`copapwpimage`) and category. Encode spaces in the image URLs.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
@@ -119,12 +123,12 @@ two states per branch and PR.
 - [ ] **New Jersey**: 19 plates now, theme-composed stand-ins.
 - [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
 - [ ] **New York**: 15 plates now, theme-composed stand-ins.
-- [x] **North Carolina**: 20 plates, 18 drawn (migration 009). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
+- [x] **North Carolina**: 20 plates, 18 drawn (migration 008, with VA and PA). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
 - [ ] **North Dakota**: 1 plates now, theme-composed stand-ins.
 - [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
 - [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
 - [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
-- [ ] **Pennsylvania**: 4 plates now, theme-composed stand-ins.
+- [x] **Pennsylvania**: 20 drawn (migration 008, with VA and NC). Unranked: PennDOT publishes no counts. Most plates are on the 2025 Liberty Bell base; four keep the blue-band base.
 - [ ] **Rhode Island**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Carolina**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Dakota**: 2 plates now, theme-composed stand-ins.
@@ -132,7 +136,7 @@ two states per branch and PR.
 - [ ] **Texas**: 12 plates now, theme-composed stand-ins.
 - [ ] **Utah**: 11 plates now, theme-composed stand-ins.
 - [ ] **Vermont**: 3 plates now, theme-composed stand-ins.
-- [x] **Virginia**: 20 drawn (migration 008). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
+- [x] **Virginia**: 20 drawn (migration 008, with NC and PA). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
 - [ ] **Washington**: 8 plates now, theme-composed stand-ins.
 - [ ] **West Virginia**: 8 plates now, theme-composed stand-ins.
 - [ ] **Wisconsin**: 10 plates now, theme-composed stand-ins.
