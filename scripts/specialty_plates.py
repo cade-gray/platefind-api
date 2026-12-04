@@ -1021,6 +1021,7 @@ def drawn_spec(state, design):
     import kit
     import al  # noqa: F401  (registers Alabama)
     import fl  # noqa: F401  (registers Florida)
+    import ga  # noqa: F401  (registers Georgia)
     import ar  # noqa: F401  (registers Arkansas)
     import nc  # noqa: F401  (registers North Carolina)
     import pa  # noqa: F401  (registers Pennsylvania)
