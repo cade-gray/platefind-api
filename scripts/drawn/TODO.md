@@ -70,7 +70,11 @@ branch and PR.
     counts only show on hover, so only six plates are ranked.
   - Florida: the `services.flhsmv.gov/specialtyplates` Excel export of active
     plates (truncated after "Tampa Bay"), and the FLHSMV brochure PDF, with
-    crops cut by caption in PyMuPDF.
+    crops cut by caption in PyMuPDF. The Oct 2026 brochure (FLORIDA LICENSE PLATES, 27 pages)
+    embeds each plate as its own image, so match each 10pt SourceSansPro-Semibold
+    caption to the image just above it and render that clip at 300 dpi. Its OCR
+    text has typos ("Oficers", "Sherifs", "Mofitt"): fix names by hand. The
+    cloud proxy refuses services.flhsmv.gov (403).
   - Virginia: `dmv.virginia.gov/vehicles/license-plates/search?page=N` is static
     HTML with every plate's name and image (about 34 pages). Its counts report PDF
     refuses automated downloads.
@@ -120,7 +124,7 @@ branch and PR.
 - [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
 - [ ] **Delaware**: 1 plate now, theme-composed stand-ins.
 - [ ] **District of Columbia**: 0 plates now, theme-composed stand-ins.
-- [x] **Florida**: 20 drawn (PR #9, migration 007).
+- [x] **Florida**: all 150 specialty plates drawn. The top 20 came in PR #9 (migration 007); the other 130 (every plate in the FLHSMV brochure rev. Oct 2026: collegiate, wildlife, military, sports, causes and the Divine Nine) in migration 009, unranked. Over the 20 cap by request. Drawings in `fl.py`, `fl_college.py`, `fl_nature.py` and `fl_causes.py`. Military-service, government, disability and fleet plates (brochure pages 15-23) are left out.
 - [x] **Georgia**: 20 drawn (migration 008, with VA, NC, PA, AL, AR, CA and AZ). Ranked by July 2025 counts from DOR data: exact figures from SIXT (via WSB-TV, Sep 2025) for the top nine, University of Georgia 77,053 down to Appalachian Trail 10,478, then the AJC's rounded figures (July 2025) from the Falcons (about 10,000) to the University of Tennessee (2,500). Emergency Medical Technicians (about 3,500) is left out because it needs EMT certification.
 - [ ] **Hawaii**: 5 plates now, theme-composed stand-ins.
 - [ ] **Idaho**: 5 plates now, theme-composed stand-ins.
