@@ -1019,8 +1019,16 @@ def drawn_spec(state, design):
     if here not in sys.path:
         sys.path.insert(0, here)
     import kit
+    import al  # noqa: F401  (registers Alabama)
+    import az  # noqa: F401  (registers Arizona)
+    import ca  # noqa: F401  (registers California)
     import fl  # noqa: F401  (registers Florida)
+    import ga  # noqa: F401  (registers Georgia)
+    import ar  # noqa: F401  (registers Arkansas)
+    import nc  # noqa: F401  (registers North Carolina)
+    import pa  # noqa: F401  (registers Pennsylvania)
     import tn  # noqa: F401  (registers Tennessee)
+    import va  # noqa: F401  (registers Virginia)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None
