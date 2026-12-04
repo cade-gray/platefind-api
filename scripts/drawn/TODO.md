@@ -98,7 +98,7 @@ Pennsylvania and Alabama are done the new way. Work one or two states per branch
 - [x] **Alabama**: 20 drawn (migration 009). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
 - [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
 - [ ] **Arizona**: 10 plates now, theme-composed stand-ins.
-- [ ] **Arkansas**: 7 plates now, theme-composed stand-ins. Blocked on images: dfa.arkansas.gov (Cloudflare 403), dfa-site.ark.org and agfc.com refuse automated downloads, so the references have to be saved by hand from the DFA detail pages (`dfa.arkansas.gov/specialty-plates/<slug>/`) in a real browser. Counts: only 2018 DFA sales (AP via WREG: Razorbacks 37,391, Ducks Unlimited 7,492).
+- [ ] **Arkansas**: 7 plates now, theme-composed stand-ins. Blocked on images: dfa.arkansas.gov (Cloudflare 403), dfa-site.ark.org and agfc.com refuse automated downloads, but the DFA detail pages (`dfa.arkansas.gov/specialty-plates/<slug>/`) load in a real browser. A 20-plate roster and the official images from those pages are saved as `ar-plates-references.json` on Cade's other computer, ready for the next PR. Counts: only 2018 DFA sales (AP via WREG: Razorbacks 37,391, Ducks Unlimited 7,492).
 - [ ] **California**: 13 plates now, theme-composed stand-ins.
 - [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
 - [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
