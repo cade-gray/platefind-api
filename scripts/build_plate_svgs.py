@@ -11,7 +11,7 @@ Outputs
   migrations/002_plate_svgs.sql  UPDATE statements for the 51 US rows
   migrations/003_canada_plates.sql  INSERTs the 13 provinces/territories
   migrations/004_mexico_plates.sql  INSERTs the 31 states and Mexico City
-  migrations/009_alabama_art.sql    adds stack_order/popularity_rank and INSERTs
+  migrations/009_al_ar_art.sql      adds stack_order/popularity_rank and INSERTs
                                     every US specialty plate and the other US issuers
   plate-svgs/specialty/<slug>.svg   one file per specialty or other-issuer plate
   plate-svgs/preview.html        every plate on one page
@@ -2826,7 +2826,7 @@ MX_SQL_FOOTER = (CA_SQL_FOOTER
     .replace("-- Should list all 13 with has_svg = t.", "-- Should list all 32 with has_svg = t.")
     .replace("WHERE country = 'Canada'", "WHERE country = 'Mexico'"))
 
-STACK_SQL_PATH = os.path.join(ROOT, "migrations", "009_alabama_art.sql")
+STACK_SQL_PATH = os.path.join(ROOT, "migrations", "009_al_ar_art.sql")
 
 STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other US issuers
 -- (Puerto Rico, the territories, federal, diplomatic and tribal plates).
@@ -2834,7 +2834,8 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 -- Each new numbered file supersedes the last (005, 006 and 007 already ran
 -- in production; 008, with Virginia, North Carolina and Pennsylvania, is in
 -- PR #12): 009 adds the top 20 for Alabama, ranked by the Dept. of Revenue's
--- FY2025 registrations and redrawn against its plate gallery. It is the same
+-- FY2025 registrations and redrawn against its plate gallery, and 20 for
+-- Arkansas (unranked), redrawn against the DFA specialty plate pages. It is the same
 -- idempotent upsert, so it only adds the new rows and refreshes art, text and
 -- order on the rest.
 --
@@ -2850,7 +2851,7 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 -- table (same state, country and design name) is not inserted twice, and every
 -- run refreshes the text, order, rank and svg_code.
 --
---     psql -d platefind_db -f migrations/009_alabama_art.sql
+--     psql -d platefind_db -f migrations/009_al_ar_art.sql
 --
 -- Each SVG is dollar-quoted because the markup contains single quotes.
 

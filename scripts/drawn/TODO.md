@@ -4,7 +4,8 @@ Every US state's stack in PlateFind should hold its **20 most common specialty
 plates**, each **drawn by hand against an official reference image**. The
 first theme-composed stand-ins in `scripts/specialty_plates.py` didn't look
 like the real plates. Tennessee, Florida, Virginia, North Carolina,
-Pennsylvania and Alabama are done the new way. Work one or two states per branch and PR.
+Pennsylvania, Alabama and Arkansas are done the new way. Work one or two states per
+branch and PR.
 
 ## What every state needs
 
@@ -87,6 +88,11 @@ Pennsylvania and Alabama are done the new way. Work one or two states per branch
     endpoint returns 403. Each plate's public page (`/license-plates/<slug>/`)
     links the image in several sizes; take the `-1024x` one. Counts aren't on the
     site: the Montgomery Advertiser and Bama Buzz (Mar 2026) printed the FY2025 list.
+  - Arkansas: dfa.arkansas.gov sits behind Cloudflare and refuses automated downloads (403;
+    dfa-site.ark.org and agfc.com too), but the gallery
+    (`/office/motor-vehicle/specialty-plates-placards/?sf_paged=N`, 7 pages) and detail
+    pages (`/specialty-plates/<slug>/`) load in a real browser. The references were
+    taken there as screenshots and cropped to 600x300.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
@@ -95,10 +101,10 @@ Pennsylvania and Alabama are done the new way. Work one or two states per branch
 
 ## States
 
-- [x] **Alabama**: 20 drawn (migration 009). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
+- [x] **Alabama**: 20 drawn (migration 009, with Arkansas). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
 - [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
 - [ ] **Arizona**: 10 plates now, theme-composed stand-ins.
-- [ ] **Arkansas**: 7 plates now, theme-composed stand-ins. Blocked on images: dfa.arkansas.gov (Cloudflare 403), dfa-site.ark.org and agfc.com refuse automated downloads, but the DFA detail pages (`dfa.arkansas.gov/specialty-plates/<slug>/`) load in a real browser. A 20-plate roster and the official images from those pages are saved as `ar-plates-references.json` on Cade's other computer, ready for the next PR. Counts: only 2018 DFA sales (AP via WREG: Razorbacks 37,391, Ducks Unlimited 7,492).
+- [x] **Arkansas**: 20 drawn (migration 009, with Alabama): the 7 existing plates plus State Parks, Buffalo River, Committed To Education, In God We Trust, Choose Life, Susan G. Komen, Autism Awareness, Support Our Troops, UCA, Arkansas Tech, Harding, Cattlemen's Foundation and Agricultural Education (FFA). Unranked apart from the old ranks: Arkansas publishes no current counts (newest are 2018 DFA sales via AP: Razorbacks 37,391, Ducks Unlimited 7,492). The Game and Fish row is drawn as the 2026 painted bunting design.
 - [ ] **California**: 13 plates now, theme-composed stand-ins.
 - [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
 - [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
