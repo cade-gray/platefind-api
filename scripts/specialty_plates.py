@@ -1019,6 +1019,7 @@ def drawn_spec(state, design):
     if here not in sys.path:
         sys.path.insert(0, here)
     import kit
+    import al  # noqa: F401  (registers Alabama)
     import fl  # noqa: F401  (registers Florida)
     import nc  # noqa: F401  (registers North Carolina)
     import pa  # noqa: F401  (registers Pennsylvania)

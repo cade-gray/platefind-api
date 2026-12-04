@@ -3,8 +3,8 @@
 Every US state's stack in PlateFind should hold its **20 most common specialty
 plates**, each **drawn by hand against an official reference image**. The
 first theme-composed stand-ins in `scripts/specialty_plates.py` didn't look
-like the real plates. Tennessee, Florida, Virginia, North Carolina and
-Pennsylvania are done the new way. Work one or two states per branch and PR.
+like the real plates. Tennessee, Florida, Virginia, North Carolina,
+Pennsylvania and Alabama are done the new way. Work one or two states per branch and PR.
 
 ## What every state needs
 
@@ -82,6 +82,11 @@ Pennsylvania are done the new way. Work one or two states per branch and PR.
     `/cv-pxy/rest/search/v2?organizationId=commonwealthofpennsylvaniaproductiono8jd9ckm`
     from the page with `numberOfResults: 500` to get all 462 plates, each with an
     image URL (`copapwpimage`) and category. Encode spaces in the image URLs.
+  - Alabama: revenue.alabama.gov's WordPress REST API lists every plate
+    (`/wp-json/wp/v2/license-plates?per_page=100`, 405 plates), but its `/media`
+    endpoint returns 403. Each plate's public page (`/license-plates/<slug>/`)
+    links the image in several sizes; take the `-1024x` one. Counts aren't on the
+    site: the Montgomery Advertiser and Bama Buzz (Mar 2026) printed the FY2025 list.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
@@ -90,10 +95,10 @@ Pennsylvania are done the new way. Work one or two states per branch and PR.
 
 ## States
 
-- [ ] **Alabama**: 5 plates now, theme-composed stand-ins.
+- [x] **Alabama**: 20 drawn (migration 009). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
 - [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
 - [ ] **Arizona**: 10 plates now, theme-composed stand-ins.
-- [ ] **Arkansas**: 7 plates now, theme-composed stand-ins.
+- [ ] **Arkansas**: 7 plates now, theme-composed stand-ins. Blocked on images: dfa.arkansas.gov (Cloudflare 403), dfa-site.ark.org and agfc.com refuse automated downloads, so the references have to be saved by hand from the DFA detail pages (`dfa.arkansas.gov/specialty-plates/<slug>/`) in a real browser. Counts: only 2018 DFA sales (AP via WREG: Razorbacks 37,391, Ducks Unlimited 7,492).
 - [ ] **California**: 13 plates now, theme-composed stand-ins.
 - [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
 - [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
