@@ -4,7 +4,7 @@ Every US state's stack in PlateFind should hold its **20 most common specialty
 plates**, each **drawn by hand against an official reference image**. The
 first theme-composed stand-ins in `scripts/specialty_plates.py` didn't look
 like the real plates. Tennessee, Florida, Virginia, North Carolina,
-Pennsylvania, Alabama, Arkansas and Georgia are done the new way. Work one or two states per
+Pennsylvania, Alabama, Arkansas, Georgia and California are done the new way. Work one or two states per
 branch and PR.
 
 ## What every state needs
@@ -97,6 +97,9 @@ branch and PR.
     linking every plate's `PlateDetails.aspx?PlateCode=XX` page, which shows the image
     (`images/2004/XX_Large.jpg`, 432x216) and the eligibility rules. DOR publishes no counts;
     SIXT (via WSB-TV) and the AJC (July 2025) printed figures from DOR data.
+  - California: the DMV's Special Interest License Plates page (dmv.ca.gov) is static HTML with
+    every plate's image in `/portal/uploads/`. Most are only 150px wide; Breast Cancer and Snoopy
+    have larger files.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
@@ -105,17 +108,17 @@ branch and PR.
 
 ## States
 
-- [x] **Alabama**: 20 drawn (migration 008, with VA, NC, PA, AR and GA). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
+- [x] **Alabama**: 20 drawn (migration 008, with VA, NC, PA, AR, GA and CA). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
 - [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
 - [ ] **Arizona**: 10 plates now, theme-composed stand-ins.
-- [x] **Arkansas**: 20 drawn (migration 008, with VA, NC, PA, AL and GA): the 7 existing plates plus State Parks, Buffalo River, Committed To Education, In God We Trust, Choose Life, Susan G. Komen, Autism Awareness, Support Our Troops, UCA, Arkansas Tech, Harding, Cattlemen's Foundation and Agricultural Education (FFA). Unranked apart from the old ranks: Arkansas publishes no current counts (newest are 2018 DFA sales via AP: Razorbacks 37,391, Ducks Unlimited 7,492). The Game and Fish row is drawn as the 2026 painted bunting design.
-- [ ] **California**: 13 plates now, theme-composed stand-ins.
+- [x] **Arkansas**: 20 drawn (migration 008, with VA, NC, PA, AL, GA and CA): the 7 existing plates plus State Parks, Buffalo River, Committed To Education, In God We Trust, Choose Life, Susan G. Komen, Autism Awareness, Support Our Troops, UCA, Arkansas Tech, Harding, Cattlemen's Foundation and Agricultural Education (FFA). Unranked apart from the old ranks: Arkansas publishes no current counts (newest are 2018 DFA sales via AP: Razorbacks 37,391, Ducks Unlimited 7,492). The Game and Fish row is drawn as the 2026 painted bunting design.
+- [x] **California**: 14 drawn, every special interest plate the DMV sells (migration 008, with VA, NC, PA, AL, AR and GA). Unranked: the DMV publishes no per-plate counts (its Statistics for Publication PDF has none); SIXT (July 2025) named 1960s Legacy the most popular. Added Have a Heart, Be a Star, Help Our Kids; the Environmental plate is the standard personalized plate and is left out.
 - [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
 - [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
 - [ ] **Delaware**: 1 plate now, theme-composed stand-ins.
 - [ ] **District of Columbia**: 0 plates now, theme-composed stand-ins.
 - [x] **Florida**: 20 drawn (PR #9, migration 007).
-- [x] **Georgia**: 20 drawn (migration 008, with VA, NC, PA, AL and AR). Ranked by July 2025 counts from DOR data: exact figures from SIXT (via WSB-TV, Sep 2025) for the top nine, University of Georgia 77,053 down to Appalachian Trail 10,478, then the AJC's rounded figures (July 2025) from the Falcons (about 10,000) to the University of Tennessee (2,500). Emergency Medical Technicians (about 3,500) is left out because it needs EMT certification.
+- [x] **Georgia**: 20 drawn (migration 008, with VA, NC, PA, AL, AR and CA). Ranked by July 2025 counts from DOR data: exact figures from SIXT (via WSB-TV, Sep 2025) for the top nine, University of Georgia 77,053 down to Appalachian Trail 10,478, then the AJC's rounded figures (July 2025) from the Falcons (about 10,000) to the University of Tennessee (2,500). Emergency Medical Technicians (about 3,500) is left out because it needs EMT certification.
 - [ ] **Hawaii**: 5 plates now, theme-composed stand-ins.
 - [ ] **Idaho**: 5 plates now, theme-composed stand-ins.
 - [ ] **Illinois**: 4 plates now, theme-composed stand-ins.
@@ -138,12 +141,12 @@ branch and PR.
 - [ ] **New Jersey**: 19 plates now, theme-composed stand-ins.
 - [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
 - [ ] **New York**: 15 plates now, theme-composed stand-ins.
-- [x] **North Carolina**: 20 plates, 18 drawn (migration 008, with VA, PA, AL, AR and GA). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
+- [x] **North Carolina**: 20 plates, 18 drawn (migration 008, with VA, PA, AL, AR, GA and CA). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
 - [ ] **North Dakota**: 1 plate now, theme-composed stand-ins.
 - [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
 - [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
 - [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
-- [x] **Pennsylvania**: 21 drawn (20 plus the older river otter Wild Resources design, by request) (migration 008, with VA, NC, AL, AR and GA). Unranked: PennDOT publishes no counts. Most plates are on the 2025 Liberty Bell base; four keep the blue-band base.
+- [x] **Pennsylvania**: 21 drawn (20 plus the older river otter Wild Resources design, by request) (migration 008, with VA, NC, AL, AR, GA and CA). Unranked: PennDOT publishes no counts. Most plates are on the 2025 Liberty Bell base; four keep the blue-band base.
 - [ ] **Rhode Island**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Carolina**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Dakota**: 2 plates now, theme-composed stand-ins.
@@ -151,7 +154,7 @@ branch and PR.
 - [ ] **Texas**: 12 plates now, theme-composed stand-ins.
 - [ ] **Utah**: 11 plates now, theme-composed stand-ins.
 - [ ] **Vermont**: 3 plates now, theme-composed stand-ins.
-- [x] **Virginia**: 21 drawn (20 plus Radford University, by request) (migration 008, with NC, PA, AL, AR and GA). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
+- [x] **Virginia**: 21 drawn (20 plus Radford University, by request) (migration 008, with NC, PA, AL, AR, GA and CA). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
 - [ ] **Washington**: 8 plates now, theme-composed stand-ins.
 - [ ] **West Virginia**: 8 plates now, theme-composed stand-ins.
 - [ ] **Wisconsin**: 10 plates now, theme-composed stand-ins.

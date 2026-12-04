@@ -1020,6 +1020,7 @@ def drawn_spec(state, design):
         sys.path.insert(0, here)
     import kit
     import al  # noqa: F401  (registers Alabama)
+    import ca  # noqa: F401  (registers California)
     import fl  # noqa: F401  (registers Florida)
     import ga  # noqa: F401  (registers Georgia)
     import ar  # noqa: F401  (registers Arkansas)
