@@ -493,16 +493,27 @@ def tampa_u(k):
 
 @fl("University of West Florida")
 def uwf(k):
-    k.face = k.lin([(0, "#cfe2f2"), (.5, "#7ab8e2"), (1, "#2a7ac0")], x2=1, y2=1)
-    k.add(path("M0 20 C30 30 60 50 70 90 C74 120 60 140 50 150 L0 150 Z", "#0b3a6a"),
-          path("M8 50 C30 52 48 66 52 90 L40 106 L14 108 Z", "#2ab0c8"),
-          path("M14 74 L46 74 L44 82 L16 82 Z", "#0b1e44"),
-          rect(0, 124, 300, 26, "#0b3a6a"))
-    holes(k, "#ffffff", .8)
-    decal(k)
-    k.head("FLORIDA", 33, 26, "#ffffff", BLOCK, "400", 2, stroke="#0b3a6a", sw=1.4)
-    k.serial(196, 110, 66, "#0b1e44", chars=k.number(2, 3), sx=.66)
-    name(k, "UNIVERSITY OF WEST FLORIDA", "#7ab8e2", 9, 141, ls=2.4, fit=210)
+    k.face = k.lin([(0, "#1f5fb8"), (.3, "#6a9ad2"), (.52, "#e8eef4"), (.7, "#d8e2ee"), (.78, "#2a6cc0"),
+                    (1, "#2a6cc0")])
+    navy, mid = "#1c3a86", "#3a7ac8"
+    k.add(rect(0, 118, 300, 32, "#2a6cc0"),
+          # helmet: grey rim, navy shell, lighter face plate, T-shaped visor
+          path("M0 2 C34 -2 74 12 94 46 C106 68 102 112 94 150 L0 150 Z", "#a8b2bc"),
+          path("M0 8 C30 4 68 16 87 48 C98 68 95 110 87 150 L0 150 Z", navy),
+          path("M0 48 C30 42 64 48 82 60 L82 136 C66 144 36 150 0 150 Z", mid),
+          path("M0 62 C30 58 62 58 84 64 L82 98 L62 98 L58 146 L42 146 L40 100 L0 102 Z", navy),
+          path("M18 85 C24 82 32 83 38 87 C31 86.5 24 86.5 18 85 Z", "#f4f6f8"),
+          path("M62 87 C68 83 76 82 82 84 C76 86 69 86.5 62 87 Z", "#f4f6f8"),
+          path("M0 20 C20 18 40 22 56 30", "none", stroke="#2a5ab0", sw=3),
+          path("M44 100 L44 144 M56 100 L56 144", "none", stroke="#5a9ae0", sw=1.4),
+          # green plume
+          poly([(0, 0), (8, 0), (4, 18)], "#2a9a5a"), poly([(10, 0), (20, 0), (14, 16)], "#3ab06a"),
+          poly([(22, 0), (32, 0), (26, 14)], "#2a9a5a"), poly([(34, 0), (42, 0), (38, 10)], "#3ab06a"))
+    holes(k, "#c8d0d8", .9)
+    decal(k, "#f4f6f8", "#2a3a5a")
+    k.head("FLORIDA", 30, 22, "#e8eef4", SANS, "700", 5, x=156, fit=150)
+    k.serial(198, 110, 66, INK, chars=k.number(2, 3), sx=.66)
+    k.tag("UNIVERSITY OF WEST FLORIDA", 141, 9.5, "#dfe6ee", SANS, "800", 2.4, x=197, fit=186)
 
 
 @fl("Warner University")
