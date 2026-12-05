@@ -644,7 +644,7 @@ def stands_with_israel(k):
     holes(k, "#ffffff", .9)
     decal(k)
     k.head("FLORIDA", 33, 26, "#ffffff", SANS, "700", 1.2)
-    five(k)
+    k.serial(196, 110, 66, INK, chars="JRM11", sx=.66)  # the hashed serial spelled a slur
     k.tag("FLORIDA STANDS WITH ISRAEL", 142, 9, "#ffffff", SANS, "800", .6)
 
 
