@@ -1,0 +1,77 @@
+# Drawn specialty plates
+
+Every US state's stack in PlateFind should hold its **20 most common specialty
+plates**, each **drawn by hand against an official reference image**. The
+first theme-composed stand-ins in `scripts/specialty_plates.py` didn't look
+like the real plates, so this folder replaces them state by state.
+
+- **How to draw a state:** follow the procedure in
+  [`.claude/skills/draw-specialty-plates/SKILL.md`](../../.claude/skills/draw-specialty-plates/SKILL.md).
+  Claude sessions in this repo load it as the `draw-specialty-plates` skill.
+- **Which states are done:** the checklist under
+  [Specialty plate progress](../../readme.md#specialty-plate-progress) in the
+  repo readme.
+- **Where each state's data and images came from:** below. Add a line for
+  every state you finish.
+
+| File | What it is |
+| --- | --- |
+| `kit.py` | Drawing kit: `Kit`, the `@drawn(state, design)` registry, primitives and fonts |
+| `shapes.py` | Reusable silhouettes, each in its own local box |
+| `<abbr>.py` | One module per state (Florida is split by theme) |
+| `compare.py` | Side-by-side sheets of reference images and drawings |
+| `check_state.py` | Pre-PR check of one state's CSV rows, drawings and serials |
+
+## Finding data and images cheaply
+
+- Respect site blocks. If a server refuses automated downloads (Virginia's
+  ActiveVehicleRegistrations.pdf returns 403), don't work around it; use
+  another source.
+- What worked so far:
+  - Tennessee: Tableau dashboard (`data.tn.gov`), whose bootstrap JSON lists plate
+    names; the plate gallery at tn.gov lists every plate with an image. Per-plate
+    counts only show on hover, so only six plates are ranked.
+  - Florida: the `services.flhsmv.gov/specialtyplates` Excel export of active
+    plates (truncated after "Tampa Bay"), and the FLHSMV brochure PDF, with
+    crops cut by caption in PyMuPDF. The Oct 2026 brochure (FLORIDA LICENSE PLATES, 27 pages)
+    embeds each plate as its own image, so match each 10pt SourceSansPro-Semibold
+    caption to the image just above it and render that clip at 300 dpi. Its OCR
+    text has typos ("Oficers", "Sherifs", "Mofitt"): fix names by hand. The
+    cloud proxy refuses services.flhsmv.gov (403).
+  - Virginia: `dmv.virginia.gov/vehicles/license-plates/search?page=N` is static
+    HTML with every plate's name and image (about 34 pages). Its counts report PDF
+    refuses automated downloads.
+  - North Carolina: no web gallery (it's behind the myNCDMV sign-in), but NCDMV's
+    Special Registration Plate Guidebook PDF (milvets.nc.gov, March 2025) has
+    every plate. Crop the image under each heading. Many images stack three
+    versions (First in Flight, First in Freedom, In God We Trust bases); take
+    the top band.
+  - Pennsylvania: pa.gov's plate search is a Coveo widget. POST to
+    `/cv-pxy/rest/search/v2?organizationId=commonwealthofpennsylvaniaproductiono8jd9ckm`
+    from the page with `numberOfResults: 500` to get all 462 plates, each with an
+    image URL (`copapwpimage`) and category. Encode spaces in the image URLs.
+  - Alabama: revenue.alabama.gov's WordPress REST API lists every plate
+    (`/wp-json/wp/v2/license-plates?per_page=100`, 405 plates), but its `/media`
+    endpoint returns 403. Each plate's public page (`/license-plates/<slug>/`)
+    links the image in several sizes; take the `-1024x` one. Counts aren't on the
+    site: the Montgomery Advertiser and Bama Buzz (Mar 2026) printed the FY2025 list.
+  - Arkansas: dfa.arkansas.gov sits behind Cloudflare and refuses automated downloads (403;
+    dfa-site.ark.org and agfc.com too), but the gallery
+    (`/office/motor-vehicle/specialty-plates-placards/?sf_paged=N`, 7 pages) and detail
+    pages (`/specialty-plates/<slug>/`) load in a real browser. The references were
+    taken there as screenshots and cropped to 600x300.
+  - Georgia: the DOR's plate list (`mvd.dor.ga.gov/motor/plates/PlateSelection.aspx`) is static HTML
+    linking every plate's `PlateDetails.aspx?PlateCode=XX` page, which shows the image
+    (`images/2004/XX_Large.jpg`, 432x216) and the eligibility rules. DOR publishes no counts;
+    SIXT (via WSB-TV) and the AJC (July 2025) printed figures from DOR data.
+  - California: the DMV's Special Interest License Plates page (dmv.ca.gov) is static HTML with
+    every plate's image in `/portal/uploads/`. Most are only 150px wide; Breast Cancer and Snoopy
+    have larger files.
+  - Arizona: azdot.gov is behind Cloudflare and refuses automated downloads (the top-10 blog posts
+    and the plate pages). The official gallery is ADOT's MVD Now app (`azmvdnow.gov/plates`); its
+    images were captured in a real browser. The blog posts give rank order only, never counts.
+  - Wikipedia and Commons have standard and vintage plates only, almost never
+    specialty plates.
+- What didn't work: image search (results ignored the plate name), plate
+  collector sites (serial formats only) and DMV media APIs (blocked).
+- Prefer one official gallery or brochure per state over per-plate searching.
