@@ -1,7 +1,10 @@
 # Drawn specialty plates
 
-Every US state's stack in PlateFind should hold its **20 most common specialty
-plates**, each **drawn by hand against an official reference image**. The
+Every US state's stack in PlateFind should hold **every specialty plate the
+state offers** (county plates excluded), each **drawn by hand against an
+official reference image**, with a description of the design and what it
+supports plus a link to the organization (see the skill's description
+standard). There is no top 20 and no ranking. The
 first theme-composed stand-ins in `scripts/specialty_plates.py` didn't look
 like the real plates, so this folder replaces them state by state.
 
@@ -30,7 +33,7 @@ like the real plates, so this folder replaces them state by state.
 - What worked so far:
   - Tennessee: Tableau dashboard (`data.tn.gov`), whose bootstrap JSON lists plate
     names; the plate gallery at tn.gov lists every plate with an image. Per-plate
-    counts only show on hover, so only six plates are ranked.
+    counts only show on hover. Each plate's own tn.gov page names the beneficiary.
   - Florida: the `services.flhsmv.gov/specialtyplates` Excel export of active
     plates (truncated after "Tampa Bay"), and the FLHSMV brochure PDF, with
     crops cut by caption in PyMuPDF. The Oct 2026 brochure (FLORIDA LICENSE PLATES, 27 pages)

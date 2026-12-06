@@ -11,10 +11,36 @@ order. Read two things first: the state-by-state checklist under
 `scripts/drawn/README.md` (where earlier sessions found data and images, and
 which sites block automated downloads).
 
-The goal for each state: its stack holds its **20 most common specialty
-plates**, each **drawn by hand against an official reference image**. Work one
-or two states per PR, unless the owner asks for more (Florida has all 150 by
-request) or asks to fold states into a PR that is still open.
+The goal for each state: its stack holds **every specialty plate the state
+offers**, each **drawn by hand against an official reference image** and each
+with a description that meets the standard in step 2. There is no top 20 and
+no ranking: don't research popularity, counts or ranks (this changed in Dec
+2026; earlier states were capped at 20 and are being filled in).
+
+What counts as a specialty plate: every plate design on the state's official
+list that a private passenger vehicle can carry, including cause, collegiate,
+sports, organization, and military or veteran plates that need proof of
+eligibility. Leave out:
+
+- county plates: designs for one county, or sold only by one county's office
+  (in Hawaii, where the counties issue plates, take only the designs offered
+  in every county);
+- the standard-issue plate and its plain variants (they are in
+  `us-license-plates-imp.csv`);
+- disability plates and placards;
+- fleet, dealer, government, official, antique/historic-vehicle, motorcycle,
+  trailer and commercial plates.
+
+A state is done when every plate on its official list is drawn. Big states
+(Pennsylvania lists about 460 plates, Alabama about 400) are split across
+several PRs by the official source's own categories (collegiate, military,
+causes ...), each with its own migration; the progress line says how many of
+the total are drawn. Work one state, or one category batch, per PR, unless the
+owner asks to fold work into a PR that is still open.
+
+To fix descriptions or links only, with no new art, edit the CSV to the
+standard in step 2, then follow steps 6 and 7 (a new migration carries the
+text).
 
 ## Hard rules
 
@@ -29,7 +55,7 @@ request) or asks to fold states into a PR that is still open.
 - **Never edit or regenerate a migration that is already on `main`.** Each batch
   gets a new file. The number is the next one after the highest prefix in
   `migrations/` (two files share 009: `009_user_sync.sql` and
-  `009_florida_rest_art.sql`, so the next is 010).
+  `009_florida_rest_art.sql`; 010 added `info_url`, so the next is 011).
 - **Never trace logos or trademarks.** Team, school, agency and charity marks
   become plain lettering in their colours or a generic shape (a generic gator,
   a shield, a seal ring, Greek letters on a plain shield). Real people become
@@ -37,17 +63,17 @@ request) or asks to fold states into a PR that is still open.
 - **Respect site blocks.** If a server refuses automated downloads (403,
   Cloudflare), don't work around it. Use another official source, or open the
   page in a real browser (Claude in Chrome) and take screenshots.
-- **Never invent a rank or count.** No published ranking means
-  `popularity_rank` stays empty.
-- Leave out standard-issue plates (they are in `us-license-plates-imp.csv`),
-  disability plates, and fleet, dealer or government plates.
+- **Don't rank.** New rows leave `popularity_rank` empty. Existing ranks
+  stay as they are (the app still shows them); don't remove or research them.
+- **Never invent a fact.** Every design and cause statement in a description
+  comes from the state's official page or the organization's own site. If you
+  can't confirm one, leave it out and list the plate in the PR as unverified.
 
 ## Official sources by state
 
 Start every state at its row here: it is the state's own gallery, brochure or
-plate list. Use these, not image search or collector sites, for the roster and
-the reference images. Where a ranking source is known it is named in Notes;
-otherwise find one as step 1 says. Record what you used in
+plate list. Use these, not image search or collector sites, for the roster,
+the reference images and what each plate supports. Record what you used in
 `scripts/drawn/README.md`. URLs were found in
 search results in Dec 2026; "images" means the page itself shows the plates.
 If a URL has moved, search the state DMV's site for the new one and fix the row
@@ -59,18 +85,18 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 
 | State | Official source | Notes |
 | --- | --- | --- |
-| Alabama | https://www.revenue.alabama.gov/license-plates/ (paged `/page/N/`; WP API `/wp-json/wp/v2/license-plates?per_page=100`) | Done. Images on each plate page; `/media` API is 403 |
+| Alabama | https://www.revenue.alabama.gov/license-plates/ (paged `/page/N/`; WP API `/wp-json/wp/v2/license-plates?per_page=100`) | 20 drawn. Images on each plate page; `/media` API is 403 |
 | Alaska | https://dmv.alaska.gov/vehicle-services/sample-license-plates | Images (only a few special plates); also https://dmv.alaska.gov/vehicle-services/license-plates |
-| Arizona | https://azmvdnow.gov/plates | Done. azdot.gov is Cloudflare-blocked; images via browser |
-| Arkansas | https://www.dfa.arkansas.gov/office/motor-vehicle/specialty-plates-placards/ | Done. Cloudflare-blocked; browser screenshots only |
-| California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | Done. Static HTML, small images |
-| Colorado | https://dmv.colorado.gov/group-special-license-plates-new | Images, ~54 group plates; also https://dmv.colorado.gov/other-license-plates. Counts: DOR monthly "Vehicles registered by license plate type" PDF |
+| Arizona | https://azmvdnow.gov/plates | 20 drawn. azdot.gov is Cloudflare-blocked; images via browser |
+| Arkansas | https://www.dfa.arkansas.gov/office/motor-vehicle/specialty-plates-placards/ | 20 drawn. Cloudflare-blocked; browser screenshots only |
+| California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | 14 special interest plates drawn. Static HTML, small images |
+| Colorado | https://dmv.colorado.gov/group-special-license-plates-new | Images, ~54 group plates; also https://dmv.colorado.gov/other-license-plates. |
 | Connecticut | https://portal.ct.gov/dmv/vehicle-services/get-vanity-special-plates | Plate list; ordering app with images: https://dmvcivls-wselfservice.ct.gov/SpecialPlate/Organization |
 | Delaware | https://citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/index.shtml | Links "available background plates" and "all organizational plates" pages |
 | District of Columbia | https://dmv.dc.gov/service/specialty-vehicle-tags | Specialty tags list |
-| Florida | FLHSMV license plate brochure PDF (rev. Oct 2026); https://services.flhsmv.gov/specialtyplates/ | Done. services.flhsmv.gov blocked from the cloud |
-| Georgia | https://mvd.dor.ga.gov/motor/plates/PlateSelection.aspx | Done. Static HTML, `PlateDetails.aspx?PlateCode=XX` |
-| Hawaii | https://vrl.hawaiicounty.gov/motor-vehicle-registration/specialty-license-plates and https://www.honolulu.gov/csd/license-plates/ | Plates are issued by the counties; Honolulu's page has no specialty images |
+| Florida | FLHSMV license plate brochure PDF (rev. Oct 2026); https://services.flhsmv.gov/specialtyplates/ | 150 drawn; military plates (brochure pp. 15-23) to do. services.flhsmv.gov blocked from the cloud |
+| Georgia | https://mvd.dor.ga.gov/motor/plates/PlateSelection.aspx | 20 drawn. Static HTML, `PlateDetails.aspx?PlateCode=XX` |
+| Hawaii | https://vrl.hawaiicounty.gov/motor-vehicle-registration/specialty-license-plates and https://www.honolulu.gov/csd/license-plates/ | Plates are issued by the counties; take only designs offered in every county. Honolulu's page has no specialty images |
 | Idaho | https://apps.itd.idaho.gov/Apps/Fund/Dealer/InteractivePlateProgramsGuide/LaunchPlateGuide.html | ITD's interactive special plate guide (40+ plates), linked from https://itd.idaho.gov/dmv/registrations-plates-titles/license-plates/ |
 | Illinois | https://www.ilsos.gov/departments/vehicles/license-plate-guide.html | robots.txt blocks WebFetch; use a browser |
 | Indiana | https://www.in.gov/bmv/registration-plates/license-plates-overview/license-plate-designs/ | Plate designs page |
@@ -81,10 +107,10 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Maine | https://www.maine.gov/sos/bmv/vehicles/specialty-plates | One page per plate |
 | Maryland | https://mva.maryland.gov/title-registration/license-plates/organizational-license-plates/view-all-organizational-plates | Plus https://mva.maryland.gov/title-registration/license-plates/specialty-personalized-license-plates |
 | Massachusetts | https://www.mass.gov/doc/special-plates-brochure/download | RMV brochure PDF; also https://www.mass.gov/how-to/order-a-special-license-plate-to-support-a-favorite-cause |
-| Michigan | https://www.michigan.gov/sos/vehicle/license-plates/special-cause-fundraising-options | Images, 18 fundraising plates. Counts: SOS "What's on your plate" release (December) |
+| Michigan | https://www.michigan.gov/sos/vehicle/license-plates/special-cause-fundraising-options | Images, 18 fundraising plates |
 | Minnesota | https://dps.mn.gov/divisions/dvs/vehicle/license-plates/specialized-license-plates | Images; brochure https://assets.dps.mn.gov/files/dvs/dvs-special-license-plates-brochure.pdf |
 | Mississippi | https://www.dor.ms.gov/motor-vehicle/available-license-plates/specialty-license-plates | DOR specialty plate list |
-| Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | Chart with counts: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf |
+| Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | Plate chart PDF: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf |
 | Montana | https://mvdmt.gov/license-plate-lookup/type-plate-sponsored/ | Images, paged (`/page/N`) |
 | Nebraska | https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf | Text only, no images; find each plate's image on dmv.nebraska.gov |
 | Nevada | https://dmv.nv.gov/platescharitable.htm | Charitable and collegiate plates; index https://dmv.nv.gov/platesmain.htm |
@@ -92,20 +118,20 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | Plus https://www.nj.gov/mvc/vehicles/organizational.htm |
 | New Mexico | https://www.mvd.newmexico.gov/chapter-7-special-plates/ | Images inline |
 | New York | https://dmv.ny.gov/plates/picture-plates?page=0 | Images, paged `?page=N` (0 to ~15) |
-| North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov, Mar 2025) | Done. No public web gallery |
+| North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov, Mar 2025) | 20 listed, 18 drawn. No public web gallery |
 | North Dakota | https://www.dot.nd.gov/forms/sfn54397.pdf | Organization/patriotic plate application; few plates, find images on dot.nd.gov |
-| Ohio | https://bmvonline.dps.ohio.gov/bmvonline/oplates/specializedplates | OPlates app (JavaScript; use a browser). Counts: LSC special interest plates infographic (December) |
+| Ohio | https://bmvonline.dps.ohio.gov/bmvonline/oplates/specializedplates | OPlates app (JavaScript; use a browser) |
 | Oklahoma | https://oklahoma.gov/content/dam/service-oklahoma/Documents/mv-forms/SpecialtyPlatesCatalog.pdf | Service Oklahoma catalog PDF; page https://oklahoma.gov/service/all-services/auto-vehicle/specialty-plates.html |
 | Oregon | https://www.oregon.gov/odot/dmv/pages/vehicle/plates.aspx | No images there; plate manual PDF https://www.oregon.gov/odot/Forms/DMV/6726.pdf has drawings only. Use a browser |
-| Pennsylvania | https://www.pa.gov/services/dmv/apply-for-specialty-registration-plates | Done. Coveo search widget; POST recipe in `scripts/drawn/README.md` |
+| Pennsylvania | https://www.pa.gov/services/dmv/apply-for-specialty-registration-plates | 21 drawn. Coveo search widget; POST recipe in `scripts/drawn/README.md` |
 | Rhode Island | https://dmv.ri.gov/registrations-plates-titles/license-plates/charity-plates/currently-production | Charity plates in production |
 | South Carolina | https://dmv.sc.gov/vehicle-owners/registration/plate-gallery | SCDMV plate gallery |
 | South Dakota | https://dor.sd.gov/individuals/motor-vehicle/cars-trucks-vans/personalized-specialty-plates/ | Images |
-| Tennessee | https://www.tn.gov/revenue/title-and-registration/license-plates/available-license-plates.html (one page per plate); counts: Tableau dashboard on data.tn.gov | Done |
-| Texas | https://www.myplates.com/design/personalized/passenger/black-white-premium-embossed | My Plates, TxDMV's official specialty plate vendor ("View all Designs"); TxDMV: https://www.txdmv.gov/motorists/license-plates. Counts: My Plates top sellers release (March) |
+| Tennessee | https://www.tn.gov/revenue/title-and-registration/license-plates/available-license-plates.html (one page per plate) | 102 drawn |
+| Texas | https://www.myplates.com/design/personalized/passenger/black-white-premium-embossed | My Plates, TxDMV's official specialty plate vendor ("View all Designs"); TxDMV: https://www.txdmv.gov/motorists/license-plates |
 | Utah | https://dmv.utah.gov/plates/license-plates/utah-special-group-plate-program | Special group plates, one page each |
 | Vermont | https://dmv.vermont.gov/registrations/license-plates/specialty-plates | Plus https://dmv.vermont.gov/sites/dmv/files/documents/VD-169-Vermont_License_Plates.pdf |
-| Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | Done. Static HTML, ~34 pages |
+| Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | 21 drawn. Static HTML, ~34 pages |
 | Washington | https://dol.wa.gov/vehicles-and-boats/vehicles/license-plates/get-custom-plates/special-design-plates | One page per plate |
 | West Virginia | https://dmv.wv.gov/node/402 | Plate collections (associations, colleges, general interest, military) |
 | Wisconsin | https://wisconsindot.gov/pages/dmv/vehicles/title-plates/special-list.aspx | Special plates list |
@@ -118,32 +144,61 @@ GSA's U.S. Government license plates guide for federal plates.
 
 ## 1. Roster
 
-Pick the top 20 specialty plates:
+The roster is every specialty plate on the state's official list (see "What
+counts as a specialty plate" above), in the order the official source lists
+them:
 
-- Rank by the state's own numbers: active registrations or sales from the DMV,
-  revenue department or a state dashboard. Fall back to news reports that cite
-  the state. Use the newest data and note its date and source.
-- With no published ranking, take the plates the state names as most popular
-  and leave them unranked.
 - Start from the state's existing rows (`grep '^<State>,' us-specialty-plates-imp.csv`).
-  Keep every one of them; redraw them and add new ones up to 20.
+  Keep every one of them; redraw any stand-ins and add the missing plates.
+- Note the list's total and its date in the progress line, so the next session
+  knows what is left.
+- A plate the state has discontinued but still lets cars keep (a former design)
+  is not added unless the owner asks; existing rows for one stay.
 
 ## 2. CSV rows in `us-specialty-plates-imp.csv`
 
-Columns: `state,country,design_name,design_description,design_reasoning,stack_order,popularity_rank`.
+Columns: `state,country,design_name,design_description,design_reasoning,stack_order,popularity_rank,info_url`.
 
 | Field | Rule |
 | --- | --- |
 | `state` | Full name, matching `us-license-plates-imp.csv` (`North Carolina`). |
 | `country` | `United States`. |
 | `design_name` | The state's official plate name. Unique within the state. Existing names never change. |
-| `design_description` | What is on the plate, then its rank and count, e.g. `Alabama's #1 specialty plate, #2 counting the standard plate (1,133,892 registered in FY2025).` |
-| `design_reasoning` | `Source: <who published the numbers>, <period or as-of date>, as reported by <outlet> (<date>).` plus anything left out and why, and `Image: <official gallery or brochure>`. |
-| `stack_order` | 2, 3, 4, ... with no gaps or repeats (1 is the standard plate). Ranked plates first in rank order, unranked after. |
-| `popularity_rank` | Counts the standard plate as #1, so the top specialty plate is 2. Empty when unranked. |
+| `design_description` | The description standard below. |
+| `design_reasoning` | Where the facts came from: `Source: <state page or brochure, with date>.` then, only if verified from a source, `Supports: <beneficiary>, per <state page or law>.` Any eligibility rule (`Requires proof of service.`), anything left out and why. Older rows also keep their popularity count here. |
+| `stack_order` | 2, 3, 4, ... with no gaps or repeats (1 is the standard plate). Existing rows keep their order; new plates follow in the official list's order. |
+| `popularity_rank` | Leave empty on new rows. Don't change existing values. |
+| `info_url` | The official website of the organization or program the plate supports (`https://...`): its own page about the plate if it has one, otherwise its home page. For a plate with no beneficiary (a state design such as a 1960s Legacy plate), the state's own page for that plate. Never Wikipedia, a collector site or a link shortener. Check that it loads. |
 
 Keep the state's rows together, in `stack_order`. The file is UTF-8; quote
 fields that contain commas.
+
+### Description standard
+
+The app shows `design_description` under the plate, `design_reasoning` below
+it, and `info_url` as a link, so the description is what a player reads. Two
+to four plain sentences, under about 450 characters:
+
+1. **What the plate looks like**: the background and its colours, the picture
+   and where it sits, the lettering across the top and along the bottom (quote
+   the tagline exactly), anything unusual about the serial. Describe the real
+   plate as shown on the state's reference, not the drawing.
+2. **What it supports**: the organization, school, team or program the extra
+   fee goes to, and what that money does, in the state's or the
+   organization's words (scholarships, a named trust fund, wildlife grants).
+   For an eligibility plate, who can get it (for example, "for Purple Heart
+   recipients").
+
+Don't put rank, counts, "specialty plate", "the state publishes no ranking" or
+the source in the description. Every statement must come from the state's
+page or the organization's own site; if what the money funds can't be
+confirmed, say only who sponsors it, and list the plate as unverified in the
+PR. Example (California, Coastal Commission Whale Tail):
+
+> A whale's tail rises from deep blue ocean water under a pale sky, with
+> "Protect Our Coast & Ocean" along the bottom. Fees fund the California
+> Coastal Commission's Whale Tail Grants for coastal and marine education and
+> the State Coastal Conservancy's work to restore the coast.
 
 ## 3. Reference images
 
@@ -233,7 +288,7 @@ that spells a word with a fixed `chars=`.
 
 1. In `scripts/build_plate_svgs.py`, point `STACK_SQL_PATH` at the new
    migration (`migrations/0NN_<short_name>.sql`) and add a sentence for this
-   batch at the top of `STACK_SQL_HEADER` (states, source, ranked or not),
+   batch at the top of `STACK_SQL_HEADER` (states, source, which plates),
    keeping the earlier batches' sentences. Fix the `psql` line in the header.
 2. `python3 scripts/build_plate_svgs.py`. It fails on a design that drifted
    from the CSVs, a specialty state with no standard plate, or two plates
@@ -247,10 +302,10 @@ that spells a word with a fixed `chars=`.
 
 ## 7. Progress list, branch and PR
 
-- Tick the state under "Specialty plate progress" in `readme.md`: `[x]`, how
-  many drawn, the migration number, ranked or unranked with the source and
-  date, and what was left out. A state that is only partly drawn stays `[ ]`
-  with a note.
+- Update the state's line under "Specialty plate progress" in `readme.md`:
+  how many drawn out of the official list's total (and the list's date), the
+  migration numbers, and what was left out. Tick it `[x]` only when every
+  plate on the list is drawn; until then it stays `[ ]` and names what is left.
 - Add a line for the state under "What worked so far" in
   `scripts/drawn/README.md`: where the data and images came from, including
   what was blocked.
@@ -258,9 +313,11 @@ that spells a word with a fixed `chars=`.
   one, otherwise `feature/<state>-plate-art`. If an earlier plate PR is still
   open, the owner prefers adding the new state to it, in its one migration,
   over stacking PRs; ask if unsure.
-- PR title: `Draw <State>'s top 20 specialty plates`. Body: what was added
-  (a table of plates with rank and count, or grouped counts for big batches),
-  sources and dates, what is unranked or left out and why, any renamed-on-paper
+- PR title: `Draw <State>'s specialty plates` (or `... <category> plates` for
+  a batch). Body: what was added (a table of plates, or grouped counts for big
+  batches), how many of the state's total are now drawn, sources and dates,
+  any plate whose description could not be verified, what was left out and
+  why, any renamed-on-paper
   rows mapped to existing names, and a Migration section with
   `psql -d platefind_db -f migrations/0NN_<name>.sql` (new file; earlier ones
   untouched). Then a Checks section (build regenerated cleanly, compare sheets

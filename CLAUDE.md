@@ -22,6 +22,11 @@ roster, CSV rows, reference images, drawing, checks, new migration, progress
 list and PR. Progress by state is the checklist under "Specialty plate
 progress" in `readme.md`; per-state data sources are in `scripts/drawn/README.md`.
 
+The goal is every specialty plate each state offers (county plates excluded),
+not a top 20, and there is no ranking to research. Every plate's description
+says what the plate looks like and what it supports, and `info_url` links the
+organization's official page; the skill's "Description standard" has the rules.
+
 The rules that break production if missed:
 
 - Never rename or delete a plate row. Production matches on
@@ -29,7 +34,7 @@ The rules that break production if missed:
 - Never edit generated files (`plate-svgs/**`, the generated migrations); edit
   the CSVs or the Python and regenerate.
 - Never edit a migration already on `main`. Each batch is a new numbered file;
-  two files share 009, so the next is 010.
+  two files share 009, and 010 added `info_url`, so the next is 011.
 - Never trace logos or trademarks; use lettering in the right colours or a
   generic shape.
 

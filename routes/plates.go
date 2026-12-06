@@ -20,6 +20,9 @@ type Plate struct {
 	// PopularityRank is the plate's place in the state's latest published count,
 	// or null when the state publishes no ranking.
 	PopularityRank *int `json:"popularity_rank" gorm:"column:popularity_rank"`
+	// InfoURL links the official page of the organization or program a specialty
+	// plate supports; null for standard plates and rows not yet linked.
+	InfoURL *string `json:"info_url" gorm:"column:info_url"`
 }
 
 func RegisterPlateRoutes(router *gin.Engine, db *gorm.DB) {

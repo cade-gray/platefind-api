@@ -2826,13 +2826,15 @@ MX_SQL_FOOTER = (CA_SQL_FOOTER
     .replace("-- Should list all 13 with has_svg = t.", "-- Should list all 32 with has_svg = t.")
     .replace("WHERE country = 'Canada'", "WHERE country = 'Mexico'"))
 
-STACK_SQL_PATH = os.path.join(ROOT, "migrations", "009_florida_rest_art.sql")
+STACK_SQL_PATH = os.path.join(ROOT, "migrations", "010_plate_info_url.sql")
 
 STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other US issuers
 -- (Puerto Rico, the territories, federal, diplomatic and tribal plates).
 --
--- Each new numbered file supersedes the last (005 to 008 already ran in
--- production): 009 adds the rest of Florida's specialty plates, 130 more
+-- Each new numbered file supersedes the last (005 to 009 already ran in
+-- production): 010 adds the info_url column, a link to the official page of
+-- the organization or program a specialty plate supports, and carries the
+-- same rows as 009 (links are filled in by later batches). 009 added the rest of Florida's specialty plates, 130 more
 -- (every plate in the FLHSMV license plate brochure, rev. Oct 2026, beyond
 -- the top 20 in 007), unranked and drawn against the brochure. 008 added the top 20 for Virginia (DMV plate pages), North
 -- Carolina (NCDMV Special Registration Plate Guidebook), Pennsylvania
@@ -2853,13 +2855,14 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 --
 -- Each state is now a stack of plates. stack_order puts them in order, 1 being
 -- the standard plate on top; popularity_rank is the plate's place in the
--- state's latest published count (NULL when the state publishes no ranking).
+-- state's latest published count (NULL when the state publishes no ranking;
+-- no new ranks are added); info_url links the organization the plate supports.
 --
 -- Safe to re-run: the columns are only added once, a plate already in the
 -- table (same state, country and design name) is not inserted twice, and every
--- run refreshes the text, order, rank and svg_code.
+-- run refreshes the text, order, rank, link and svg_code.
 --
---     psql -d platefind_db -f migrations/009_florida_rest_art.sql
+--     psql -d platefind_db -f migrations/010_plate_info_url.sql
 --
 -- Each SVG is dollar-quoted because the markup contains single quotes.
 
@@ -2867,10 +2870,11 @@ BEGIN;
 
 ALTER TABLE plates ADD COLUMN IF NOT EXISTS stack_order INTEGER NOT NULL DEFAULT 1;
 ALTER TABLE plates ADD COLUMN IF NOT EXISTS popularity_rank INTEGER;
+ALTER TABLE plates ADD COLUMN IF NOT EXISTS info_url TEXT;
 
 CREATE TEMP TABLE stack_plates (
     state TEXT, country TEXT, design_name TEXT, design_description TEXT,
-    design_reasoning TEXT, stack_order INTEGER, popularity_rank INTEGER, svg TEXT
+    design_reasoning TEXT, stack_order INTEGER, popularity_rank INTEGER, info_url TEXT, svg TEXT
 ) ON COMMIT DROP;
 
 INSERT INTO stack_plates VALUES
@@ -2879,9 +2883,9 @@ INSERT INTO stack_plates VALUES
 STACK_SQL_FOOTER = """;
 
 INSERT INTO plates (state, country, design_name, design_description, design_reasoning,
-                    stack_order, popularity_rank, svg_code)
+                    stack_order, popularity_rank, info_url, svg_code)
 SELECT s.state, s.country, s.design_name, s.design_description, s.design_reasoning,
-       s.stack_order, s.popularity_rank, s.svg
+       s.stack_order, s.popularity_rank, s.info_url, s.svg
   FROM stack_plates AS s
  WHERE NOT EXISTS (
        SELECT 1 FROM plates AS p
@@ -2892,6 +2896,7 @@ UPDATE plates AS p
        design_reasoning = s.design_reasoning,
        stack_order = s.stack_order,
        popularity_rank = s.popularity_rank,
+       info_url = s.info_url,
        svg_code = s.svg
   FROM stack_plates AS s
  WHERE p.state = s.state
@@ -2927,6 +2932,9 @@ def write_stack_sql(built_extra, rows):
                  ("state", "country", "design_name", "design_description", "design_reasoning")]
         cells.append(str(int(row.get("stack_order") or 1)))
         cells.append(str(int(rank)) if rank else "NULL")
+        url = (row.get("info_url") or "").strip()
+        assert not url or url.startswith("https://"), f"{spec['slug']}: info_url must be https: {url}"
+        cells.append(sql_str(url) if url else "NULL")
         comma = "," if i < len(rows) - 1 else ""
         out.append(f"  ({', '.join(cells)},\n   $svg${svg}$svg$){comma}")
     with open(STACK_SQL_PATH, "w") as fh:
