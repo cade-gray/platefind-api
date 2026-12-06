@@ -325,7 +325,7 @@ Two columns track each state, and each state's PR updates its row:
 | Rhode Island | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
 | South Carolina | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
 | South Dakota | ⬜ | ⬜ | 2 plates now, theme-composed stand-ins. |
-| Tennessee | ⬜ | ⬜ | 102 drawn (PR #8, migration 006), from the Dept. of Revenue plate gallery. To do: check the gallery for plates not yet in the stack. Descriptions (migration 011): 30 checked against the tn.gov plate image; the other 72 say what they support but their design wasn't checked because tn.gov rate-limited image downloads, and 17 of those (mostly collegiate and military plates) have no confirmed beneficiary yet. |
+| Tennessee | ⬜ | ⬜ | 102 drawn (PR #8, migration 006), from the Dept. of Revenue plate gallery. To do: check the gallery for plates not yet in the stack. Descriptions (migration 011): 30 checked against the tn.gov plate image; the other 72 say what they support but their design wasn't checked because tn.gov rate-limited image downloads, and 18 of those (mostly collegiate and military plates) have no confirmed beneficiary yet. |
 | Texas | ⬜ | ⬜ | 12 plates now, theme-composed stand-ins. |
 | Utah | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
 | Vermont | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
