@@ -2836,8 +2836,8 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 -- plates (Alabama, Arizona, Arkansas, California, Florida, Georgia, North
 -- Carolina, Pennsylvania, Tennessee and Virginia) to say what each plate
 -- looks like and what it supports, checked against each state's official
--- plate pages, brochure or law, and fills in info_url for them; no new rows
--- or art. 010 adds the info_url column, a link to the official page of
+-- plate pages, brochure or law (72 Tennessee designs are unchecked), and
+-- fills in info_url for them; no new rows or art. 010 adds the info_url column, a link to the official page of
 -- the organization or program a specialty plate supports, and carries the
 -- same rows as 009 (links are filled in by later batches). 009 added the rest of Florida's specialty plates, 130 more
 -- (every plate in the FLHSMV license plate brochure, rev. Oct 2026, beyond
