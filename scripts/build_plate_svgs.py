@@ -2876,6 +2876,9 @@ BEGIN;
 ALTER TABLE plates ADD COLUMN IF NOT EXISTS stack_order INTEGER NOT NULL DEFAULT 1;
 ALTER TABLE plates ADD COLUMN IF NOT EXISTS popularity_rank INTEGER;
 ALTER TABLE plates ADD COLUMN IF NOT EXISTS info_url TEXT;
+-- Descriptions now run up to about 450 characters (the skill's standard);
+-- the original table capped them at VARCHAR(255).
+ALTER TABLE plates ALTER COLUMN design_description TYPE TEXT;
 
 CREATE TEMP TABLE stack_plates (
     state TEXT, country TEXT, design_name TEXT, design_description TEXT,
