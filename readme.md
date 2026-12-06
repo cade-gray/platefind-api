@@ -21,6 +21,37 @@ for deployment to a VPS.
 | `GET`  | `/plates`     | List all plates                 |
 | `GET`  | `/plates/:id` | Get a single plate by ID        |
 | `GET`  | `/health`     | Liveness check (`{"status":"ok"}`) |
+| `POST` | `/sync`       | Sync a signed-in player's trips and passport (bearer token) |
+
+### Sync
+
+Signing in happens at [login.cadegray.dev](https://github.com/cade-gray/login-site),
+which hands PlateFind a bearer token from admin-site-api (the one-time code
+flow in that repo's readme). This API keeps no accounts: it checks each token
+with the auth API's `GET /me` (cached 5 minutes) and stores data under the
+returned user `id`.
+
+`POST /sync` takes the records changed on the device since its last sync and
+the cursor it last got, and returns everything changed since then:
+
+```json
+{
+  "cursor": 0,
+  "trips": [{ "id": "uuid", "name": "Beach week", "started_at": 1764950000000,
+              "ended_at": null, "updated_at": 1764950000000, "deleted": false }],
+  "sightings": [{ "plate_id": 12, "trip_id": "uuid", "at": 1764950100000,
+                  "updated_at": 1764950100000, "deleted": false }]
+}
+```
+
+The response has the same shape, with the new `cursor`. A record only
+replaces the stored one if its `updated_at` is newer (last write wins), and a
+removal is a record with `deleted: true`. Tables: `migrations/009_user_sync.sql`.
+
+| Variable | Purpose |
+| --- | --- |
+| `AUTH_API_URL` | Base URL of the auth API, e.g. `https://admin-api.cadegray.dev`. Unset turns `/sync` off. |
+| `CORS_ORIGINS` | Comma-separated browser origins, e.g. `https://platefind.app`. Empty leaves CORS to Caddy, as today. Once set, remove Caddy's `Access-Control-Allow-Origin *` for api.platefind.app, or browsers see two values and refuse the response. |
 
 ### Plate shape
 
