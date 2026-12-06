@@ -2826,13 +2826,18 @@ MX_SQL_FOOTER = (CA_SQL_FOOTER
     .replace("-- Should list all 13 with has_svg = t.", "-- Should list all 32 with has_svg = t.")
     .replace("WHERE country = 'Canada'", "WHERE country = 'Mexico'"))
 
-STACK_SQL_PATH = os.path.join(ROOT, "migrations", "010_plate_info_url.sql")
+STACK_SQL_PATH = os.path.join(ROOT, "migrations", "011_plate_descriptions.sql")
 
 STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other US issuers
 -- (Puerto Rico, the territories, federal, diplomatic and tribal plates).
 --
--- Each new numbered file supersedes the last (005 to 009 already ran in
--- production): 010 adds the info_url column, a link to the official page of
+-- Each new numbered file supersedes the last (005 to 010 already ran in
+-- production): 011 rewrites the descriptions of the hand-drawn states'
+-- plates (Alabama, Arizona, Arkansas, California, Florida, Georgia, North
+-- Carolina, Pennsylvania, Tennessee and Virginia) to say what each plate
+-- looks like and what it supports, checked against each state's official
+-- plate pages, brochure or law (72 Tennessee designs are unchecked), and
+-- fills in info_url for them; no new rows or art. 010 adds the info_url column, a link to the official page of
 -- the organization or program a specialty plate supports, and carries the
 -- same rows as 009 (links are filled in by later batches). 009 added the rest of Florida's specialty plates, 130 more
 -- (every plate in the FLHSMV license plate brochure, rev. Oct 2026, beyond
@@ -2862,7 +2867,7 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 -- table (same state, country and design name) is not inserted twice, and every
 -- run refreshes the text, order, rank, link and svg_code.
 --
---     psql -d platefind_db -f migrations/010_plate_info_url.sql
+--     psql -d platefind_db -f migrations/011_plate_descriptions.sql
 --
 -- Each SVG is dollar-quoted because the markup contains single quotes.
 
