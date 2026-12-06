@@ -42,6 +42,80 @@ request) or asks to fold states into a PR that is still open.
 - Leave out standard-issue plates (they are in `us-license-plates-imp.csv`),
   disability plates, and fleet, dealer or government plates.
 
+## Official sources by state
+
+Start every state at its row here: it is the state's own gallery, brochure or
+plate list. Use these, not image search or collector sites, for the roster and
+the reference images. Where a ranking source is known it is named in Notes;
+otherwise find one as step 1 says. Record what you used in
+`scripts/drawn/README.md`. URLs were found in
+search results in Dec 2026; "images" means the page itself shows the plates.
+If a URL has moved, search the state DMV's site for the new one and fix the row
+in the same PR.
+
+From a cloud session, plain `curl` to state sites can be refused by the egress
+proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
+(Claude in Chrome screenshots), or run the download on the Mac mini.
+
+| State | Official source | Notes |
+| --- | --- | --- |
+| Alabama | https://www.revenue.alabama.gov/license-plates/ (paged `/page/N/`; WP API `/wp-json/wp/v2/license-plates?per_page=100`) | Done. Images on each plate page; `/media` API is 403 |
+| Alaska | https://dmv.alaska.gov/vehicle-services/sample-license-plates | Images (only a few special plates); also https://dmv.alaska.gov/vehicle-services/license-plates |
+| Arizona | https://azmvdnow.gov/plates | Done. azdot.gov is Cloudflare-blocked; images via browser |
+| Arkansas | https://www.dfa.arkansas.gov/office/motor-vehicle/specialty-plates-placards/ | Done. Cloudflare-blocked; browser screenshots only |
+| California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | Done. Static HTML, small images |
+| Colorado | https://dmv.colorado.gov/group-special-license-plates-new | Images, ~54 group plates; also https://dmv.colorado.gov/other-license-plates. Counts: DOR monthly "Vehicles registered by license plate type" PDF |
+| Connecticut | https://portal.ct.gov/dmv/vehicle-services/get-vanity-special-plates | Plate list; ordering app with images: https://dmvcivls-wselfservice.ct.gov/SpecialPlate/Organization |
+| Delaware | https://citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/index.shtml | Links "available background plates" and "all organizational plates" pages |
+| District of Columbia | https://dmv.dc.gov/service/specialty-vehicle-tags | Specialty tags list |
+| Florida | FLHSMV license plate brochure PDF (rev. Oct 2026); https://services.flhsmv.gov/specialtyplates/ | Done. services.flhsmv.gov blocked from the cloud |
+| Georgia | https://mvd.dor.ga.gov/motor/plates/PlateSelection.aspx | Done. Static HTML, `PlateDetails.aspx?PlateCode=XX` |
+| Hawaii | https://vrl.hawaiicounty.gov/motor-vehicle-registration/specialty-license-plates and https://www.honolulu.gov/csd/license-plates/ | Plates are issued by the counties; Honolulu's page has no specialty images |
+| Idaho | https://apps.itd.idaho.gov/Apps/Fund/Dealer/InteractivePlateProgramsGuide/LaunchPlateGuide.html | ITD's interactive special plate guide (40+ plates), linked from https://itd.idaho.gov/dmv/registrations-plates-titles/license-plates/ |
+| Illinois | https://www.ilsos.gov/departments/vehicles/license-plate-guide.html | robots.txt blocks WebFetch; use a browser |
+| Indiana | https://www.in.gov/bmv/registration-plates/license-plates-overview/license-plate-designs/ | Plate designs page |
+| Iowa | https://iowadot.gov/registration-plates/license-plates/personalized-specialty-plates | Links each plate's page on ia.iowadot.gov |
+| Kansas | https://ksrevenue.gov/dovplates.html | List of ~69 distinctive plates, no images on the list; each links its own page |
+| Kentucky | https://secure2.kentucky.gov/kytc/plates/web/ | KYTC Plate List app, "a list and image of all plates" |
+| Louisiana | https://expresslane.dps.louisiana.gov/SpecialPlatesPublic/SpecialPlates1.aspx | OMV special plates list; overview at https://expresslane.la.gov/omv/vehicles/plates/special-personalized-plates |
+| Maine | https://www.maine.gov/sos/bmv/vehicles/specialty-plates | One page per plate |
+| Maryland | https://mva.maryland.gov/title-registration/license-plates/organizational-license-plates/view-all-organizational-plates | Plus https://mva.maryland.gov/title-registration/license-plates/specialty-personalized-license-plates |
+| Massachusetts | https://www.mass.gov/doc/special-plates-brochure/download | RMV brochure PDF; also https://www.mass.gov/how-to/order-a-special-license-plate-to-support-a-favorite-cause |
+| Michigan | https://www.michigan.gov/sos/vehicle/license-plates/special-cause-fundraising-options | Images, 18 fundraising plates. Counts: SOS "What's on your plate" release (December) |
+| Minnesota | https://dps.mn.gov/divisions/dvs/vehicle/license-plates/specialized-license-plates | Images; brochure https://assets.dps.mn.gov/files/dvs/dvs-special-license-plates-brochure.pdf |
+| Mississippi | https://www.dor.ms.gov/motor-vehicle/available-license-plates/specialty-license-plates | DOR specialty plate list |
+| Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | Chart with counts: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf |
+| Montana | https://mvdmt.gov/license-plate-lookup/type-plate-sponsored/ | Images, paged (`/page/N`) |
+| Nebraska | https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf | Text only, no images; find each plate's image on dmv.nebraska.gov |
+| Nevada | https://dmv.nv.gov/platescharitable.htm | Charitable and collegiate plates; index https://dmv.nv.gov/platesmain.htm |
+| New Hampshire | https://dmv.nh.gov/vehicles-boats-or-titles/plate-types | Moose and State Parks plates; Moose Plate program https://www.dncr.nh.gov/about-us/moose-plate-program |
+| New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | Plus https://www.nj.gov/mvc/vehicles/organizational.htm |
+| New Mexico | https://www.mvd.newmexico.gov/chapter-7-special-plates/ | Images inline |
+| New York | https://dmv.ny.gov/plates/picture-plates?page=0 | Images, paged `?page=N` (0 to ~15) |
+| North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov, Mar 2025) | Done. No public web gallery |
+| North Dakota | https://www.dot.nd.gov/forms/sfn54397.pdf | Organization/patriotic plate application; few plates, find images on dot.nd.gov |
+| Ohio | https://bmvonline.dps.ohio.gov/bmvonline/oplates/specializedplates | OPlates app (JavaScript; use a browser). Counts: LSC special interest plates infographic (December) |
+| Oklahoma | https://oklahoma.gov/content/dam/service-oklahoma/Documents/mv-forms/SpecialtyPlatesCatalog.pdf | Service Oklahoma catalog PDF; page https://oklahoma.gov/service/all-services/auto-vehicle/specialty-plates.html |
+| Oregon | https://www.oregon.gov/odot/dmv/pages/vehicle/plates.aspx | No images there; plate manual PDF https://www.oregon.gov/odot/Forms/DMV/6726.pdf has drawings only. Use a browser |
+| Pennsylvania | https://www.pa.gov/services/dmv/apply-for-specialty-registration-plates | Done. Coveo search widget; POST recipe in `scripts/drawn/README.md` |
+| Rhode Island | https://dmv.ri.gov/registrations-plates-titles/license-plates/charity-plates/currently-production | Charity plates in production |
+| South Carolina | https://dmv.sc.gov/vehicle-owners/registration/plate-gallery | SCDMV plate gallery |
+| South Dakota | https://dor.sd.gov/individuals/motor-vehicle/cars-trucks-vans/personalized-specialty-plates/ | Images |
+| Tennessee | https://www.tn.gov/revenue/title-and-registration/license-plates/available-license-plates.html (one page per plate); counts: Tableau dashboard on data.tn.gov | Done |
+| Texas | https://www.myplates.com/design/personalized/passenger/black-white-premium-embossed | My Plates, TxDMV's official specialty plate vendor ("View all Designs"); TxDMV: https://www.txdmv.gov/motorists/license-plates. Counts: My Plates top sellers release (March) |
+| Utah | https://dmv.utah.gov/plates/license-plates/utah-special-group-plate-program | Special group plates, one page each |
+| Vermont | https://dmv.vermont.gov/registrations/license-plates/specialty-plates | Plus https://dmv.vermont.gov/sites/dmv/files/documents/VD-169-Vermont_License_Plates.pdf |
+| Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | Done. Static HTML, ~34 pages |
+| Washington | https://dol.wa.gov/vehicles-and-boats/vehicles/license-plates/get-custom-plates/special-design-plates | One page per plate |
+| West Virginia | https://dmv.wv.gov/node/402 | Plate collections (associations, colleges, general interest, military) |
+| Wisconsin | https://wisconsindot.gov/pages/dmv/vehicles/title-plates/special-list.aspx | Special plates list |
+| Wyoming | https://dot.state.wy.us/home/titles_plates_registration/specialty_plates.html | Few plates, one page each |
+
+Other U.S. stack (D.C. standard, territories, federal, diplomatic, tribal):
+each issuer's own DMV page where one exists, the Wikipedia "Vehicle
+registration plates of <issuer>" article for the current standard design, and
+GSA's U.S. Government license plates guide for federal plates.
+
 ## 1. Roster
 
 Pick the top 20 specialty plates:
@@ -73,8 +147,9 @@ fields that contain commas.
 
 ## 3. Reference images
 
-- One official gallery, brochure PDF or plate pages per state; avoid
-  per-plate searching. Image search, collector sites and Wikipedia/Commons
+- Take them from the state's row in "Official sources by state" above: one
+  official gallery, brochure PDF or plate pages per state; avoid per-plate
+  searching. Image search, collector sites and Wikipedia/Commons
   (standard and vintage plates only) have not worked.
 - Save them in a scratch folder outside the repo, numbered in roster order
   (`000.jpg`, `001.jpg`, ...), next to a `roster.json`:
