@@ -268,64 +268,73 @@ plate into one document, and duplicate ids would cross-wire the fills.
 Each US state's stack should hold every specialty plate the state offers
 (county plates excluded), each drawn by hand against an official reference
 image and described to the standard in the `draw-specialty-plates` skill (see
-[Specialty plates](#specialty-plates)). There is no top 20 and no ranking. A
-box is ticked only when every plate on the state's official list is drawn and
-merged; until then the line says how many are drawn and what is left. Each
-state's PR updates its line here. States drawn before Dec 2026 were capped at
-20 and still need the rest of their lists.
+[Specialty plates](#specialty-plates)). There is no top 20 and no ranking.
+States drawn before Dec 2026 were capped at 20 and still need the rest of
+their lists.
 
-- [ ] **Alabama**: 20 drawn (migration 008), from the Dept. of Revenue plate gallery. To do: the rest of its plate list (the gallery's API lists about 405 plates of every type; count the passenger specialty ones).
-- [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
-- [ ] **Arizona**: 20 drawn (migration 008), from the MVD Now plate gallery. To do: the rest of the gallery.
-- [ ] **Arkansas**: 20 drawn (migration 008), from the DFA specialty plate pages (7 gallery pages). To do: the rest of the gallery. The Game and Fish row is drawn as the 2026 painted bunting design.
-- [ ] **California**: 14 drawn, every special interest plate the DMV sells (migration 008). To do: the DMV's military and veteran plates. The Environmental plate is the standard personalized plate and is left out.
-- [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
-- [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
-- [ ] **Delaware**: 1 plate now, theme-composed stand-ins.
-- [ ] **District of Columbia**: 0 plates now, theme-composed stand-ins.
-- [ ] **Florida**: 150 drawn, every plate in the FLHSMV brochure (rev. Oct 2026) pages 1-14 (PR #9, migration 007, and migration 009). Drawings in `fl.py`, `fl_college.py`, `fl_nature.py` and `fl_causes.py`. To do: the military and veteran plates (brochure pages 15-23); government, disability and fleet plates stay out.
-- [ ] **Georgia**: 20 drawn (migration 008), from the DOR plate pages. To do: the rest of the DOR plate list.
-- [ ] **Hawaii**: 5 plates now, theme-composed stand-ins.
-- [ ] **Idaho**: 5 plates now, theme-composed stand-ins.
-- [ ] **Illinois**: 4 plates now, theme-composed stand-ins.
-- [ ] **Indiana**: 4 plates now, theme-composed stand-ins.
-- [ ] **Iowa**: 10 plates now, theme-composed stand-ins.
-- [ ] **Kansas**: 19 plates now, theme-composed stand-ins.
-- [ ] **Kentucky**: 5 plates now, theme-composed stand-ins.
-- [ ] **Louisiana**: 10 plates now, theme-composed stand-ins.
-- [ ] **Maine**: 12 plates now, theme-composed stand-ins.
-- [ ] **Maryland**: 3 plates now, theme-composed stand-ins.
-- [ ] **Massachusetts**: 6 plates now, theme-composed stand-ins.
-- [ ] **Michigan**: 19 plates now, theme-composed stand-ins.
-- [ ] **Minnesota**: 11 plates now, theme-composed stand-ins.
-- [ ] **Mississippi**: 7 plates now, theme-composed stand-ins.
-- [ ] **Missouri**: 19 plates now, theme-composed stand-ins.
-- [ ] **Montana**: 6 plates now, theme-composed stand-ins.
-- [ ] **Nebraska**: 9 plates now, theme-composed stand-ins.
-- [ ] **Nevada**: 11 plates now, theme-composed stand-ins.
-- [ ] **New Hampshire**: 3 plates now, theme-composed stand-ins.
-- [ ] **New Jersey**: 19 plates now, theme-composed stand-ins.
-- [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
-- [ ] **New York**: 15 plates now, theme-composed stand-ins.
-- [ ] **North Carolina**: 20 plates, 18 drawn (migration 008), from the NCDMV Special Registration Plate Guidebook (Mar 2025). Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the guidebook, so they keep their stand-ins until a reference turns up. To do: the rest of the guidebook (100+ plates).
-- [ ] **North Dakota**: 1 plate now, theme-composed stand-ins.
-- [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
-- [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
-- [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
-- [ ] **Pennsylvania**: 21 drawn (migration 008), from the PennDOT plate catalog; most on the 2025 Liberty Bell base, four on the blue-band base, plus the older river otter Wild Resources design by request. To do: the rest of the catalog (462 entries of every type; count the passenger specialty ones).
-- [ ] **Rhode Island**: 5 plates now, theme-composed stand-ins.
-- [ ] **South Carolina**: 5 plates now, theme-composed stand-ins.
-- [ ] **South Dakota**: 2 plates now, theme-composed stand-ins.
-- [ ] **Tennessee**: 102 drawn (PR #8, migration 006), from the Dept. of Revenue plate gallery. To do: check the gallery for plates not yet in the stack.
-- [ ] **Texas**: 12 plates now, theme-composed stand-ins.
-- [ ] **Utah**: 11 plates now, theme-composed stand-ins.
-- [ ] **Vermont**: 3 plates now, theme-composed stand-ins.
-- [ ] **Virginia**: 21 drawn (migration 008), from the DMV plate search pages, including Radford University by request. To do: the rest of the plate search (about 34 pages).
-- [ ] **Washington**: 8 plates now, theme-composed stand-ins.
-- [ ] **West Virginia**: 8 plates now, theme-composed stand-ins.
-- [ ] **Wisconsin**: 10 plates now, theme-composed stand-ins.
-- [ ] **Wyoming**: 10 plates now, theme-composed stand-ins.
-- [ ] **Other U.S. stack** (`us-other-issuers-imp.csv`): D.C. first, then Puerto Rico, Guam, USVI, N. Mariana Islands, American Samoa, U.S. Government, Diplomatic, Tribal. Draw each from its issuer's current plate.
+Two columns track each state, and each state's PR updates its row:
+
+- **All drawn**: every plate on the state's official list is in the stack,
+  drawn by hand and merged. Until then the notes say how many are drawn and
+  what is left.
+- **Described**: every plate in the stack has a description of its design and
+  what it supports, checked against the state's official source, and an
+  `info_url`. Plates added later need the same before the box stays ticked.
+
+| State | All drawn | Described | Notes |
+| --- | --- | --- | --- |
+| Alabama | ⬜ | ✅ | 20 drawn (migration 008), from the Dept. of Revenue plate gallery. To do: the rest of its plate list (the gallery's API lists about 405 plates of every type; count the passenger specialty ones). Descriptions and links verified in migration 011. |
+| Alaska | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
+| Arizona | ⬜ | ✅ | 20 drawn (migration 008), from the MVD Now plate gallery. To do: the rest of the gallery. Descriptions and links verified in migration 011. |
+| Arkansas | ⬜ | ✅ | 20 drawn (migration 008), from the DFA specialty plate pages (7 gallery pages). To do: the rest of the gallery. The Game and Fish row is drawn as the 2026 painted bunting design. Descriptions and links verified in migration 011. |
+| California | ⬜ | ✅ | 14 drawn, every special interest plate the DMV sells (migration 008). To do: the DMV's military and veteran plates. The Environmental plate is the standard personalized plate and is left out. Descriptions and links verified in migration 011. |
+| Colorado | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
+| Connecticut | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
+| Delaware | ⬜ | ⬜ | 1 plate now, theme-composed stand-ins. |
+| District of Columbia | ⬜ | ⬜ | 0 plates now, theme-composed stand-ins. |
+| Florida | ⬜ | ✅ | 150 drawn, every plate in the FLHSMV brochure (rev. Oct 2026) pages 1-14 (PR #9, migration 007, and migration 009). Drawings in `fl.py`, `fl_college.py`, `fl_nature.py` and `fl_causes.py`. To do: the military and veteran plates (brochure pages 15-23); government, disability and fleet plates stay out. Descriptions and links verified in migration 011. |
+| Georgia | ⬜ | ✅ | 20 drawn (migration 008), from the DOR plate pages. To do: the rest of the DOR plate list. Descriptions and links verified in migration 011. |
+| Hawaii | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
+| Idaho | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
+| Illinois | ⬜ | ⬜ | 4 plates now, theme-composed stand-ins. |
+| Indiana | ⬜ | ⬜ | 4 plates now, theme-composed stand-ins. |
+| Iowa | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
+| Kansas | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
+| Kentucky | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
+| Louisiana | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
+| Maine | ⬜ | ⬜ | 12 plates now, theme-composed stand-ins. |
+| Maryland | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
+| Massachusetts | ⬜ | ⬜ | 6 plates now, theme-composed stand-ins. |
+| Michigan | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
+| Minnesota | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
+| Mississippi | ⬜ | ⬜ | 7 plates now, theme-composed stand-ins. |
+| Missouri | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
+| Montana | ⬜ | ⬜ | 6 plates now, theme-composed stand-ins. |
+| Nebraska | ⬜ | ⬜ | 9 plates now, theme-composed stand-ins. |
+| Nevada | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
+| New Hampshire | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
+| New Jersey | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
+| New Mexico | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
+| New York | ⬜ | ⬜ | 15 plates now, theme-composed stand-ins. |
+| North Carolina | ⬜ | ✅ | 20 plates, 18 drawn (migration 008), from the NCDMV Special Registration Plate Guidebook (Mar 2025). Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the guidebook, so they keep their stand-ins until a reference turns up. To do: the rest of the guidebook (100+ plates). Descriptions and links verified in migration 011. |
+| North Dakota | ⬜ | ⬜ | 1 plate now, theme-composed stand-ins. |
+| Ohio | ⬜ | ⬜ | 15 plates now, theme-composed stand-ins. |
+| Oklahoma | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
+| Oregon | ⬜ | ⬜ | 13 plates now, theme-composed stand-ins. |
+| Pennsylvania | ⬜ | ✅ | 21 drawn (migration 008), from the PennDOT plate catalog; most on the 2025 Liberty Bell base, four on the blue-band base, plus the older river otter Wild Resources design by request. To do: the rest of the catalog (462 entries of every type; count the passenger specialty ones). Descriptions and links verified in migration 011. |
+| Rhode Island | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
+| South Carolina | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
+| South Dakota | ⬜ | ⬜ | 2 plates now, theme-composed stand-ins. |
+| Tennessee | ⬜ | ⬜ | 102 drawn (PR #8, migration 006), from the Dept. of Revenue plate gallery. To do: check the gallery for plates not yet in the stack. Descriptions (migration 011): 30 checked against the tn.gov plate image; the other 72 say what they support but their design wasn't checked because tn.gov rate-limited image downloads, and 18 of those (mostly collegiate and military plates) have no confirmed beneficiary yet. |
+| Texas | ⬜ | ⬜ | 12 plates now, theme-composed stand-ins. |
+| Utah | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
+| Vermont | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
+| Virginia | ⬜ | ✅ | 21 drawn (migration 008), from the DMV plate search pages, including Radford University by request. To do: the rest of the plate search (about 34 pages). Descriptions and links verified in migration 011. |
+| Washington | ⬜ | ⬜ | 8 plates now, theme-composed stand-ins. |
+| West Virginia | ⬜ | ⬜ | 8 plates now, theme-composed stand-ins. |
+| Wisconsin | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
+| Wyoming | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
+| Other U.S. stack (`us-other-issuers-imp.csv`) | ⬜ | ⬜ | D.C. first, then Puerto Rico, Guam, USVI, N. Mariana Islands, American Samoa, U.S. Government, Diplomatic, Tribal. Draw each from its issuer's current plate. |
 
 ## Deployment
 

@@ -8,7 +8,7 @@ CREATE TABLE plates (
     state VARCHAR(255),
     country VARCHAR(255),
     design_name VARCHAR(255),
-    design_description VARCHAR(255),
+    design_description TEXT,
     design_reasoning TEXT,
     svg_code TEXT,
     stack_order INTEGER NOT NULL DEFAULT 1,

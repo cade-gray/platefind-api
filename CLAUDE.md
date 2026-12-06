@@ -19,7 +19,7 @@ players. See `readme.md` for endpoints, schema and deployment.
 Use the `draw-specialty-plates` skill (`.claude/skills/draw-specialty-plates/SKILL.md`)
 for any work that adds plates or changes their art. It is the one procedure:
 roster, CSV rows, reference images, drawing, checks, new migration, progress
-list and PR. Progress by state is the checklist under "Specialty plate
+list and PR. Progress by state is the table under "Specialty plate
 progress" in `readme.md`; per-state data sources are in `scripts/drawn/README.md`.
 
 The goal is every specialty plate each state offers (county plates excluded),

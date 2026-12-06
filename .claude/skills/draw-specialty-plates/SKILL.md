@@ -6,7 +6,7 @@ description: Add or redraw a US state's specialty license plates in platefind-ap
 # Draw a state's specialty plates
 
 This is the one procedure for creating plates in platefind-api. Follow it in
-order. Read two things first: the state-by-state checklist under
+order. Read two things first: the state-by-state table under
 "Specialty plate progress" in `readme.md` (which states are done), and
 `scripts/drawn/README.md` (where earlier sessions found data and images, and
 which sites block automated downloads).
@@ -302,10 +302,13 @@ that spells a word with a fixed `chars=`.
 
 ## 7. Progress list, branch and PR
 
-- Update the state's line under "Specialty plate progress" in `readme.md`:
-  how many drawn out of the official list's total (and the list's date), the
-  migration numbers, and what was left out. Tick it `[x]` only when every
-  plate on the list is drawn; until then it stays `[ ]` and names what is left.
+- Update the state's row in the table under "Specialty plate progress" in
+  `readme.md`. Notes: how many drawn out of the official list's total (and the
+  list's date), the migration numbers, and what was left out. Tick **All
+  drawn** (✅) only when every plate on the list is drawn; until then it stays
+  ⬜ and the notes name what is left. Tick **Described** only when every plate
+  in the state's stack meets the description standard and has an `info_url`;
+  untick it if the PR adds plates without that.
 - Add a line for the state under "What worked so far" in
   `scripts/drawn/README.md`: where the data and images came from, including
   what was blocked.

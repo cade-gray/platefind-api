@@ -11,7 +11,7 @@ like the real plates, so this folder replaces them state by state.
 - **How to draw a state:** follow the procedure in
   [`.claude/skills/draw-specialty-plates/SKILL.md`](../../.claude/skills/draw-specialty-plates/SKILL.md).
   Claude sessions in this repo load it as the `draw-specialty-plates` skill.
-- **Which states are done:** the checklist under
+- **Which states are done:** the table under
   [Specialty plate progress](../../readme.md#specialty-plate-progress) in the
   repo readme.
 - **Where each state's data and images came from:** below. Add a line for
