@@ -5,7 +5,8 @@
 Lists each row of the state in us-specialty-plates-imp.csv with its stack_order,
 rank and the serial its drawing prints (scan those for words), and reports rows
 that are still theme-composed stand-ins, gaps or repeats in stack_order, ranks
-below 2, duplicate names and empty description or reasoning.
+below 2, duplicate names, empty description or reasoning, and descriptions that
+miss the skill's description standard (rank or source talk, no info_url).
 """
 import csv, os, re, sys
 repo, state = sys.argv[1], sys.argv[2]
@@ -24,6 +25,13 @@ for r in rows:
         problems.append(f"rank below 2: {r['design_name']}")
     if not r["design_description"].strip() or not r["design_reasoning"].strip():
         problems.append(f"empty description or reasoning: {r['design_name']}")
+    d = r["design_description"]
+    if re.search(r"#\d|\brank|publishes no|specialty plate|Source:", d, re.I):
+        problems.append(f"description talks about rank or source (move it to design_reasoning): {r['design_name']}")
+    if len(d) < 80:
+        problems.append(f"description too short to say the design and what it supports: {r['design_name']}")
+    if not r.get("info_url", "").startswith("https://"):
+        problems.append(f"no https info_url: {r['design_name']}")
     spec = SP.drawn_spec(state, r["design_name"])
     if not spec:
         problems.append(f"not drawn (stand-in): {r['design_name']}")

@@ -68,7 +68,8 @@ removal is a record with `deleted: true`. Tables: `migrations/009_user_sync.sql`
   "design_reasoning": "References the iconic Lynyrd Skynyrd song to promote state tourism...",
   "svg_code": "<svg viewBox=\"0 0 300 150\">...</svg>",
   "stack_order": 1,
-  "popularity_rank": 1
+  "popularity_rank": 1,
+  "info_url": null
 }
 ```
 
@@ -77,8 +78,10 @@ removal is a record with `deleted: true`. Tables: `migrations/009_user_sync.sql`
 A state can have many plates. The app shows each state as a stack:
 `stack_order` puts its plates in order, with `1` for the standard plate on top,
 and `popularity_rank` is the plate's place in the state's latest published
-count, or `null` when the state publishes no ranking. `/plates` returns them
-sorted by country, state and `stack_order`.
+count, or `null` when the state publishes no ranking (no new ranks are being
+added). `info_url` links the official page of the organization or program a
+specialty plate supports, or `null`. `/plates` returns them sorted by country,
+state and `stack_order`.
 
 Besides the 50 states and D.C., the US list includes the other US issuers:
 Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa, the Northern
@@ -210,10 +213,12 @@ every run. The script fails if the set of designs drifts from the rows in
 
 ### Specialty plates
 
-`us-specialty-plates-imp.csv` lists every specialty plate in the "Top License
-Plates by State" research doc, in each state's order, with its rank and count
-where the state publishes one. There are over 400, so they are not drawn one by
-one. `scripts/specialty_plates.py` composes each from a theme picked by its name
+`us-specialty-plates-imp.csv` lists the specialty plates, each with a
+description of its design and what it supports, and an `info_url` to the
+organization's official page. The first rows came from the "Top License Plates
+by State" research doc; the goal is now every specialty plate each state
+offers (county plates excluded). The rows not yet drawn by hand are not drawn
+one by one. `scripts/specialty_plates.py` composes each from a theme picked by its name
 (a school or team, a veteran branch, an animal, a cause, a place) on one shared
 layout: state name across the top, a picture on the left, a short serial on the
 right, the plate's name along the bottom. School and team plates use their
@@ -260,23 +265,26 @@ plate into one document, and duplicate ids would cross-wire the fills.
 
 ## Specialty plate progress
 
-Each US state's stack should hold its 20 most common specialty plates, each
-drawn by hand against an official reference image (see
-[Specialty plates](#specialty-plates)). A box is ticked once the state's
-drawn plates are merged; the line says which migration carries them and where
-the ranking came from. Each state's PR updates its line here.
+Each US state's stack should hold every specialty plate the state offers
+(county plates excluded), each drawn by hand against an official reference
+image and described to the standard in the `draw-specialty-plates` skill (see
+[Specialty plates](#specialty-plates)). There is no top 20 and no ranking. A
+box is ticked only when every plate on the state's official list is drawn and
+merged; until then the line says how many are drawn and what is left. Each
+state's PR updates its line here. States drawn before Dec 2026 were capped at
+20 and still need the rest of their lists.
 
-- [x] **Alabama**: 20 drawn (migration 008, with VA, NC, PA, AR, GA, CA and AZ). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
+- [ ] **Alabama**: 20 drawn (migration 008), from the Dept. of Revenue plate gallery. To do: the rest of its plate list (the gallery's API lists about 405 plates of every type; count the passenger specialty ones).
 - [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
-- [x] **Arizona**: 20 drawn (migration 008, with VA, NC, PA, AL, AR, GA and CA). Ranks 2-11 follow ADOT's 2025 top 10 (published Jan 2026), which gives the order only, no counts. The other ten (University of Arizona, Golden Rule, In God We Trust, NAU, Diamondbacks, Suns, Mercury, Pet Friendly, Pink Ribbon, Conserving Wildlife) are unranked; they come from ADOT's 2022-2024 top-10 lists and the most visible sponsors.
-- [x] **Arkansas**: 20 drawn (migration 008, with VA, NC, PA, AL, GA, CA and AZ): the 7 existing plates plus State Parks, Buffalo River, Committed To Education, In God We Trust, Choose Life, Susan G. Komen, Autism Awareness, Support Our Troops, UCA, Arkansas Tech, Harding, Cattlemen's Foundation and Agricultural Education (FFA). Unranked apart from the old ranks: Arkansas publishes no current counts (newest are 2018 DFA sales via AP: Razorbacks 37,391, Ducks Unlimited 7,492). The Game and Fish row is drawn as the 2026 painted bunting design.
-- [x] **California**: 14 drawn, every special interest plate the DMV sells (migration 008, with VA, NC, PA, AL, AR, GA and AZ). Unranked: the DMV publishes no per-plate counts (its Statistics for Publication PDF has none); SIXT (July 2025) named 1960s Legacy the most popular. Added Have a Heart, Be a Star, Help Our Kids; the Environmental plate is the standard personalized plate and is left out.
+- [ ] **Arizona**: 20 drawn (migration 008), from the MVD Now plate gallery. To do: the rest of the gallery.
+- [ ] **Arkansas**: 20 drawn (migration 008), from the DFA specialty plate pages (7 gallery pages). To do: the rest of the gallery. The Game and Fish row is drawn as the 2026 painted bunting design.
+- [ ] **California**: 14 drawn, every special interest plate the DMV sells (migration 008). To do: the DMV's military and veteran plates. The Environmental plate is the standard personalized plate and is left out.
 - [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
 - [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
 - [ ] **Delaware**: 1 plate now, theme-composed stand-ins.
 - [ ] **District of Columbia**: 0 plates now, theme-composed stand-ins.
-- [x] **Florida**: all 150 specialty plates drawn. The top 20 came in PR #9 (migration 007); the other 130 (every plate in the FLHSMV brochure rev. Oct 2026: collegiate, wildlife, military, sports, causes and the Divine Nine) in migration 009, unranked. Over the 20 cap by request. Drawings in `fl.py`, `fl_college.py`, `fl_nature.py` and `fl_causes.py`. Military-service, government, disability and fleet plates (brochure pages 15-23) are left out.
-- [x] **Georgia**: 20 drawn (migration 008, with VA, NC, PA, AL, AR, CA and AZ). Ranked by July 2025 counts from DOR data: exact figures from SIXT (via WSB-TV, Sep 2025) for the top nine, University of Georgia 77,053 down to Appalachian Trail 10,478, then the AJC's rounded figures (July 2025) from the Falcons (about 10,000) to the University of Tennessee (2,500). Emergency Medical Technicians (about 3,500) is left out because it needs EMT certification.
+- [ ] **Florida**: 150 drawn, every plate in the FLHSMV brochure (rev. Oct 2026) pages 1-14 (PR #9, migration 007, and migration 009). Drawings in `fl.py`, `fl_college.py`, `fl_nature.py` and `fl_causes.py`. To do: the military and veteran plates (brochure pages 15-23); government, disability and fleet plates stay out.
+- [ ] **Georgia**: 20 drawn (migration 008), from the DOR plate pages. To do: the rest of the DOR plate list.
 - [ ] **Hawaii**: 5 plates now, theme-composed stand-ins.
 - [ ] **Idaho**: 5 plates now, theme-composed stand-ins.
 - [ ] **Illinois**: 4 plates now, theme-composed stand-ins.
@@ -299,20 +307,20 @@ the ranking came from. Each state's PR updates its line here.
 - [ ] **New Jersey**: 19 plates now, theme-composed stand-ins.
 - [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
 - [ ] **New York**: 15 plates now, theme-composed stand-ins.
-- [x] **North Carolina**: 20 plates, 18 drawn (migration 008, with VA, PA, AL, AR, GA, CA and AZ). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
+- [ ] **North Carolina**: 20 plates, 18 drawn (migration 008), from the NCDMV Special Registration Plate Guidebook (Mar 2025). Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the guidebook, so they keep their stand-ins until a reference turns up. To do: the rest of the guidebook (100+ plates).
 - [ ] **North Dakota**: 1 plate now, theme-composed stand-ins.
 - [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
 - [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
 - [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
-- [x] **Pennsylvania**: 21 drawn (20 plus the older river otter Wild Resources design, by request) (migration 008, with VA, NC, AL, AR, GA, CA and AZ). Unranked: PennDOT publishes no counts. Most plates are on the 2025 Liberty Bell base; four keep the blue-band base.
+- [ ] **Pennsylvania**: 21 drawn (migration 008), from the PennDOT plate catalog; most on the 2025 Liberty Bell base, four on the blue-band base, plus the older river otter Wild Resources design by request. To do: the rest of the catalog (462 entries of every type; count the passenger specialty ones).
 - [ ] **Rhode Island**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Carolina**: 5 plates now, theme-composed stand-ins.
 - [ ] **South Dakota**: 2 plates now, theme-composed stand-ins.
-- [x] **Tennessee**: 102 drawn (PR #8, migration 006). Over the 20 cap; trim later if wanted.
+- [ ] **Tennessee**: 102 drawn (PR #8, migration 006), from the Dept. of Revenue plate gallery. To do: check the gallery for plates not yet in the stack.
 - [ ] **Texas**: 12 plates now, theme-composed stand-ins.
 - [ ] **Utah**: 11 plates now, theme-composed stand-ins.
 - [ ] **Vermont**: 3 plates now, theme-composed stand-ins.
-- [x] **Virginia**: 21 drawn (20 plus Radford University, by request) (migration 008, with NC, PA, AL, AR, GA, CA and AZ). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
+- [ ] **Virginia**: 21 drawn (migration 008), from the DMV plate search pages, including Radford University by request. To do: the rest of the plate search (about 34 pages).
 - [ ] **Washington**: 8 plates now, theme-composed stand-ins.
 - [ ] **West Virginia**: 8 plates now, theme-composed stand-ins.
 - [ ] **Wisconsin**: 10 plates now, theme-composed stand-ins.
