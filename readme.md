@@ -5,6 +5,9 @@ behind **PlateFind** — each plate's state or province, design name, descriptio
 SVG artwork for it. Built with Gin and GORM, backed by PostgreSQL, containerized
 for deployment to a VPS.
 
+Progress on hand-drawing every state's specialty plates is tracked in
+[Specialty plate progress](#specialty-plate-progress) below.
+
 ## Features
 
 - REST endpoints for the license plate catalog
@@ -169,6 +172,12 @@ psql -U gorm -d platefind_db -f migrations/001_add_svg_code_to_plates.sql
 - `005_plate_stacks.sql` — adds `stack_order` and `popularity_rank`, then
   inserts every US specialty plate (`us-specialty-plates-imp.csv`) and the other
   US issuers (`us-other-issuers-imp.csv`) with their artwork. Safe to re-run.
+- `006_specialty_art.sql` to `008_va_nc_pa_al_ar_ga_ca_az_art.sql`,
+  `009_florida_rest_art.sql` — the same full, idempotent upsert as 005, one new
+  file per batch of hand-drawn states. Each supersedes the last; already-run
+  files are never edited. Generated.
+- `009_user_sync.sql` — the `/sync` tables (hand-written). Two files share 009,
+  so the next migration is 010.
 
 ## Plate artwork
 
@@ -210,9 +219,12 @@ layout: state name across the top, a picture on the left, a short serial on the
 right, the plate's name along the bottom. School and team plates use their
 colours and initials only, never a logo.
 
-That means the specialty art is a stand-in, not a likeness: it has not been
-checked against photos the way the standard plates have. To replace one with a
-hand-drawn design, add it to `OVERRIDES` in `scripts/specialty_plates.py`.
+That means the composed art is a stand-in, not a likeness. States are being
+replaced one at a time with plates drawn by hand against official images, in
+`scripts/drawn/` (see its [README](scripts/drawn/README.md)). The procedure
+for drawing a state is the `draw-specialty-plates` skill in
+`.claude/skills/draw-specialty-plates/SKILL.md`, and progress is in
+[Specialty plate progress](#specialty-plate-progress).
 
 Each specialty plate's SVG ids are prefixed with the state slug plus its design
 slug (`alabama-god-bless-america-clip`), and the script fails if two plates share
@@ -245,6 +257,67 @@ with `width`/`height` at 100% so it fills whatever box the UI gives it. There
 are no external references, so the markup can be inlined directly. Gradient and
 clip `id`s are prefixed with the state slug because the board renders every
 plate into one document, and duplicate ids would cross-wire the fills.
+
+## Specialty plate progress
+
+Each US state's stack should hold its 20 most common specialty plates, each
+drawn by hand against an official reference image (see
+[Specialty plates](#specialty-plates)). A box is ticked once the state's
+drawn plates are merged; the line says which migration carries them and where
+the ranking came from. Each state's PR updates its line here.
+
+- [x] **Alabama**: 20 drawn (migration 008, with VA, NC, PA, AR, GA, CA and AZ). Ranked by Dept. of Revenue FY2025 registrations (Oct 2024 to Sep 2025, via the Montgomery Advertiser and Bama Buzz, Mar 2026), God Bless America 1,133,892 down to UAB 5,279. Disabled Veteran (81,619) and Firefighter (26,509, membership) are left out.
+- [ ] **Alaska**: 3 plates now, theme-composed stand-ins.
+- [x] **Arizona**: 20 drawn (migration 008, with VA, NC, PA, AL, AR, GA and CA). Ranks 2-11 follow ADOT's 2025 top 10 (published Jan 2026), which gives the order only, no counts. The other ten (University of Arizona, Golden Rule, In God We Trust, NAU, Diamondbacks, Suns, Mercury, Pet Friendly, Pink Ribbon, Conserving Wildlife) are unranked; they come from ADOT's 2022-2024 top-10 lists and the most visible sponsors.
+- [x] **Arkansas**: 20 drawn (migration 008, with VA, NC, PA, AL, GA, CA and AZ): the 7 existing plates plus State Parks, Buffalo River, Committed To Education, In God We Trust, Choose Life, Susan G. Komen, Autism Awareness, Support Our Troops, UCA, Arkansas Tech, Harding, Cattlemen's Foundation and Agricultural Education (FFA). Unranked apart from the old ranks: Arkansas publishes no current counts (newest are 2018 DFA sales via AP: Razorbacks 37,391, Ducks Unlimited 7,492). The Game and Fish row is drawn as the 2026 painted bunting design.
+- [x] **California**: 14 drawn, every special interest plate the DMV sells (migration 008, with VA, NC, PA, AL, AR, GA and AZ). Unranked: the DMV publishes no per-plate counts (its Statistics for Publication PDF has none); SIXT (July 2025) named 1960s Legacy the most popular. Added Have a Heart, Be a Star, Help Our Kids; the Environmental plate is the standard personalized plate and is left out.
+- [ ] **Colorado**: 19 plates now, theme-composed stand-ins.
+- [ ] **Connecticut**: 10 plates now, theme-composed stand-ins.
+- [ ] **Delaware**: 1 plate now, theme-composed stand-ins.
+- [ ] **District of Columbia**: 0 plates now, theme-composed stand-ins.
+- [x] **Florida**: all 150 specialty plates drawn. The top 20 came in PR #9 (migration 007); the other 130 (every plate in the FLHSMV brochure rev. Oct 2026: collegiate, wildlife, military, sports, causes and the Divine Nine) in migration 009, unranked. Over the 20 cap by request. Drawings in `fl.py`, `fl_college.py`, `fl_nature.py` and `fl_causes.py`. Military-service, government, disability and fleet plates (brochure pages 15-23) are left out.
+- [x] **Georgia**: 20 drawn (migration 008, with VA, NC, PA, AL, AR, CA and AZ). Ranked by July 2025 counts from DOR data: exact figures from SIXT (via WSB-TV, Sep 2025) for the top nine, University of Georgia 77,053 down to Appalachian Trail 10,478, then the AJC's rounded figures (July 2025) from the Falcons (about 10,000) to the University of Tennessee (2,500). Emergency Medical Technicians (about 3,500) is left out because it needs EMT certification.
+- [ ] **Hawaii**: 5 plates now, theme-composed stand-ins.
+- [ ] **Idaho**: 5 plates now, theme-composed stand-ins.
+- [ ] **Illinois**: 4 plates now, theme-composed stand-ins.
+- [ ] **Indiana**: 4 plates now, theme-composed stand-ins.
+- [ ] **Iowa**: 10 plates now, theme-composed stand-ins.
+- [ ] **Kansas**: 19 plates now, theme-composed stand-ins.
+- [ ] **Kentucky**: 5 plates now, theme-composed stand-ins.
+- [ ] **Louisiana**: 10 plates now, theme-composed stand-ins.
+- [ ] **Maine**: 12 plates now, theme-composed stand-ins.
+- [ ] **Maryland**: 3 plates now, theme-composed stand-ins.
+- [ ] **Massachusetts**: 6 plates now, theme-composed stand-ins.
+- [ ] **Michigan**: 19 plates now, theme-composed stand-ins.
+- [ ] **Minnesota**: 11 plates now, theme-composed stand-ins.
+- [ ] **Mississippi**: 7 plates now, theme-composed stand-ins.
+- [ ] **Missouri**: 19 plates now, theme-composed stand-ins.
+- [ ] **Montana**: 6 plates now, theme-composed stand-ins.
+- [ ] **Nebraska**: 9 plates now, theme-composed stand-ins.
+- [ ] **Nevada**: 11 plates now, theme-composed stand-ins.
+- [ ] **New Hampshire**: 3 plates now, theme-composed stand-ins.
+- [ ] **New Jersey**: 19 plates now, theme-composed stand-ins.
+- [ ] **New Mexico**: 3 plates now, theme-composed stand-ins.
+- [ ] **New York**: 15 plates now, theme-composed stand-ins.
+- [x] **North Carolina**: 20 plates, 18 drawn (migration 008, with VA, PA, AL, AR, GA, CA and AZ). Unranked except the four old ranks. Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the March 2025 guidebook, so they keep their stand-ins until a reference turns up.
+- [ ] **North Dakota**: 1 plate now, theme-composed stand-ins.
+- [ ] **Ohio**: 15 plates now, theme-composed stand-ins.
+- [ ] **Oklahoma**: 11 plates now, theme-composed stand-ins.
+- [ ] **Oregon**: 13 plates now, theme-composed stand-ins.
+- [x] **Pennsylvania**: 21 drawn (20 plus the older river otter Wild Resources design, by request) (migration 008, with VA, NC, AL, AR, GA, CA and AZ). Unranked: PennDOT publishes no counts. Most plates are on the 2025 Liberty Bell base; four keep the blue-band base.
+- [ ] **Rhode Island**: 5 plates now, theme-composed stand-ins.
+- [ ] **South Carolina**: 5 plates now, theme-composed stand-ins.
+- [ ] **South Dakota**: 2 plates now, theme-composed stand-ins.
+- [x] **Tennessee**: 102 drawn (PR #8, migration 006). Over the 20 cap; trim later if wanted.
+- [ ] **Texas**: 12 plates now, theme-composed stand-ins.
+- [ ] **Utah**: 11 plates now, theme-composed stand-ins.
+- [ ] **Vermont**: 3 plates now, theme-composed stand-ins.
+- [x] **Virginia**: 21 drawn (20 plus Radford University, by request) (migration 008, with NC, PA, AL, AR, GA, CA and AZ). No current ranking is published, so all 20 are unranked; 2019 counts are in the descriptions.
+- [ ] **Washington**: 8 plates now, theme-composed stand-ins.
+- [ ] **West Virginia**: 8 plates now, theme-composed stand-ins.
+- [ ] **Wisconsin**: 10 plates now, theme-composed stand-ins.
+- [ ] **Wyoming**: 10 plates now, theme-composed stand-ins.
+- [ ] **Other U.S. stack** (`us-other-issuers-imp.csv`): D.C. first, then Puerto Rico, Guam, USVI, N. Mariana Islands, American Samoa, U.S. Government, Diplomatic, Tribal. Draw each from its issuer's current plate.
 
 ## Deployment
 
@@ -338,7 +411,10 @@ Verify with `docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' <container>`
 main.go                 # Entry point, DB connection, route registration
 routes/plates.go        # Plate model and /plates handlers
 migrations/             # Incremental SQL migrations
-scripts/build_plate_svgs.py # Draws every plate; emits the SVGs and the 002-004 migrations
+scripts/build_plate_svgs.py # Draws every plate; emits the SVGs and the generated migrations
+scripts/specialty_plates.py # Theme-composed stand-ins; loads the drawn plates
+scripts/drawn/          # Hand-drawn specialty plates, kit, compare and check tools
+.claude/skills/         # draw-specialty-plates: the procedure for adding plates
 plate-svgs/             # Generated artwork, one SVG per plate + preview.html
 CREATE_SQLS.sql         # Full schema + role setup
 us-license-plates-imp.csv  # US seed data
