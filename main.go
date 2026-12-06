@@ -2,9 +2,11 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 
+	"platefind-api/auth"
 	"platefind-api/routes"
 
 	"github.com/gin-gonic/gin"
@@ -30,10 +32,25 @@ func main() {
 		panic("failed to connect database")
 	}
 
+	// Empty CORS_ORIGINS keeps today's setup, where Caddy adds the header.
+	router.Use(auth.CORS(os.Getenv("CORS_ORIGINS")))
+
 	routes.RegisterPlateRoutes(router, db)
+
+	// Sign-in lives at login.cadegray.dev; this API only checks the tokens it
+	// hands out, against the auth API (admin-site-api) named here.
+	if authURL := os.Getenv("AUTH_API_URL"); authURL != "" {
+		routes.RegisterSyncRoutes(router, db, auth.NewVerifier(authURL))
+	} else {
+		log.Println("AUTH_API_URL is not set, so POST /sync is off")
+	}
 
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
-	router.Run(":4269")
+	listenPort := os.Getenv("PORT")
+	if listenPort == "" {
+		listenPort = "4269"
+	}
+	router.Run(":" + listenPort)
 }
