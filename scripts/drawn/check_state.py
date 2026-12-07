@@ -26,7 +26,9 @@ for r in rows:
     if not r["design_description"].strip() or not r["design_reasoning"].strip():
         problems.append(f"empty description or reasoning: {r['design_name']}")
     d = r["design_description"]
-    if re.search(r"#\d|\brank|publishes no|specialty plate|Source:", d, re.I):
+    # quoted plate text and the plate's own name can carry a company number ("Fire Company #1")
+    bare = re.sub(r'"[^"]*"', "", d).replace(r["design_name"], "")
+    if re.search(r"#\d|\brank|publishes no|specialty plate|Source:", bare, re.I):
         problems.append(f"description talks about rank or source (move it to design_reasoning): {r['design_name']}")
     if len(d) < 80:
         problems.append(f"description too short to say the design and what it supports: {r['design_name']}")
