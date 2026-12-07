@@ -123,7 +123,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Ohio | https://bmvonline.dps.ohio.gov/bmvonline/oplates/specializedplates | OPlates app (JavaScript; use a browser) |
 | Oklahoma | https://oklahoma.gov/content/dam/service-oklahoma/Documents/mv-forms/SpecialtyPlatesCatalog.pdf | Service Oklahoma catalog PDF; page https://oklahoma.gov/service/all-services/auto-vehicle/specialty-plates.html |
 | Oregon | https://www.oregon.gov/odot/dmv/pages/vehicle/plates.aspx | No images there; plate manual PDF https://www.oregon.gov/odot/Forms/DMV/6726.pdf has drawings only. Use a browser |
-| Pennsylvania | https://www.pa.gov/services/dmv/apply-for-specialty-registration-plates | 21 drawn. Coveo search widget; POST recipe in `scripts/drawn/README.md` |
+| Pennsylvania | https://www.pa.gov/services/dmv/apply-for-specialty-registration-plates | 425 drawn; 27 organization plates await images. Coveo search widget; POST recipe in `scripts/drawn/README.md` |
 | Rhode Island | https://dmv.ri.gov/registrations-plates-titles/license-plates/charity-plates/currently-production | Charity plates in production |
 | South Carolina | https://dmv.sc.gov/vehicle-owners/registration/plate-gallery | SCDMV plate gallery |
 | South Dakota | https://dor.sd.gov/individuals/motor-vehicle/cars-trucks-vans/personalized-specialty-plates/ | Images |
