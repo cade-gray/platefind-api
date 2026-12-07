@@ -2836,9 +2836,10 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 -- rows (every passenger plate on the MVD's current plate pages, plus those
 -- only in its Chapter 7 Special Plates manual), drawn against the MVD's
 -- images, and redraws and redescribes the three existing New Mexico rows.
--- It also adds the rest of Pennsylvania's plates from PennDOT's catalog:
--- the military and veteran plates and the remaining special fund and
--- specialty plates. 011 rewrites the descriptions of the hand-drawn states'
+-- It also adds 404 more Pennsylvania plates from PennDOT's catalog: every
+-- military and veteran plate, the remaining special fund and specialty
+-- plates, and every special organization plate the catalog shows an image
+-- for (27 still show "image to come"). 011 rewrites the descriptions of the hand-drawn states'
 -- plates (Alabama, Arizona, Arkansas, California, Florida, Georgia, North
 -- Carolina, Pennsylvania, Tennessee and Virginia) to say what each plate
 -- looks like and what it supports, checked against each state's official

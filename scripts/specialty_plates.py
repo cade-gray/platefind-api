@@ -1032,6 +1032,7 @@ def drawn_spec(state, design):
     import nm  # noqa: F401  (registers New Mexico)
     import pa  # noqa: F401  (registers Pennsylvania)
     import pa_military  # noqa: F401  (registers Pennsylvania military, fund and specialty plates)
+    import pa_orgs  # noqa: F401  (registers Pennsylvania special organization plates)
     import tn  # noqa: F401  (registers Tennessee)
     import va  # noqa: F401  (registers Virginia)
     fn = kit.REGISTRY.get((state, design))

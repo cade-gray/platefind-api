@@ -53,6 +53,14 @@ like the real plates, so this folder replaces them state by state.
     `/cv-pxy/rest/search/v2?organizationId=commonwealthofpennsylvaniaproductiono8jd9ckm`
     from the page with `numberOfResults: 500` to get all 462 plates, each with an
     image URL (`copapwpimage`) and category. Encode spaces in the image URLs.
+    Filter with `"aq": "@copapwpimage"` to get only plates (463 results: 462 plates plus one
+    event). `copapwpregistrationplates` is the category (Special Organization, Military,
+    Special Fund Plates, Specialty) and `copapwpshortdescription` the official text; for
+    military and fund plates it names the medal or beneficiary, for organization plates
+    it says nothing. 27 organization plates show an "(image to come)" placeholder.
+    Organization plates are one table in `pa_orgs.py`; a contact sheet of 24 catalog
+    images per page (headless Chrome screenshot) was enough to read each plate's
+    letters, bottom line and emblem.
   - Alabama: revenue.alabama.gov's WordPress REST API lists every plate
     (`/wp-json/wp/v2/license-plates?per_page=100`, 405 plates), but its `/media`
     endpoint returns 403. Each plate's public page (`/license-plates/<slug>/`)
