@@ -116,7 +116,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Nevada | https://dmv.nv.gov/platescharitable.htm | Charitable and collegiate plates; index https://dmv.nv.gov/platesmain.htm |
 | New Hampshire | https://dmv.nh.gov/vehicles-boats-or-titles/plate-types | Moose and State Parks plates; Moose Plate program https://www.dncr.nh.gov/about-us/moose-plate-program |
 | New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | Plus https://www.nj.gov/mvc/vehicles/organizational.htm |
-| New Mexico | https://www.mvd.newmexico.gov/chapter-7-special-plates/ | Images inline |
+| New Mexico | https://www.mvd.newmexico.gov/vehicles/license-plates/ (category pages) and https://www.mvd.newmexico.gov/chapter-7-special-plates/ | All 62 drawn. Images inline, static HTML |
 | New York | https://dmv.ny.gov/plates/picture-plates?page=0 | Images, paged `?page=N` (0 to ~15) |
 | North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov, Mar 2025) | 20 listed, 18 drawn. No public web gallery |
 | North Dakota | https://www.dot.nd.gov/forms/sfn54397.pdf | Organization/patriotic plate application; few plates, find images on dot.nd.gov |

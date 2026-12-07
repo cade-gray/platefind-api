@@ -1029,6 +1029,7 @@ def drawn_spec(state, design):
     import ga  # noqa: F401  (registers Georgia)
     import ar  # noqa: F401  (registers Arkansas)
     import nc  # noqa: F401  (registers North Carolina)
+    import nm  # noqa: F401  (registers New Mexico)
     import pa  # noqa: F401  (registers Pennsylvania)
     import tn  # noqa: F401  (registers Tennessee)
     import va  # noqa: F401  (registers Virginia)

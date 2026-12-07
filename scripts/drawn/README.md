@@ -70,6 +70,13 @@ like the real plates, so this folder replaces them state by state.
   - California: the DMV's Special Interest License Plates page (dmv.ca.gov) is static HTML with
     every plate's image in `/portal/uploads/`. Most are only 150px wide; Breast Cancer and Snoopy
     have larger files.
+  - New Mexico: the MVD's plate pages (`mvd.newmexico.gov/vehicles/license-plates/<category>/`:
+    organizations-and-causes, military-and-veterans, police-firefighters-and-emt-plates, collegiate-plates) are
+    static WordPress HTML with every plate's image in `/wp-content/uploads/` and the statute's fee split, which
+    names what the money funds. The Chapter 7 Special Plates manual (`/chapter-7-special-plates/`, rev. Nov 2017)
+    still lists a few plates the category pages dropped (Mounted Patrol, Ranger, Blood Donor, Amigos, Active
+    Duty, 4-H, POW, MOH, Purple Heart). Nothing was blocked. The discontinued Santa Fe 400th plate has no
+    official image anywhere found.
   - Arizona: azdot.gov is behind Cloudflare and refuses automated downloads (the top-10 blog posts
     and the plate pages). The official gallery is ADOT's MVD Now app (`azmvdnow.gov/plates`); its
     images were captured in a real browser. The blog posts give rank order only, never counts.

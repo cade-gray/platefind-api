@@ -314,7 +314,7 @@ Two columns track each state, and each state's PR updates its row:
 | Nevada | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
 | New Hampshire | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
 | New Jersey | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
-| New Mexico | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
+| New Mexico | ✅ | ⬜ | 62 drawn (migration 012): every passenger plate on the MVD's current plate pages (organizations and causes, police/fire/EMT, military and veterans, collegiate; Dec 2026) plus the ones only in its Chapter 7 Special Plates manual (rev. Nov 2017). "Collegiate" is drawn as the University of New Mexico and "Military" as the Armed Forces Veteran plate. Left out: the City of Las Cruces plate (city residents only, like a county plate), motorcycle versions, the disability and wheelchair plates, horseless carriage and year-of-manufacture. To do: the discontinued Santa Fe 400th Anniversary row keeps its stand-in and has no design description, because no official image was found; that is all that keeps Described unticked. |
 | New York | ⬜ | ⬜ | 15 plates now, theme-composed stand-ins. |
 | North Carolina | ⬜ | ✅ | 20 plates, 18 drawn (migration 008), from the NCDMV Special Registration Plate Guidebook (Mar 2025). Coastal Conservation Association and Acrocanthosaurus (2025) aren't in the guidebook, so they keep their stand-ins until a reference turns up. To do: the rest of the guidebook (100+ plates). Descriptions and links verified in migration 011. |
 | North Dakota | ⬜ | ⬜ | 1 plate now, theme-composed stand-ins. |
