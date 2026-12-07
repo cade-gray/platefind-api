@@ -2826,7 +2826,7 @@ MX_SQL_FOOTER = (CA_SQL_FOOTER
     .replace("-- Should list all 13 with has_svg = t.", "-- Should list all 32 with has_svg = t.")
     .replace("WHERE country = 'Canada'", "WHERE country = 'Mexico'"))
 
-STACK_SQL_PATH = os.path.join(ROOT, "migrations", "012_new_mexico_art.sql")
+STACK_SQL_PATH = os.path.join(ROOT, "migrations", "012_new_mexico_pennsylvania_art.sql")
 
 STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other US issuers
 -- (Puerto Rico, the territories, federal, diplomatic and tribal plates).
@@ -2835,7 +2835,10 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 -- production): 012 adds New Mexico's full list of specialty plates, 60 new
 -- rows (every passenger plate on the MVD's current plate pages, plus those
 -- only in its Chapter 7 Special Plates manual), drawn against the MVD's
--- images, and redraws and redescribes the three existing New Mexico rows. 011 rewrites the descriptions of the hand-drawn states'
+-- images, and redraws and redescribes the three existing New Mexico rows.
+-- It also adds the rest of Pennsylvania's plates from PennDOT's catalog:
+-- the military and veteran plates and the remaining special fund and
+-- specialty plates. 011 rewrites the descriptions of the hand-drawn states'
 -- plates (Alabama, Arizona, Arkansas, California, Florida, Georgia, North
 -- Carolina, Pennsylvania, Tennessee and Virginia) to say what each plate
 -- looks like and what it supports, checked against each state's official
@@ -2870,7 +2873,7 @@ STACK_SQL_HEADER = """-- Plate stacks: every US specialty plate, plus the other 
 -- table (same state, country and design name) is not inserted twice, and every
 -- run refreshes the text, order, rank, link and svg_code.
 --
---     psql -d platefind_db -f migrations/012_new_mexico_art.sql
+--     psql -d platefind_db -f migrations/012_new_mexico_pennsylvania_art.sql
 --
 -- Each SVG is dollar-quoted because the markup contains single quotes.
 
