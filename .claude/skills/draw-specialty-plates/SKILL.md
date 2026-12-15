@@ -287,9 +287,13 @@ that spells a word with a fixed `chars=`.
 ## 6. Regenerate
 
 1. In `scripts/build_plate_svgs.py`, point `STACK_SQL_PATH` at the new
-   migration (`migrations/0NN_<short_name>.sql`) and add a sentence for this
-   batch at the top of `STACK_SQL_HEADER` (states, source, which plates),
-   keeping the earlier batches' sentences. Fix the `psql` line in the header.
+   migration (`migrations/0NN_<short_name>.sql`), set `STACK_SQL_STATES` to
+   the states this batch changed (the migration carries only their rows, so
+   it never rewrites other states), and rewrite `STACK_SQL_HEADER` for this
+   batch (states, source, which plates) with the right `psql` line. The
+   migration is one statement with no temporary table, so it also works
+   pasted into a SQL client. Since 014; migrations up to 013 carried every
+   state.
 2. `python3 scripts/build_plate_svgs.py`. It fails on a design that drifted
    from the CSVs, a specialty state with no standard plate, or two plates
    sharing a slug; fix the cause, don't silence the check.
