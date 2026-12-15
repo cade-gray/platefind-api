@@ -48,7 +48,14 @@ like the real plates, so this folder replaces them state by state.
     Special Registration Plate Guidebook PDF (milvets.nc.gov, March 2025) has
     every plate. Crop the image under each heading. Many images stack three
     versions (First in Flight, First in Freedom, In God We Trust bases); take
-    the top band.
+    the top band. The PDF downloads with plain curl from
+    `milvets.nc.gov/documents/mvr-33a-and-special-plates-guidebook/open`
+    (111 pages); crop with PyMuPDF from each heading's text block down to the
+    next. Each entry's "Requirements for issuance" gives the eligibility rule
+    and the statute; fee recipients are in G.S. 20-81.12 and plate authority in
+    G.S. 20-79.4, both plain HTML on ncleg.gov. Most plates share the First in
+    Flight base (`nc.flight_base`); `nc_flight.py` draws those from a table and
+    `nc_full.py` draws the full-colour and NASCAR plates.
   - Pennsylvania: pa.gov's plate search is a Coveo widget. POST to
     `/cv-pxy/rest/search/v2?organizationId=commonwealthofpennsylvaniaproductiono8jd9ckm`
     from the page with `numberOfResults: 500` to get all 462 plates, each with an

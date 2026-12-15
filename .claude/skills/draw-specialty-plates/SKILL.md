@@ -118,7 +118,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | Plus https://www.nj.gov/mvc/vehicles/organizational.htm |
 | New Mexico | https://www.mvd.newmexico.gov/vehicles/license-plates/ (category pages) and https://www.mvd.newmexico.gov/chapter-7-special-plates/ | All 62 drawn. Images inline, static HTML |
 | New York | https://dmv.ny.gov/plates/picture-plates?page=0 | Images, paged `?page=N` (0 to ~15) |
-| North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov, Mar 2025) | 20 listed, 18 drawn. No public web gallery |
+| North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov/documents/mvr-33a-and-special-plates-guidebook/open, Mar 2025) | 209 listed, 207 drawn (CCA and Acrocanthosaurus aren't in the guidebook). No public web gallery; fee recipients in G.S. 20-81.12 |
 | North Dakota | https://www.dot.nd.gov/forms/sfn54397.pdf | Organization/patriotic plate application; few plates, find images on dot.nd.gov |
 | Ohio | https://bmvonline.dps.ohio.gov/bmvonline/oplates/specializedplates | OPlates app (JavaScript; use a browser) |
 | Oklahoma | https://oklahoma.gov/content/dam/service-oklahoma/Documents/mv-forms/SpecialtyPlatesCatalog.pdf | Service Oklahoma catalog PDF; page https://oklahoma.gov/service/all-services/auto-vehicle/specialty-plates.html |
