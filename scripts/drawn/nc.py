@@ -7,8 +7,8 @@ suffix letters stack at the right."""
 
 import math
 
-from kit import (BLOCK, BRUSH, CONDENSED, OLDSERIF, SANS, SCRIPT, SERIF, circle, drawn, ellipse, g, hills, line,
-                 mountains, path, pine, poly, rect, star, text)
+from kit import (BLOCK, BRUSH, CONDENSED, OLDSERIF, SANS, SCRIPT, SERIF, circle, drawn, ellipse, g, line,
+                 path, pine, poly, rect, star, text)
 import shapes as sh
 
 NC = "North Carolina"
@@ -57,13 +57,14 @@ def flight_base(k, chars="0000", suffix=None, serial_x=None):
     k.add(flyer())
     sea_grass(k)
     k.head("First in Flight", 30, 21, RED, SANS, "700", 0.8, x=150, stroke="#ffffff", sw=1.4)
-    sx = serial_x or (186 if suffix else 200)
+    sx = serial_x or (188 if suffix else 198)
     # NC dies are hollow: a blue outline around white
-    k.serial(sx, 110, 74, "#ffffff", chars=chars, sx=.6, stroke=BLUE, sw=7)
+    k.serial(sx, 113, 80, "#ffffff", chars=chars, sx=.62, stroke=BLUE, sw=7.5)
     if suffix:
         for i, ch in enumerate(suffix):
-            k.over(text(272, 70 + i * 30, ch, 30, "#1a3a6a", "700", CONDENSED, sx=.8))
-    k.tag("NORTH CAROLINA", 141, 24, RED, SANS, "900", 0.6, stroke="#ffffff", sw=2.4)
+            k.over(text(274 / .8, 76 + i * 38 * .92, ch, 38, "#1a3a6a", "700", CONDENSED).join(
+                ('<g transform="scale(.8 1)">', "</g>")))
+    k.tag("NORTH CAROLINA", 140, 26, RED, SANS, "900", 0.4, stroke="#ffffff", sw=2.4, fit=236)
 
 
 # ------------------------------------------------------------------ marks
