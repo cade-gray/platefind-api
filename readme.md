@@ -325,7 +325,7 @@ Two columns track each state, and each state's PR updates its row:
 | Rhode Island | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
 | South Carolina | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
 | South Dakota | ⬜ | ⬜ | 2 plates now, theme-composed stand-ins. |
-| Tennessee | ✅ | ⬜ | All 206 plates in the Dept. of Revenue gallery drawn (Dec 2026; 210 entries, less antique, standard and motorcycle plates; Millennial Debt Foundation is the existing In the Black row and Rescue Squad Official shares the Rescue Squad design): 102 in migration 006 (text in 011) and 104 military, emergency, collegiate and organisation plates in 018, which also rewrites 15 placeholder descriptions. To do for Described: 57 rows from 006 still have descriptions written without checking the plate image (011 notes them as such). |
+| Tennessee | ✅ | ✅ | All 206 plates in the Dept. of Revenue gallery drawn and described from its images and plate pages (Dec 2026; 210 entries, less antique, standard and motorcycle plates; Millennial Debt Foundation is the existing In the Black row and Rescue Squad Official shares the Rescue Squad design): 102 in migration 006 (text in 011) and 104 military, emergency, collegiate and organisation plates in 018, which also rewrites the descriptions of 72 earlier rows. |
 | Texas | ⬜ | ⬜ | 12 plates now, theme-composed stand-ins. |
 | Utah | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
 | Vermont | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |

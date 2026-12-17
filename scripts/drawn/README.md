@@ -40,7 +40,9 @@ like the real plates, so this folder replaces them state by state.
     requests (an earlier session was rate-limited). Collegiate plates' proceeds go to the Tennessee Arts Commission
     (80%) and the Highway Fund (20%), not the school. Some schools' sites refuse scripted requests (403) but load in a
     browser. Later plates are in `tn_military.py` (2021, 2023, era-flag and medal layouts as helpers), `tn_college.py`
-    and `tn_orgs.py`.
+    and `tn_orgs.py`. Where a plate page names only a cause, the Tennessee Code section for the plate (Title 55,
+    ch. 4, part 3) names the recipient (Crusade Against Darkness, Promote Peace, Save the Bees). East Tennessee
+    Children's Hospital is now Dolly Parton Children's Hospital (dollychildrens.org).
   - Florida: the `services.flhsmv.gov/specialtyplates` Excel export of active
     plates (truncated after "Tampa Bay"), and the FLHSMV brochure PDF, with
     crops cut by caption in PyMuPDF. The Oct 2026 brochure (FLORIDA LICENSE PLATES, 27 pages)
