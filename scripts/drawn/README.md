@@ -34,6 +34,13 @@ like the real plates, so this folder replaces them state by state.
   - Tennessee: Tableau dashboard (`data.tn.gov`), whose bootstrap JSON lists plate
     names; the plate gallery at tn.gov lists every plate with an image. Per-plate
     counts only show on hover. Each plate's own tn.gov page names the beneficiary.
+    The gallery's list is plain JSON (`/content/dam/tn/revenue/images/licenseplates/plates-gallery-search/plates.json`,
+    211 entries in Dec 2026, name, category and page path); each page holds a 1280px image (`tn_image.img.jpg`) and the
+    eligibility, fee and "Proceeds Benefit" text. In Dec 2026 nothing was blocked or rate-limited at 1-1.5 s between
+    requests (an earlier session was rate-limited). Collegiate plates' proceeds go to the Tennessee Arts Commission
+    (80%) and the Highway Fund (20%), not the school. Some schools' sites refuse scripted requests (403) but load in a
+    browser. Later plates are in `tn_military.py` (2021, 2023, era-flag and medal layouts as helpers), `tn_college.py`
+    and `tn_orgs.py`.
   - Florida: the `services.flhsmv.gov/specialtyplates` Excel export of active
     plates (truncated after "Tampa Bay"), and the FLHSMV brochure PDF, with
     crops cut by caption in PyMuPDF. The Oct 2026 brochure (FLORIDA LICENSE PLATES, 27 pages)
