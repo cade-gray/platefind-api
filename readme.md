@@ -329,7 +329,7 @@ Two columns track each state, and each state's PR updates its row:
 | Texas | ⬜ | ⬜ | 12 plates now, theme-composed stand-ins. |
 | Utah | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
 | Vermont | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
-| Virginia | ⬜ | ✅ | 72 of 258 passenger plates drawn (DMV plate search, Dec 2026; city and town plates, motorcycle, truck, for-hire, commercial and antique plates left out): 21 in migration 008 (text in 011), and all of the Military and Other categories in 017. To do: College (92 left) and Special Interest (94 left). |
+| Virginia | ✅ | ✅ | All 258 passenger plates drawn (DMV plate search, Dec 2026; city and town plates, motorcycle, truck, for-hire, commercial and antique plates left out): 21 in migration 008 (text in 011), and the Military, Other, College and Special Interest categories in 017. |
 | Washington | ⬜ | ⬜ | 8 plates now, theme-composed stand-ins. |
 | West Virginia | ⬜ | ⬜ | 8 plates now, theme-composed stand-ins. |
 | Wisconsin | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |

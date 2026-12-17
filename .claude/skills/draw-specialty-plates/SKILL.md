@@ -131,7 +131,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Texas | https://www.myplates.com/design/personalized/passenger/black-white-premium-embossed | My Plates, TxDMV's official specialty plate vendor ("View all Designs"); TxDMV: https://www.txdmv.gov/motorists/license-plates |
 | Utah | https://dmv.utah.gov/plates/license-plates/utah-special-group-plate-program | Special group plates, one page each |
 | Vermont | https://dmv.vermont.gov/registrations/license-plates/specialty-plates | Plus https://dmv.vermont.gov/sites/dmv/files/documents/VD-169-Vermont_License_Plates.pdf |
-| Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | 72 of 258 drawn (Military and Other done). Static HTML, 35 pages; category filter in `scripts/drawn/README.md` |
+| Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | All 258 drawn. Static HTML, 35 pages; category filter in `scripts/drawn/README.md` |
 | Washington | https://dol.wa.gov/vehicles-and-boats/vehicles/license-plates/get-custom-plates/special-design-plates | One page per plate |
 | West Virginia | https://dmv.wv.gov/node/402 | Plate collections (associations, colleges, general interest, military) |
 | Wisconsin | https://wisconsindot.gov/pages/dmv/vehicles/title-plates/special-list.aspx | Special plates list |

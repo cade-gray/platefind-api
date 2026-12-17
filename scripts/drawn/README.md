@@ -48,8 +48,10 @@ like the real plates, so this folder replaces them state by state.
     eligibility and, for revenue-sharing plates, the beneficiary and its share. The full-size image is the
     card's `src` with `/styles/max_650x650/public` removed (mostly 216x144). Locality plates (Chesapeake,
     Manassas, Fairfax City, Poquoson, Virginia Beach, Vienna) count as county plates and are left out.
-    Military and Other are drawn (`va_military.py`; medal plates are one table); College and Special
-    Interest are next.
+    All drawn: `va.py` (the first 21), `va_military.py` (Military and Other; medal plates are one
+    table), `va_college.py` (College; its `school()` helper is shared) and `va_special.py` (Special
+    Interest). Some schools' and charities' sites refuse automated requests (403); those links are
+    listed in the PR as not checked by script.
   - North Carolina: no web gallery (it's behind the myNCDMV sign-in), but NCDMV's
     Special Registration Plate Guidebook PDF (milvets.nc.gov, March 2025) has
     every plate. Crop the image under each heading. Many images stack three
