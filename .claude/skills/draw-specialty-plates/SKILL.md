@@ -102,7 +102,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Indiana | https://www.in.gov/bmv/registration-plates/license-plates-overview/license-plate-designs/ | Plate designs page |
 | Iowa | https://iowadot.gov/registration-plates/license-plates/personalized-specialty-plates | Links each plate's page on ia.iowadot.gov |
 | Kansas | https://ksrevenue.gov/dovplates.html | List of ~69 distinctive plates, no images on the list; each links its own page |
-| Kentucky | https://secure2.kentucky.gov/kytc/plates/web/ | KYTC Plate List app, "a list and image of all plates" |
+| Kentucky | https://secure2.kentucky.gov/kytc/plates/web/ | All 151 drawn. KYTC Plate List app; JSON endpoints in `scripts/drawn/README.md` |
 | Louisiana | https://expresslane.dps.louisiana.gov/SpecialPlatesPublic/SpecialPlates1.aspx | OMV special plates list; overview at https://expresslane.la.gov/omv/vehicles/plates/special-personalized-plates |
 | Maine | https://www.maine.gov/sos/bmv/vehicles/specialty-plates | One page per plate |
 | Maryland | https://mva.maryland.gov/title-registration/license-plates/organizational-license-plates/view-all-organizational-plates | Plus https://mva.maryland.gov/title-registration/license-plates/specialty-personalized-license-plates |

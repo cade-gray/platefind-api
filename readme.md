@@ -300,7 +300,7 @@ Two columns track each state, and each state's PR updates its row:
 | Indiana | ⬜ | ⬜ | 4 plates now, theme-composed stand-ins. |
 | Iowa | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
 | Kansas | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
-| Kentucky | ⬜ | ⬜ | 5 plates now, theme-composed stand-ins. |
+| Kentucky | ✅ | ✅ | 151 drawn (migration 016): every active plate in the KYTC Plate List's Special (80), College/University (28) and Military (42) categories (Dec 2026), plus the existing Disabled Veteran row (drawn from KYTC's Disabled Veteran (Fee) plate); the 5 rows from 008 are redrawn and rewritten. "Breast Cancer" is drawn under the existing Breast Cancer Awareness row. Fee recipients come from KYTC's remarks for each plate; Curing Childhood Cancer, Kentucky Nurses Foundation, Linemen, Phi Beta Sigma, Quail Unlimited and ROCK Cares say only who sponsors them. Left out: standard, disabled, commercial, motorcycle, government/official and miscellaneous (dealer, historic, street rod) plates, the inactive plates (Cardinal, Friends of Hemp, Friends of Wolfe Creek, Juvenile Diabetes, Second Chances Wildlife Center) and the older "Flat Plate" versions. |
 | Louisiana | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
 | Maine | ⬜ | ⬜ | 12 plates now, theme-composed stand-ins. |
 | Maryland | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |

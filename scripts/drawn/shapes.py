@@ -555,3 +555,36 @@ def flower_spray(x, y, c="#d8282a", n=5, seed=0):
                                c, rotate=b) for b in range(0, 360, 72))
         out += ellipse(cx - 6, cy + 4, 6, 2.4, "#3a7a3a", rotate=a)
     return out
+
+
+def horse_standing(c="#141414"):
+    """Horse standing square, head up, facing right, 100x80."""
+    return path("M20 30 C30 26 55 26 68 28 L74 18 C78 10 84 6 88 4 L89 0 L92 4 C96 8 100 14 100 18 L98 22 "
+                "C94 22 90 20 86 18 C82 24 80 30 78 36 C78 42 76 46 74 48 L76 64 L79 80 L75 80 L71 64 L69 52 "
+                "L66 64 L68 80 L64 80 L62 64 L62 51 C54 52 44 52 36 50 L37 64 L40 80 L36 80 L32 66 L29 54 L27 66 "
+                "L29 80 L25 80 L22 66 L20 50 C18 44 18 38 19 34 C14 40 10 50 8 60 C8 48 12 36 20 30 Z", c)
+
+
+def horse_head(c="#8a4a1a", blaze="#ffffff"):
+    """Horse head and neck, facing right, ears up, 70x100."""
+    return (path("M6 100 C4 76 8 52 20 34 L22 16 L28 26 L32 12 L36 24 C46 26 54 34 58 46 L68 66 C72 72 70 80 62 80 "
+                 "C56 80 50 76 46 70 C42 70 38 74 38 80 C40 90 44 96 48 100 Z", c) +
+            path("M40 30 C46 36 52 48 60 64 L56 66 C50 54 44 42 38 34 Z", blaze) +
+            circle(44, 44, 2.2, "#141414") + ellipse(64, 74, 2.4, 1.6, "#141414"))
+
+
+def horse_running(c="#141414"):
+    """Racehorse at full stretch, facing left, 110x60."""
+    return path("M2 18 L10 10 L14 12 C20 8 28 10 32 16 C44 18 70 16 84 20 C94 22 102 26 108 20 L110 24 C104 32 96 34 90 32 "
+                "L96 44 L108 56 L104 60 L88 46 L80 36 C70 40 56 40 44 38 L30 50 L12 58 L10 54 L24 44 L30 34 C24 30 20 26 18 22 "
+                "L8 26 Z", c)
+
+
+def deer_head(c="#8a5a2a", muzzle="#e8dcc0", antler="#d8c098"):
+    """White-tailed buck's head and neck with a full rack, facing right, 90x90."""
+    rack = ("M30 30 C20 22 14 10 18 0 M22 18 L12 14 M20 8 L10 2 M44 30 C54 22 62 10 58 0 M54 18 L64 12 M57 8 L68 4 "
+            "M26 24 L28 10 M48 24 L48 10")
+    return (path(rack, "none", stroke=antler, sw=2.6, cap="round") +
+            path("M26 30 C30 26 44 26 48 30 C54 34 58 42 60 50 L70 58 C74 62 70 68 64 66 L52 62 C50 72 50 82 56 90 L16 90 "
+                 "C20 76 22 62 22 50 C18 46 12 44 10 40 L22 36 Z", c) +
+            path("M58 52 L70 58 C72 62 70 66 64 64 L54 60 Z", muzzle) + circle(46, 42, 2, "#141414") + ellipse(68, 60, 2, 1.4, "#141414"))

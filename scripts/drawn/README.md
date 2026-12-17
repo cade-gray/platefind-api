@@ -95,6 +95,16 @@ like the real plates, so this folder replaces them state by state.
   - Arizona: azdot.gov is behind Cloudflare and refuses automated downloads (the top-10 blog posts
     and the plate pages). The official gallery is ADOT's MVD Now app (`azmvdnow.gov/plates`); its
     images were captured in a real browser. The blog posts give rank order only, never counts.
+  - Kentucky: the KYTC Plate List (`secure2.kentucky.gov/kytc/plates/web/`) is a Knockout app over plain JSON, and
+    nothing was blocked. `LicensePlate/GetCategories` lists the categories; `LicensePlate/GetLicensePlates?categoryId=
+    00000000-0000-0000-0000-000000000000&renewableOnly=false` returns all 367 plates with `Active`, `Eligibility`, `KRS`
+    and `Remarks` (the fee recipient and its website), and `LicensePlate/GenerateImage?imageId=<ImageId>&licensePlateId=
+    <LicensePlateId>` serves each plate's 860x430 PNG. The 127 "Flat Plate" entries sit in a category the list doesn't
+    name; they are older versions of current plates. A few remark links are dead or wrong (Quail Unlimited points to a
+    hotel site, alz.org/kyin is 404, kentucky-nurses.nursingnetwork.com fails TLS), so those rows link KYTC's own plate
+    page (`LicensePlate/Index/<LicensePlateId>`). Private colleges' remarks all link AIKCU; their rows link the school.
+    `ky.py` holds the frame; plates are split into `ky_causes.py`, `ky_college.py` and `ky_military.py` (flag swoosh
+    and Army unit star-band bases).
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
