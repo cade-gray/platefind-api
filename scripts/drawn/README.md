@@ -42,8 +42,16 @@ like the real plates, so this folder replaces them state by state.
     text has typos ("Oficers", "Sherifs", "Mofitt"): fix names by hand. The
     cloud proxy refuses services.flhsmv.gov (403).
   - Virginia: `dmv.virginia.gov/vehicles/license-plates/search?page=N` is static
-    HTML with every plate's name and image (about 34 pages). Its counts report PDF
-    refuses automated downloads.
+    HTML with every plate's name and image (35 pages, 343 entries in Dec 2026). Its counts report PDF
+    refuses automated downloads. Filter by category with `?f%5B0%5D=plate_category%3AN` (301 Special
+    Interest, 286 College, 291 Military, 296 Other). Each plate's page (`/search/<slug>`) gives the fee,
+    eligibility and, for revenue-sharing plates, the beneficiary and its share. The full-size image is the
+    card's `src` with `/styles/max_650x650/public` removed (mostly 216x144). Locality plates (Chesapeake,
+    Manassas, Fairfax City, Poquoson, Virginia Beach, Vienna) count as county plates and are left out.
+    All drawn: `va.py` (the first 21), `va_military.py` (Military and Other; medal plates are one
+    table), `va_college.py` (College; its `school()` helper is shared) and `va_special.py` (Special
+    Interest). Some schools' and charities' sites refuse automated requests (403); those links are
+    listed in the PR as not checked by script.
   - North Carolina: no web gallery (it's behind the myNCDMV sign-in), but NCDMV's
     Special Registration Plate Guidebook PDF (milvets.nc.gov, March 2025) has
     every plate. Crop the image under each heading. Many images stack three

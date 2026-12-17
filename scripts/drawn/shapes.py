@@ -588,3 +588,44 @@ def deer_head(c="#8a5a2a", muzzle="#e8dcc0", antler="#d8c098"):
             path("M26 30 C30 26 44 26 48 30 C54 34 58 42 60 50 L70 58 C74 62 70 68 64 66 L52 62 C50 72 50 82 56 90 L16 90 "
                  "C20 76 22 62 22 50 C18 46 12 44 10 40 L22 36 Z", c) +
             path("M58 52 L70 58 C72 62 70 66 64 64 L54 60 Z", muzzle) + circle(46, 42, 2, "#141414") + ellipse(68, 60, 2, 1.4, "#141414"))
+
+
+def medal(x, y, stripes, pendant="star", metal="#c9a23a", s=1.0):
+    """A medal on its ribbon: ribbon 26*s wide at (x, y) top-left, pendant below.
+    Places itself (no g() needed). Pendants: star, cross, flycross, disc,
+    compass, legion, navycross, heart."""
+    w = 26 * s
+    h = 30 * s
+    bw = w / len(stripes)
+    out = "".join(rect(x + i * bw, y, bw + .2, h, c) for i, c in enumerate(stripes))
+    out += path(f"M{x} {y + h} L{x + w / 2} {y + h + 6 * s} L{x + w} {y + h}", "#ffffff", .0)
+    cx, cy = x + w / 2, y + h + 18 * s
+    r = 15 * s
+    out += line(cx, y + h, cx, cy - r + 2, metal, 2 * s)
+    if pendant == "star":
+        out += star(cx, cy, r, metal, .45, stroke="#6a5418", sw=.8) + star(cx, cy, r * .4, "#f6e6a8")
+    elif pendant == "cross":
+        out += (path(f"M{cx - r * .3} {cy - r} L{cx + r * .3} {cy - r} L{cx + r * .3} {cy - r * .3} L{cx + r} {cy - r * .3} L{cx + r} {cy + r * .3} "
+                     f"L{cx + r * .3} {cy + r * .3} L{cx + r * .3} {cy + r} L{cx - r * .3} {cy + r} L{cx - r * .3} {cy + r * .3} L{cx - r} {cy + r * .3} "
+                     f"L{cx - r} {cy - r * .3} L{cx - r * .3} {cy - r * .3} Z", metal, stroke="#5a4418", sw=.8) + circle(cx, cy, r * .3, "#2a6a3a"))
+    elif pendant == "flycross":
+        for a in (0, 90, 180, 270):
+            out += g(path(f"M0 0 L{-r * .35} {-r} L{r * .35} {-r} Z", metal, stroke="#6a5418", sw=.6), cx, cy, 1, rotate=a)
+        out += circle(cx, cy, r * .32, metal, stroke="#6a5418", sw=.6)
+    elif pendant == "disc":
+        out += circle(cx, cy, r, metal, stroke="#6a5418", sw=.8) + circle(cx, cy, r * .62, "none", stroke="#6a5418", sw=.8)
+    elif pendant == "compass":
+        for a in range(0, 360, 30):
+            out += g(path(f"M0 0 L{-r * .2} {-r} L{r * .2} {-r} Z", metal), cx, cy, 1, rotate=a)
+        out += circle(cx, cy, r * .4, "#2a4a8a")
+    elif pendant == "legion":
+        out += star(cx, cy, r, "#ffffff", .55, stroke="#7a1a2a", sw=1.6) + circle(cx, cy, r * .42, "#1f3a8a") + \
+            "".join(star(cx + r * .2 * math.cos(a), cy + r * .2 * math.sin(a), 1.4 * s, "#ffffff") for a in (0, 2, 4))
+    elif pendant == "navycross":
+        out += (path(f"M{cx} {cy - r} L{cx + r * .28} {cy - r * .28} L{cx + r} {cy} L{cx + r * .28} {cy + r * .28} L{cx} {cy + r} "
+                     f"L{cx - r * .28} {cy + r * .28} L{cx - r} {cy} L{cx - r * .28} {cy - r * .28} Z", "#b08a4a", stroke="#5a4418", sw=.8))
+    elif pendant == "heart":
+        out += (path(f"M{cx} {cy + r} L{cx - r * .9} {cy - r * .1} C{cx - r * 1.1} {cy - r * .8} {cx - r * .2} {cy - r * 1.1} {cx} {cy - r * .5} "
+                     f"C{cx + r * .2} {cy - r * 1.1} {cx + r * 1.1} {cy - r * .8} {cx + r * .9} {cy - r * .1} Z", "#5a2a8a", stroke=metal, sw=2 * s) +
+                ellipse(cx, cy - r * .1, r * .3, r * .42, metal))
+    return out

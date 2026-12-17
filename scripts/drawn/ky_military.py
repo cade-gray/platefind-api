@@ -14,6 +14,7 @@ import math
 from kit import OLDSERIF, SANS, SERIF, circle, ellipse, g, line, path, poly, rect, star, text
 import shapes as sh
 from ky import INK, frame, ky, num, seal, shield, tag
+from shapes import medal
 
 RED = "#d8203a"
 FLAGBLUE = "#1f3a8a"
@@ -60,41 +61,6 @@ def valor_bar(k, x=160, y=124):
 
 def red_bar(k, body, x=160, y=124):
     k.over(rect(x - 52, y - 4, 104, 13, RED), text(x, y + 5.8, body, 7.2, "#ffffff", "700", SANS, ls=.6))
-
-
-def medal(x, y, stripes, pendant="star", metal=GOLD, s=1.0):
-    """A medal on its ribbon: ribbon 26 wide at (x, y) top-left, pendant below."""
-    w = 26 * s
-    h = 30 * s
-    bw = w / len(stripes)
-    out = "".join(rect(x + i * bw, y, bw + .2, h, c) for i, c in enumerate(stripes))
-    out += path(f"M{x} {y + h} L{x + w / 2} {y + h + 6 * s} L{x + w} {y + h}", "#ffffff", .0)
-    cx, cy = x + w / 2, y + h + 18 * s
-    r = 15 * s
-    out += line(cx, y + h, cx, cy - r + 2, metal, 2 * s)
-    if pendant == "star":
-        out += star(cx, cy, r, metal, .45, stroke="#6a5418", sw=.8) + star(cx, cy, r * .4, "#f6e6a8")
-    elif pendant == "cross":
-        out += (path(f"M{cx - r * .3} {cy - r} L{cx + r * .3} {cy - r} L{cx + r * .3} {cy - r * .3} L{cx + r} {cy - r * .3} L{cx + r} {cy + r * .3} "
-                     f"L{cx + r * .3} {cy + r * .3} L{cx + r * .3} {cy + r} L{cx - r * .3} {cy + r} L{cx - r * .3} {cy + r * .3} L{cx - r} {cy + r * .3} "
-                     f"L{cx - r} {cy - r * .3} L{cx - r * .3} {cy - r * .3} Z", metal, stroke="#5a4418", sw=.8) + circle(cx, cy, r * .3, "#2a6a3a"))
-    elif pendant == "flycross":
-        for a in (0, 90, 180, 270):
-            out += g(path(f"M0 0 L{-r * .35} {-r} L{r * .35} {-r} Z", metal, stroke="#6a5418", sw=.6), cx, cy, 1, rotate=a)
-        out += circle(cx, cy, r * .32, metal, stroke="#6a5418", sw=.6)
-    elif pendant == "disc":
-        out += circle(cx, cy, r, metal, stroke="#6a5418", sw=.8) + circle(cx, cy, r * .62, "none", stroke="#6a5418", sw=.8)
-    elif pendant == "compass":
-        for a in range(0, 360, 30):
-            out += g(path(f"M0 0 L{-r * .2} {-r} L{r * .2} {-r} Z", metal), cx, cy, 1, rotate=a)
-        out += circle(cx, cy, r * .4, "#2a4a8a")
-    elif pendant == "legion":
-        out += star(cx, cy, r, "#ffffff", .55, stroke="#7a1a2a", sw=1.6) + circle(cx, cy, r * .42, "#1f3a8a") + \
-            "".join(star(cx + r * .2 * math.cos(a), cy + r * .2 * math.sin(a), 1.4 * s, "#ffffff") for a in (0, 2, 4))
-    elif pendant == "navycross":
-        out += (path(f"M{cx} {cy - r} L{cx + r * .28} {cy - r * .28} L{cx + r} {cy} L{cx + r * .28} {cy + r * .28} L{cx} {cy + r} "
-                     f"L{cx - r * .28} {cy + r * .28} L{cx - r} {cy} L{cx - r * .28} {cy - r * .28} Z", BRONZE, stroke="#5a4418", sw=.8))
-    return out
 
 
 def gold_star(k, body):
