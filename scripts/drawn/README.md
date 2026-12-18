@@ -31,6 +31,15 @@ like the real plates, so this folder replaces them state by state.
   ActiveVehicleRegistrations.pdf returns 403), don't work around it; use
   another source.
 - What worked so far:
+  - South Carolina: the SCDMV plate gallery (`dmv.sc.gov/vehicle-owners/registration/plate-gallery`) is one static
+    HTML page with 239 `<article class="plate gridder-list">` entries, each with a category list, an 800x400 PNG
+    (`data-src` under `/sites/scdmv/files/media/Images/Plates/...`) and the eligibility, fee and beneficiary text.
+    Nothing was blocked in Dec 2026. Where the gallery names no recipient, the plate's own article in S.C. Code
+    Title 56 ch. 3 (`scstatehouse.gov/code/t56c003.php`) often does: colleges get $40 of the $70 fee for academic
+    scholarships (56-3-3710); Lions, Shriners and Blackout fees go to the State Highway Fund. Drawings are in `sc.py`
+    (frame, serial layouts, state designs), `sc_military.py`, `sc_college.py` and `sc_orgs.py`. Some sponsors'
+    sites refuse scripted requests (403/429); a few sponsors (Chase Away Childhood Cancer, Motorcycle Awareness
+    Alliance, Protect Wild Dolphins, SC Technology Alliance) have no working site, so they link the gallery.
   - Tennessee: Tableau dashboard (`data.tn.gov`), whose bootstrap JSON lists plate
     names; the plate gallery at tn.gov lists every plate with an image. Per-plate
     counts only show on hover. Each plate's own tn.gov page names the beneficiary.
