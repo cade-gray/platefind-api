@@ -31,6 +31,14 @@ like the real plates, so this folder replaces them state by state.
   ActiveVehicleRegistrations.pdf returns 403), don't work around it; use
   another source.
 - What worked so far:
+  - Missouri: the roster is the DOR's plate chart PDF (`dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf`, 181 rows,
+    with each plate's requirement, fee and RSMo section). Images come from the Preview Specialty Plates widget on
+    `dor.mo.gov/motor-vehicle/plates/personalized-specialty.html`: its `platescript.js` maps each plate to
+    `dor.mo.gov/motor-vehicle/plates/images/<code>.gif` (302x151, about 1:1 with the frame), plain downloads, nothing blocked.
+    Don't Tread on Me is only on plates4u (`sa.dor.mo.gov/mv/plates4u/Images/DontTreadOnMe.jpg`). What each plate supports is
+    in its statute on `revisor.mo.gov/main/OneSection.aspx?section=301.xxx` (the chart drops trailing zeros: 301.304 is
+    301.3040); plates under 301.3150 only name the sponsor. St. Louis Community College's plate has no image on the DOR or
+    its own site. Several org sites (momason.org, missourinurses.org) don't answer curl but are their official sites.
   - West Virginia: `dmv.wv.gov/license-plate-collection-special-plates` links four static collection pages
     (`/special-plates-associations-and-organizations`, `-colleges-and-universities`, `-general-interest`, `-military`,
     101 entries in Dec 2026). Their images are only 183x94, but every plate on the list except four newer ones (Medal of

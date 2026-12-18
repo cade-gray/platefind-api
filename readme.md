@@ -308,7 +308,7 @@ Two columns track each state, and each state's PR updates its row:
 | Michigan | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
 | Minnesota | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
 | Mississippi | ⬜ | ⬜ | 7 plates now, theme-composed stand-ins. |
-| Missouri | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
+| Missouri | ⬜ | ✅ | 153 of 158 drawn and described from the DOR's List of Specialty Plates (SpecialtyPlateChart.pdf, Dec 3, 2026) and its Preview Specialty Plates images: migration 021 adds 135 and redraws and rewrites the 19 earlier rows (Historic is the chart's Historic Personalized, Cars and Coffee is Cars and Coffee Foundation). Year of Manufacture keeps a stand-in (an original plate from the car's model year, no single design). Left to draw, with no official image anywhere: Korea Defense Service Medal, Retired Merchant Marine, St. Louis Community College, Wilson's Creek National Battlefield. Left out: plates closed in 2007, fleet, vehicle-class, disability and not-yet-issued plates, renewal-only CHF Bald Eagle and Mushroom, and three widget designs not on the chart (Park University, Missouri Jaycees, the wheelchair Disabled Veteran). |
 | Montana | ⬜ | ⬜ | 6 plates now, theme-composed stand-ins. |
 | Nebraska | ⬜ | ⬜ | 9 plates now, theme-composed stand-ins. |
 | Nevada | ⬜ | ⬜ | 11 plates now, theme-composed stand-ins. |
