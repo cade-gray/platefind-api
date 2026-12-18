@@ -2,6 +2,7 @@ package routes
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -33,6 +34,10 @@ func RegisterPlateRoutes(router *gin.Engine, db *gorm.DB) {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve plates"})
 			return
 		}
+		// The list is several megabytes and streams without a length, so the app
+		// reads the count up front to show a progress bar while it parses.
+		c.Header("X-Total-Count", strconv.Itoa(len(plates)))
+		c.Header("Access-Control-Expose-Headers", "X-Total-Count")
 		c.JSON(http.StatusOK, plates)
 	})
 	// get plate by id
