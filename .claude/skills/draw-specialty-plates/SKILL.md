@@ -133,7 +133,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Vermont | https://dmv.vermont.gov/registrations/license-plates/specialty-plates | Plus https://dmv.vermont.gov/sites/dmv/files/documents/VD-169-Vermont_License_Plates.pdf |
 | Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | All 258 drawn. Static HTML, 35 pages; category filter in `scripts/drawn/README.md` |
 | Washington | https://dol.wa.gov/vehicles-and-boats/vehicles/license-plates/get-custom-plates/special-design-plates | One page per plate |
-| West Virginia | https://dmv.wv.gov/node/402 | Plate collections (associations, colleges, general interest, military) |
+| West Virginia | https://dmv.wv.gov/license-plate-collection-special-plates | All 96 drawn. Four collection pages (associations, colleges, general interest, military), one page per plate; see `scripts/drawn/README.md` |
 | Wisconsin | https://wisconsindot.gov/pages/dmv/vehicles/title-plates/special-list.aspx | Special plates list |
 | Wyoming | https://dot.state.wy.us/home/titles_plates_registration/specialty_plates.html | Few plates, one page each |
 
