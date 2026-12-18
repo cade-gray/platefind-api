@@ -1051,6 +1051,9 @@ def drawn_spec(state, design):
     import va_military  # noqa: F401  (registers Virginia military and other plates)
     import va_college  # noqa: F401  (registers Virginia college plates)
     import va_special  # noqa: F401  (registers Virginia special interest plates)
+    import wv  # noqa: F401  (registers West Virginia)
+    import wv_orgs  # noqa: F401  (registers West Virginia organization and college plates)
+    import wv_military  # noqa: F401  (registers West Virginia military plates)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None

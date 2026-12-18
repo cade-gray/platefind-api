@@ -31,6 +31,16 @@ like the real plates, so this folder replaces them state by state.
   ActiveVehicleRegistrations.pdf returns 403), don't work around it; use
   another source.
 - What worked so far:
+  - West Virginia: `dmv.wv.gov/license-plate-collection-special-plates` links four static collection pages
+    (`/special-plates-associations-and-organizations`, `-colleges-and-universities`, `-general-interest`, `-military`,
+    101 entries in Dec 2026). Their images are only 183x94, but every plate on the list except four newer ones (Medal of
+    Valor, Gas & Oil, Hoops, Realtors) is in the DMV's plate poster PDF
+    (`webapps.transportation.wv.gov/.../DMVFormSearch/PLATE-POSTERS.pdf`, 3 pages, ~430px images): match each caption
+    span to the image above it and render the clip at 300 dpi. Each plate's own page (`/node/N` links on the collection
+    pages) gives eligibility, fee and serial format, but never what the fee funds; WV Code 17A-3-14b to 14h (special
+    plates) names only the wildlife plates' Nongame Wildlife Fund. Nothing was blocked, but dmv.wv.gov and
+    code.wvlegislature.gov answer slowly (up to two minutes a page). Drawings are in `wv.py` (frames and general
+    interest), `wv_orgs.py` and `wv_military.py`. Plates with no sponsor site link their DMV page.
   - South Carolina: the SCDMV plate gallery (`dmv.sc.gov/vehicle-owners/registration/plate-gallery`) is one static
     HTML page with 239 `<article class="plate gridder-list">` entries, each with a category list, an 800x400 PNG
     (`data-src` under `/sites/scdmv/files/media/Images/Plates/...`) and the eligibility, fee and beneficiary text.

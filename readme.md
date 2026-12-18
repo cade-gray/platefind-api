@@ -331,7 +331,7 @@ Two columns track each state, and each state's PR updates its row:
 | Vermont | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
 | Virginia | ✅ | ✅ | All 258 passenger plates drawn (DMV plate search, Dec 2026; city and town plates, motorcycle, truck, for-hire, commercial and antique plates left out): 21 in migration 008 (text in 011), and the Military, Other, College and Special Interest categories in 017. |
 | Washington | ⬜ | ⬜ | 8 plates now, theme-composed stand-ins. |
-| West Virginia | ⬜ | ⬜ | 8 plates now, theme-composed stand-ins. |
+| West Virginia | ✅ | ✅ | All 96 plates in the WV DMV's special plate collections drawn and described from its images, plate poster PDF and plate pages (Dec 2026; 101 entries, less Standard, Mobility Impaired, Antique Vehicle, Classic Car and Disabled Veterans Mobility Impaired): migration 020 adds 88 and redraws and rewrites the 8 earlier rows (Wildlife - Deer is the existing Wildlife: White-tailed Deer buck row, Wildlife - Bluebird is Wildlife: Bluebird, Wildlife - Eastern Elk is Eastern Elk). |
 | Wisconsin | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
 | Wyoming | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
 | Other U.S. stack (`us-other-issuers-imp.csv`) | ⬜ | ⬜ | D.C. first, then Puerto Rico, Guam, USVI, N. Mariana Islands, American Samoa, U.S. Government, Diplomatic, Tribal. Draw each from its issuer's current plate. |
