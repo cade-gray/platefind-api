@@ -1,8 +1,17 @@
 """Alabama specialty plates, drawn against the Alabama Department of Revenue's
-plate gallery (revenue.alabama.gov/license-plates/<plate>). Alabama's frame:
-ALABAMA across the top in black Times-style capitals, a huge black serial in
-tall narrow dies filling the middle, the sponsor's picture at left, the cause
-along the bottom, and usually a small heart (the Heart of Dixie) in a corner."""
+plate gallery (revenue.alabama.gov/license-plates/<plate>), and the frame every
+Alabama module shares.
+
+The frame: ALABAMA across the top in light Times-style capitals, a black serial
+in tall, thin, widely spaced dies over the right three quarters, the sponsor's
+mark at the left, and somewhere a small heart (the state's "Heart of Dixie").
+College and military plates add a coloured band across the top and bottom.
+
+Serial convention for the whole state: the references print 000000. We print a
+stable six-digit sample instead, from k.number(6), so call number(k) without
+chars. Digits only, so it can't spell anything. The black "PLACE DECAL HERE"
+box on older scans is where the date sticker goes; it is left out, like the
+barcode, crop marks and faint AL security circles."""
 
 import math
 
@@ -18,26 +27,88 @@ def al(design):
     return drawn(AL, design)
 
 
-def head(k, fill=INK, y=36, size=32, x=150, stroke=None, sw=None, family=OLDSERIF, weight="400"):
-    k.head("ALABAMA", y, size, fill, family, weight, 0.4, x=x, stroke=stroke, sw=sw, fit=None)
+# ---------------------------------------------------------------- shared frame
+
+def head(k, fill=INK, y=30, size=28.5, x=150, stroke=None, sw=None, family=OLDSERIF, weight="400"):
+    """ALABAMA, about 145 wide and 19 tall, sitting on y."""
+    k.head("ALABAMA", y, size, fill, family, weight, 0.2, x=x, stroke=stroke, sw=sw, fit=None)
 
 
-def number(k, x=182, fill=INK, y=118, size=84, sx=.55, n=6):
-    k.serial(x, y, size, fill, chars=k.number(n), sx=sx, family=SANS, weight="700", ls=0)
+# The embossed dies, as centre lines in a 30x70 cell.
+_DIES = {
+    "0": "M4 21 C4 9 8 4 15 4 C22 4 26 9 26 21 L26 49 C26 61 22 66 15 66 C8 66 4 61 4 49 Z",
+    "1": "M7 15 C12 13 16 9 17.5 3 L17.5 70",
+    "2": "M4 22 C4 9 8 4 15 4 C22 4 26 9 26 18 C26 27 22 33 16 41 C9 50 5 57 4.6 66 L30 66",
+    "3": "M4 19 C4 9 8 4 15 4 C22 4 25.5 9 25.5 18 C25.5 27 21 32 12 32 C21 32 26 38 26 49 C26 61 22 66 15 66 C8 66 4 61 4 51",
+    "4": "M22 70 L22 4 L20 4 L4 50 L30 50",
+    "5": "M28 4 L7 4 L5.4 35 C8 30 11 28 15 28 C22 28 26 34 26 47 C26 60 22 66 15 66 C8 66 4 61 4 52",
+    "6": "M26 18 C25.5 9 22 4 15 4 C8 4 4 9 4 21 L4 49 C4 61 8 66 15 66 C22 66 26 61 26 48 C26 36 22 30 15 30 C8 30 4 35 4 45",
+    "7": "M1 4 L26 4 C23 24 13 40 12 70",
+    "8": "M15 32 C8 32 5 27 5 18 C5 9 8 4 15 4 C22 4 25 9 25 18 C25 27 22 32 15 32 Z "
+         "M15 32 C8 32 4 38 4 49 C4 61 8 66 15 66 C22 66 26 61 26 49 C26 38 22 32 15 32 Z",
+    "9": "M4 52 C4.5 61 8 66 15 66 C22 66 26 61 26 49 L26 21 C26 9 22 4 15 4 C8 4 4 9 4 22 C4 34 8 40 15 40 C22 40 26 35 26 25",
+}
+
+
+def number(k, x0=67, x1=289, y=112, h=70, fill=INK, n=6, chars=None, sw=8.2):
+    """The serial: n digits in Alabama's dies, first digit's left edge at x0,
+    last digit's right edge at x1, standing on y, h tall. Drawn over k.add()
+    layers and under k.over()/k.tag() ones."""
+    chars = chars or k.number(n)
+    s = h / 70
+    pitch = (x1 - x0 - 30) / max(1, len(chars) - 1)
+    out = ""
+    for i, ch in enumerate(chars):
+        out += g(path(_DIES[ch], "none"), round(x0 + i * pitch, 2), round(y - h, 2), 1, sy=round(s, 4) if s != 1 else None)
+    k.top.insert(0, f'<g stroke="{fill}" stroke-width="{sw}" stroke-linejoin="round">{out}</g>')
+
+
+def bands(k, top=None, bottom=None, y1=35, y2=118, trim=None, trim_w=1.8, gap=0):
+    """Colour bands inside the rim: top from y=5 down to y1, bottom from y2 to
+    y=145, each with rounded outer corners. `trim` adds a thin stripe on the
+    inner edge of each band, `gap` units away from it."""
+    if top:
+        k.add(path(f"M5 {y1} L5 13 C5 8 8 5 13 5 L287 5 C292 5 295 8 295 13 L295 {y1} Z", top))
+        if trim:
+            k.add(rect(5, y1 + gap, 290, trim_w, trim))
+    if bottom:
+        k.add(path(f"M5 {y2} L295 {y2} L295 137 C295 142 292 145 287 145 L13 145 C8 145 5 142 5 137 Z", bottom))
+        if trim:
+            k.add(rect(5, y2 - gap - trim_w, 290, trim_w, trim))
+
+
+_HEART = "M0 8.4 C-4 6 -11 1.6 -11 -3 C-11 -6.6 -8.4 -8.6 -5.4 -8.6 C-2.8 -8.6 -0.8 -7.4 0 -5.4 C0.8 -7.4 2.8 -8.6 5.4 -8.6 C8.4 -8.6 11 -6.6 11 -3 C11 1.6 4 6 0 8.4 Z"
+
+
+def heart(x, y, s=1, c="#d8201c"):
+    """The Heart of Dixie, plain: 22x17, centred on x, y. s=1 is the red heart
+    at the bottom right of the white plates (about x=268, y=135)."""
+    return g(path(_HEART, c), x, y, s)
+
+
+def heart_outline(x, y, s=1, c="#ffffff", sw=1.4):
+    return g(path(_HEART, "none", stroke=c, sw=sw, join="round"), x, y, s)
+
+
+def dixie(x, y, s=1, c="#d8201c", ink="#ffffff", outline=None):
+    """The heart lettered HEART / OF / DIXIE, about 27x23, centred on x, y.
+    `outline` draws it as an outline in that colour with ink lettering."""
+    shape = (path(_HEART, "#ffffff", stroke=outline, sw=1.1, join="round") if outline else path(_HEART, c))
+    return (g(shape, x, y, round(1.25 * s, 3), sy=round(1.35 * s, 3)) +
+            g(text(0, -4, "HEART", 5, ink, "800", SANS, sx=.95) + text(0, 0.4, "OF", 3.6, ink, "800", SANS) +
+              text(0, 5, "DIXIE", 4.6, ink, "800", SANS, sx=.95), x, y, s))
+
+
+def alabama_shape(x, y, s=1, fill=INK, stroke=None, sw=None):
+    """The state's outline, 30 wide and 48 tall at s=1, from its top left corner."""
+    return g(path("M2.3 .1 L24.1 .1 L27.6 21.3 L28.3 22.6 L29.3 26.8 L29.9 27.8 L28.7 29.2 L28.8 34.6 L28.3 37.2 L29.2 40 "
+                  "L7.3 40 L7.4 41.4 L9 43.3 L8.6 44.9 L8 47.2 L4 47.6 L6.4 46.6 L4.9 45.5 L4.6 43.4 L3.7 42.5 L3.2 44.4 "
+                  "L3 46.8 L1.4 46.2 L.6 46.4 L0 31.1 L3.1 1.1 Z", fill, stroke=stroke, sw=sw, join="round"), x, y, s)
 
 
 def ribbon(x, y, s=1, c="#e2457a", sw=7):
     """An awareness ribbon: a loop on top, the two tails crossing below it, about 40x70."""
     return g(path("M-14 40 L8 -6 C14 -18 8 -28 0 -28 C-8 -28 -14 -18 -8 -6 L14 40", "none", stroke=c, sw=sw, join="round"), x, y, s)
-
-
-def heart(x, y, s=1, c="#d8282a"):
-    return g(path("M0 4 C-2 -2 -10 -2 -10 4 C-10 9 -3 13 0 16 C3 13 10 9 10 4 C10 -2 2 -2 0 4 Z", c), x, y, s)
-
-
-def heart_outline(x, y, s=1, c="#ffffff", sw=1.6):
-    return g(path("M0 4 C-2 -2 -10 -2 -10 4 C-10 9 -3 13 0 16 C3 13 10 9 10 4 C10 -2 2 -2 0 4 Z", "none",
-                  stroke=c, sw=sw), x, y, s)
 
 
 def flag_waves(k, opacity=.35):
@@ -57,8 +128,8 @@ def flag_waves(k, opacity=.35):
 def god_bless_america(k):
     k.face = "#f6f6f4"
     k.add(flag_waves(k, .28), rect(250, 12, 32, 13, "#1f2f8a"), text(266, 20.5, "PLACE DECAL HERE", 2.6, "#ffffff", "700", SANS))
-    head(k, "#1b2560", 33, 30)
-    number(k, 154, size=86, sx=.56, n=7)
+    head(k, "#1b2560")
+    number(k)
     k.add(heart(36, 124, 1.25), text(36, 129, "HEART", 3.6, "#ffffff", "800", SANS),
           text(36, 133.5, "OF DIXIE", 3, "#ffffff", "800", SANS))
     k.tag("God Bless America", 138, 20, "#1b2560", CONDENSED, "700", 0, x=150, sx=.86, fit=170)
@@ -67,7 +138,7 @@ def god_bless_america(k):
 @al("Alabama Bicentennial")
 def bicentennial(k):
     k.face = "#fbfbfa"
-    head(k, INK, 30, 28)
+    head(k, INK)
     k.add(text(31, 76, "2", 24, "#d8282a", "900", SANS), circle(46, 68, 7.6, "none", stroke="#d8282a", sw=3.4),
           circle(62, 68, 7.6, "none", stroke="#d8282a", sw=3.4),
           text(48, 86, "ALABAMA", 7.2, INK, "800", SANS, ls=1.2), text(48, 94, "BICENTENNIAL", 5.6, INK, "800", SANS, ls=.6),
@@ -83,7 +154,7 @@ def university_of_alabama(k):
     k.face = "#ffffff"
     crimson = "#a41f35"
     k.add(rect(10, 8, 280, 25, crimson, rx=5), heart(38, 13, .75, "#ffffff"))
-    head(k, "#ffffff", 30, 25)
+    head(k, "#ffffff")
     # the script A of the athletics mark becomes a plain block A with a generic elephant shape
     k.add(text(30, 86, "A", 52, crimson, "900", OLDSERIF),
           path("M20 60 C24 52 36 52 38 60 L40 72 L36 72 L35 66 L26 66 L25 72 L21 72 C18 70 18 64 20 60 Z", "#9a9a9a"),
@@ -100,11 +171,11 @@ def auburn(k):
     k.face = "#e9eaea"
     navy, orange = "#0c2340", "#e87722"
     k.add(rect(246, 12, 40, 16, INK), text(266, 21.5, "PLACE DECAL HERE", 2.6, "#ffffff", "700", SANS))
-    head(k, INK, 33, 28)
+    head(k, INK)
     # the interlocking AU mark becomes plain stacked lettering in school colours
     k.add(text(32, 80, "AU", 26, orange, "900", SERIF, stroke=navy, sw=2.4),
           path("M14 84 C20 94 44 94 50 84", "none", stroke=navy, sw=3))
-    number(k, y=112, size=80)
+    number(k)
     for x0, x1 in ((6, 90), (210, 294)):
         k.add(rect(x0, 118, x1 - x0, 3, navy), rect(x0, 124, x1 - x0, 5, orange), rect(x0, 132, x1 - x0, 3, navy))
     k.tag("AUBURN", 136, 21, orange, SANS, "800", 1, x=150)
@@ -115,7 +186,7 @@ def auburn(k):
 def helping_schools(k):
     k.face = "#e8eef6"
     k.add(flag_waves(k, .3), rect(0, 120, W, 30, "#b5302e"))
-    head(k, "#1b2560", 33, 30)
+    head(k, "#1b2560")
     for x, flip in ((14, 1), (30, -1)):
         k.add(circle(x + 4, 52, 4, INK), path(f"M{x} 58 L{x + 8} 58 L{x + 9} 80 L{x + 12} 96 L{x + 8} 96 L{x + 4} 84 "
                                               f"L{x} 96 L{x - 4} 96 L{x - 1} 80 Z", INK),
@@ -138,7 +209,7 @@ def wildlife_federation(k):
     for x, y in ((150, 40), (170, 34), (196, 44), (214, 38), (232, 44)):
         k.add(path(f"M{x - 6} {y} L{x} {y + 3} L{x + 6} {y}", "none", stroke="#2a2a2a", sw=1.6))
     k.add(g(sh.buck("#8a6a4a", "#e8dcc0"), 4, 62, .9), g(sh.turkey(), 252, 120, .45))
-    head(k, INK, 34, 30, stroke="#ffffff", sw=.6)
+    head(k, INK, stroke="#ffffff", sw=.6)
     k.add(ellipse(56, 18, 14, 8, INK), text(56, 20, "HEART", 3, "#ffffff", "700", SANS))
     number(k)
     k.add(ellipse(104, 137, 9, 7, "#ffffff", opacity=.9), text(104, 139, "AWF", 4.6, INK, "900", SANS))
@@ -154,10 +225,10 @@ def barber(k):
     k.add(ellipse(32, 70, 24, 14, "#e88a1a", opacity=.95), ellipse(32, 70, 20, 11, INK),
           rect(10, 65, 44, 10, "#f2e6c8"), text(32, 73, "BARBER", 7.4, "#5a1a1a", "900", OLDSERIF, ls=.6),
           text(32, 62, "MOTORSPORTS", 3.2, "#f2e6c8", "700", SANS), text(32, 80, "VINTAGE", 3.2, "#f2e6c8", "700", SANS))
-    head(k, INK, 30, 28)
+    head(k, INK)
     k.add(text(130, 45, "Heart", 9, INK, "700", SERIF), ellipse(150, 42, 7, 5, "#c8202e"), text(150, 44.5, "of", 7, "#ffffff", "700", SERIF),
           text(172, 45, "Dixie", 9, INK, "700", SERIF))
-    number(k, y=112)
+    number(k)
 
 
 @al("Pink Breast Cancer (Joy of Life)")
@@ -170,7 +241,7 @@ def pink_breast_cancer(k):
     k.add(ribbon(58, 70, 1.25, "#e2457a", 9),
           rect(30, 66, 56, 18, "#ffffff", opacity=.9, stroke="#c8205a", sw=1),
           text(58, 78, "JOY TO LIFE.ORG", 6.4, "#c8205a", "800", CONDENSED))
-    head(k, "#8a1a3a", 34, 30, x=170)
+    head(k, "#8a1a3a", x=170)
     number(k)
     k.add(path("M90 118 L286 118 L280 128 L286 138 L90 138 L96 128 Z", "#c8205a"), heart(272, 122, .45, "#f2bcd2"))
     k.tag("FUNDING MAMMOGRAMS IN EVERY COUNTY", 132, 8.4, "#ffffff", CONDENSED, "800", 0.2, x=180, fit=170)
@@ -185,7 +256,7 @@ def nurses(k):
     k.add(path("M50 50 C34 40 18 46 20 60 C22 72 36 74 44 66", "none", stroke="#2a2a2a", sw=2.6),
           circle(48, 72, 7, "#c8ccd4", stroke="#5a5a5a", sw=1.6), circle(48, 72, 3, "#8a8f98"),
           path("M50 50 L58 44 M50 50 L42 42", "none", stroke="#2a2a2a", sw=2))
-    head(k, INK, 34, 30)
+    head(k, INK)
     number(k)
     k.add(rect(16, 120, 270, 20, "#c8202e"), heart(30, 124, .5, "#ffffff"),
           path("M38 131 L48 131 L51 124 L54 137 L57 131 L62 131", "none", stroke="#ffffff", sw=1.2),
@@ -199,7 +270,7 @@ def grey_breast_cancer(k):
     k.add(path("M0 150 L0 0 L300 0 L300 60 C200 70 120 40 0 42 Z", "#8a8a8c", .5),
           ribbon(40, 92, 1.3, "#e2457a", 10),
           path("M54 70 C80 100 120 104 296 54 L296 76 C130 118 80 110 48 84 Z", "#f0a6c4", .85))
-    head(k, "#f4f4f4", 34, 30)
+    head(k, "#f4f4f4")
     number(k)
     k.tag("FUNDING RESEARCH...SAVING LIVES", 138, 9, "#d8205a", SANS, "500", 0, x=142, fit=150)
     k.add(heart(218, 130, .5, "#d8205a"))
@@ -211,8 +282,8 @@ def dont_tread(k):
     k.face = "#f0b43a"
     k.add(rect(250, 14, 36, 18, INK), text(268, 24, "PLACE DECAL HERE", 2.6, "#ffffff", "700", SANS),
           g(sh.snake("#2a2a10", INK), 6, 82, .78), path("M8 128 L64 128", "none", stroke=INK, sw=2))
-    head(k, INK, 34, 30)
-    number(k, y=114)
+    head(k, INK)
+    number(k)
     k.tag("DON'T TREAD ON ME", 140, 13, INK, CONDENSED, "800", 0.2, x=150, sx=.9)
     k.add(heart(262, 120, 1.25, "#d8282a"))
 
@@ -229,7 +300,7 @@ def state_parks(k):
     k.add(path("M0 72 L30 70 C40 74 44 82 40 96 L36 150 L0 150 Z", "#2a2a2a"),
           path("M0 70 L32 68 L36 74 L0 78 Z", "#5a5a4a"), g(sh.hiker("#141414"), 16, 40, .5),
           path("M250 26 C256 22 262 24 266 20 C264 26 258 28 252 28 Z", INK))
-    head(k, INK, 36, 32, stroke="#ffffff", sw=.8)
+    head(k, INK, stroke="#ffffff", sw=.8)
     number(k)
     k.tag("State Parks Supporter", 140, 13, "#ffffff", SERIF, "700", 0.3, x=150)
     k.add(heart(276, 130, .8, "#ffffff"))
@@ -247,7 +318,7 @@ def space(k):
             rect(2, 20, 16, 60, "#e8722a") + rect(0, 8, 20, 4, INK) +
             ellipse(-8, 76, 5, 20, "#f2f2f2") + ellipse(28, 76, 5, 20, "#f2f2f2") +
             path("M-6 96 C0 112 20 112 26 96", "#ffd27a", .9), 30, 32, 1, rotate=18))
-    head(k, "#f4f4f4", 32, 30)
+    head(k, "#f4f4f4")
     number(k)
     k.tag("DARE TO EXPLORE", 138, 14, INK, SANS, "800", 0.4, x=148)
 
@@ -262,7 +333,7 @@ def agriculture(k):
     k.add(rect(14, 96, 34, 20, "#2a8a3a"), rect(30, 84, 20, 18, "#1a5a2a", opacity=.9),
           circle(22, 120, 11, INK), circle(22, 120, 5, "#5a5a5a"), circle(50, 124, 7, INK),
           ellipse(214, 112, 8, 4, INK), ellipse(234, 120, 9, 5, INK), g(sh.barn(), 268, 98, .4))
-    head(k, "#1b2560", 33, 30, x=170)
+    head(k, "#1b2560", x=170)
     number(k)
     k.add(heart(24, 132, .5, "#d8282a"))
     k.tag("FARMING FEEDS ALABAMA", 140, 13, "#ffffff", CONDENSED, "800", 0.4, x=176, stroke=INK, sw=1.2)
@@ -274,11 +345,11 @@ def troy(k):
     cardinal = "#8a1a1a"
     k.add(rect(0, 6, W, 26, INK), heart(18, 10, .8, "#c8202e"),
           rect(0, 118, W, 26, cardinal))
-    head(k, "#ffffff", 29, 25)
+    head(k, "#ffffff")
     # the T mark becomes a plain bevelled T in silver and cardinal
     k.add(poly([(10, 52), (60, 52), (56, 62), (40, 62), (36, 108), (34, 108), (30, 62), (14, 62)], "#c0c4c8",
                stroke=cardinal, sw=2))
-    number(k, y=112)
+    number(k)
     k.tag("TROY UNIVERSITY", 140, 20, "#ffffff", SANS, "800", 1.2, x=150)
 
 
@@ -296,8 +367,8 @@ def forever_wild(k):
           ellipse(222, 130, 10, 5, "#4a3a2a"), circle(230, 126, 3, "#1a5a3a"),
           path("M218 38 C228 28 240 30 246 36 L240 40 C236 36 228 36 222 42 Z", "#2a2a2a"), circle(244, 34, 3, "#ffffff"),
           rect(246, 14, 40, 16, INK), text(266, 23.5, "PLACE DECAL HERE", 2.6, "#ffffff", "700", SANS))
-    head(k, "#f4f4f4", 33, 28, x=152, stroke=INK, sw=1.6, family=SERIF, weight="700")
-    number(k, y=114)
+    head(k, "#f4f4f4", x=152, stroke=INK, sw=1.6, family=SERIF, weight="700")
+    number(k)
     k.tag("Forever Wild", 138, 15, INK, SERIF, "700", 0.4, style="italic", x=150, stroke="#ffffff", sw=.6)
     k.add(heart(18, 128, .55, "#ffffff"))
 
@@ -309,13 +380,13 @@ def alabama_am(k):
     k.add(rect(6, 8, 288, 34, maroon, rx=4), path("M90 42 C110 32 190 32 210 42 Z", "#ffffff"),
           rect(244, 14, 40, 16, INK), text(264, 23.5, "PLACE DECAL HERE", 2.6, "#ffffff", "700", SANS),
           heart(70, 14, .45, "#ffffff"), rect(6, 116, 288, 30, maroon, rx=3))
-    head(k, "#ffffff", 34, 28, x=152)
+    head(k, "#ffffff", x=152)
     # the stacked A-A-M monogram becomes plain serif letters in maroon
     k.add(text(34, 84, "A", 40, maroon, "700", OLDSERIF), text(34, 80, "A", 13, maroon, "700", OLDSERIF),
           text(34, 100, "M", 18, maroon, "700", OLDSERIF),
           line(18, 62, 50, 62, maroon, 1.4), line(18, 100, 50, 100, maroon, 1.4),
           text(34, 108, "www.aamu.edu", 5.6, maroon, "700", OLDSERIF))
-    number(k, y=114)
+    number(k)
     k.tag("ALABAMA A&M", 132, 13, "#ffffff", OLDSERIF, "400", 1, x=150)
     k.tag("UNIVERSITY", 142, 6, "#ffffff", OLDSERIF, "400", 2.4, x=150)
 
@@ -325,11 +396,11 @@ def jax_state(k):
     k.face = "#ffffff"
     red = "#c8401a"
     k.add(rect(10, 8, 280, 26, INK, rx=3), heart(66, 12, .4, "#ffffff"), rect(10, 116, 280, 26, red, rx=4))
-    head(k, "#ffffff", 30, 26, x=154)
+    head(k, "#ffffff", x=154)
     k.add(text(34, 66, "JAX", 18, red, "900", BLOCK, style="italic", stroke=INK, sw=1),
           text(34, 86, "STATE", 18, red, "900", BLOCK, style="italic", stroke=INK, sw=1),
           text(34, 92, "Jacksonville State University", 3, INK, "700", SANS, style="italic"))
-    number(k, y=112)
+    number(k)
     k.tag("THE FRIENDLIEST CAMPUS IN THE SOUTH", 133, 9.6, "#ffffff", SANS, "600", 0.6, x=150)
 
 
@@ -347,9 +418,9 @@ def alabama_state(k):
           "".join(rect(18 + i * 10, 78, 5, 26, black) for i in range(4)),
           path("M10 72 C14 52 62 52 66 72 Z", "#b8962a"), rect(36, 44, 4, 12, black), circle(38, 42, 2, black),
           rect(8, 104, 60, 4, black))
-    head(k, black, 31, 30, x=154)
+    head(k, black, x=154)
     k.add(text(154, 41, "STATE UNIVERSITY", 9, black, "700", OLDSERIF, ls=1.4))
-    number(k, y=118)
+    number(k)
     k.add(text(112, 142, "ASU", 18, gold, "900", SANS, stroke=black, sw=1),
           g(sh.bee("#f2c230", black, "#e8e8e8"), 252, 118, 1.2))
 
@@ -360,11 +431,11 @@ def uab(k):
     green, gold = "#1e6b52", "#f4c300"
     k.add(rect(10, 6, 280, 32, green, rx=4), rect(10, 38, 280, 2.4, "#e8902a"),
           rect(10, 114, 280, 2.4, "#e8902a"), rect(10, 117, 280, 26, green, rx=4))
-    head(k, "#f2f2f2", 31, 28)
+    head(k, "#f2f2f2")
     # the dragon mark becomes a generic green dragon head over plain UAB lettering
     k.add(path("M12 70 C14 56 28 50 40 54 L56 58 L48 64 L58 68 L44 70 C40 76 30 78 22 76 Z", green, stroke=INK, sw=1),
           circle(34, 60, 2, gold), path("M56 62 C62 58 70 62 72 58 C70 66 64 68 58 66 Z", "#e8602a"),
           rect(12, 80, 46, 16, gold, rx=3, stroke=green, sw=1.4), text(35, 93, "UAB", 14, green, "900", SANS))
-    number(k, y=112)
+    number(k)
     k.tag("GO BLAZERS!", 136, 16, "#ffffff", SANS, "800", 0.6, x=150)
     k.add(heart(268, 124, .65, "#ffffff"))
