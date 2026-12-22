@@ -22,8 +22,8 @@ def fop_associate(k):
                    for a, r in ((i * 7.5, 31 if i % 2 else 26) for i in range(48)))
     k.add(ellipse(57, 74.5, 46, 31, gold), ellipse(57, 74.5, 44.4, 29.6, navy), ellipse(57, 74.5, 33.6, 19.4, gold),
           ellipse(57, 74.5, 32.8, 18.7, "#f4f6fb"), path(rays, "none", stroke="#7f88b8", sw=.55),
-          arc(57, 74.5, 36.6, 21.6, "FRATERNAL ORDER OF POLICE", 171, 369, 6.4, "#dfe3f2", OLDSERIF, "700"),
-          arc(57, 74.5, 41.6, 26.4, "ASSOCIATE MEMBER", 146, 34, 6.4, "#dfe3f2", OLDSERIF, "700", inside=True))
+          arc(57, 74.5, 37.4, 22.4, "FRATERNAL ORDER OF POLICE", 186, 354, 5.4, "#dfe3f2", OLDSERIF, "700"),
+          arc(57, 74.5, 41.6, 26.4, "ASSOCIATE MEMBER", 138, 42, 5.4, "#dfe3f2", OLDSERIF, "700", inside=True))
     k.add(circle(57, 74.5, 14.4, "none", stroke=gold, sw=1.5), star(57, 75, 18.2, navy, inner=.44, stroke="#f4f6fb", sw=1),
           star(57, 75, 15.6, "none", inner=.44, stroke="#8f98c6", sw=.6),
           circle(57, 75, 6, "#f4f6fb", stroke=gold, sw=1.1),
@@ -205,20 +205,13 @@ def dachshund_rescue(k):
 
 @tn("Tennessee Police Benevolent Association")
 def pba(k):
-    import build_plate_svgs as B
     navy, red = "#222b72", "#e2303a"
     k.face = "#eef1f8"
-    k.add(boxes(), span(74, 230, 31, "TENNESSEE", 27, "#2a3a94", OLDSERIF, "700"),
-          span(89, 214, 40.4, "\u201cThe Voice of Law Enforcement Officers\u201d", 7.4, red, OLDSERIF, "700", "italic"))
-    # six-pointed police shield with the state outline and staggered initials
-    form = ("M43 42 C48 47 56 50 67 49 L73 58.6 C68.6 62 68.4 66 70 71 C74.4 79 74.6 90 68 97.6 C61.6 104.6 50 103.6 43 110.6 C36 103.6 24.4 104.6 18 "
-            "97.6 C11.4 90 11.6 79 16 71 C17.6 66 17.4 62 13 58.6 L19 49 C30 50 38 47 43 42 Z")
-    k.add(path(form, red, stroke=red, sw=4, join="round"), path(form, navy, stroke=navy, sw=.4),
-          span(19, 67, 58.4, "POLICE BENEVOLENT ASSN", 4.6, "#ffffff", OLDSERIF, "700"),
-          B.state_shape("Tennessee", 18.4, 63, 48, stroke="#ffffff", sw=1.8),
-          span(33, 53, 70.4, "TENNESSEE", 3.6, "#ffffff", OLDSERIF, "700"))
-    for x0, x1, y, ch in ((19, 33, 89, "P"), (29.6, 45.6, 93.6, "B"), (40, 57, 98.2, "A")):
-        k.add(span(x0, x1, y, ch, 24, "#ffffff", OLDSERIF, "700", stroke=navy, sw=1.4))
-    pair(k, "PA", 103, 121)
-    die(k, "0000", 138, 271)
+    k.add(boxes(), span(74, 230, 29, "TENNESSEE", 25, "#2a3a94", OLDSERIF, "700"),
+          span(96, 206, 39, "\u201cThe Voice of Law Enforcement Officers\u201d", 6.8, red, OLDSERIF, "700", "italic"))
+    # a plain six-pointed police star with the initials (generic, not the association's badge)
+    k.add(star(44, 76, 33, red, .62, points=6), star(44, 76, 30, navy, .62, points=6), circle(44, 76, 16, "#ffffff"),
+          circle(44, 76, 14, navy), span(32, 56, 82, "PBA", 15, "#ffffff", OLDSERIF, "700"))
+    pair(k, "PA", 103, 121, 46, 105)
+    die(k, "0000", 138, 271, 46, 105)
     k.over(span(68, 230, 137, "POLICE BENEVOLENT ASSOCIATION, INC", 14, red, CONDENSED, "700"))

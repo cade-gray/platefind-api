@@ -14,7 +14,7 @@ import math
 
 from kit import (BLOCK, BRUSH, CONDENSED, OLDSERIF, SANS, SCRIPT, SERIF, SLAB, circle, ellipse, esc, g, path, poly,
                  rect, text)
-from tn import tn
+from tn import sm, tn
 
 INK = "#111113"
 GREY = "#a3abb5"
@@ -190,62 +190,28 @@ def slab(ch, x, y, w, h, s):
 
 # ------------------------------------------------------------ pictures
 def _boar():
-    """A red boar at a trot, facing right: x 8 to 98, y 48 to 99."""
-    red, dark, ink = "#ea2a2e", "#a3151b", INK
-    ol = dict(stroke=ink, sw=1.3, join="round")
-    out = path("M17 71 C12.5 72 9.5 69.5 10.5 66.5 C11.5 63.8 15 64.6 14.4 67.2", "none", stroke=ink, sw=2.6, cap="round")
-    out += path("M17 71 C12.5 72 9.5 69.5 10.5 66.5 C11.5 63.8 15 64.6 14.4 67.2", "none", stroke=red, sw=1.1, cap="round")
-    # far legs
-    out += path("M58 80 L55.5 87.5 L47.5 91 L45.6 95.6 L52 96.6 L54.2 94.6 L62.6 91.4 L69 80 Z", dark, **ol)
-    out += path("M28 78 L35.5 87.6 L37 94.6 L35.8 98.2 L42.6 98.4 L43.4 94.4 L43 86 L45 78 Z", dark, **ol)
-    # bristles along the back
-    pts = [(23 + i * 3.9, 60.6 - 10.6 * math.sin(math.radians(min(90, 12 + i * 9.6)))) for i in range(13)]
-    ridge = f"M{pts[0][0]:.1f} {pts[0][1] + 3:.1f}"
-    for a, b in zip(pts, pts[1:]):
-        ridge += f"L{a[0] - .6:.1f} {a[1] - 2.2:.1f}L{(a[0] + b[0]) / 2:.1f} {(a[1] + b[1]) / 2 + .4:.1f}"
-    out += path(ridge + "L70 60Z", ink, stroke=ink, sw=.6, join="round")
-    # body, head, near fore leg and near hind leg in one outline
-    out += path("M95.6 71.4 C97.8 72.4 98.2 77.6 96.6 79.6 C94 80 92 80.4 89.6 81.8 C85 84.4 79 85.2 73.6 84.4 C74.6 86.6 76 88 "
-                "78 88.6 L85.6 91.4 C87 92 87 95.8 85.8 96.4 L80.4 96 L78.6 93.8 L70.4 92.2 C66.4 91 63.6 88.4 61.8 85.4 "
-                "C54.6 88 45.6 88 38.6 85.2 C36 88 32 89.4 27.4 90 L23.4 92.6 L20.4 98 L13.6 97.8 L13.8 94.2 L17.6 91 "
-                "C18.6 86.4 17.2 81.6 15.8 77 C14.4 70.6 16.6 64.4 22.6 60.6 C31 55.2 41 52.4 51 52.4 C58.4 52.4 64.4 53.6 "
-                "68.8 56 C67.8 53 68.2 50.4 69.4 48.4 C73.6 50.4 77 54.8 78.4 60 C84 64 90 68.6 95.6 71.4 Z", red, **ol)
-    # ear, haunch, shoulder, jowl
-    out += path("M69.6 50.6 C72.4 53 74.6 56.4 75.6 60 C72.6 59.6 69.8 57.4 69.2 54.6 Z", dark)
-    out += path("M30.6 67 C36.6 70.6 38.8 77 36.4 84.4 M22 78.4 C22.6 82.6 25 86 28.6 88 M55.6 63.4 C60.8 67.6 62.8 75.6 61.8 "
-                "85.2 M66.4 64.4 C64.8 71 66.8 79 73.4 84.2", "none", stroke=ink, sw=1.1, cap="round")
-    out += path("M26 63 C32.6 58.8 42 56.4 51 56.4", "none", stroke="#ff7a70", sw=1.6, cap="round")
-    # hooves
-    out += path("M80.6 91.2 L85.8 92.6 C86.6 93.6 86.4 95.8 85.8 96.4 L80.4 96 Z M14 94.4 L21.6 95.6 L20.4 98 L13.6 97.8 Z "
-                "M46.4 93.8 L52.8 95.8 L52 96.6 L45.6 95.6 Z M36.4 96.2 L43 96.4 L42.6 98.4 L35.8 98.2 Z", ink)
-    # snout disc, nostril, mouth, tusk, eye
-    out += path("M92.8 70.4 C91.4 73.6 91.4 77.6 92.8 80.4", "none", stroke=ink, sw=.9)
-    out += ellipse(95, 75, .8, 1.3, ink)
-    out += path("M92 79.8 C87.6 79.4 83.4 79.6 78.6 77.8", "none", stroke=ink, sw=1.2, cap="round")
-    out += path("M82.4 79.6 C81.4 76.2 82.2 73 84.8 71.2 C84.8 74.2 85.4 76.8 86.8 79.8 Z", "#ffffff", stroke=ink, sw=.7,
-                join="round")
-    out += path("M76.4 64.6 L83 67.8 L79.6 69.4 C77.8 68.8 76.6 67 76.4 64.6 Z", "#ffffff", stroke=ink, sw=.8, join="round")
-    out += circle(80.2, 67.8, .9, ink)
-    out += path("M75.2 62.6 L84.2 67.2", "none", stroke=ink, sw=1.4, cap="round")
-    return out
+    """A lean razorback at full gallop, facing left: long tapering snout, bristled ridge, legs gathered, tail streaming."""
+    red, dk = "#d32a2f", "#4a0c10"
+    near = sm([(0, 24, 1), (4, 19), (14, 13), (20, 5, 1), (24, 2, 1), (27, 9), (36, 7), (52, 4), (68, 5), (82, 9), (92, 15), (98, 21),
+               (110, 12, 1), (104, 22), (98, 30), (104, 38), (116, 44, 1), (113, 48, 1), (98, 43), (86, 38), (72, 39), (54, 39), (42, 38),
+               (30, 44), (16, 51, 1), (13, 47, 1), (26, 38), (24, 31), (14, 30), (5, 28)])
+    far = (sm([(40, 34), (30, 42), (22, 48, 1), (20, 45, 1), (32, 34)]) + sm([(84, 34), (94, 42), (104, 50, 1), (100, 52, 1), (86, 42), (78, 36)]))
+    ridge = "M28 8" + "".join(f"L{30 + i * 4:.0f} {1.6 + 3 * abs(math.sin(i * .9)) - (i * (16 - i)) * .05:.1f}L{32 + i * 4:.0f} {6 - (i * (16 - i)) * .04:.1f}" for i in range(15))
+    out = path(far, "#8e1a20") + path(ridge + "L90 14Z", dk) + path(near, red, stroke=dk, sw=1.2, join="round")
+    out += path("M3 24L10 23", "none", stroke=dk, sw=.9) + path("M12 26L16 22L15 28Z", "#ffffff") + circle(18, 15, 1.4, dk)
+    out += path("M44 18C54 14 66 14 76 18M62 26C70 24 78 26 86 30", "none", stroke="#a81c22", sw=1.1, cap="round")
+    return g(out, 8, 44, .8, 1.15)
 
 
 def _eagle():
-    """An eagle's head in profile, facing right: x 9 to 84, y 46 to 102."""
-    navy = "#16204a"
-    out = path("M60 84.6 L68.6 84.8 C74 85.2 76.8 88.2 78 93.6 C82.6 90 85 84.4 84 78 C82.2 68.6 73.6 62.4 63.6 61.4 "
-               "C57 66.4 55.4 76.6 57.8 84.4 Z", "#e8872b", stroke=navy, sw=2, join="round")
-    out += path("M59 72.6 C66 70.4 74.6 72.6 80 79.4 C76.6 78 70 77.4 64 78.6 C61.6 79 59.6 78.8 58.2 78.2 Z", "#f4ab4e")
-    out += path("M57.6 80.2 C64 81 70 80 75.4 81.6", "none", stroke=navy, sw=1.1, cap="round")
-    out += path("M66.4 67.4 C68.6 67 70.6 68 71.4 69.8 C69.6 70.2 67.4 69.6 66.4 67.4 Z", navy)
-    out += path("M71 61.6 C68.6 54.6 60 49 48.6 47.4 C36.6 46 26 52.6 20.4 63.4 L23 63.6 L16.4 73 L19.6 73 L13.4 83.4 L16.8 83.4 "
-                "L9.4 98.6 L18.4 93.4 L20.6 98 L27.4 92.8 L31.4 101 L37 94.4 L42.4 101.8 L46.2 95.4 L54.4 101.4 C52.8 94.6 "
-                "54.8 89.6 58.2 84.6 C56.2 77.4 57.6 70.4 62.8 66.4 C66 65.4 69 64 71 61.6 Z", "#ffffff", stroke=navy,
-                sw=2.2, join="round")
-    out += path("M26 63 C22 71 19 80 17.6 88.6 M33 65 C29 73.6 26.4 82 26 90.4 M41 68 C37.4 76 36 84 36.4 91.6 M49.4 73 C46 80 45 "
-                "86.6 46 93", "none", stroke="#b9c3d8", sw=1.5, cap="round")
-    out += path("M44.4 57 C50.4 61.6 58 63.4 68.4 62.8 C65.6 65.6 61.6 66.8 57.4 66 C52 65 47.4 61.8 44.4 57 Z", navy)
-    out += path("M52.6 65.6 C55 69.8 60 70 62.4 66.4 Z", "#f4ab4e", stroke=navy, sw=.9, join="round") + circle(58, 67, 1.3, navy)
+    """A bald eagle's head in profile, facing right, with a hooked beak and a ruff of white feathers."""
+    navy = "#1b2a56"
+    head = sm([(30, 100, 1), (24, 86), (22, 72), (26, 58), (36, 50), (50, 48), (62, 52), (72, 58), (86, 62, 1), (92, 70), (86, 78, 1), (76, 74),
+               (68, 78), (64, 90), (60, 100, 1)])
+    out = path(head, "#ffffff", stroke=navy, sw=2.2, join="round")
+    out += path(sm([(66, 58), (80, 58), (90, 64), (93, 72, 1), (86, 76), (84, 70), (74, 68), (66, 66)]), "#f2b53a", stroke=navy, sw=1.4)
+    out += path("M74 68L86 72", "none", stroke=navy, sw=1) + path(sm([(52, 58), (62, 56), (68, 60), (60, 62)]), navy) + circle(60, 59.6, 1.6, "#f2b53a")
+    out += path("M28 82C34 80 38 84 42 82M26 92C32 90 38 94 44 92M38 70C42 68 46 70 50 68", "none", stroke="#c9d0e0", sw=1.2, cap="round")
     return out
 
 
@@ -288,38 +254,27 @@ def _gator(k):
 
 
 def _lion(k):
-    """A roaring lion's head running off the left edge, facing right: to x 108, y 32 to 124."""
-    m, gold = "#712c3e", "#fdc80a"
-    head = ("M-6 54 L14 49 L8 46 C20 39 36 35.4 50 38 C62 40.4 73 46 80 53.6 L74.6 55 C80 57 86 62 89.6 67 C96 69.4 102.6 75 "
-            "105.4 79.6 C106 85 102.4 90 96 92.4 C92 94 89 94.6 87.4 97.4 C86.4 105 83 112 76 117 C70.6 121 63 121.6 57.4 118.4 "
-            "C51 108 36 97.6 20 93 C10 90.2 2 89 -6 89 Z")
-    out = path(head, "#ffffff", stroke="#ffffff", sw=11, join="round") + path(head, gold, stroke=gold, sw=6.4, join="round")
-    out += path(head, "#ffffff", stroke="#ffffff", sw=2.6, join="round") + path(head, m)
-    # the pale face: brow, nose bridge, muzzle and cheek
-    out += path("M57.6 61 C63.6 57.6 74 58.6 82.6 65.4 C90 68 96.4 71.4 99.4 75.4 C96.6 75.6 95 77.4 95.6 80 C96.6 82.6 99.6 83.6 "
-                "102.4 83 C101 86.6 97.6 88.8 93 90.2 C89.6 91.2 87.4 91 85 89.2 C79 85.6 70.6 86.6 63.6 91 C60 93.2 57.6 96 56 "
-                "99.4 C55.4 90 51 82.6 43 78 C50.4 75.6 56.6 69.4 57.6 61 Z", "#ffffff")
-    # mane locks
-    for d in ("M50 62 C40 62 22 63 4 68 C20 66.6 36 67 46.6 70.4 C49 68 50 65 50 62 Z",
-              "M45 73.4 C32 71 14 71.6 -2 75 C14 75 30 76.6 39 80 C41.6 78.4 43.6 76 45 73.4 Z",
-              "M44 82 C32 79.6 16 80 4 82 C20 83.4 36 88 50 97.6 C49.6 91 47.6 86 44 82 Z",
-              "M22 50 C36 44.6 54 45 68 51.6 C54 49.4 38 49.6 22 50 Z"):
-        out += path(d, "#ffffff")
-    # ear
-    out += path("M27.6 57.4 C32.6 50 43 49.4 50.4 56.6 C49.6 58.6 47.6 60 45.4 60.2 C39 56.6 33 56 27.6 57.4 Z", "#ffffff", stroke=m, sw=1.6)
-    out += path("M34 55.8 C38.6 53.4 43.4 54 47 57.4 C42.6 56.4 38 55.6 34 55.8 Z", m)
-    # eye and brow, nose, whisker marks
-    out += path("M66 63.4 C71 66 78 67.4 85.4 70.6 C82 73.8 74.6 73.4 71 69.6 C68.6 67.8 67 65.8 66 63.4 Z", m)
-    out += path("M74.4 69.6 C76.6 69.2 79 69.8 81 71 C78.8 72 76 71.6 74.4 69.6 Z", gold)
-    out += path("M95.4 74.4 C99.4 74 103.4 76.4 105.4 79.6 C105 82.4 100.6 84 97.4 82.6 C94.6 81 94 77 95.4 74.4 Z", m)
-    out += path("M88 73.6 C90.4 77.6 91.4 81.6 90.6 86.6", "none", stroke=m, sw=1, cap="round")
-    out += circle(83.4, 82, .8, m) + circle(86.4, 84.6, .8, m) + circle(81.6, 85.2, .8, m)
-    # open mouth: tongue, fangs, lower jaw
-    out += path("M62.6 95.6 C69 90.4 78 89 84.6 92.6 C86 99 83.4 106 77.4 111.6 C70 108.6 64.4 102.4 62.6 95.6 Z", "#3d1320")
-    out += path("M66.4 98 C71 95.6 77 97.6 80.6 102.6 C80 106 78.8 108.6 76.8 110.4 C71.6 107.8 68 103.4 66.4 98 Z", gold)
-    out += path("M77.6 91 L85.4 92.4 L82 101 Z M64.6 94.4 L69.4 92 L68.6 98.4 Z", "#ffffff")
-    out += path("M74 109.6 L80 108.6 L79.4 101.8 Z", "#ffffff")
-    out += path("M61 100 C64 107.6 69.4 112.6 77 114.6 C71.6 118.6 65 119 60.6 116.4 C61.4 111 61.6 105 61 100 Z", "#ffffff")
+    """A roaring lion's head in profile, facing right: a long muzzle, open jaws and thick locks of mane swept back (generic)."""
+    m, gold, dk = "#712c3e", "#e8b53a", "#3a1420"
+    cx, cy = 62, 76
+    out = ""
+    for n, a in enumerate(range(95, 285, 21)):
+        r = math.radians(a)
+        rx, ry = cx + 20 * math.cos(r), cy + 24 * math.sin(r)
+        sweep = r + .45
+        tx, ty = cx + 56 * math.cos(sweep), cy + 50 * math.sin(sweep)
+        px, py = -math.sin(r) * 7, math.cos(r) * 7
+        mx, my = (rx + tx) / 2 + px * .4, (ry + ty) / 2 + py * .4
+        out += path(sm([(rx - px, ry - py), (mx - px * .6, my - py * .6), (tx, ty, 1), (mx + px * .9, my + py * .9), (rx + px, ry + py)]),
+                    (m, gold)[n % 2], stroke=dk, sw=.9)
+    head = sm([(42, 60), (54, 52), (68, 52), (80, 58), (94, 64), (100, 69, 1), (97, 75), (88, 76), (80, 77, 1), (92, 84), (94, 89, 1),
+               (84, 93), (72, 98), (58, 102), (46, 98), (40, 84)])
+    out += path(head, m, stroke=gold, sw=2.4, join="round")
+    out += path(sm([(80, 77), (91, 80), (93, 87), (86, 89), (76, 82)]), "#2a0a12") + path("M84 77.6L86 82L88 78.4M88 88.4L87 84.6L85 88", "#ffffff")
+    out += path(sm([(92, 63), (100, 67), (101, 71, 1), (95, 70)]), dk)
+    out += path(sm([(62, 60), (73, 59), (78, 63), (68, 66)]), "#ffffff") + circle(71, 62.4, 1.6, dk)
+    out += path("M58 57C66 53 76 54 84 60", "none", stroke=gold, sw=1.8, cap="round")
+    out += path("M54 74C60 80 68 82 76 80M50 88C58 94 66 95 74 92", "none", stroke=gold, sw=1.2, cap="round")
     return out
 
 
@@ -395,49 +350,18 @@ def _wildcat():
 
 
 def _portrait():
-    """An engraved bust of a bearded nineteenth-century man, anonymous: x 8 to 72, y 38 to 116."""
-    ink, mid, pale = "#232428", "#6d7077", "#f7f7f5"
-    thin = dict(stroke=ink, sw=.45, cap="round")
-    # coat, shirt and bow tie
-    out = path("M2 118 C5 109 12 105 22 101 L29 97 L44 110 L55 99 L62 103 C69 106 73 111 75 118 Z", ink)
-    out += path("M28.6 98 L25.6 104 L39 117 L43.4 109.6 Z M55.4 99.6 L59 105 L48.6 117 L43.4 109.6 Z", "#ffffff", stroke=ink, sw=.7)
-    out += path("M43.4 109.6 L35 106.4 L34.6 114 Z M43.4 109.6 L52 106.4 L52.4 114 Z", ink, stroke="#ffffff", sw=.4)
-    # neck, ear, face
-    out += path("M28 90 L28.4 99 L43 110 L55 100 L55 90 Z", mid)
-    out += path("M24.4 69.6 C19.4 65.4 15.6 69.4 16.6 76 C17.4 82.6 21.4 87.8 25.6 85.6 Z", pale, stroke=ink, sw=.8)
-    out += path("M22.8 71.6 C19.8 70 18.4 73 19.4 76.6 C20.6 78.4 22 78.4 21.8 81.6 C22.4 83 23.4 83.4 24.4 83", "none", stroke=ink, sw=.6)
-    out += path("M23.6 62 C24 52.6 31 47 41 46.8 C51 46.8 57.6 52 58.6 61 C59.2 66 58.6 69 59 72 C60.4 75.4 59.6 77.6 58.4 80 C58 90 55.6 "
-                "98 48.6 102 C42 105 33 102.4 29 96 C25.4 89 23.4 74 23.6 62 Z", pale, stroke=ink, sw=.8)
-    # hair, parted and swept across, with strand lines
-    out += path("M23.8 76 C21.6 73 20 70.4 19.4 67 C17.6 64.6 17.4 61.6 18.2 58.6 C17 55.6 18 52 20.4 50 C20.6 46.4 23.4 43.6 26.8 43 C29 40 33 "
-                "38.6 36.4 39.2 C40 36.8 45 36.8 48.2 38.8 C52 38 56 40.4 57.4 43.4 C60.6 45 62.2 48.6 61.6 52 C63.4 54.8 63.6 58.4 62.4 61 "
-                "C63 64 62.6 67.4 61 69.8 L59.2 72 C59.4 66 58.4 60.4 55.6 57.4 C52.4 53.4 47 52.6 42.6 50.2 C39.4 53.4 33 54.4 29.6 58 C26.4 62 25.4 68 "
-                "23.8 75 Z", "#3f4148", stroke=ink, sw=.8, join="round")
-    out += path("M42 49.4 C35.4 50.6 26 53 22 62 M41 47 C33.4 47 25 50 20.6 57 M43.6 45 C36 42.6 27.4 45.4 23 50.6 M44 49.4 C51 49.6 56.6 "
-                "53 59.4 59.6 M45 46.8 C52 46.6 58 50 60.4 56 M46 44 C51 43 56 45 58.6 48.6", "none", stroke="#c9ccd2", sw=.6, cap="round")
-    # chin-curtain beard, no moustache
-    out += path("M24.6 77 C26 84 27.6 89 31 91.4 C34.6 93.4 37 92.8 40 93.6 C43 94.4 46 94.2 49 93.4 C52.6 92.6 55.4 90 56.6 86 C57.6 82.6 "
-                "58.2 79 58.8 75.6 C60.4 85 59.6 95.6 54.6 101.4 C50 107.6 38.6 108.4 32.6 103 C26.4 97.4 24 87 24.6 77 Z", "#3f4148", stroke=ink, sw=.8, join="round")
-    out += path("M27.6 88 C28.8 93.6 31 98.4 34 101.6 M31.6 93.6 C33 98 35.4 102 38.4 104.4 M37 95.4 C38 99.6 39.6 103 42 105 M43 96.4 C43.4 "
-                "100 44 103 45 104.6 M48.6 95.6 C48.6 99.6 48.6 102 48 103.8 M53 93.4 C53 97 52.4 100 51.4 102 M56.8 88 C56.8 92 56 "
-                "95.6 54.8 98.4", "none", stroke="#b4b7be", sw=.6, cap="round")
-    # brow, deep-set eyes, long nose, set mouth
-    out += path("M27.6 67.4 C30 64.2 36 63.4 39.8 66.6 C36 66 32 66.6 28.6 69 Z M45.4 66.6 C48.4 63.6 53.6 63.8 56 67 C52.6 66 49 66 45.8 68 Z",
-                ink)
-    out += path("M29.6 71.4 C32.4 68.8 36.6 69 38.8 71.6 C36.4 73.6 32.4 73.8 29.6 71.4 Z M46.6 71.4 C48.8 68.8 52.6 68.8 55 71 C52.8 73.4 "
-                "49 73.6 46.6 71.4 Z", "#ffffff", stroke=ink, sw=.7)
-    out += circle(34.6, 71.1, 1.4, ink) + circle(51, 71, 1.4, ink)
-    out += path("M30 75 C33 77 36.6 76.8 39 74.8 M47 75 C49.4 76.6 52.6 76.4 55 74.4", "none", stroke=ink, sw=.6, cap="round")
-    out += path("M45.6 68 C45.2 72 46.6 76.6 48 80.4 C48.6 83 46.8 84.4 44.8 84.2 C43 85 41 84.8 39.6 83.8 C38 83.6 37.6 81.6 39 80.4 M41 "
-                "68.6 C41.4 73 40.8 77 39 80.4", "none", stroke=ink, sw=.8, cap="round")
-    out += path("M36.4 89.4 C39.4 88 42 88.6 43.8 88.8 C46 88.2 48.4 88.2 50.8 89.2 C46.6 90.4 40.6 90.6 36.4 89.4 Z", ink)
-    out += path("M36.8 81.8 C34.8 83.8 33.8 86.4 34 89.4 M50 81.4 C51.8 83.4 52.8 85.6 52.8 88.4", "none", stroke=ink, sw=.7, cap="round")
-    # engraver's hatching: temple, cheeks, side of the nose, forehead lines
-    hatch = "".join(f"M{25.6 + i * .25:.1f} {61 + i * 2.6:.1f}l{4.6 - i * .2:.1f} {1.6 + i * .1:.1f}" for i in range(3, 11))
-    hatch += "".join(f"M{58 - i * .1:.1f} {73.4 + i * 2:.1f}l{-4 + i * .3:.1f} {1.8 - i * .1:.1f}" for i in range(6))
-    hatch += "".join(f"M{45.8 + i * .4:.1f} {74.6 + i * 1.6:.1f}l-2.2 .8" for i in range(4))
-    hatch += "M33 59.4C38 57.8 46 57.6 52 59.4M34 62C39 60.6 46 60.6 51 62M43 64.4l.4 3"
-    out += path(hatch, "none", **thin)
+    """A bearded statesman in three-quarter view, facing left, drawn as a grey engraving: hair, chin beard, bow tie, dark coat."""
+    skin, shade, hair, coat = "#e6e1dc", "#a8a29c", "#2c2a2a", "#1e1e22"
+    out = path("M4 112C6 98 16 92 30 90L46 88L62 92C72 96 78 104 80 112Z", coat)
+    out += path("M34 90L44 100L54 90L50 88H38Z", "#f4f4f4") + path("M40 92L44 96L48 92L48 98L44 96L40 98Z", "#141414")
+    out += path(sm([(24, 48), (30, 34), (44, 28), (58, 32), (64, 44), (62, 50), (60, 42), (50, 38), (38, 40), (30, 48)]), hair)
+    out += path(sm([(28, 50), (32, 40), (44, 36), (56, 40), (60, 52), (60, 66), (56, 78), (48, 84), (38, 84), (30, 76), (26, 64)]), skin)
+    out += path(sm([(48, 46), (58, 44), (60, 56), (58, 70), (54, 78), (52, 64)]), shade, .6)
+    out += path(sm([(26, 62, 1), (30, 72), (36, 78), (44, 80), (52, 78), (58, 70), (60, 64, 1), (60, 78), (54, 90), (44, 94), (34, 90), (28, 80)]), hair)
+    out += path("M34 52C37 50 40 50 42 52M48 52C51 50 54 50 56 52", "none", stroke=hair, sw=1.8, cap="round")
+    out += circle(38, 55.6, 1.3, hair) + circle(51, 55.6, 1.3, hair) + path("M44 56C42 62 42 66 45 68", "none", stroke="#6a6460", sw=1.1)
+    out += path("M40 73C43 74 47 74 50 73", "none", stroke="#6a4a44", sw=1.2) + path("M30 60C28 58 26 60 27 64C28 66 30 66 30 64", skin, stroke=shade, sw=.6)
+    out += "".join(path(f"M{8 + i * 4} 110L{20 + i * 4} 94", "none", stroke="#3a3a40", sw=.5) for i in range(14))
     return out
 
 
@@ -552,6 +476,7 @@ def carson_newman(k):
                  f"{108 + 330 * math.sin(a1):.1f}Z")
     k.add(rect(0, 38, 300, 74, k.rad([(0, "#f6ecc6", .95), (.6, "#f0d8a4", .4), (1, "#f0d8a4", 0)], .22, 1, .55)),
           path(rays, "#fbe9bf", .34))
+    k.add(rect(92, 39, 208, 71, k.lin([(0, "#d08c55", 0), (.12, "#d4955f", .95), (1, "#c86a48", .95)], 0, 0, 1, 0)))
     bands(k, 39, 110, "#1b2a56")
     k.add(boxes("#55638c"), _eagle())
     state(k, "#cfd6e6", 73, 228, 31, 26)
@@ -563,19 +488,16 @@ def carson_newman(k):
 
 @tn("Christian Brothers University")
 def cbu(k):
-    red, grey = "#d9343c", "#b9babf"
+    red, grey = "#d9343c", "#bbb9bf"
     k.face = "#eef0f6"
     k.add(rect(0, 0, 300, 37, grey), rect(0, 37, 300, 2.6, red), rect(0, 110, 300, 2, red), rect(0, 114, 300, 36, red),
           boxes("#7d7f86", tr=False), year("17"))
     k.add(rect(17, 118, 32, 21, "none", rx=4, stroke="#a3222a", sw=.9), rect(251, 118, 32, 21, "none", rx=4, stroke="#a3222a", sw=.9))
     state(k, "#ffffff", 69, 237, 34, 27, HUMANIST, "700")
-    # belfry with a ringed cross, lit on the left, over a bar and the letters
-    k.add(circle(48.6, 48, 2.6, "none", stroke=red, sw=1), path("M48.6 43.4V55M44.6 48H52.6", "none", stroke=red, sw=1.1),
-          path("M48 53.6L36 59.4V62.6L48 57.8Z M34 63.8L48 59V62L35 67Z M35 68L48 63.4V72.4H45.4V72C45.4 66.4 39.4 68 39.4 73.4V76"
-               "L35 77.4Z M35 78.6L48 74.6V83H34.6Z", red),
-          path("M49.2 53.6L61.2 59.4V62.6L49.2 57.8Z M63.2 63.8L49.2 59V62L62.2 67Z M62.2 68L49.2 63.4V72.4H51.8V72C51.8 66.4 57.8 68 "
-               "57.8 73.4V76L62.2 77.4Z M62.2 78.6L49.2 74.6V83H62.6Z", grey),
-          rect(15, 82.4, 67, 2.2, red), span(15, 82, 104, "CBU", 25, red, HUMANIST, "700", stroke=red, sw=.7))
+    # a plain belfry and cross over a grey rule and the initials (generic, not the college's mark)
+    k.add(path("M48 50V58M44 53.4H52", "none", stroke=red, sw=1.6), path("M38 82V66L48 58L58 66V82Z", red),
+          path("M44 82V72C44 68 52 68 52 72V82Z", "#eef0f6"), rect(15, 82.4, 67, 2.2, grey),
+          span(15, 82, 106, "CBU", 25, red, HUMANIST, "700", stroke=red, sw=.7))
     die(k, "000", 91, 191, 45, 106)
     pair(k, "CB", 204, 222, 45, 106)
     die(k, "U", 238, 268, 45, 106)
@@ -612,15 +534,8 @@ def florida_state(k):
     k.add(boxes("#dd8494"))
     state(k, "#f6dbe0", 78, 230, 30, 25)
     garnet = "#8c1d32"
-    k.add(circle(56, 74, 36, "#141014"), circle(56, 74, 33.4, "#e9c27c"), circle(56, 74, 31.6, garnet))
-    # two crossed feathers under the letters
-    for sx in (1, -1):
-        vane = ("M0 0 C7 -3 14 -4 21 -3 L19.6 -1.4 L24 -2 L22.6 -.2 L27 -.2 C22 4 12 6 4 4 Z")
-        k.add(f'<g transform="translate({56 - 19 * sx} 94) scale({sx} 1) rotate(-14)">'
-              + path(vane, "#ffffff", stroke="#141014", sw=.8, join="round")
-              + path("M21 -3 L19.6 -1.4 L24 -2 L22.6 -.2 L27 -.2 C24 2 21.6 3.2 19 4 L17 -3.4 Z", "#141014")
-              + path("M-4 2.6 C6 2 14 1 24 -.6", "none", stroke="#8a6a2a", sw=.9, cap="round") + "</g>")
-    k.add(span(30, 82, 82, "FSU", 30, "#f3d391", OLDSERIF, "700", stroke="#141014", sw=2.6))
+    k.add(circle(56, 74, 34, "#141014"), circle(56, 74, 31.4, "#e9c27c"), circle(56, 74, 29.6, garnet),
+          circle(56, 74, 24, "none", stroke="#e9c27c", sw=.8), span(32, 80, 85, "FSU", 30, "#f3d391", OLDSERIF, "700", stroke="#141014", sw=2.6))
     pair(k, "FS", 111, 130)
     die(k, "0000", 143, 275)
     k.over(span(74, 230, 136, "FLORIDA STATE UNIVERSITY", 17, "#f6dbe0", OLDSERIF))
@@ -680,9 +595,8 @@ def kentucky(k):
     blue = "#2a4a9c"
     k.add(span(20, 292, 128, "UK", 150, "#dcdfe9", SLAB, "700"), boxes())
     state(k, INK, 72, 231, sw=.8)
-    k.add(_wildcat())
-    for a, b in ((dict(stroke="#111322", sw=5.4), 0), ({}, 1)):
-        k.add(span(27, 51, 97, "U", 38, blue, SLAB, "700", **a), span(41, 73, 114, "K", 40, blue, SLAB, "700", **a))
+    for a in (dict(stroke="#ffffff", sw=5), dict(stroke=blue, sw=.6)):
+        k.add(span(18, 92, 100, "UK", 54, blue, SLAB, "700", **a))
     pair(k, "UK", 109, 128)
     die(k, "0000", 147, 281)
     k.over(span(72, 233, 139, "University of Kentucky", 21, blue, SCRIPT, "700", stroke=blue, sw=.3))
@@ -711,11 +625,11 @@ def _flame(k, x, y, s, c):
 def lee(k):
     red, navy = "#c4202f", "#2b2668"
     k.face = "#eef1f7"
-    fade = k.lin([(0, "#211662"), (.35, "#5a2358"), (.62, "#b3202f"), (1, "#8c2548")], 0, 0, 1, 0)
+    fade = k.lin([(0, "#211662"), (.35, "#5a2358"), (.62, "#b3202f"), (1, "#d42a30")], 0, 0, 1, 0)
     # the rules are thin rects, not lines: a gradient doesn't paint on a line with no height
     k.add(boxes(x0=13, x1=255), rect(70, 7, 158, 25, fade))
-    left = k.lin([(0, "#8c2140"), (.45, "#2b2668"), (1, "#b3202f")], 0, 0, 1, 0)
-    right = k.lin([(0, "#b3202f"), (.55, "#2b2668"), (1, "#8c2140")], 0, 0, 1, 0)
+    left = k.lin([(0, "#d42a30"), (.45, "#2b2668"), (1, "#b3202f")], 0, 0, 1, 0)
+    right = k.lin([(0, "#b3202f"), (.55, "#2b2668"), (1, "#d42a30")], 0, 0, 1, 0)
     for y, a, b in ((34.6, 134, 160), (111, 132, 164)):
         k.add(rect(10, y, a - 10, 2.6, left), rect(b, y, 290 - b, 2.6, right))
     k.add(span(86, 212, 27, "TENNESSEE", 20.5, "#ffffff", HUMANIST, "400", track=True))
@@ -771,21 +685,12 @@ def maryville(k):
     k.face = red
     k.add(path("M150 120L60 -10H240Z", orange), path("M150 120L-30 -10H60Z M150 120L240 -10H330V40Z", "#e0452e"),
           path("M150 120L116 -10H190Z", "#f58a2c", .55),
-          path("M96 118C106 112 114 113 122 108C128 104 134 108 140 105C147 101 153 104 160 107C168 104 174 110 184 109C194 110 202 115 212 118Z",
-               "#8a2440"), rect(0, 116, 300, 34, wine), boxes("#f3c9c2"))
+          path("M60 117L78 108L90 112L104 100L116 106L130 94L144 104L156 96L170 104L184 98L198 108L214 102L230 110L246 106L262 117Z", wine),
+          rect(0, 116, 300, 34, wine), boxes("#f3c9c2"))
     k.add(span(68, 235, 31, "TENNESSEE", 25, "#ffffff", SANS, "700", stroke="#ffffff", sw=.9))
-    # badge: tower between two ridges
-    badge = ("M20 62C27 58 34 57.6 41 61.6L42 55L40.6 52.4L44 48.6L47.6 43.6H52.4L56 48.6L59.4 52.4L58 55L58.8 62C64 57.6 70 57.6 76 60.6C82 56 "
-             "88 54 93 57L103 62V90C103 93.6 100.6 95.4 98 96.4L61.5 108.6L25 96.4C22.4 95.4 20 93.6 20 90Z")
-    k.add(path(badge, "#ffffff", stroke="#ffffff", sw=4.4, join="round"), path("M20 62C27 58 34 57.6 41 61.6L43 72L20 68Z", "#8d9094"),
-          path("M58.6 63C64 57.6 70 57.6 76 60.6L62 71L59 71Z", "#a9acb0"),
-          path("M20 69L44 73.4L48.6 78V73L60 74.4C68 71.6 74 62 82 59.6C88 56.6 92 57.4 103 63V90C103 93.6 100.6 95.4 98 96.4L61.5 108.6L25 96.4"
-               "C22.4 95.4 20 93.6 20 90Z", wine),
-          path("M43.6 72V55.6H56.4V73.6L49 74.6V77Z", wine), path("M40.6 55L44.6 50.4H55.4L59.4 55Z M46 49.6L50 45.6L54 49.6Z", wine),
-          path("M46 71.6V61.6C46 58.4 49 58.4 49 61.6V72Z", "#ffffff"), path("M51.6 72V61.6C51.6 58.4 54.6 58.4 54.6 61.6V72Z", "#f58a2c"),
-          path("M70 71L82 64M74 72L88 63.6M80 72L92 64.4", "none", stroke="#f07a2a", sw=1.2, cap="round"),
-          path("M24 63.6L34 68.6M28.6 61.4L40 68M34 60.4L41.4 65M64 62.6L68 65.6M68.6 60.4L71.4 62.6", "none", stroke="#ffffff", sw=.7))
-    k.add(span(26, 97, 89, "Maryville", 15, "#ffffff", OLDSERIF, small=.8), span(43, 80, 96.4, "COLLEGE", 5.6, "#f58a2c", SANS, "700", track=True))
+    # a plain shield with the college's name (generic, not its badge)
+    k.add(shield(24, 46, 76, 60, wine, "#ffffff", 2.6), path("M36 66L48 58L58 64L70 54L82 62L90 60V66H36Z", "#ffffff", .9),
+          span(32, 92, 82, "Maryville", 16, "#ffffff", OLDSERIF, small=.8), span(44, 80, 91, "COLLEGE", 5.6, "#f58a2c", SANS, "700", track=True))
     die(k, "00000", 118, 276, 45, 103, "#ffffff")
     k.over(span(72, 229, 133, "Maryville College", 17, "#ffffff", OLDSERIF, small=.84),
            span(100, 202, 142, "IN THE GREAT SMOKY MOUNTAINS", 5.6, "#ffffff", SANS, "700"),
@@ -799,10 +704,8 @@ def milligan(k):
     k.add(rect(0, 111, 300, 3, orange), rect(0, 113, 300, 37, coal), boxes("#5d5d60"))
     k.add(rect(17, 118, 32, 21, "#e9e9e6", rx=4), rect(251, 118, 32, 21, "#e9e9e6", rx=4))
     k.add(span(79, 226, 28, "TENNESSEE", 21, coal, SANS, "700"))
-    # block M over a U-shaped base, an open book between them
-    k.add(path("M23 44H34.6L46.5 52L58.4 44H70V74.6H58.6V60.4L46.5 68.4L34.4 60.4V74.6H23Z", coal),
-          path("M23 78H34.4V86.4L46.5 94.4L58.6 86.4V78H70V84C70 97 60 106 46.5 106C33 106 23 97 23 84Z", orange),
-          path("M37.6 66L46 71.4V89.6L37.6 84Z", orange), path("M55.4 66L47 71.4V89.6L55.4 84Z", coal))
+    # a plain shield with a serif initial (generic, not the university's mark)
+    k.add(shield(22, 44, 50, 62, coal, orange, 2.4), span(30, 64, 92, "M", 44, orange, OLDSERIF, "700"))
     die(k, "00000", 104, 276, 44, 103)
     k.over(span(105, 196, 134.6, "Milligan", 22, "#ffffff", OLDSERIF, small=.8), rect(105, 136.6, 91, .5, "#ffffff"),
            span(116, 185, 144.2, "UNIVERSITY", 6.6, "#ffffff", SANS, "400", track=True))
@@ -813,16 +716,12 @@ def ole_miss(k):
     red, navy = "#c82d3b", "#3a4290"
     k.face = PALE
     k.add(boxes(), span(72, 235, 34, "TENNESSEE", 29, navy, OLDSERIF, "400", stroke=navy, sw=.5))
-    # oval medallion with a columned front
+    # a plain red oval with the initials and founding year (generic, not the university's mark)
     k.add(rect(18, 41, 55, 68, red, rx=27.5), rect(19.3, 42.3, 52.4, 65.4, "none", rx=26.2, stroke="#ffffff", sw=1.4),
-          path("M28 61.6L45.5 53L63 61.6Z", "#ffffff"), path("M33.4 60L45.5 54.8L57.6 60Z", red),
-          rect(28.4, 62.6, 34.2, 3, "#ffffff"), rect(27, 88, 37, 1.5, "#ffffff"), rect(25.6, 90.2, 39.8, 1.3, "#ffffff"),
-          "".join(path(f"M{29.4 + i * 5.7:.1f} 67H{33 + i * 5.7:.1f}V68.4H{32.6 + i * 5.7:.1f}L{32.9 + i * 5.7:.1f} 87.4H{29.5 + i * 5.7:.1f}"
-                       f"L{29.8 + i * 5.7:.1f} 68.4H{29.4 + i * 5.7:.1f}Z", "#ffffff") for i in range(6)),
-          span(34, 57, 100, "1848", 7.6, "#ffffff", OLDSERIF, "400", "italic", track=True))
+          span(26, 66, 86, "UM", 28, "#ffffff", OLDSERIF, "700"), span(34, 57, 100, "1848", 7.6, "#ffffff", OLDSERIF, "400", "italic", track=True))
     die(k, "0000", 93, 228)
     pair(k, "UM", 243, 263)
-    word = "'Brush Script MT','Segoe Script','Snell Roundhand',cursive"
+    word = SCRIPT
     k.over(span(84, 219, 137, "Ole Miss", 37, red, word, "400", stroke=navy, sw=5), span(84, 219, 137, "Ole Miss", 37, red, word, "400",
                                                                                     stroke=red, sw=1.4))
 
@@ -833,10 +732,8 @@ def mississippi_state(k):
     k.face = PALE
     k.add(boxes(tr=False), year("13"))
     state(k, m, 74, 230, 33, 27, HUMANIST, "700")
-    # block M with a straight banner across it
-    k.add(path("M23 47H42L52 63L62 47H81V57L78 60V92L81 95V105H60V95L62 92V80L52 95L42 80V92L44 95V105H23V95L26 92V60L23 57Z", m),
-          rect(12, 66, 80, 20, PALE, stroke=m, sw=2.4), rect(9, 63, 86, 26, "none", stroke=PALE, sw=1.6),
-          span(17, 87, 82.4, "STATE", 19, m, SLAB, "700", stroke=m, sw=.5))
+    # the initials in plain serif capitals (generic, not the university's mark)
+    k.add(span(14, 98, 96, "MSU", 40, m, OLDSERIF, "700", stroke=m, sw=.6), rect(14, 102, 84, 2, m))
     die(k, "0000", 115, 248, 45, 107)
     pair(k, "MS", 258, 278, 45, 107)
     k.over(span(75, 230, 133, "MISSISSIPPI STATE", 18, m, OLDSERIF, "700"), span(107, 198, 142, "UNIVERSITY", 7, m, SANS, "700", track=True))
@@ -848,9 +745,10 @@ def penn_state(k):
     k.face = PALE
     k.add(boxes())
     state(k, blue, 71, 231, 34, 29)
-    k.add(path("M22 41H78V84C78 92 74 96 68 99.6L50 110L32 99.6C26 96 22 92 22 84Z", blue), _statue(),
-          rect(22, 65, 56, 1, "#ffffff"), "".join(text(x, 79, c, 14, "#ffffff", "400", OLDSERIF) for x, c in
-                                                zip((29, 43, 57, 71), "1855")))
+    # a plain shield with the founding year (generic, not the association's mark)
+    k.add(path("M22 41H78V84C78 92 74 96 68 99.6L50 110L32 99.6C26 96 22 92 22 84Z", blue),
+          span(30, 70, 68, "PS", 24, "#ffffff", OLDSERIF, "700"), rect(26, 74, 48, 1, "#ffffff"),
+          "".join(text(x, 89, c, 13, "#ffffff", "400", OLDSERIF) for x, c in zip((32, 44, 56, 68), "1855")))
     die(k, "PS000", 106, 275)
     k.over(span(74, 224, 137, "Penn State Alumni Association", 13, blue, OLDSERIF, "700", small=.8))
 
@@ -872,39 +770,12 @@ def rhodes(k):
     bands(k, 36, 113, red)
     k.add(boxes("#8a1a26"))
     state(k, white, 72, 231, 32, 26, weight="700")
-    # black shield, red saltire edged in white, a small white charge in each quarter
-    cid = k.id("rhodes-shield")
+    # a plain quartered shield with an open book (generic, not the college's arms)
     form = "M23 43H73V88C73 97 60 102 48 107C36 102 23 97 23 88Z"
-    k.defs.append(f'<clipPath id="{cid}"><path d="{form}"/></clipPath>')
-    k.add(path("M21 94C26 103 36 108.6 48 109.4C60 108.6 70 103 75 94", "none", stroke="#141417", sw=2.2))
-    for i in range(9):
-        for s in (-1, 1):
-            a = math.radians(90 + s * (6 + i * 7.4))
-            x, y = 48 + 29 * math.cos(a), 79 + 31 * math.sin(a)
-            k.add(ellipse(round(x, 1), round(y, 1), 2.7, 1.4, "#141417", rotate=round(-s * (24 + i * 7.6))))
-    k.add(f'<g clip-path="url(#{cid})">' + rect(20, 40, 56, 70, "#141417")
-          + path("M20 40L76 104M76 40L20 104", "none", stroke="#ffffff", sw=12.4)
-          + path("M20 40L76 104M76 40L20 104", "none", stroke="#c22a34", sw=10.6) + "</g>", path(form, "none", stroke="#141417", sw=1.4))
-    w = dict(stroke="#ffffff", sw=.8, cap="round", join="round")
-    k.add(path("M48 67.6C45.6 65.6 42.6 65.6 40.6 66.4V77C42.6 76.2 45.6 76.2 48 78.2C50.4 76.2 53.4 76.2 55.4 77V66.4C53.4 65.6 50.4 65.6 48 "
-               "67.6Z", "#ffffff", stroke="#141417", sw=1),
-          path("M48 67.6V78M42.4 69C44 68.6 45.4 68.8 46.6 69.6M42.4 71.6C44 71.2 45.4 71.4 46.6 72.2M42.4 74.2C44 73.8 45.4 74 46.6 74.8M53.6 "
-               "69C52 68.6 50.6 68.8 49.4 69.6M53.6 71.6C52 71.2 50.6 71.4 49.4 72.2M53.6 74.2C52 73.8 50.6 74 49.4 74.8", "none",
-               stroke="#141417", sw=.6),
-          # a raised bent arm, an owl, a tree and a flower
-          path("M46.6 49.2L43.6 55.4C43.2 57 44 58 45.6 58H52.8V53.8H48.6L50 49.8M51 53.8V58", "none", **w),
-          path("M46 48.8C45.4 46.6 46.2 45 48 44.8C50.2 44.6 51.2 46 50.8 48C50.6 49.4 49.8 50 48.4 49.8ZM47.4 45.2L47.8 47M49.2 45L49.4 46.8",
-               "none", **w),
-          path("M27.6 65.6L28.8 67.4H32L33.2 65.6C34.2 69.4 34.2 74.6 32.4 78H28.4C26.6 74.6 26.6 69.4 27.6 65.6ZM27.4 79.4H33.4M30.4 70.2V71.4",
-               "none", **w),
-          circle(29.2, 69.2, .9, "#ffffff"), circle(31.6, 69.2, .9, "#ffffff"),
-          path("M28.8 74.6H32M29 76.4H31.8", "none", **w),
-          path("M65.6 80V72M63.4 80.2H67.8M65.6 75.6L63.2 73M65.6 74.6L68 72.2", "none", **w),
-          "".join(circle(x, y, 1.5, "#ffffff") for x, y in ((62.2, 72), (61.8, 69.4), (63.2, 67.2), (65.6, 66), (68, 67.2), (69.4, 69.4), (69,
-                                                                                                                        72),
-                                                            (65.6, 69), (64.2, 70.6), (67.2, 70.8))),
-          path("M48 101V96M44.6 95.6H51.4M45.4 95.4C43 92 43 89 43.4 86.6C45.4 88.6 46.4 91 46.6 95M50.6 95.4C53 92 53 89 52.6 86.6C50.6 88.6 "
-               "49.6 91 49.4 95M46.6 93C46.4 89.6 47 86.6 48 84.4C49 86.6 49.6 89.6 49.4 93", "none", **w))
+    k.add(path(form, "#141417"), path("M48 43H73V75H48Z", "#c22a34"), path("M23 75H48V107C36 102 23 97 23 88Z", "#c22a34"),
+          path(form, "none", stroke="#141417", sw=1.6),
+          path("M48 70C44 67 38 67 34 68.6V82C38 80.4 44 80.4 48 83C52 80.4 58 80.4 62 82V68.6C58 67 52 67 48 70Z", "#ffffff", stroke="#141417", sw=1),
+          path("M48 70V83", "none", stroke="#141417", sw=.8))
     pair(k, "RC", 82, 99, 44, 107)
     die(k, "0000", 110, 246, 44, 107)
     k.over(span(92, 209, 138, "RHODES", 25, white, OLDSERIF, "700"))
@@ -944,10 +815,8 @@ def trevecca(k):
     k.add(rect(0, 0, 300, 34, p), rect(0, 34, 300, 3, gold), rect(0, 113, 300, 3, gold), rect(0, 116, 300, 34, p),
           boxes("#9086bd"))
     state(k, "#e9e7f3", 72, 231, 31, 25)
-    # shield outline cut by a cross
-    k.add(path("M46.6 48.6L26.6 57V88C26.6 91 48 104 48 104C48 104 69.4 91 69.4 88V57L49.4 48.6", "none", stroke=p, sw=1.2, join="round"),
-          path("M44.6 53V60.6H30.4V58.6Z M51.4 53V60.6H65.6V58.6Z M30.4 64.4C35 63.4 40 63 44.6 63V98.4C40 95.4 30.4 89 30.4 86Z M65.6 64.4C61 "
-               "63.4 56 63 51.4 63V98.4C56 95.4 65.6 89 65.6 86Z", p))
+    # a plain purple shield with a gold serif initial (generic, not the university's mark)
+    k.add(shield(26, 48, 44, 56, p, gold, 2), span(36, 60, 90, "T", 36, gold, OLDSERIF, "700"))
     pair(k, "TU", 86, 105)
     die(k, "0000", 127, 262)
     k.over(span(72, 180, 141, "TREVECCA", 24, "#ffffff", OLDSERIF),
@@ -1010,9 +879,7 @@ def virginia_tech(k):
     k.add(boxes())
     state(k, "#2a1d52", 73, 233, 33, 28)
     k.add(span(12, 83, 67, "Virginia", 25, m, OLDSERIF, stroke=m, sw=.4), span(14, 55, 89, "Tech", 25, m, OLDSERIF, stroke=m, sw=.4),
-          path("M58 70H86V94L72 101.4L58 94Z", m, stroke=o, sw=2.2, join="round"),
-          "".join(rect(x, 73, w, 15, "#ffffff") for x, w in ((61.4, 3), (66, 1.2), (68.4, 1.2), (74.4, 1.2), (76.8, 1.2), (79.6, 3))),
-          rect(60.6, 88.4, 22.8, 1, "#ffffff"), span(63, 81.4, 94.8, "1872", 5.2, "#ffffff", OLDSERIF, "700", track=True))
+          path("M58 70H86V92L72 100L58 92Z", m, stroke=o, sw=2.2, join="round"), span(62, 82, 89, "VT", 15, "#ffffff", OLDSERIF, "700"))
     pair(k, "VT", 118, 139, 46, 108)
     die(k, "0000", 149, 283, 46, 108)
     k.over(span(85, 214, 138, "GO HOKIES", 23, m, SANS, "700", "italic", stroke=m, sw=.6))
