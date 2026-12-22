@@ -17,9 +17,10 @@ kit's 300x150 units, measured on the state's images:
 
 import math
 import random
+import re
 
-from kit import (CONDENSED, OLDSERIF, SANS, SCRIPT, SERIF, circle, drawn, ellipse, esc, g, line,
-                 mountains, path, poly, rect, star, text, W)
+from kit import (CONDENSED, OLDSERIF, SANS, SCRIPT, SERIF, SLAB, circle, drawn, ellipse, esc, g, line,
+                 path, poly, rect, star, text, W)
 import shapes as sh
 
 AR = "Arkansas"
@@ -226,30 +227,6 @@ def white_base(k, chars=None, x0=28, x1=236, body=None, body_fill=NAVY, body_w=1
         number(k, chars, x0, x1, fill, y=116)
     if body:
         bottom(k, body, body_fill, body_w, size, family=family)
-
-
-def _frame0(k, face="#ffffff", head_fill=INK, boxes=True, box="#8f8f8f", head_x=150, head_y=36, size=37,
-          holes=True, hole="#8f8f8f"):
-    k.face = face
-    if boxes:
-        k.add(rect(12, 10, 35, 24, "none", stroke=box, sw=1.2), rect(253, 10, 35, 24, "none", stroke=box, sw=1.2))
-    if holes:
-        k.add(circle(51, 13, 2.6, "none", stroke=hole, sw=1), circle(249, 13, 2.6, "none", stroke=hole, sw=1))
-    k.head("Arkansas", head_y, size, head_fill, OLDSERIF, "900", -1.4, x=head_x, fit=None, stroke=head_fill, sw=1.3)
-
-
-def _dots0(k, y=137, xs=(51, 249), fill="none", stroke="#8f8f8f"):
-    for x in xs:
-        k.add(circle(x, y, 2.6, fill, stroke=stroke if fill == "none" else None, sw=1))
-
-
-def _number0(k, chars, x=190, fill=INK, size=64, sx=.6, y=100, stack=None, stack_fill=None):
-    k.serial(x, y, size, fill, chars=chars, sx=sx, family=SANS, weight="700", ls=0, stack=stack, stack_fill=stack_fill)
-
-
-def _stacked0(k, letters, x, top, fill, size=24, gap=26, scale=1.5, family=SANS, weight="700", sx=.85):
-    for i, ch in enumerate(letters):
-        k.add(text(x, top + 4 + i * gap * 1.12, ch, size * scale, fill, weight, family, sx=sx))
 
 
 # ---------------------------------------------------------------- plates
@@ -667,223 +644,224 @@ def fallen_firefighters(k):
     bottom(k, "FIREFIGHTERS’ MEMORIAL", "#2a1614", 149, 12.6, 149, 139, OLDSERIF, edge="#ffffff", ew=.35)
 
 
+def _outline(fill, x=0, y=0, s=1, stroke=None, sw=None):
+    from ar_orgs import state
+    return state(fill, x, y, s, stroke, sw)
+
+
+def _clip_outline(k, body, x, y, s):
+    """`body` drawn in the state outline's own 72x64 units, clipped to the outline, placed at (x, y) scale s."""
+    shape = re.search(r"<path[^>]*/>", _outline("#000")).group(0)
+    k.defs.append(f'<clipPath id="{k.id("ol")}">{shape}</clipPath>')
+    return g(f'<g clip-path="url(#{k.id("ol")})">{body}</g>', x, y, s)
+
+
+def _flag_fill(n=7, field="#2a3a8a"):
+    out = "".join(rect(0, i * 64 / (2 * n) * 2, 72, 64 / (2 * n), "#c8202e") for i in range(n))
+    out += rect(0, 0, 32, 30, field)
+    return out + "".join(star(5 + c * 7.4, 5 + r * 7, 2.1, "#ffffff") for c in range(4) for r in range(4))
+
+
 @ar("Women Veterans")
 def women_veterans(k):
-    k.face = "#f4f4f8"
-    k.add(rect(0, 0, 150, 70, "#4a5aa8", opacity=.55))
-    for i in range(12):
-        k.add(star(14 + (i % 6) * 22, 14 + (i // 6) * 22, 5, "#ffffff", opacity=.9))
-    for i in range(5):
-        y = 40 + i * 26
-        k.add(path(f"M0 {y + 30} C80 {y + 10} 180 {y - 30} 300 {y - 60} L300 {y - 46} C180 {y - 16} 80 {y + 24} 0 {y + 44} Z",
-                   "#c8304a", .45))
-    k.add(rect(8, 48, 34, 72, "#ffffff", rx=8))
-    _frame0(k, k.face, INK, boxes=False, hole="#ffffff")
-    k.add(rect(253, 10, 35, 24, "none", stroke="#c8c8c8", sw=1.2))
-    _stacked0(k, "WV", 64, 62, INK, 22, 26)
-    # a diamond (the state gem) in place of the veteran service emblem
-    k.add(poly([(86, 60), (104, 60), (110, 68), (95, 86), (80, 68)], "#ffffff", stroke=INK, sw=1.4),
-          path("M80 68 L110 68 M90 60 L95 86 L100 60", "none", stroke=INK, sw=.9))
-    _number0(k, "AAAA", 196, INK, 72, .62, 108)
-    k.tag("Woman Veteran", 140, 18.75, "#3a2a7a", SANS, "800", 0.4, x=128)
-    _dots0(k, 137, (52, 196))
+    k.face = "#f6f6fa"
+    # the flag waving across the whole plate: blue field of stars at the top left, red stripes sweeping up to the right
+    for i in range(6):
+        y = 30 + i * 24
+        k.add(path(f"M0 {y + 34} C90 {y + 14} 190 {y - 30} 300 {y - 64} L300 {y - 50} C190 {y - 16} 90 {y + 26} 0 {y + 46} Z", "#d23a4e", .6))
+    k.add(path("M0 0H128C110 22 80 40 0 56Z", "#3a4a9a", .75))
+    for i in range(10):
+        k.add(star(12 + (i % 5) * 22, 12 + (i // 5) * 20, 4.6, "#ffffff"))
+    k.add(rect(9, 50, 28, 74, "#ffffff", rx=6))
+    frame(k, k.face, INK, box="#b0b0c0", left=False, hole_edge="#9a9aa8")
+    stacked(k, "WV", 54, INK, 52, 116, 16)
+    k.add(poly([(70, 62), (90, 62), (96, 70), (80, 88), (64, 70)], "#ffffff", stroke=INK, sw=1.3),
+          path("M64 70H96M75 62L80 88L85 62", "none", stroke=INK, sw=.8))
+    number(k, "AAAA", 104, 284, INK, y=116, cap=62)
+    bottom(k, "Woman Veteran", "#4a2a8a", 128, 15, x=136, y=139, weight="800")
+
+
+def _hiker(c, pack=True, point=False):
+    """A hiker standing in silhouette facing right, about 26x62, feet at y 62."""
+    out = circle(13, 6, 5, c) + path("M8 12H18L21 34L18 36H9L6 32Z", c)
+    if pack:
+        out += rect(1, 13, 8, 18, c, rx=2)
+    out += path("M9 35L7 62H12L14 42L16 62H21L19 35Z", c)
+    out += path("M18 15L28 4" if point else "M18 15L22 30", "none", stroke=c, sw=3.6, cap="round")
+    return out + path("M8 15L4 30", "none", stroke=c, sw=3.4, cap="round")
 
 
 @ar("Arkansas State Parks")
 def state_parks(k):
-    k.face = "#ffffff"
-    k.add(rect(2, 2, 62, 146, k.lin([(0, "#f2a43a"), (.45, "#f6d28a"), (.7, "#8aa0c0"), (1, "#3a5a8a")])),
-          path("M2 110 C20 100 40 104 64 96 L64 148 L2 148 Z", "#1c1c1c"))
-    for x, h in ((22, 62), (44, 58)):
-        k.add(circle(x, 150 - h - 30, 5.5, "#2a2a2a"), path(f"M{x - 6} {150 - h - 24} L{x + 6} {150 - h - 24} "
-                                                             f"L{x + 8} {150 - h + 14} L{x + 4} {150 - h + 34} L{x - 4} {150 - h + 34} L{x - 8} {150 - h + 14} Z", "#2a2a2a"),
-              line(x + 7, 150 - h - 18, x + 12, 150 - h + 30, "#2a2a2a", 1.6))
-    _frame0(k, "#ffffff", "#2f4f1f", boxes=False, head_x=170)
-    k.add(rect(253, 10, 35, 24, "none", stroke="#a0a0a0", sw=1.2), ellipse(188, 14, 4, 2, "#4aa03a", rotate=-20))
-    _stacked0(k, "PK", 92, 62, INK, 22, 26)
-    _number0(k, "AAAA", 196, INK, 72, .62, 108)
-    k.tag("www.ArkansasStateParks.com", 140, 13.125, "#2f4f1f", SANS, "700", 0, x=168, fit=136)
-    _dots0(k, 137, (102, 248))
+    k.add(rect(0, 0, 70, 150, k.lin([(0, "#f29a3a"), (.4, "#f8d08a"), (.62, "#b8c4d8"), (1, "#3a5a8a")])),
+          path("M0 70C20 64 40 68 70 60V150H0Z", "#6a7aa0", .6), path("M0 108C20 100 44 98 70 104V150H0Z", "#141414"))
+    k.add(g(_hiker("#141414", point=True), 10, 48, 1.0), g(_hiker("#141414"), 38, 46, 1.0))
+    frame(k, "#ffffff", "#2f4f1f", leaf="#4aa03a", box="#a0a0a0", left=False, head_x=172, head_w=150)
+    stacked(k, "PK", 92, INK, 52, 116, 16)
+    number(k, "AAAA", 110, 284, INK, y=116, cap=62)
+    bottom(k, "www.ArkansasStateParks.com", "#2f4f1f", 130, 9.6, x=176, y=139)
 
 
 @ar("Buffalo River")
 def buffalo_river(k):
-    # a sketchy watercolour of the river bluffs, with a red canoe on the water
-    k.face = k.lin([(0, "#e8e0cc"), (.5, "#d8d4bc"), (1, "#c8d4cc")])
-    k.add(path("M0 0 L90 0 C80 30 70 60 76 92 L0 100 Z", "#c8a880", .7),
-          path("M0 20 C30 18 60 30 74 60 L0 70 Z", "#a88a60", .5),
-          path("M180 0 L300 0 L300 60 C260 50 220 56 200 40 Z", "#9aa86a", .6),
-          path("M0 96 C80 88 200 92 300 84 L300 150 L0 150 Z", "#b8ccc4", .8))
-    for i in range(8):
-        k.add(path(f"M{i * 40} {104 + (i % 3) * 8} C{i * 40 + 20} {100 + (i % 3) * 8} {i * 40 + 30} {108 + (i % 3) * 8} {i * 40 + 44} {104 + (i % 3) * 8}",
-                   "none", stroke="#7a8a80", sw=.8, opacity=.7))
-    k.add(path("M168 128 C188 134 224 134 244 128 L238 136 C218 140 192 140 174 136 Z", "#c84a2a"),
-          circle(232, 136, 9, "#4a5a5a"), mountains(140, "#ffffff", [(226, 6), (232, 9), (238, 5)], .7))
-    _frame0(k, k.face, INK, boxes=False)
-    _stacked0(k, "BR", 92, 62, INK, 22, 26)
-    _number0(k, "AAAA", 196, INK, 72, .62, 108)
-    k.tag("Buffalo River", 141, 16.25, INK, SERIF, "900", 0.4, x=124)
-    _dots0(k, 137, (52, 196), "#ffffff")
+    k.face = k.lin([(0, "#ece6d2"), (.6, "#dcd8c2"), (1, "#c8d8d0")])
+    # watercolour bluffs on the left, a wooded ridge on the right, the river below with a red canoe
+    k.add(path("M0 0H96C86 24 80 52 86 98L0 104Z", "#c8a47a", .75), path("M0 18C30 16 58 30 76 60L80 98H0Z", "#a8845a", .55),
+          "".join(path(f"M{x} {y}h{w}", "none", stroke="#8a6a48", sw=1.2, opacity=.6) for x, y, w in
+                  ((8, 30, 40), (14, 46, 50), (6, 62, 60), (18, 78, 56), (10, 90, 64))),
+          path("M150 0H300V64C260 54 220 60 190 44C170 34 160 20 150 0Z", "#8aa060", .6),
+          "".join(circle(170 + i * 16, 18 + (i % 3) * 10, 10, "#6a8a4a", .5) for i in range(8)),
+          path("M0 100C80 92 200 96 300 88V150H0Z", "#a8c4bc", .9))
+    for i in range(9):
+        y = 108 + (i % 3) * 10
+        k.add(path(f"M{i * 34} {y}c10 -3 18 3 30 0", "none", stroke="#6a8a84", sw=.9, opacity=.8))
+    k.add(path("M206 124C222 130 254 130 272 124L266 132C248 136 228 136 212 132Z", "#c8402a"),
+          path("M240 128L246 112L250 128", "none", stroke="#3a3a3a", sw=1.6), circle(246, 110, 2.4, "#3a3a3a"))
+    frame(k, "none", INK, box=None, hole_edge="#9a9a9a")
+    stacked(k, "BR", 92, INK, 52, 114, 16)
+    number(k, "AAAA", 110, 284, INK, y=114, cap=62)
+    bottom(k, "Buffalo River", INK, 98, 15, x=124, y=139, family=SERIF, weight="900")
 
 
 @ar("Committed To Education")
 def committed_to_education(k):
-    k.face = "#c8d8ec"
-    k.add(rect(4, 4, 292, 142, "none", stroke="#d8204a", sw=4, rx=8), rect(4, 118, 292, 20, "#1f5fb8"))
-    # an apple wearing a mortarboard over a red Arkansas outline, A+ in blue
-    k.add(poly([(166, 54), (236, 54), (236, 64), (242, 64), (238, 96), (230, 112), (166, 112)], "#d8204a"),
-          text(196, 96, "A+", 30, "#1f5fb8", "900", SANS),
-          poly([(160, 46), (186, 38), (210, 46), (186, 54)], "#f2a43a"), line(162, 47, 162, 62, "#f2a43a", 1.2),
-          circle(220, 42, 6, "#3aa04a"), poly([(218, 104), (228, 96), (238, 104), (228, 112)], "#ffffff", stroke="#1f5fb8", sw=.8))
-    k.head("Arkansas", 34, 28, "#1f6ac8", SANS, "400", 0, x=150, fit=None)
-    k.add(text(84, 110, "ED4U", 74 * 1.16, "#1f6ac8", "700", SANS, sx=.6))
-    k.tag("Committed To Education", 133, 12.5, "#ffffff", SANS, "700", 0.4, x=150)
+    k.face = "#cfe0f0"
+    k.add(rect(3, 3, 294, 144, "none", stroke="#d8204a", sw=4, rx=9), rect(5, 120, 290, 20, "#1f5fb8"))
+    # a red Arkansas with A+ on it, an apple in a mortarboard leaning on its corner
+    k.add(_outline("#d8204a", 174, 54, .98), text(212, 98, "A+", 26, "#1f5fb8", "900", SANS),
+          circle(178, 66, 10, "#d8302a", stroke="#8a1a1a", sw=.6), path("M178 57C179 53 182 51 185 51", "none", stroke="#3a7a2a", sw=1.6),
+          poly([(162, 54), (178, 46), (196, 54), (178, 62)], "#1f1f1f"), path("M194 54V66", "none", stroke="#f2b830", sw=1.2),
+          poly([(232, 104), (242, 96), (252, 104), (242, 112)], "#ffffff", stroke="#1f5fb8", sw=.8))
+    k.add(text(150, 38, "Arkansas", 30, "#1f6ac8", "400", SANS, fit=150))
+    holes(k, "#ffffff", "#9aa8b8", low=None)
+    boxes(k, "#8a9ab0")
+    number(k, "ED4U", 18, 166, "#1f6ac8", y=110, cap=58)
+    bottom(k, "Committed To Education", "#ffffff", 136, 12, x=150, y=134.6)
+
+
+def _capitol(c="#ececec", shade="#c8c8cc"):
+    """The State Capitol: a domed, columned building, about 92x86."""
+    out = rect(0, 54, 92, 32, c) + rect(26, 44, 40, 12, c) + poly([(24, 56), (46, 46), (68, 56)], shade)
+    out += path("M30 44C30 26 62 26 62 44Z", c) + rect(30, 40, 32, 5, shade) + rect(43, 16, 6, 14, c) + circle(46, 14, 3, shade)
+    out += "".join(rect(4 + i * 8, 58, 3, 26, shade) for i in range(11)) + "".join(rect(33 + i * 6, 32, 2, 8, shade) for i in range(5))
+    return out + rect(0, 84, 92, 2, shade)
 
 
 @ar("In God We Trust")
 def in_god_we_trust(k):
-    k.face = k.lin([(0, "#cfe0f2"), (.5, "#e8eef6"), (1, "#c4d8ee")])
-    for x, y, r in ((40, 60, 22), (90, 40, 18), (250, 50, 24), (200, 70, 18)):
-        k.add(circle(x, y, r, "#ffffff", opacity=.6))
-    # the State Capitol dome with the state flag beside it
-    k.add(rect(8, 100, 92, 40, "#e8e8e8"), rect(20, 86, 40, 16, "#e8e8e8"),
-          path("M24 86 C24 70 56 70 56 86 Z", "#d8d8d8"), rect(38, 62, 4, 10, "#d8d8d8"), circle(40, 60, 2.6, "#c8c8c8"),
-          "".join(rect(12 + i * 8, 104, 3, 34, "#c8c8c8") for i in range(11)),
-          line(66, 70, 66, 122, "#7a7a7a", 1.2), rect(66, 72, 20, 14, "#c8202e"),
-          poly([(70, 79), (76, 74), (82, 79), (76, 84)], "#ffffff"))
-    _frame0(k, k.face, "#a8203a", box="#a0a0a0")
-    k.add(ellipse(98, 22, 4, 2, "#4aa03a", rotate=-20))
-    _stacked0(k, "AR", 94, 62, INK, 22, 26)
-    _number0(k, "AAAB", 196, INK, 72, .62, 108)
-    k.tag("IN GOD WE TRUST", 138, 16.25, "#1f4f9a", OLDSERIF, "700", 0.6, x=172)
-    _dots0(k, 137, (52, 196))
+    k.face = k.lin([(0, "#bcd4ee"), (.6, "#e4ecf6"), (1, "#c8daee")])
+    for x, y, r in ((30, 50, 18), (54, 42, 14), (260, 52, 22), (230, 64, 16), (120, 30, 14)):
+        k.add(circle(x, y, r, "#ffffff", .55))
+    k.add(g(_capitol(), 6, 50, 1.0), path("M80 56V130", "none", stroke="#6a6a6a", sw=1.2),
+          rect(80, 58, 28, 18, "#c8202e"), poly([(85, 67), (94, 60), (103, 67), (94, 74)], "#ffffff", stroke="#1f3a8a", sw=1.2))
+    frame(k, "none", "#a8203a", box="#a0a0a0", hole_edge="#9a9a9a")
+    stacked(k, "AR", 118, INK, 52, 114, 15)
+    number(k, "AAAB", 134, 286, INK, y=114, cap=60)
+    bottom(k, "IN GOD WE TRUST", "#1f4f9a", 126, 13.6, x=176, y=139, family=OLDSERIF)
 
 
 @ar("Choose Life")
 def choose_life(k):
-    _frame0(k, "#f2c838", "#d8302a", box="#8a7a3a", hole="#8a7a3a")
-    # two children drawn in crayon, as on the plate
-    for cx, cy, r in ((30, 82, 17), (64, 84, 16)):
-        k.add(circle(cx, cy, r, "none", stroke="#4a5ab8", sw=2),
-              circle(cx - 5, cy - 3, 1.6, "#4a5ab8"), circle(cx + 5, cy - 3, 1.6, "#4a5ab8"),
-              path(f"M{cx - 6} {cy + 5} C{cx - 2} {cy + 9} {cx + 2} {cy + 9} {cx + 6} {cy + 5}", "none", stroke="#4a5ab8", sw=1.6),
-              path(f"M{cx - r} {cy + 12} L{cx - r - 4} {cy + 32} M{cx + r} {cy + 12} L{cx + r + 4} {cy + 32}", "none", stroke="#4a5ab8", sw=1.6))
-    k.add(path("M60 66 L68 72 L76 64 L72 74 Z", "#d8302a"), path("M14 70 C20 60 40 60 46 70", "none", stroke="#4a5ab8", sw=2))
-    _stacked0(k, "CL", 98, 64, "#8a9aa8", 20, 24, sx=.7)
-    _number0(k, "AACE", 196, INK, 70, .62, 108)
-    k.tag("Choose life", 141, 16.25, "#d8302a", SCRIPT, "400", 0.4, x=150)
-    _dots0(k, 137, (52, 248), stroke="#8a7a3a")
+    frame(k, "#f4c832", "#d8302a", box="#8a7a3a", hole_edge="#8a7a3a")
+    blue = "#3a4ab8"
+    # two children's faces in crayon, as on the plate: a girl with a bow and a boy
+    for cx, cy, r in ((28, 84, 18), (66, 86, 17)):
+        k.add(circle(cx, cy, r, "#fbe8c8", stroke=blue, sw=2), circle(cx - 6, cy - 3, 2, blue), circle(cx + 6, cy - 3, 2, blue),
+              path(f"M{cx - 7} {cy + 6}C{cx - 2} {cy + 11} {cx + 2} {cy + 11} {cx + 7} {cy + 6}", "none", stroke="#d8302a", sw=1.8, cap="round"))
+    k.add(path("M12 76C12 60 44 60 44 76C38 68 18 68 12 76Z", "#c8882a", stroke=blue, sw=1.4),
+          path("M50 78C52 64 80 64 82 78C74 70 58 70 50 78Z", "#8a5a2a", stroke=blue, sw=1.4),
+          path("M36 64L44 70L36 72ZM52 64L44 70L52 72Z", "#d8302a"))
+    stacked(k, "CL", 104, "#8a9aa8", 52, 116, 15)
+    number(k, "AACE", 120, 284, INK, y=116, cap=62)
+    bottom(k, "Choose life", "#d8302a", 88, 17, x=150, y=140, family=SCRIPT, weight="400")
 
 
 @ar("Susan G. Komen Breast Cancer")
 def komen(k):
-    _frame0(k, "#ffffff", "#1f4fa8")
-    k.add(path("M30 120 L58 60 C66 44 54 34 46 38 C36 42 34 54 42 66 L70 112", "none", stroke="#e8509a", sw=10, join="round"))
-    _stacked0(k, "SK", 92, 60, "#1f4fa8", 20, 26, sx=.8)
-    _number0(k, "ABC", 168, "#1f5fb0", 66, .62)
-    k.tag("CURE BREAST CANCER", 140, 16.25, INK, OLDSERIF, "400", 0, x=124, fit=130)
-    _dots0(k, 136, (52, 198))
+    frame(k, "#ffffff", "#1f4fa8", box="#b4b4b4", hole_edge="#9a9a9a")
+    k.add(path("M28 122L56 62C64 44 52 34 44 38C34 42 32 54 40 66L70 118", "none", stroke="#e8509a", sw=10, join="round", cap="butt"),
+          path("M28 122L56 62C64 44 52 34 44 38", "none", stroke="#f080b8", sw=3, opacity=.6))
+    stacked(k, "SK", 96, "#1f4fa8", 54, 114, 14)
+    number(k, "ABC", 112, 230, "#1f5fb0", y=114, cap=60)
+    bottom(k, "CURE BREAST CANCER", INK, 140, 13, x=124, y=139, family=OLDSERIF, weight="400")
 
 
 @ar("Autism Awareness")
 def autism(k):
-    _frame0(k, k.lin([(0, "#dceaf4"), (1, "#ffffff")]), "#e0402a", box="#b8c4cc")
-    # a blue Arkansas outline holding a four-piece puzzle disc
-    k.add(poly([(10, 38), (76, 38), (76, 46), (82, 46), (76, 72), (68, 94), (14, 94)], "#4a7ac8"),
-          path("M44 46 A20 20 0 0 1 64 66 L44 66 Z", "#9ac83a"), path("M64 66 A20 20 0 0 1 44 86 L44 66 Z", "#8a8a8a"),
-          path("M44 86 A20 20 0 0 1 24 66 L44 66 Z", "#4a8ad8"), path("M24 66 A20 20 0 0 1 44 46 L44 66 Z", "#e8402a"),
-          circle(44, 66, 4, "#f2d23a"))
-    _stacked0(k, "AU", 98, 60, INK, 20, 26, sx=.8)
-    _number0(k, "AAAA", 196, INK, 70, .62, 108)
-    k.tag("AUTISM AWARENESS", 141, 13.75, "#e0402a", OLDSERIF, "700", 0.6, x=150)
-    _dots0(k, 137, (102, 198))
+    frame(k, k.lin([(0, "#d4e6f4"), (1, "#ffffff")]), "#e0402a", box="#b8c4cc", hole_edge="#9a9a9a")
+    pieces = (rect(0, 0, 36, 32, "#e8402a") + rect(36, 0, 36, 32, "#9ac83a") + rect(0, 32, 36, 32, "#4a8ad8") + rect(36, 32, 36, 32, "#f2c23a"))
+    pieces += "".join(circle(x, y, 5, c) for x, y, c in ((36, 16, "#e8402a"), (18, 32, "#4a8ad8"), (54, 32, "#9ac83a"), (36, 48, "#f2c23a")))
+    pieces += path("M36 0V64M0 32H72", "none", stroke="#ffffff", sw=1.4)
+    k.add(_clip_outline(k, pieces, 10, 52, .98), _outline("none", 10, 52, .98, "#3a5a9a", 1.4))
+    stacked(k, "AU", 96, INK, 52, 114, 15)
+    number(k, "AAAA", 112, 284, INK, y=114, cap=60)
+    bottom(k, "AUTISM AWARENESS", "#e0402a", 118, 11.6, x=150, y=139, family=OLDSERIF)
 
 
 @ar("Support Our Troops")
 def support_our_troops(k):
-    _frame0(k, k.lin([(0, "#bfe0f6"), (1, "#f4f8fc")]), "#a8203a")
-    # a faceted diamond (the state gem) between the two halves of the serial
-    k.add(poly([(108, 76), (150, 76), (162, 88), (129, 124), (96, 88)], "#ffffff", stroke="#c8ccd4", sw=1),
-          path("M96 88 L162 88 M118 76 L129 124 L140 76", "none", stroke="#c8ccd4", sw=1))
-    k.over(text(62, 112, "000", 66 * 1.16, INK, "700", SANS, sx=.6), text(214, 112, "AAA", 66 * 1.16, INK, "700", SANS, sx=.6))
-    k.add(rect(60, 122, 132, 16, k.lin([(0, "#ffffff"), (1, "#f2dede")], x2=1, y2=0)),
-          circle(68, 130, 6, "#1f4fa8"), circle(66, 130, 3, "#f2c230"))
-    k.tag("Support Our Troops!", 135, 13.75, "#1f2f7a", SANS, "800", 0.2, x=130, style="italic")
-    _dots0(k, 130, (52, 196))
+    diamond_base(k)
+    k.over(rect(74, 121.5, 152, 17, k.lin([(0, "#ffffff"), (1, "#f2dede")], x2=1, y2=0), rx=.6, stroke="#c8c8c8", sw=.5),
+           path("M84 136C84 128 90 124 92 130C94 124 100 128 100 136L92 128Z", "#f2c230", stroke="#1f2f7a", sw=.6),
+           text(160, 134.6, "Support Our Troops!", 11.4, "#1f2f7a", "800", SANS, style="italic", fit=110))
 
 
 @ar("University of Central Arkansas")
 def uca(k):
-    purple = "#5a2a8a"
-    k.add(rect(4, 4, 292, 34, purple), rect(4, 116, 292, 16, purple))
-    _frame0(k, "#ffffff", "#ffffff", box="#3a1a5a", hole="#ffffff")
-    # the bear mark becomes a generic bear head over a plain UCA shield
-    k.add(circle(46, 66, 16, purple), circle(34, 52, 5, purple), circle(58, 52, 5, purple),
-          ellipse(46, 72, 7, 5, "#c8b8e0"), circle(40, 62, 1.6, "#ffffff"), circle(52, 62, 1.6, "#ffffff"),
-          path("M22 82 L70 82 L66 100 L26 100 Z", "#8a8a8a"), text(46, 96, "UCA", 13, purple, "900", SANS),
-          text(46, 106, "BEARS", 5, "#3a3a3a", "800", SANS))
-    _number0(k, "3ASR", 192, "#2a2a2a", 64, .62, 104)
-    k.tag("University of Central Arkansas", 128, 12.5, "#ffffff", SERIF, "700", 0.2, x=150, fit=150)
-    _dots0(k, 124, (100, 200), "#ffffff")
+    from ar_college import _bear
+    purple = "#4a2a7a"
+    k.add(rect(0, 0, 300, 46, purple), rect(0, 122, 300, 28, purple))
+    frame(k, "#ffffff", "#ffffff", box="#2a1a4a", hole_edge="#9a9a9a")
+    k.add(g(_bear(), 14, 48, .86), text(42, 114, "UCA", 22, purple, "900", SLAB, fit=52, stroke="#ffffff", sw=1.4))
+    number(k, "3ASR", 112, 280, INK, y=114, cap=60)
+    bottom(k, "University of Central Arkansas", "#ffffff", 156, 10, x=150, y=138, family=SERIF)
 
 
 @ar("Arkansas Tech University")
 def arkansas_tech(k):
     green, gold = "#1f5a2a", "#f2d23a"
-    k.face = green
-    k.add(path("M0 0 L62 0 L48 70 L64 150 L0 150 Z", "#5a8a6a", .6))
-    _frame0(k, green, gold, box="#5a8a6a", hole="#ffffff")
-    # an Arkansas outline badge with TECH across it, in gold and white
-    k.add(poly([(8, 52), (68, 52), (68, 58), (74, 58), (68, 82), (62, 100), (8, 100)], green, stroke=gold, sw=2.4),
-          text(40, 82, "TECH", 15, "#ffffff", "900", SANS))
-    _number0(k, "00AAA", 188, "#ffffff", 68, .58, 106, stack=None)
-    k.tag("ARKANSAS TECH UNIVERSITY", 140, 13.75, gold, SANS, "800", 0.2, x=150)
-    _dots0(k, 136, (52, 198), "#ffffff")
+    k.add(path("M0 0H64L50 70L66 150H0Z", "#5a8a6a", .5))
+    frame(k, green, gold, box="#5a8a6a", hole_edge="#c8d8c8")
+    k.add(_outline(green, 6, 56, .9, gold, 3), text(38, 94, "TECH", 16, "#ffffff", "900", SANS, fit=48))
+    number(k, "00AAA", 82, 286, "#ffffff", y=116, cap=62)
+    bottom(k, "• ARKANSAS TECH UNIVERSITY •", gold, 160, 10.6, x=150, y=139, weight="800")
+
+
+def _bison(c=INK):
+    """A bison charging to the left, about 64x40 (generic)."""
+    out = path("M10 18C10 8 20 2 32 4C40 0 54 2 60 12C64 18 62 26 58 30L56 40H51L50 32H30L26 40H21L20 30C14 30 10 26 10 18Z", c)
+    out += path("M10 14C4 14 0 20 2 26L10 28Z", c) + path("M8 10C6 6 8 2 12 2", "none", stroke=c, sw=2, cap="round")
+    return out + path("M60 14C66 14 68 20 64 24", "none", stroke=c, sw=1.6)
 
 
 @ar("Harding University")
 def harding(k):
-    k.face = "#ffffff"
-    k.add(rect(2, 2, 296, 146, "none", stroke="#e0a878", sw=4, rx=8))
-    _frame0(k, "#ffffff", INK, box="#a0a0a0")
-    # the bison-and-HU mark becomes a generic charging bison beside plain HU lettering
-    k.add(path("M14 104 C14 86 22 74 34 72 C42 64 54 64 58 72 L60 82 L56 96 L52 104 L48 104 L48 96 L30 98 L26 106 L20 106 Z", INK),
-          text(64, 96, "HU", 22, "#ffffff", "900", SERIF, style="italic", stroke="#7a1a2a", sw=1.6))
-    _number0(k, "15AAA", 182, INK, 66, .62, 106)
-    k.tag("HARDING", 141, 18.75, INK, OLDSERIF, "700", 0.6, x=150)
-    _dots0(k, 137, (102, 198))
+    k.add(rect(2, 2, 296, 146, "none", stroke="#d8a070", sw=4, rx=8))
+    frame(k, "#ffffff", INK, box="#a0a0a0", hole_edge="#9a9a9a")
+    k.add(g(_bison(), 10, 68, 1.0), text(60, 104, "HU", 24, "#ffffff", "900", SERIF, style="italic", stroke="#7a1a2a", sw=1.6))
+    number(k, "15AAA", 104, 284, INK, y=116, cap=62)
+    bottom(k, "HARDING", INK, 84, 15, x=150, y=140, family=OLDSERIF, caps=True)
 
 
 @ar("Cattlemen's Foundation")
 def cattlemen(k):
-    _frame0(k, "#ffffff", "#3a3aa0")
-    # an Arkansas outline filled with a waving flag, a rider and a calf in silhouette
-    k.add(poly([(12, 42), (80, 42), (80, 48), (86, 48), (80, 74), (74, 102), (12, 102)], "#e8e8ee"),
-          "".join(path(f"M12 {46 + i * 10} C40 {42 + i * 10} 60 {50 + i * 10} 84 {46 + i * 10} L84 {51 + i * 10} "
-                       f"C60 {55 + i * 10} 40 {47 + i * 10} 12 {51 + i * 10} Z", "#c8304a", .8) for i in range(6)),
-          rect(12, 42, 26, 22, "#3a4aa0"))
-    for i in range(6):
-        k.add(star(16 + (i % 3) * 8, 48 + (i // 3) * 9, 2.4, "#ffffff"))
-    k.add(g(sh.horse_walking(INK), 30, 60, .5), circle(40, 46, 3, INK),
-          path("M50 86 C54 80 66 80 70 86 L70 96 L66 96 L66 90 L54 90 L54 96 L50 96 Z", INK))
-    _stacked0(k, "CF", 104, 60, "#8a1a3a", 22, 26, sx=.8)
-    _number0(k, "AACT", 200, "#8a1a3a", 66, .6)
-    k.tag("Arkansas Cattlemen", 140, 15, "#3a3aa0", SANS, "700", 0.2, x=124)
-    _dots0(k, 136, (52, 198))
+    frame(k, "#ffffff", "#2e2f7c", box="#b4b4b4", hole_edge="#9a9a9a")
+    k.add(_clip_outline(k, _flag_fill(), 8, 50, 1.0), _outline("none", 8, 50, 1.0, "#5a5a5a", .8))
+    k.add(g(sh.horse_walking(INK), 14, 66, .42), circle(30, 62, 3, INK), path("M27 64L33 64L34 74L28 74Z", INK),
+          path("M50 92C52 86 62 86 66 90L66 100H63V95H53V100H50Z", INK))
+    stacked(k, "CF", 98, "#8a1a3a", 52, 116, 15)
+    number(k, "AACT", 114, 284, "#8a1a3a", y=116, cap=62)
+    bottom(k, "Arkansas Cattlemen", "#2e2f7c", 120, 13, x=150, y=139)
 
 
 @ar("Arkansas Agricultural Education (FFA)")
 def ffa(k):
     blue, gold = "#1f3f8a", "#e8c838"
-    k.face = "#ffffff"
-    k.add(path("M2 2 L52 2 C44 40 44 110 52 148 L2 148 Z", blue))
-    _frame0(k, "#ffffff", blue, boxes=False)
-    k.add(rect(253, 10, 35, 24, "none", stroke="#a0a0a0", sw=1.2))
-    # a gold FFA-style emblem: a disc with an eagle on top and plain FFA lettering
-    k.add(circle(28, 80, 19, gold), circle(28, 80, 15, "none", stroke=blue, sw=1),
-          path("M14 58 C20 52 36 52 42 58 L28 62 Z", gold), text(28, 84, "FFA", 10, blue, "900", SANS),
-          path("M18 92 C24 96 32 96 38 92", "none", stroke="#c8302a", sw=1.6))
-    _stacked0(k, "AG", 86, 62, blue, 22, 26, sx=.8)
-    _number0(k, "AAAA", 196, blue, 70, .62, 106)
-    k.tag("Agricultural Education", 140, 15, blue, SANS, "700", 0.2, x=150)
-    _dots0(k, 137, (102, 248))
+    k.add(path("M0 0H56C46 40 46 110 56 150H0Z", blue))
+    frame(k, "#ffffff", blue, box="#a0a0a0", left=False, hole_edge="#9a9a9a")
+    # a plain gold disc with FFA lettering and a sheaf of wheat in place of the organisation's emblem
+    k.add(circle(28, 84, 21, gold), circle(28, 84, 17, "none", stroke=blue, sw=1.2), text(28, 88, "FFA", 11, blue, "900", SANS),
+          "".join(path(f"M{28 + d} 100C{28 + d * 1.4} 96 {28 + d * 2} 94 {28 + d * 2.4} 92", "none", stroke="#c8902a", sw=1.2) for d in (-3, 0, 3)))
+    stacked(k, "AG", 92, blue, 52, 114, 15)
+    number(k, "AAAA", 110, 284, blue, y=114, cap=62)
+    bottom(k, "Agricultural Education", blue, 132, 12.4, x=162, y=139)
