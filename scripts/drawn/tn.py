@@ -1525,255 +1525,540 @@ def shelby_bottoms(k):
     k.over(ln(146, 228, 136, "East Nashville", 18, cream, "SignPainter,'Marker Felt','Chalkboard SE',cursive", "400"))
 
 
+def _apple_books(k, x, y):
+    """Red apple with a mortarboard on three labelled school books, about 74x70 from (x, y)."""
+    books = [("#2b5fb5", "READING", 0), ("#3a8fc8", "WRITING", 5), ("#1f4a96", "ARITHMETIC", 1)]
+    for i, (c, word, dx) in enumerate(books):
+        by = y + 44 + i * 9
+        k.add(rect(x + dx, by, 70, 9, c, rx=1.5), rect(x + dx + 66, by + 1, 3, 7, "#f4f1e6"),
+              ln(x + dx + 8, x + dx + 60, by + 7, word, 6.4, "#ffffff", SANS, "800"))
+    ax, ay = x + 36, y + 30
+    k.add(path(sm([(ax, ay - 12), (ax + 10, ay - 16), (ax + 17, ay - 7), (ax + 15, ay + 7), (ax + 6, ay + 14),
+                   (ax, ay + 12), (ax - 6, ay + 14), (ax - 15, ay + 7), (ax - 17, ay - 7), (ax - 10, ay - 16)]), "#d8231e"),
+          path(sm([(ax - 11, ay - 10), (ax - 6, ay - 13), (ax - 4, ay - 6), (ax - 9, ay + 2), (ax - 13, ay - 3)]), "#f47e70", .8),
+          path(f"M{ax} {ay - 12}L{ax + 1} {ay - 20}", "none", stroke="#5a3a1a", sw=2),
+          path(sm([(ax + 2, ay - 18), (ax + 9, ay - 23), (ax + 14, ay - 20), (ax + 7, ay - 16)]), "#3a8a2a"),
+          # mortarboard resting on the apple
+          poly([(ax - 18, ay - 25), (ax + 2, ay - 33), (ax + 22, ay - 25), (ax + 2, ay - 18)], "#141414"),
+          path(f"M{ax - 9} {ay - 23}V{ay - 17}C{ax - 3} {ay - 14} {ax + 7} {ay - 14} {ax + 13} {ay - 17}V{ay - 23}", "#141414"),
+          path(f"M{ax + 2} {ay - 25}L{ax + 18} {ay - 22}V{ay - 12}", "none", stroke="#e2b53a", sw=1.1), circle(ax + 18, ay - 11, 1.6, "#e2b53a"))
+
+
 @tn("Helping Schools")
 def helping_schools(k):
-    k.face = "#f4f6f9"
-    k.add(decals("#9aa3ad", tl=True, bl=True), g(sh.apple_books(), 22, 50, 1.05))
-    k.head("TENNESSEE", 31, 28, NAVY, SANS, "500", 0.6)
-    k.serial(196, 104, 62, "#141414", chars="0000G", sx=.66)
-    k.add(rect(112, 116, 138, 26, NAVY))
-    k.tag("HELPING SCHOOLS", 136, 16, "#ffffff", CONDENSED, "700", 0.6, x=181)
+    k.face = k.lin([(0, "#e9edf4"), (.5, "#f7f8fb"), (1, "#e6eaf1")])
+    k.add(boxes("#9aa3b4"), ln(71, 236, 31, "TENNESSEE", 29, "#203a8c", OLDSERIF, "700"))
+    _apple_books(k, 14, 44)
+    dies(k, "0000G", 117, 37, 40, 76, 30)
+    k.over(rect(80, 118, 146, 26, "#1d3a8a"), ln(87, 219, 138, "HELPING SCHOOLS", 17, "#ffffff", CONDENSED, "700"))
 
 
 @tn("Historic Franklin")
 def historic_franklin(k):
-    k.face = k.lin([(0, "#d6e3ee"), (.7, "#eef2f5"), (1, "#e2e8ec")])
-    k.add(g(sh.house("#6a6a6a", "#3a3a3a"), 6, 56, 1.15),
-          "".join(pine(x, 116, 26, "#4a5a4a", .8) for x in (6, 90)),
-          "".join(sh.sunflower(10 + i * 16, 116 + (i % 2) * 5, 7) for i in range(13)),
-          path("M0 120 L300 120 L300 150 L0 150 Z", "#3f6b2a", .3), decals("#8fa0b0", tl=True))
-    k.head(TN, 33, 30, "#141414", OLDSERIF, "700", 0.6)
-    k.serial(204, 104, 62, "#141414", chars="0000", stack="FT")
-    k.tag("Historic Franklin", 141, 18, "#141414", OLDSERIF, "700", 0.4)
+    k.face = k.lin([(0, "#cfe0ee"), (.55, "#edf2f6"), (1, "#e4e9e4")])
+    dark, grey, pale = "#2b2b2b", "#6d6d6d", "#cfcfcf"
+    # magnolias behind the house
+    for cx, cy, r in ((12, 58, 18), (30, 46, 16), (100, 52, 15), (112, 70, 14), (6, 80, 14)):
+        k.add(circle(cx, cy, r, "#3d4a3a", .85))
+    # two-storey brick house with a double gallery porch
+    k.add(poly([(20, 54), (58, 40), (96, 54)], dark), rect(24, 54, 70, 56, grey), rect(24, 54, 70, 3, dark),
+          rect(30, 34, 6, 14, dark), rect(80, 36, 6, 14, dark))
+    for i in range(4):
+        x = 30 + i * 17
+        k.add(rect(x, 60, 8, 12, pale, stroke=dark, sw=.8), rect(x, 82, 8, 14, pale, stroke=dark, sw=.8),
+              line(x + 4, 60, x + 4, 72, dark, .5), line(x + 4, 82, x + 4, 96, dark, .5))
+    k.add(rect(22, 76, 74, 2.4, dark), "".join(rect(24 + i * 11.3, 78, 2, 32, "#ececec") for i in range(7)),
+          rect(22, 108, 74, 3, dark), path("M24 76H94M24 98H94", "none", stroke="#ececec", sw=1))
+    # a row of sunflowers along the fence line
+    k.add(rect(0, 106, 300, 14, "#5e7f3a"))
+    for i in range(20):
+        x, y = 8 + i * 15.4, 108 + (i % 3) * 3
+        k.add(path("".join(sl(x, y, x + 6 * math.cos(a), y + 6 * math.sin(a), 0, 1.6) for a in [j * math.pi / 6 for j in range(12)]), "#f0b820"),
+              circle(x, y, 2.6, "#5a3a14"))
+    k.add(boxes("#8c9aa8", "tl tr br"), ln(67, 233, 33, "Tennessee", 30, "#141414", OLDSERIF, "700"))
+    stk(k, "FT", 122, 40, 66, 18)
+    dies(k, "0000", 160, 37, 40, 66, 30)
+    k.over(ln(74, 226, 141, "Historic Franklin", 20, "#141414", OLDSERIF, "700"))
+
+
+def _kneeling(k, fill, dark, hi):
+    """A police officer kneeling on one knee, elbow on the raised knee and head bowed into the hand, facing right."""
+    def limb(d, w, c):
+        return path(d, "none", stroke=c, sw=w, cap="round", join="round")
+    k.add(limb("M56 88L48 110L24 111", 11, dark), path("M14 104C18 102 24 104 26 108L26 114H12Z", dark),
+          path(sm([(50, 46), (62, 44), (72, 50), (70, 70), (66, 88), (52, 90), (46, 70), (46, 56)]), fill),
+          limb("M60 86L92 80L94 106", 11, fill), path("M88 104H104C108 106 108 112 106 114H88Z", dark),
+          limb("M66 52L86 74", 8, dark), limb("M86 74L72 46", 7, fill), circle(70, 44, 3.6, fill),
+          circle(66, 38, 7.4, fill), path("M57 34C58 26 70 25 74 31L78 36L70 35C66 33 62 34 58 36Z", dark),
+          path("M48 76H68", "none", stroke=dark, sw=2.4), circle(56, 58, 2, "#e8edf6"),
+          path("M50 50C52 60 52 70 50 80M64 90L88 84M90 84L92 102", "none", stroke=hi, sw=1, cap="round", opacity=.8))
 
 
 @tn("Honoring Law Enforcement")
 def honoring_law(k):
-    k.face = "#0c0c0c"
-    k.add(rect(0, 70, 120, 7, "#1f4fd8"), g(sh.kneeling_officer(), 34, 42, 1.2),
-          tristar(222, 80, 40, "#3a3a3a", "#0c0c0c", "#3a3a3a"), decals("#4a4a4a", bl=True))
-    k.head(TN, 28, 19, "#ffffff", SANS, "600", 0.8)
-    k.serial(176, 102, 48, "#f2f2f2", chars="0000", sx=.78)
-    k.tag("Honoring The Fallen", 136, 14, "#ffffff", SANS, "600", 0.4)
+    k.face = k.lin([(0, "#232323"), (1, "#0d0d0d")])
+    k.add(boxes("#555555"), rect(0, 63, 112, 9, "#2a57d8"))
+    _kneeling(k, "#93a7cc", "#3d5180", "#e6ecf7")
+    k.add(circle(226, 76, 44, "#1c1c1c", stroke="#454545", sw=4.5))
+    for a in (-90, 30, 150):
+        r = math.radians(a)
+        k.add(star(226 + 21 * math.cos(r), 76 + 21 * math.sin(r), 15, "#454545", rot=a + 180))
+    k.add(ln(116, 186, 31, "Tennessee", 19, "#ffffff", SANS, "600"))
+    dies(k, "0000", 128, 27, 50, 54, 22, "#f2f2f2")
+    k.over(ln(94, 206, 140, "Honoring The Fallen", 15, "#ffffff", SANS, "600"))
+
+
+def _fire_cross(cx, cy, r, red, white="#ffffff"):
+    """A fire-service cross: four flared, notched arms round a ring."""
+    out = ""
+    for a in range(4):
+        arm = (f"M{-r * .22:.1f} {-r * .28:.1f}L{-r * .55:.1f} {-r * .92:.1f}L{-r * .2:.1f} {-r * .8:.1f}L0 {-r:.1f}"
+               f"L{r * .2:.1f} {-r * .8:.1f}L{r * .55:.1f} {-r * .92:.1f}L{r * .22:.1f} {-r * .28:.1f}Z")
+        out += f'<g transform="translate({cx} {cy}) rotate({a * 90})">' + path(arm, red) + path(arm, "none", stroke=white, sw=.9) + "</g>"
+    return out + circle(cx, cy, r * .4, white, stroke=red, sw=r * .08) + circle(cx, cy, r * .3, "none", stroke=red, sw=.8)
 
 
 @tn("International Association of Firefighters")
 def iaff(k):
-    k.face = "#f6f6f6"
-    k.add(decals("#9aa3ad", bl=True), g(sh.maltese_cross(), 28, 44, 1.05))
+    k.face = k.lin([(0, "#eeeeee"), (.5, "#f8f8f8"), (1, "#ebebeb")])
+    red = "#e0242a"
+    k.add(boxes("#a0a0a0"), ln(68, 232, 32, "TENNESSEE", 29, red, OLDSERIF, "400"))
     for i, ch in enumerate("IAFF"):
-        k.add(text(18 + i * 4, 52 + i * 18, ch, 14, "#c8322a", "400", OLDSERIF))
-    k.head("TENNESSEE", 33, 30, "#c8322a", OLDSERIF, "400", 0.4)
-    k.serial(176, 108, 64, "#c8322a", chars="0000")
-    k.over(text(262, 76, "F", 22, "#c8322a", sx=.8), text(262, 102, "F", 22, "#c8322a", sx=.8))
-    k.tag("FIREFIGHTER", 136, 15, "#c8322a", OLDSERIF, "400", 1)
+        k.add(text(16 + i * 6, 58 + i * 19, ch, 17, "#c7a46a", "400", OLDSERIF))
+    k.add(_fire_cross(64, 78, 30, red), text(64, 85, "F", 20, red, "800", OLDSERIF),
+          text(64, 64, "IAFF", 4.6, red, "700"), text(64, 97, "AFL-CIO", 4, red, "700"))
+    dies(k, "0000", 112, 36, 42, 70, 30, red)
+    stk(k, "FF", 250, 42, 70, 19, red)
+    k.over(ln(90, 210, 141, "FIREFIGHTER", 18, red, OLDSERIF, "400"))
 
 
 @tn("Isaiah 117 House")
 def isaiah_117(k):
     k.face = "#ffffff"
-    k.add(rect(0, 0, 300, 36, "#d8d8d8"), rect(0, 36, 300, 2, "#c8322a"), rect(0, 112, 300, 38, "#d8d8d8"),
-          g(sh.house_ring(), 16, 50, 1.0), decals("#8a8a8a", bl=True))
-    k.head("TENNESSEE", 29, 25, "#1c1c1c", SANS, "500", 1.4)
-    k.serial(176, 100, 46, "#2a2a2a", chars="0000", sx=.8)
-    k.tag("Isaiah 117", 140, 24, "#1c1c1c", SANS, "800", 0)
+    k.add(rect(0, 0, 300, 40, k.lin([(0, "#d6d6d6"), (1, "#c6c6c6")])), rect(0, 40, 300, 1.8, "#c8202a"),
+          rect(0, 108, 300, 42, k.lin([(0, "#cdcdcd"), (1, "#bdbdbd")])), rect(0, 107, 300, 1.8, "#c8202a"),
+          boxes("#7a7a7a"), ln(76, 224, 31, "TENNESSEE", 24, "#141414", SANS, "500"))
+    k.add(circle(46, 74, 25, "#ffffff", stroke="#9a2a2a", sw=1.6),
+          poly([(28, 74), (46, 58), (64, 74)], "#3a3a3a"), rect(32, 74, 28, 20, "#f4f4f4", stroke="#3a3a3a", sw=.8),
+          rect(35, 79, 7, 15, "#c8202a"), rect(47, 78, 9, 8, "#3a86c8"), path("M51.5 78V86M47 82H56", "none", stroke="#ffffff", sw=.8),
+          path(sm([(44, 95), (50, 89), (58, 88), (64, 92), (63, 95)]), "#3aa84a"), rect(56, 62, 3.4, 8, "#3a3a3a"))
+    dies(k, "0000", 140, 32, 48, 54, 25, "#1c1c1c")
+    k.over(ln(80, 160, 141, "Isaiah", 27, "#141414", SANS, "800"), ln(171, 222, 141, "117", 27, "#141414", SANS, "800"),
+           poly([(158, 124), (166, 116), (174, 124)], "none", stroke="#c8202a", sw=2), rect(162, 124, 8, 9, "#c8202a"))
+
+
+def _jeep(c="#ffffff"):
+    """An off-road jeep three-quarter front, outlined in white on black, 112x80."""
+    s = dict(fill="none", stroke=c, sw=1.6, join="round", cap="round")
+    out = path("M0 62L4 54L56 50L64 38L106 40L112 52L110 82L66 82L62 68L0 72", **s)
+    out += path("M56 50L52 22L64 20L70 38M52 22L104 20L106 40M60 50H106", **s)
+    out += path("M64 54H108V78H64Z", **s) + "".join(path(f"M{72 + i * 5} 58V74", **{**s, "sw": 1.2}) for i in range(7))
+    out += circle(68, 64, 4, "none", stroke=c, sw=1.4) + circle(104, 64, 4, "none", stroke=c, sw=1.4)
+    out += path("M4 54C10 42 26 42 32 54M68 82C70 70 96 70 100 82", **s)
+    for cx, cy, rx in ((18, 76, 17), (86, 92, 19)):
+        out += ellipse(cx, cy, rx, rx * 1.05, "#0b0b0b") + ellipse(cx, cy, rx, rx * 1.05, "none") + circle(cx, cy, rx, "none", stroke=c, sw=2.2)
+        out += circle(cx, cy, rx * .45, "none", stroke=c, sw=1.4) + "".join(
+            line(cx + rx * .62 * math.cos(math.radians(a)), cy + rx * .62 * math.sin(math.radians(a)),
+                 cx + rx * .92 * math.cos(math.radians(a)), cy + rx * .92 * math.sin(math.radians(a)), c, 1.6) for a in range(0, 360, 30))
+    return out + path("M80 40L84 30M96 41L98 31", "none", stroke=c, sw=1.2)
 
 
 @tn("Explore TN (Jeep)")
 def explore_tn(k):
-    k.face = "#0e0e0e"
-    k.add(g(sh.jeep_outline(), 4, 58, 1.1),
-          path("M120 130 L160 90 L176 104 L196 78 L222 108 L240 96 L276 130", "none", stroke="#ffffff", sw=1.6),
-          path("M160 90 L166 100 L172 96 M196 78 L202 92 L210 88", "none", stroke="#ffffff", sw=1.2),
-          decals("#4a4a4a", bl=True))
-    k.head("TENNESSEE", 32, 29, "#ffffff", SANS, "700", 0.4)
-    k.serial(176, 98, 46, "#f2f2f2", chars="0000", sx=.78)
-    k.tag("explore tn", 140, 18, "#ffffff", SCRIPT, "400", 0.5, "italic", x=216)
+    k.face = "#0b0b0b"
+    k.add(boxes("#5a5a5a"), ln(70, 232, 33, "TENNESSEE", 30, "#ffffff", SANS, "700"), g(_jeep(), -4, 40, 1.0),
+          path("M104 136L132 112L142 120L168 92L182 104L192 96L216 120L228 112L262 136", "none", stroke="#ffffff", sw=1.6, join="round"),
+          path("M168 92L172 104L178 100M192 96L196 106", "none", stroke="#ffffff", sw=1.2))
+    dies(k, "0000", 144, 30, 42, 50, 24, "#f2f2f2")
+    k.over(ln(196, 268, 142, "explore tn", 17, "#ffffff", "'Snell Roundhand','Apple Chancery',cursive", "400", style="italic"))
+
+
+def _crest(cx, cy, field, gold, ribbon):
+    """A generic coat of arms: helm and mantling over a quartered shield on a ribbon, about 60x70."""
+    sh_d = f"M{cx - 17} {cy - 14}H{cx + 17}V{cy + 4}C{cx + 17} {cy + 18} {cx + 8} {cy + 26} {cx} {cy + 30}C{cx - 8} {cy + 26} {cx - 17} {cy + 18} {cx - 17} {cy + 4}Z"
+    out = ""
+    for d in (-1, 1):
+        out += path(sm([(cx + d * 6, cy - 22), (cx + d * 20, cy - 24), (cx + d * 28, cy - 14), (cx + d * 26, cy + 4), (cx + d * 20, cy + 12),
+                        (cx + d * 22, cy - 2), (cx + d * 16, cy - 12)]), ribbon)
+        out += path(f"M{cx + d * 10} {cy - 21}C{cx + d * 22} {cy - 20} {cx + d * 24} {cy - 8} {cx + d * 22} {cy + 2}", "none", stroke=gold, sw=1.6)
+    out += path(f"M{cx - 9} {cy - 18}C{cx - 10} {cy - 34} {cx + 10} {cy - 34} {cx + 9} {cy - 18}Z", "#9a9a9a", stroke="#3a3a3a", sw=.8)
+    out += "".join(path(f"M{cx - 6} {cy - 27 + i * 3}H{cx + 6}", "none", stroke="#3a3a3a", sw=.9) for i in range(3))
+    out += path(sh_d, "#ffffff", stroke="#2a2a2a", sw=1)
+    out += path(f"M{cx} {cy - 14}H{cx + 17}V{cy + 4}H{cx}Z", field) + path(f"M{cx - 17} {cy + 4}H{cx}V{cy + 30}C{cx - 8} {cy + 26} {cx - 17} {cy + 18} {cx - 17} {cy + 4}Z", field)
+    out += star(cx - 8.5, cy - 5, 5, gold) + star(cx + 8.5, cy + 13, 5, gold) + path(sh_d, "none", stroke="#2a2a2a", sw=1)
+    out += path(f"M{cx - 30} {cy + 30}C{cx - 14} {cy + 36} {cx + 14} {cy + 36} {cx + 30} {cy + 30}L{cx + 34} {cy + 38}L{cx + 28} {cy + 38}"
+                f"C{cx + 12} {cy + 44} {cx - 12} {cy + 44} {cx - 28} {cy + 38}L{cx - 34} {cy + 38}Z", ribbon)
+    return out
 
 
 @tn("Kappa Alpha Psi")
 def kappa_alpha_psi(k):
-    k.face = "#f1efc8"
-    k.add(decals("#b0aa80", bl=True), g(sh.crest("#c8102e", "#e2b53a"), 30, 48, .9),
-          text(16, 56, "K", 14, "#c8102e", "400", OLDSERIF), text(16, 74, "A", 14, "#c8102e", "400", OLDSERIF),
-          text(16, 92, "Ψ", 14, "#c8102e", "400", OLDSERIF), text(56, 120, "1911", 9, "#c8102e", "700", SERIF))
-    k.head("TENNESSEE", 31, 24, "#141414", SANS, "500", 2.4)
-    k.serial(176, 106, 62, "#141414", chars="000")
-    k.over(text(250, 72, "N", 22, "#141414", sx=.8), text(250, 98, "U", 22, "#141414", sx=.8))
-    k.tag("Kappa Alpha Psi", 139, 18, "#c8102e", OLDSERIF, "400", 0.4)
+    k.face = k.lin([(0, "#ebe8c0"), (.5, "#f3f1d2"), (1, "#e6e2b8")])
+    red = "#c8202a"
+    k.add(boxes("#a9a37c"), ln(76, 226, 30, "TENNESSEE", 23, "#1c1c1c", SANS, "400", ls=2))
+    for i, ch in enumerate("ΚΑΨ"):
+        k.add(text(22, 60 + i * 22, ch, 20, red, "400", OLDSERIF))
+    k.add(_crest(72, 76, red, "#c9a23a", red), text(72, 128, "1911", 9, red, "700", SERIF))
+    dies(k, "000", 130, 38, 42, 70, 31)
+    stk(k, "NU", 256, 44, 66, 20)
+    k.over(ln(94, 206, 142, "Kappa Alpha Psi", 18, red, OLDSERIF, "400"))
 
 
 @tn("Le Bonheur Children's Hospital")
 def le_bonheur(k):
     k.face = "#ffffff"
-    k.add(g(sh.heart(), 10, 46, 1.2), decals("#b8bec6", bl=True))
-    k.head(TN, 34, 30, "#1f7fbf", SANS, "500", 0)
-    k.serial(180, 100, 46, "#1f3f6a", chars="0000", sx=.78)
-    k.tag("Le Bonheur", 132, 20, "#1f6faf", SERIF, "500", 0, x=196)
-    k.tag("Children's Hospital", 143, 9, "#d8282a", SANS, "500", 0, x=208)
+    k.add(boxes("#b8bec6"), ln(98, 204, 36, "Tennessee", 27, "#1f86c8", ROUND, "500"))
+    hrt = sm([(42, 64), (52, 54), (64, 56), (68, 68), (60, 84), (42, 98, 1), (24, 84), (16, 68), (20, 56), (32, 54)])
+    k.add(path(hrt, "#e0242a"), path(hrt, "none", stroke="#ffffff", sw=1.1), path(sm([(25, 60), (32, 58), (26, 70)]), "#ff7a74", .7))
+    k.add(g(path(hrt, "none", stroke="#ffffff", sw=1), 4.2, 3.8, .9))
+    dies(k, "0000", 116, 28, 46, 52, 23, "#1f3a6a")
+    k.over(ln(168, 248, 132, "Le Bonheur", 19, "#1f3a6a", SERIF, "500"), ln(174, 246, 143, "Children's Hospital", 8.5, "#e0242a", SANS, "600"))
+
+
+def _climber(c):
+    """A lineman strapped to the pole, leaning back, spikes in the wood."""
+    return path(sm([(48, 46), (53, 42), (58, 44), (58, 50), (55, 54), (60, 58), (64, 68), (58, 72), (57, 84), (62, 98),
+                    (60, 100, 1), (54, 88), (50, 96), (46, 106), (43, 105, 1), (47, 92), (48, 78), (50, 66), (47, 60),
+                    (44, 54)]), c) + path("M44 62L60 62M50 52L44 40", "none", stroke=c, sw=2.4, cap="round")
 
 
 @tn("Lineman Power Tennessee")
 def lineman(k):
-    k.face = k.lin([(0, "#cbc6dc"), (.5, "#8a84a8"), (1, "#4a4466")])
-    k.add("".join(pine(x, 120, 40 + (x * 7) % 30, "#3a3554", .55) for x in range(100, 300, 14)),
-          "".join(pine(x, 120, 24 + (x * 5) % 20, "#25213a", .8) for x in range(92, 300, 22)),
-          g(sh.lineman_pole("#141414"), 22, 10, 1.0), rect(0, 118, 300, 32, "#141418"), decals("#6a6488", bl=True))
-    k.head("TENNESSEE", 30, 24, "#ffffff", SANS, "500", 4)
-    k.serial(176, 104, 62, "#141414", chars="0000", sx=.72)
-    k.over(text(266, 72, "L", 20, "#141414", sx=.8), text(266, 96, "T", 20, "#141414", sx=.8))
-    k.tag("LINEMEN POWER TENNESSEE", 134, 11, "#ffffff", SANS, "500", 0.8)
-    k.tag("POWERINGTENNESSEE.ORG", 143, 5.5, "#c8c8c8", SANS, "600", 0.8)
+    k.face = k.lin([(0, "#e4e2ec"), (.45, "#c9c6d6"), (1, "#7d7888")])
+    dark = "#141418"
+    for i in range(16):
+        x = 96 + i * 13.4
+        k.add(_fir(x, 116, 30 + (i * 7) % 18, "#57526a", (i % 3 - 1) * .6))
+    k.add(path("M70 24C140 36 220 30 302 18M70 34C140 48 220 44 302 30M18 24C10 30 4 36 -2 40", "none", stroke=dark, sw=.9),
+          rect(38, 8, 6, 112, dark), rect(16, 22, 56, 4.4, dark), rect(20, 34, 48, 3.6, dark),
+          "".join(rect(x, 17, 2.6, 5, dark) for x in (18, 32, 62, 68)), _climber(dark))
+    k.add(rect(0, 117, 300, 33, "#151515"), boxes("#6a667a", "tl tr"),
+          ln(77, 223, 30, "TENNESSEE", 25, "#f6f6fa", SANS, "500", stroke="#4a4658", sw=1.2, ls=1))
+    dies(k, "0000", 92, 36, 40, 72, 30)
+    stk(k, "LT", 236, 42, 68, 19)
+    k.over(ln(78, 222, 133, "LINEMEN POWER TENNESSEE", 11.5, "#ffffff", SANS, "700", ls=1), ln(108, 192, 144, "POWERINGTENNESSEE.ORG", 6.6, "#cfcfcf", SANS, "600", ls=1))
 
 
 @tn("Masons")
 def masons(k):
-    k.face = "#f6f7f9"
-    k.add(decals("#9aa3ad", bl=True), rect(16, 48, 56, 56, "#1f2f8a"), g(sh.square_compass(), 19, 52, 1.0))
-    k.head("TENNESSEE", 32, 28, NAVY, OLDSERIF, "400", 0.6)
-    k.add(text(262, 32, "09", 15, "#141414", "500"), rect(248, 14, 28, 24, "none", rx=3, stroke="#141414", sw=1))
-    k.serial(204, 104, 62, "#141414", chars="0000", stack="ML")
-    k.add(rect(76, 118, 164, 24, "#1f2f8a"))
-    k.tag("MASON", 138, 20, "#f2c230", SANS, "800", 1.6, x=158)
+    k.face = k.lin([(0, "#e8ebf2"), (.5, "#f6f7fa"), (1, "#e4e7ef")])
+    navy, gold = "#1f2f8a", "#e2b53a"
+    k.add(boxes("#9aa3b4", "tl bl br"), year("09"), ln(66, 236, 31, "TENNESSEE", 28, navy, OLDSERIF, "400"),
+          rect(16, 46, 52, 52, navy),
+          path("M42 52L22 90M42 52L62 90", "none", stroke=gold, sw=3.4, cap="round"), circle(42, 52, 3, gold),
+          path("M24 74L42 92L60 74", "none", stroke=gold, sw=3.6, join="miter"), text(42, 80, "G", 12, gold, "800", OLDSERIF))
+    stk(k, "ML", 92, 42, 68, 20)
+    dies(k, "0000", 136, 37, 40, 70, 31)
+    k.over(rect(78, 116, 150, 26, navy), ln(118, 188, 137, "MASON", 21, gold, SANS, "800"))
+
+
+def _bear_face(cx, cy, s, fur="#ffffff", line_c="#1f2a44", muzzle="#c7d3e4"):
+    def p(pts):
+        return [(cx + x * s, cy + y * s) + tuple(r) for x, y, *r in pts]
+    out = circle(cx - 18 * s, cy - 22 * s, 8 * s, fur) + circle(cx + 18 * s, cy - 22 * s, 8 * s, fur)
+    out += circle(cx - 18 * s, cy - 22 * s, 4 * s, line_c) + circle(cx + 18 * s, cy - 22 * s, 4 * s, line_c)
+    out += path(sm(p([(0, -28), (14, -26), (24, -16), (27, -2), (30, 4, 1), (25, 6), (22, 16), (12, 26), (0, 30), (-12, 26),
+                      (-22, 16), (-25, 6), (-30, 4, 1), (-27, -2), (-24, -16), (-14, -26)])), fur)
+    out += path(sm(p([(0, 2), (10, 4), (13, 14), (6, 22), (0, 23), (-6, 22), (-13, 14), (-10, 4)])), muzzle)
+    out += path(sm(p([(-6, 6), (6, 6), (4, 11), (0, 13), (-4, 11)])), line_c)
+    out += path(f"M{cx:.1f} {cy + 13 * s:.1f}V{cy + 17 * s:.1f}M{cx - 6 * s:.1f} {cy + 19 * s:.1f}C{cx - 2 * s:.1f} {cy + 21 * s:.1f} {cx + 2 * s:.1f} {cy + 21 * s:.1f} {cx + 6 * s:.1f} {cy + 19 * s:.1f}",
+                "none", stroke=line_c, sw=1.4 * s, cap="round")
+    for d in (-1, 1):
+        out += path(sm(p([(d * 6, -4, 1), (d * 15, -9), (d * 18, -5, 1), (d * 12, -1)])), line_c)
+        out += path(f"M{cx + d * 4 * s:.1f} {cy - 12 * s:.1f}L{cx + d * 19 * s:.1f} {cy - 16 * s:.1f}", "none", stroke=line_c, sw=2 * s, cap="round")
+        out += path(f"M{cx + d * 25 * s:.1f} {cy + 2 * s:.1f}L{cx + d * 19 * s:.1f} {cy + 9 * s:.1f}M{cx + d * 22 * s:.1f} {cy + 14 * s:.1f}L{cx + d * 15 * s:.1f} {cy + 18 * s:.1f}",
+                    "none", stroke=line_c, sw=1.1 * s, cap="round")
+    return out
 
 
 @tn("Memphis Grizzlies")
 def grizzlies(k):
-    k.face = k.lin([(0, "#1f2a4a"), (1, "#0e1630")])
-    k.add(path("M0 128 L60 128 C70 128 76 122 76 112 L76 40", "none", stroke="#5d76a9", sw=4),
-          path("M0 136 L66 136 C80 136 84 128 84 114 L84 40", "none", stroke="#bed4e9", sw=2),
-          path("M84 128 L300 128", "none", stroke="#5d76a9", sw=3),
-          g(sh.bear_head("#ffffff", "#1f2a4a"), 14, 48, .92), decals("#5d76a9", bl=True))
-    k.head("TENNESSEE", 33, 24, "#bed4e9", SANS, "800", 1.6)
-    k.serial(196, 106, 64, "#ffffff", chars="0000", stack="MB")
-    k.tag("MEMPHIS GRIZZLIES", 143, 13, "#8fa3c4", SANS, "800", 1)
+    k.face = k.lin([(0, "#2a3554"), (.5, "#1f2943"), (1, "#141b30")], x2=1, y2=1)
+    k.add("".join(path(f"M{x} 0L{x + 40} 0L{x - 40} 150L{x - 80} 150Z", "#ffffff", .03) for x in range(0, 380, 90)),
+          path("M4 92C4 112 14 118 34 118H262C280 118 292 124 296 140", "none", stroke="#f0b323", sw=2.2),
+          path("M8 88C8 106 18 112 36 112H262C284 112 298 120 300 132", "none", stroke="#7d9fc8", sw=1.6))
+    k.add(boxes("#4a5878"), ln(84, 226, 31, "TENNESSEE", 25, "#c9d4e6", SANS, "700", ls=1), _bear_face(62, 78, 1.15))
+    stk(k, "MB", 128, 42, 66, 20, "#f2f2f2")
+    dies(k, "0000", 170, 36, 40, 70, 30, "#f2f2f2")
+    k.over(ln(80, 222, 141, "MEMPHIS GRIZZLIES", 15, "#7d9fc8", SANS, "800", ls=2))
+
+
+def _guitar():
+    """A semi-hollow electric guitar in sunburst, body centred on (0, 0), neck along +x."""
+    body = sm([(-58, 0), (-54, -24), (-38, -36), (-16, -33), (0, -26), (14, -30), (24, -37), (31, -31), (28, -18), (34, -8, 1),
+               (34, 8, 1), (28, 18), (31, 31), (24, 37), (14, 30), (0, 26), (-16, 33), (-38, 36), (-54, 24)])
+    out = path(body, "url(#GUITARBURST)") + path(body, "none", stroke="#f2e4c4", sw=1.4)
+    for d in (-1, 1):
+        out += path(f"M-24 {d * 14}C-30 {d * 18} -18 {d * 22} -24 {d * 26}", "none", stroke="#140a04", sw=2.2, cap="round")
+    out += rect(-8, -11, 9, 22, "#141414", stroke="#c9c9c9", sw=.9) + rect(9, -11, 9, 22, "#141414", stroke="#c9c9c9", sw=.9)
+    out += rect(-32, -9, 3, 18, "#c9c9c9") + rect(-44, -10, 5, 20, "#a9a9a9")
+    out += "".join(circle(x, y, 2.8, "#d9b24a") for x, y in ((-40, 24), (-48, 17), (-30, 30), (-38, 33)))
+    out += rect(34, -5, 196, 10, "#3a2410") + "".join(rect(40 + i * 11.5 - i * i * .12, -5, .9, 10, "#d9d0bf") for i in range(18))
+    out += "".join(circle(46 + i * 23, 0, 1.4, "#efe6d2") for i in range(7))
+    out += path("M229 -6L262 -10L266 0L262 10L229 6Z", "#141414")
+    out += "".join(circle(238 + i * 8, d * 10, 2, "#d9d9d9") for i in range(3) for d in (-1, 1))
+    out += "".join(line(-42, i * 1.8 - 2.7, 240, i * 1.2 - 1.8, "#e6e6e6", .35) for i in range(4))
+    return out
 
 
 @tn("Memphis Rock-N-Soul Museum")
 def rock_n_soul(k):
-    k.face = k.lin([(0, "#2a6fc4"), (.5, "#3f8ae0"), (1, "#1f4f9a")], x2=1, y2=1)
-    k.add(path("M0 60 C80 40 220 30 300 50", "none", stroke="#ffffff", sw=18, opacity=.12),
-          g(sh.guitar(k.rad([(0, "#f7c23a"), (.55, "#e0701e"), (1, "#5a1a08")], .3, .5, .7)), 0, 44, 1.42, 1.1, rotate=-6), decals("#7aa8e0", bl=True))
-    k.head("TENNESSEE", 31, 26, "#5fd84a", SANS, "700", 0.4, stroke="#ffffff", sw=1.4)
-    k.add(rect(258, 12, 28, 24, "#ffffff", rx=3), text(272, 30, "13", 16, "#141414"))
-    k.serial(196, 104, 62, "#ffffff", chars="0000", stroke="#1f4f9a", sw=1)
-    k.tag("The State of", 127, 13, "#ffffff", SANS, "700", 0.2, "italic", x=196)
-    k.tag("American Music", 142, 14, "#ffffff", SANS, "700", 0.2, "italic", x=196)
+    k.face = k.lin([(0, "#2d7fd2"), (.5, "#1e66bb"), (1, "#16508f")], x2=1, y2=1)
+    k.defs.append(f'<radialGradient id="{k.id("burst")}" cx=".45" cy=".5" r=".6"><stop offset="0" stop-color="#ffd14a"/>'
+                  f'<stop offset=".45" stop-color="#e2801a"/><stop offset=".8" stop-color="#7a2c0c"/><stop offset="1" stop-color="#2a0e04"/></radialGradient>')
+    k.add("".join(path(f"M{x} 0L{x + 30} 0L{x - 60} 150L{x - 90} 150Z", "#ffffff", .05) for x in (120, 220, 300)),
+          g(_guitar().replace("GUITARBURST", k.id("burst")), 64, 84, 1, rotate=-17))
+    k.add(boxes("#173f78", "tl bl br"), year("13", "#141414", "#d9e6f2", "#141414"),
+          ln(70, 236, 31, "TENNESSEE", 28, "#45c94a", SANS, "800", stroke="#0f3a7a", sw=.8),
+          circle(272, 108, 16, "#d9e2ec", stroke="#1f3f7a", sw=1.4), circle(272, 108, 11, "#1f3f7a"),
+          ln(262, 282, 106, "ROCK", 5.6, "#ffffff", SANS, "800"), ln(262, 282, 113, "N SOUL", 4.8, "#f2c230", SANS, "800"))
+    stk(k, "LP", 98, 42, 68, 20, "#f4f4f4", "#1a1a1a", 1.4)
+    dies(k, "0000", 140, 36, 40, 72, 30, "#eef0f4", "#1a1a1a", 1.6)
+    k.over(ln(116, 220, 126, "The State of", 15, "#ffffff", SANS, "800", style="italic"),
+           ln(104, 232, 143, "American Music", 16, "#ffffff", SANS, "800", style="italic"))
+
+
+def _dolls(x, y, s, c):
+    """Two paper-doll children holding hands, about 50x40 at s=1."""
+    out = ""
+    for d in (0, 26):
+        cx = x + d * s
+        out += circle(cx + 12 * s, y + 7 * s, 6.5 * s, c)
+        out += path(f"M{cx + 4 * s:.1f} {y + 15 * s:.1f}H{cx + 20 * s:.1f}L{cx + 22 * s:.1f} {y + 29 * s:.1f}H{cx + 18 * s:.1f}V{y + 40 * s:.1f}"
+                    f"H{cx + 13.5 * s:.1f}V{y + 30 * s:.1f}H{cx + 10.5 * s:.1f}V{y + 40 * s:.1f}H{cx + 6 * s:.1f}V{y + 29 * s:.1f}H{cx + 2 * s:.1f}Z", c)
+    out += rect(x - 4 * s, y + 16 * s, 62 * s, 5 * s, c, rx=2.5 * s)
+    return out
 
 
 @tn("Monroe Carell Jr. Children's Hospital at Vanderbilt")
-def vanderbilt_childrens(k):
-    k.face = k.lin([(0, "#f7c21e"), (1, "#f2a81e")])
-    k.add(rect(26, 46, 230, 62, "#ffffff"), g(sh.paper_dolls("#e8322a"), 0, 56, 1.15),
-          g(sh.paper_dolls("#e8322a"), 30, 118, .45), decals("#c49a2a", bl=True))
-    k.head(TN, 32, 30, "#e8322a", OLDSERIF, "400", 0.4)
-    k.add(rect(252, 12, 28, 24, "#ffffff", rx=3, stroke="#141414", sw=1.2), text(266, 30, "18", 16, "#141414"))
-    k.serial(170, 104, 66, "#141414", chars="0000")
-    k.over(text(266, 72, "V", 20, "#141414", sx=.8), text(266, 98, "H", 20, "#141414", sx=.8))
-    k.tag("Monroe Carell Jr.", 118, 6.5, "#141414", SERIF, "400", 0)
-    k.tag("Children's Hospital", 134, 15, "#e8322a", BRUSH, "700", 0.3)
-    k.tag("at Vanderbilt", 146, 7, "#141414", SERIF, "400", 0)
+def monroe_carell(k):
+    k.face = k.rad([(0, "#f8d64a"), (1, "#eab814")], r=.75)
+    k.add(boxes("#b08a10", "tl bl br"), year("18", "#141414", "#f6e6a0", "#141414"),
+          ln(70, 228, 35, "Tennessee", 31, "#e2312a", ROUND, "500"),
+          rect(50, 42, 200, 68, "#ffffff", stroke="#c9a420", sw=1), _dolls(6, 52, 1.0, "#e2312a"))
+    dies(k, "0000", 80, 38, 44, 62, 30)
+    stk(k, "VH", 232, 46, 58, 18)
+    k.over(_dolls(78, 124, .48, "#e2312a"), ln(126, 174, 122, "Monroe Carell Jr.", 7, "#141414", OLDSERIF, "400"))
+    x = 110
+    for ch, c in zip("Children's", ("#e2312a", "#2a6fd0", "#3aa84a", "#7a3ab8", "#e2312a", "#f07a1a", "#2a6fd0", "#3aa84a", "#7a3ab8", "#e2312a")):
+        k.over(text(x, 137, ch, 15, c, "800", ROUND, "start"))
+        x += {"i": 4.6, "l": 4.6, "'": 3.6, "r": 6, "h": 9, "C": 10.5, "n": 9}.get(ch, 8.6)
+    k.over(ln(x + 4, x + 54, 137, "Hospital", 15, "#e2312a", ROUND, "800"), ln(120, 172, 146, "at Vanderbilt", 8, "#141414", SANS, "600"))
 
 
 @tn("Nashville Humane Association")
 def nashville_humane(k):
     k.face = "#ffffff"
-    k.add(g(sh.skyline_nash("#a8dcee"), 0, 76), rect(0, 122, 300, 28, "#a8dcee"),
-          circle(262, 72, 20, "#ffffff", stroke="#f2c230", sw=3), circle(254, 72, 9, "#3a8ad0"),
-          circle(270, 74, 9, "#e8322a"), decals("#b8bec6", bl=True))
-    k.head("TENNESSEE", 32, 24, "#2a2a2a", SANS, "300", 2.4)
-    k.serial(150, 96, 46, "#2a2a2a", chars="0000", sx=.78)
-    k.tag("NASHVILLE HUMANE", 134, 13, "#1c1c1c", SANS, "600", 1)
-    k.tag("HELPING HOMELESS ANIMALS", 145, 7.5, "#1c1c1c", SANS, "600", 1)
+    sky = "#a4d6e4"
+    k.add(path("M0 150V82H10V64L16 56L18 38L20 56L23 54L25 38L27 56L32 64V82H44V92H52V74H64V96H76V84H86V100H98V88H110V102H124V92H136"
+               "V100H150V88H164V96H176V82H188V92H200V76H214V90H226V70H238V84H250V64H262V96H276V86H300V150Z", sky),
+          rect(0, 112, 300, 38, "#bfe2ec"))
+    k.add(boxes("#8a8a8a"), ln(78, 222, 33, "TENNESSEE", 22, "#3a3a3a", GEO, "400", ls=3))
+    cx, cy = 264, 68
+    k.add(circle(cx, cy, 24, "#ffffff", stroke="#6a4a9a", sw=.8), circle(cx, cy, 15, "#f8d23a"),
+          path(sm([(cx - 12, cy - 6), (cx - 6, cy - 12), (cx + 2, cy - 8), (cx + 2, cy + 6), (cx - 4, cy + 10), (cx - 12, cy + 6)]), "#2a7ad0"),
+          path(sm([(cx - 13, cy - 8), (cx - 17, cy + 2), (cx - 12, cy + 2)]), "#1f5aa0"),
+          circle(cx - 5, cy - 3, 2, "#ffffff"), circle(cx - 5, cy - 3, 1, "#141414"), ellipse(cx - 9, cy + 4, 2.4, 1.8, "#141414"),
+          path(sm([(cx + 3, cy - 2), (cx + 5, cy - 9, 1), (cx + 8, cy - 4), (cx + 11, cy - 9, 1), (cx + 13, cy - 1), (cx + 12, cy + 7), (cx + 4, cy + 7)]), "#e2312a"),
+          circle(cx + 9, cy + 1, 1.3, "#141414"), arc(cx, cy, 19.5, -120, 120, "Nashville Humane Association", 4.2, "#6a4a9a", SANS, "700"))
+    dies(k, "0000", 108, 30, 46, 52, 24, "#262626")
+    k.over(ln(86, 214, 124, "NASHVILLE HUMANE", 15, "#3c4c58", SANS, "800", ls=1), ln(92, 208, 137, "HELPING HOMELESS ANIMALS", 8.6, "#3c4c58", SANS, "700", ls=.6))
 
 
 @tn("Nashville Predators")
 def predators(k):
-    k.face = "#ffffff"
-    k.add(rect(0, 0, 300, 38, k.lin([(0, "#ffb81c"), (1, "#f39a1e")])), rect(0, 116, 300, 34, "#ffb81c"),
-          rect(0, 38, 300, 2, "#041e42"), rect(0, 114, 300, 2, "#041e42"),
-          g(sh.claw(), 222, 54, 1.0), decals("#c4a23a", bl=True))
-    k.head("TENNESSEE", 31, 26, "#041e42", SANS, "900", 1, "italic")
-    k.add(text(268, 30, "14", 15, "#041e42"), rect(254, 12, 28, 24, "none", rx=3, stroke="#041e42", sw=1.2))
-    k.serial(118, 106, 62, "#141414", chars="0000")
-    k.over(text(198, 74, "H", 20, "#141414", sx=.8), text(198, 100, "L", 20, "#141414", sx=.8))
-    k.tag("N A S H V I L L E", 128, 7, "#041e42", SANS, "800", 1.2, "italic")
-    k.tag("PREDATORS", 145, 17, "#ffffff", SANS, "900", 1.6, "italic", stroke="#041e42", sw=3)
+    navy, gold = "#041e42", "#ffb81c"
+    k.face = "#f4f5f7"
+    k.add(rect(0, 0, 300, 40, k.lin([(0, "#ffb81c"), (1, "#f39a10")])), rect(0, 40, 300, 1.4, navy),
+          rect(0, 110, 300, 40, k.lin([(0, "#ffb81c"), (1, "#f39a10")])), rect(0, 109, 300, 1.4, navy),
+          boxes("#a07010", "tl bl br"), year("14", navy, "#ffd060", navy), ln(78, 222, 31, "TENNESSEE", 26, navy, SANS, "800", style="italic"))
+    # a snarling sabre-toothed cat's head in profile, facing right (generic, not the club's mark)
+    def p(pts):
+        return [(218 + x, 54 + y) + tuple(r) for x, y, *r in pts]
+    skull = sm(p([(4, 26), (8, 12), (20, 4), (36, 4), (48, 10), (58, 14), (66, 20, 1), (64, 26), (56, 27, 1), (40, 26), (30, 30),
+                  (22, 40), (10, 40)]))
+    jaw = sm(p([(30, 31), (42, 30), (54, 33, 1), (50, 38), (40, 42), (28, 42)]))
+    k.add(path(sm(p([(12, 10), (16, -4, 1), (28, 6)])), navy), path(sm(p([(15, 7), (17, 2, 1), (23, 6)])), gold),
+          path(jaw, gold, stroke=navy, sw=2), path(sm(p([(40, 26), (56, 27), (54, 33, 1), (42, 30)])), "#7a1a1a"),
+          path(skull, gold, stroke=navy, sw=2.2),
+          path(sm(p([(4, 26), (14, 22), (22, 28), (22, 40), (10, 40)])), navy),
+          path(sm(p([(28, 12), (42, 10), (48, 14, 1), (36, 16)])), navy), path(sm(p([(36, 15), (44, 13), (40, 18)])), "#ffffff"),
+          circle(218 + 41, 54 + 15, 1.3, navy), path(sm(p([(62, 18), (66, 20, 1), (64, 24), (60, 22)])), navy),
+          path("M244 68C250 66 256 66 262 68M240 74C248 72 256 73 262 75", "none", stroke=navy, sw=1.1, cap="round"),
+          path(sm(p([(48, 26), (53, 27), (51, 42), (48, 52, 1), (46, 40)])), "#ffffff", stroke=navy, sw=1))
+    dies(k, "0000", 38, 37, 44, 64, 30)
+    stk(k, "HL", 196, 46, 60, 18)
+    k.over(ln(104, 196, 123, "NASHVILLE", 9, navy, SANS, "800", style="italic", ls=3),
+           ln(84, 216, 143, "PREDATORS", 21, "#ffffff", SANS, "900", style="italic", stroke=navy, sw=2.4))
 
 
 @tn("Nashville SC")
 def nashville_sc(k):
-    k.face = k.lin([(0, "#2a2a7a"), (1, "#1a1a5a")])
-    for i in range(8):
-        k.add(path(f"M{40 + i * 36} 0 L{20 + i * 36} 40 L{28 + i * 36} 40 L{48 + i * 36} 0 Z", "#3a3a8a", .6))
-    k.add(rect(0, 40, 300, 2, "#ece83a"), rect(0, 108, 300, 2, "#ece83a"),
-          g(sh.soccer_crest(), 18, 48, 1.0), decals("#5a5aa0", bl=True))
-    k.head("TENNESSEE", 31, 23, "#ece83a", SANS, "900", 1.2)
-    k.serial(176, 100, 44, "#ffffff", chars="0000", sx=.78)
-    k.tag("NASHVILLE SC", 141, 26, "#ece83a", CONDENSED, "900", 0.6, sx=.85)
+    navy, lime = "#151a3e", "#ece86a"
+    k.face = navy
+    k.add("".join(path(f"M{x} 0L{x + 22} 0L{x - 28} 40L{x - 50} 40Z", "#232a5a") + path(f"M{x} 106L{x + 22} 106L{x - 34} 150L{x - 56} 150Z", "#232a5a")
+                  for x in range(0, 340, 44)),
+          rect(0, 40, 300, 2, lime), rect(0, 104, 300, 2, lime), rect(0, 42, 300, 62, navy), boxes("#4a5080"),
+          ln(94, 206, 31, "TENNESSEE", 21, lime, SANS, "800", ls=1))
+    oc = [(38, 52), (58, 52), (68, 62), (68, 86), (58, 96), (38, 96), (28, 86), (28, 62)]
+    k.add(poly(oc, lime), poly([(x * .86 + 48 * .14, y * .86 + 74 * .14) for x, y in oc], "none", stroke=navy, sw=1.1),
+          path("M39 62V82M57 62V82M39 62L57 82", "none", stroke=navy, sw=3.4), ln(36, 60, 90, "NASHVILLE", 4.4, navy, SANS, "800"))
+    dies(k, "0000", 118, 30, 50, 48, 23, "#f2f2ea")
+    k.over(ln(80, 222, 141, "NASHVILLE SC", 27, lime, CONDENSED, "800"))
+
+
+def _eagle(cx, cy, s, c):
+    """A spread eagle seen from the front, about 40x30 at s=1."""
+    def p(pts):
+        return [(cx + x * s, cy + y * s) for x, y in pts]
+    wing = [(-2, -4), (-10, -12), (-20, -14), (-20, -8), (-14, -2), (-18, 0), (-12, 4), (-14, 8), (-6, 6), (-2, 4)]
+    return (poly(p(wing), c) + poly(p([(-x, y) for x, y in wing]), c) + poly(p([(-3, -4), (0, -10), (3, -4), (3, 8), (6, 14), (-6, 14), (-3, 8)]), c))
 
 
 @tn("National Rifle Association")
 def nra(k):
-    k.face = "#f5f6f8"
-    k.add(decals("#9aa3ad", bl=True), circle(150, 78, 24, "#c8322a", stroke="#141414", sw=2.4),
-          circle(150, 78, 15, "#ffffff"), path("M138 82 C142 70 158 68 162 76 L170 72 L160 86 L140 88 Z", "#141414"))
-    k.head("TENNESSEE", 33, 28, NAVY, SANS, "800", 0.6)
-    k.serial(92, 106, 64, "#141414", chars="00", stack="NR")
-    k.over(text(218, 106, "00", 64 * 1.16, "#141414", "700", SANS, sx=.72))
-    k.tag("The National Rifle Association", 138, 15, "#c8322a", CONDENSED, "700", 0.2, sx=.9)
+    k.face = k.lin([(0, "#eceef3"), (.5, "#f8f8fa"), (1, "#e8eaf0")])
+    navy, red = "#1f2f6e", "#e0242a"
+    k.add(boxes("#9aa3b4"), ln(68, 232, 32, "TENNESSEE", 30, navy, SANS, "800"))
+    k.add(circle(160, 77, 27, "#ffffff", stroke="#1a1a1a", sw=1), circle(160, 77, 18, red),
+          arc(160, 77, 22.6, -130, 130, "NATIONAL RIFLE ASSOCIATION OF AMERICA", 4.4, "#1a1a1a", SANS, "700"),
+          _eagle(160, 75, .8, "#141414"))
+    stk(k, "NR", 30, 42, 68, 20)
+    dies(k, "00", 74, 36, 40, 72, 30)
+    dies(k, "00", 212, 36, 40, 72, 30)
+    k.over(ln(84, 216, 141, "The National Rifle Association", 15, red, CONDENSED, "700"))
+
+
+def _buck(c="#7a5230", belly="#efe4cc", antler="#d9c8a4"):
+    """A white-tailed buck standing three-quarter right, head up, about 50x80."""
+    body = sm([(4, 46), (14, 40), (30, 40), (36, 30), (38, 18), (44, 14), (50, 18), (48, 22), (44, 28), (42, 42), (44, 56),
+               (42, 66), (40, 80, 1), (37, 80, 1), (37, 66), (32, 60), (22, 60), (14, 62), (12, 80, 1), (9, 80, 1), (9, 64), (2, 56)])
+    out = path(body, c) + path(sm([(14, 58), (28, 56), (36, 60), (24, 62)]), belly)
+    out += path(sm([(41, 22), (46, 18), (50, 20), (46, 26)]), belly) + circle(44.6, 19, 1, "#141414")
+    out += path("M40 14C34 8 32 2 34 -4M36 9C30 8 28 4 28 0M37 4C36 0 38 -2 40 -4M44 14C48 8 52 4 54 -2M48 9C52 10 56 8 58 4M51 5C52 2 50 -2 48 -3",
+                "none", stroke=antler, sw=1.6, cap="round")
+    return out + path("M2 48C-2 46 -2 42 2 42", "none", stroke="#ffffff", sw=2.4, cap="round")
+
+
+def _turkey(c="#2e2218"):
+    """A wild turkey gobbler in full strut, facing left, about 56x56."""
+    out = ""
+    for i in range(13):
+        a = math.radians(200 + i * 11.6)
+        x, y = 34 + 30 * math.cos(a), 30 + 30 * math.sin(a)
+        out += path(sl(34, 30, x, y, 0, 3.6), "#5a3a1e") + circle(x, y, 2.6, "#d9b88a") + circle(34 + 26 * math.cos(a), 30 + 26 * math.sin(a), 2, "#141414")
+    out += path(sm([(14, 34), (22, 24), (36, 24), (46, 32), (44, 48), (32, 56), (20, 52)]), c)
+    out += path(sm([(18, 30), (26, 28), (30, 36), (22, 40)]), "#6a4a2a") + path("M30 34L40 46M28 40L36 52", "none", stroke="#8a6a3a", sw=1)
+    out += path(sm([(16, 32), (12, 22), (8, 14), (4, 12), (2, 16), (6, 24), (10, 34)]), "#5a6a8a")
+    out += circle(6, 14, 4, "#c9d6ee") + path(sm([(4, 16), (2, 24), (4, 28), (6, 22)]), "#d8202a") + poly([(2, 13), (-2, 15), (2, 16)], "#c8a060")
+    out += path("M14 40L10 50", "none", stroke="#141414", sw=1.6) + path("M26 54V64M34 54L36 64", "none", stroke="#c88a8a", sw=1.6)
+    return out
 
 
 @tn("National Wild Turkey Federation")
 def nwtf(k):
-    k.face = "#f6f7f5"
-    k.add(rect(0, 0, 300, 36, "#c8322a"), rect(0, 122, 300, 28, "#3f6b2a"),
-          g(sh.buck(), 6, 48, 1.0), g(sh.turkey(), 40, 66, .8), decals("#9aa3ad", tl=False))
-    k.add(text(80, 58, "NWTF", 15, "#141414", "900", SERIF), star(82, 40, 2, "#141414"))
-    k.head("TENNESSEE", 28, 24, "#ffffff", OLDSERIF, "400", 1.4)
-    k.add(rect(258, 10, 28, 22, "#ffffff", rx=3), text(272, 28, "16", 16, "#c8322a"))
-    k.serial(206, 106, 62, "#141414", chars="0000", stack="NW")
-    k.tag("Conserve. Hunt. Share.", 140, 14, "#ffffff", SANS, "800", 0.6)
+    k.face = "#f6f6f4"
+    k.add(rect(0, 0, 300, 40, k.lin([(0, "#d8343a"), (1, "#b8242a")])), path("M0 108C60 102 120 104 180 106C230 108 270 106 300 104V150H0Z", "#4f7a2c"),
+          path("M0 112C50 108 120 110 300 108V150H0Z", k.lin([(0, "#5f8a34"), (1, "#3e6420")])),
+          slivers([(4 + i * 6, 112, 3 + i * 6 + (i % 3), 102 - (i % 4) * 2, .4, .8) for i in range(18)], "#6a9a3a"))
+    k.add(g(_buck(), 2, 42, .92), g(_turkey(), 44, 64, .9),
+          poly([(102, 52), (108, 50), (114, 46), (112, 52), (118, 54), (110, 56), (106, 60)], "#5a3a1e"),
+          poly([(86, 40), (90, 38), (94, 35), (93, 40), (98, 41), (91, 43)], "#5a3a1e"))
+    k.add(ln(50, 94, 63, "NWTF", 15, "#141414", SERIF, "900"),
+          path("M52 50L56 46L62 47L66 44L68 48L74 46L78 50Z", "#141414"))
+    k.add(boxes("#a0a0a0", "tl bl br"), year("16", "#ffffff", "none", "#ffffff"), ln(70, 230, 31, "TENNESSEE", 26, "#ffffff", OLDSERIF, "400"))
+    stk(k, "NW", 120, 44, 66, 20)
+    dies(k, "0000", 158, 37, 40, 70, 30)
+    k.over(ln(94, 236, 137, "Conserve. Hunt. Share.", 16, "#ffffff", SANS, "800"))
+
+
+def _teddy():
+    """A teddy bear in a green shirt, head and shoulders, about 100x110."""
+    fur, dk, ln_c = "#b5763a", "#8a5224", "#3a2410"
+    out = path(sm([(4, 110), (12, 80), (30, 70), (70, 70), (88, 80), (96, 110)], close=False) + "Z", "#4aa84a", stroke="#1f5a1f", sw=1.4)
+    out += path("M36 72L50 86L64 72", "none", stroke="#1f5a1f", sw=1.4) + path("M50 86V110", "none", stroke="#1f5a1f", sw=1)
+    for x in (22, 78):
+        out += circle(x, 12, 12, fur, stroke=ln_c, sw=1.4) + circle(x, 12, 6.4, "#d8a060")
+    out += path(sm([(50, 2), (72, 8), (84, 28), (82, 50), (66, 66), (50, 70), (34, 66), (18, 50), (16, 28), (28, 8)]), fur, stroke=ln_c, sw=1.6)
+    out += ellipse(50, 50, 17, 13, "#e8c08a", ) + ellipse(50, 42, 7, 5, "#3a2410") + circle(48, 40.6, 1.4, "#ffffff")
+    out += path("M50 47V53M42 54C46 59 54 59 58 54", "none", stroke=ln_c, sw=1.6, cap="round")
+    out += circle(37, 32, 3.6, "#2a1a0c") + circle(63, 32, 3.6, "#2a1a0c") + circle(38, 31, 1.2, "#ffffff") + circle(64, 31, 1.2, "#ffffff")
+    out += path("M30 22C34 20 38 20 41 22M59 22C62 20 66 20 70 22", "none", stroke=dk, sw=1.4, cap="round")
+    return out
 
 
 @tn("Niswonger Children's Hospital")
 def niswonger(k):
-    k.face = "#ffffff"
-    k.add(path("M0 50 C60 40 140 70 300 60 L300 130 L0 130 Z", "#d6ead2"),
-          path("M0 80 C80 70 160 90 300 84 L300 150 L0 150 Z", "#b9d8b0", .7),
-          g(sh.teddy(), 206, 52, 1.05), decals("#9aa3ad", bl=True, tr=False))
-    k.head(TN, 34, 30, "#141414", SANS, "500", 0.4)
-    k.serial(130, 108, 66, "#141414", chars="0000", stack="AD")
-    k.tag("NISWONGER", 120, 6.5, "#4a4a4a", SANS, "700", 2.4, x=140)
-    k.tag("Children's", 136, 18, "#1f5fbf", SANS, "800", 0, x=140)
-    k.tag("HOSPITAL", 146, 6, "#4a4a4a", SANS, "700", 2.4, x=140)
+    k.face = k.lin([(0, "#f0f3ef"), (1, "#dfe9dc")])
+    k.add(path("M0 76C40 64 80 60 120 70C160 80 200 66 240 56C270 50 290 54 300 58V150H0Z", "#d8e8d2"),
+          path("M0 100C50 88 110 90 160 100C200 108 250 96 300 90V150H0Z", "#c6ddbf"), boxes("#9aa79a", "tl tr bl"),
+          g(_teddy(), 200, 42, 1.0), ln(84, 210, 34, "Tennessee", 29, "#141414", ROUND, "500"))
+    stk(k, "AD", 24, 44, 66, 19)
+    dies(k, "0000", 62, 37, 40, 70, 30)
+    k.over(path("M112 121L116 115L120 121L116 133Z", "#e2312a"), path("M106 121H126", "none", stroke="#2a6fd0", sw=1),
+           ln(130, 190, 120, "NISWONGER", 6.6, "#2a6fd0", SANS, "700", ls=2))
+    x = 124
+    for ch, c in zip("Children's", ("#2a6fd0", "#3aa84a", "#e2312a", "#f0a01a", "#7a3ab8", "#2a6fd0", "#3aa84a", "#e2312a", "#7a3ab8", "#f0a01a")):
+        k.over(text(x, 136, ch, 15, c, "700", ROUND, "start"))
+        x += {"i": 4.4, "l": 4.4, "'": 3.4, "r": 5.6, "h": 8.6, "C": 10, "n": 8.6}.get(ch, 8.2)
+    k.over(ln(136, 186, 146, "HOSPITAL", 6, "#2a6fd0", SANS, "700", ls=2))
+
+
+def _dog(cx, cy, s, coat, ear, muzzle="#f4efe6", ears="drop", mark=None):
+    """A senior dog's head facing out, about 30x30 at s=1."""
+    def p(pts):
+        return [(cx + x * s, cy + y * s) + tuple(r) for x, y, *r in pts]
+    out = ""
+    if ears == "drop":
+        for d in (-1, 1):
+            out += path(sm(p([(d * 8, -11), (d * 16, -8), (d * 18, 6), (d * 14, 12), (d * 10, 4)])), ear, stroke="#3a2a1a", sw=.7 * s)
+    else:
+        for d in (-1, 1):
+            out += path(sm(p([(d * 6, -10), (d * 13, -20, 1), (d * 14, -6)])), ear, stroke="#3a2a1a", sw=.7 * s)
+    out += path(sm(p([(0, -13), (9, -10), (12, -1), (10, 8), (0, 13), (-10, 8), (-12, -1), (-9, -10)])), coat, stroke="#3a2a1a", sw=.8 * s)
+    if mark:
+        out += path(sm(p([(0, -13), (3, -6), (2, 4), (-2, 4), (-3, -6)])), mark)
+    out += path(sm(p([(0, 1), (7, 4), (6, 11), (0, 13), (-6, 11), (-7, 4)])), muzzle, stroke="#3a2a1a", sw=.6 * s)
+    out += path(sm(p([(-3, 3), (3, 3), (0, 6)])), "#1a1a1a")
+    out += circle(cx - 4.6 * s, cy - 3 * s, 1.6 * s, "#1a1a1a") + circle(cx + 4.6 * s, cy - 3 * s, 1.6 * s, "#1a1a1a")
+    out += circle(cx - 4.2 * s, cy - 3.5 * s, .5 * s, "#ffffff") + circle(cx + 5 * s, cy - 3.5 * s, .5 * s, "#ffffff")
+    return out + path(f"M{cx - 3 * s:.1f} {cy + 9 * s:.1f}C{cx - 1 * s:.1f} {cy + 10.4 * s:.1f} {cx + 1 * s:.1f} {cy + 10.4 * s:.1f} {cx + 3 * s:.1f} {cy + 9 * s:.1f}",
+                      "none", stroke="#3a2a1a", sw=.8 * s)
 
 
 @tn("Old Friends Senior Dog Sanctuary")
 def old_friends(k):
     k.face = "#ffffff"
-    for i, (x, y, c) in enumerate(((218, 50, "#d8b48a"), (246, 40, "#c88a3a"), (264, 66, "#e8d8c0"),
-                                   (232, 74, "#8a5a2a"), (252, 92, "#d9a04a"), (222, 98, "#b0b0b0"))):
-        k.add(g(sh.dog_head(c), x, y, .82))
-    k.add(decals("#9aa3ad", bl=True))
-    k.head("TENNESSEE", 35, 31, "#141414", SANS, "800", 0.4, x=146)
-    k.serial(136, 92, 46, "#e6e8ea", chars="0000", sx=.78)
-    k.tag("OLD FRIENDS", 120, 18, "#141414", SANS, "800", 0.4, x=140)
-    k.tag("SENIOR DOG SANCTUARY", 134, 11, "#141414", SANS, "800", 0.4, x=140)
-    k.tag("Where Love Never Grows Old", 144, 6.5, "#3a3a3a", SANS, "500", 0.2, "italic", x=140)
+    k.add(boxes("#8a8a8a"), ln(56, 204, 33, "TENNESSEE", 30, "#141414", SANS, "900", stroke="#efe6b8", sw=2))
+    for cx, cy, s, coat, ear, kw in ((242, 30, .78, "#c88a4a", "#8a5224", {}), (274, 34, .82, "#f2efe8", "#b06a3a", {"mark": "#c88a4a"}),
+                                    (226, 56, .86, "#e8c070", "#c89040", {}), (256, 60, .9, "#6a6a6a", "#3a3a3a", {"muzzle": "#cfcfcf", "ears": "up"}),
+                                    (286, 62, .8, "#ffffff", "#d8a060", {}), (232, 86, .92, "#3a2a1a", "#2a1a0e", {"muzzle": "#a8a29a"}),
+                                    (266, 90, .96, "#d8b080", "#a8784a", {"mark": "#ffffff"}), (290, 98, .76, "#b5763a", "#1a1a1a", {}),
+                                    (222, 108, .7, "#f2efe8", "#8a8a8a", {"ears": "up"})):
+        k.add(_dog(cx, cy, s * 1.1, coat, ear, **kw))
+    dies(k, "0000", 92, 30, 46, 52, 24)
+    k.over(rect(97, 109, 11, 11, "#2a9a4a", rx=2), circle(100, 113, 1.2, "#ffffff"), circle(105, 113, 1.2, "#ffffff"),
+           ln(112, 206, 121, "OLD FRIENDS", 18, "#141414", SANS, "900"), ln(96, 206, 134, "SENIOR DOG SANCTUARY", 11.6, "#141414", SANS, "800"),
+           ln(110, 192, 144, "Where Love Never Grows Old", 7.4, "#141414", SANS, "500", style="italic"))
 
 
 @tn("Omega Psi Phi")
 def omega_psi_phi(k):
-    k.face = "#f5f5f7"
-    k.add(decals("#9aa3ad", bl=True), circle(52, 72, 24, "#5a2a8a", stroke="#3a8a3a", sw=4),
-          g(sh.crest("#5a2a8a", "#e2b53a"), 32, 54, .7),
-          text(18, 58, "Ω", 18, "#5a2a8a", "700", SERIF), text(18, 80, "Ψ", 18, "#5a2a8a", "700", SERIF),
-          text(18, 102, "Φ", 18, "#5a2a8a", "700", SERIF))
-    k.head("TENNESSEE", 33, 30, "#5a2a8a", OLDSERIF, "400", 0.4)
-    k.serial(196, 106, 64, "#141414", chars="0000")
-    k.tag("\"Friendship Is Essential to the Soul\"", 127, 8, "#5a2a8a", SERIF, "400", 0, "italic", x=196)
-    k.tag("OMEGA PSI PHI FRATERNITY", 141, 13, "#5a2a8a", CONDENSED, "700", 0.2, x=190, sx=.9)
+    k.face = k.lin([(0, "#eceef2"), (.5, "#f9f9fb"), (1, "#e8eaee")])
+    purple, gold, green = "#4a2a7a", "#d9b24a", "#2a7a3a"
+    k.add(boxes("#a0a4ae"), ln(72, 228, 32, "TENNESSEE", 27, purple, OLDSERIF, "400"))
+    for i, ch in enumerate("ΩΨΦ"):
+        k.add(text(24, 62 + i * 22, ch, 19, purple, "700", OLDSERIF))
+    cx, cy = 70, 82
+    k.add(circle(cx, cy, 25, "none", stroke=green, sw=5))
+    for i in range(22):
+        a = math.radians(i * 360 / 22)
+        k.add(ellipse(cx + 26 * math.cos(a), cy + 26 * math.sin(a), 3.8, 1.7, "#3a9a4a", rotate=i * 360 / 22 + 60))
+    k.add(circle(cx, cy, 19, purple), path(f"M{cx - 9} {cy - 11}H{cx + 9}V{cy}C{cx + 9} {cy + 8} {cx} {cy + 13} {cx} {cy + 13}C{cx} {cy + 13} {cx - 9} {cy + 8} {cx - 9} {cy}Z",
+                                           gold), text(cx, cy + 3, "ΩΨΦ", 7, purple, "800", OLDSERIF))
+    dies(k, "0000", 128, 38, 40, 70, 31)
+    k.over(ln(96, 210, 128, '"Friendship Is Essential to the Soul"', 8.6, purple, OLDSERIF, "400", style="italic"),
+           ln(78, 222, 143, "OMEGA PSI PHI FRATERNITY", 14, purple, OLDSERIF, "700"))
 
 
 def _college(k, top, band, head_fill, tag, tag_fill, mark, stack, serial_fill="#141414", face="#ffffff",
