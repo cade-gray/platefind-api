@@ -129,7 +129,11 @@ like the real plates, so this folder replaces them state by state.
     dfa-site.ark.org and agfc.com too), but the gallery
     (`/office/motor-vehicle/specialty-plates-placards/?sf_paged=N`, 7 pages) and detail
     pages (`/specialty-plates/<slug>/`) load in a real browser. The references were
-    taken there as screenshots and cropped to 600x300.
+    taken there as screenshots and cropped to 600x300. Game and Fish designs not in the DFA gallery
+    (Black Bear 2023, Brown Trout 2025, American Alligator 2027) are on agfc.com's conservation plate
+    page and DFA's Game and Fish order form. Fraternity and sorority plate pages say "the college
+    receives $25"; Ark. Code 27-24-1207 (quoted on DFA's fraternity/sorority application form) sends
+    it to the endowments of four historically black colleges, so the rows say that.
   - Georgia: the DOR's plate list (`mvd.dor.ga.gov/motor/plates/PlateSelection.aspx`) is static HTML
     linking every plate's `PlateDetails.aspx?PlateCode=XX` page, which shows the image
     (`images/2004/XX_Large.jpg`, 432x216) and the eligibility rules. DOR publishes no counts;
