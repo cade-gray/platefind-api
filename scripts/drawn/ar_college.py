@@ -364,3 +364,180 @@ def nwacc(k):
     pair(k, "NW", 113, dark, top=55, y=119.6, w=20)
     dies(k, "AAAA", 128, 288, dark, y=119.6, cap=64.6, gap=.05)
     bottom(k, "NORTHWEST ARKANSAS COMMUNITY COLLEGE", dark, 159, 8.6, x=150, y=138.4, weight="500")
+
+
+def wreath(cx, cy, r, c="#2e7a3a", n=11):
+    out = ""
+    for side in (1, -1):
+        for i in range(n):
+            a = math.radians(100 + i * 15)
+            x, y = cx + side * r * math.cos(a) * -1, cy + r * math.sin(a)
+            grow = math.degrees(math.atan2(-math.cos(a), side * math.sin(a)))
+            out += leaf(x, y, 7, 3.6, grow - 20, c) + leaf(x, y, 7, 3.6, grow + 20, c)
+    return out
+
+
+@ar("Omega Psi Phi Fraternity")
+def omega_psi_phi(k):
+    purple, gold = "#5a2a8a", "#e0b83a"
+    k.add(rect(0, 0, 300, 90, k.lin([(0, "#6a3a9a"), (.5, "#a88ac8"), (1, "#ffffff")])))
+    frame(k, "#ffffff", WHITE, box="#c8b8dc", hole_edge="#9a9a9a")
+    k.add(wreath(46, 82, 22), shield(46, 64, 26, 32, purple, gold, 1.4), text(46, 82, "ΩΨΦ", 7.4, gold, "700", OLDSERIF),
+          text(46, 120, "1911", 7, "#3a3a3a", "400", OLDSERIF))
+    pair(k, "AO", 98, INK, top=50, y=117, w=18)
+    dies(k, "AAAA", 116, 286, INK, y=117, cap=64)
+    bottom(k, "OMEGA PSI PHI FRATERNITY INC.", purple, 150, 10, x=164, y=137, family=OLDSERIF, weight="400")
+
+
+def _tiger(gold="#f2b81c", purple="#4a2a8a"):
+    """A roaring tiger's head facing right, three-quarter view, about 96x58 (generic)."""
+    head = "M4 34C2 20 14 6 34 4C54 2 70 8 80 18L94 26L90 34L94 44L80 46C72 54 56 58 40 56C20 54 6 46 4 34Z"
+    out = path("M24 10L20 0L36 6Z", gold, stroke=purple, sw=1.6) + path(head, gold, stroke=purple, sw=1.8)
+    for x, y, l, w in ((16, 12, 16, 4), (26, 8, 18, 4.4), (38, 6, 16, 4), (50, 8, 12, 3.4), (8, 26, 12, 3.6), (12, 40, 12, 3.4), (26, 46, 10, 3)):
+        out += path(f"M{x} {y}C{x + 4} {y + l * .4} {x + 2} {y + l * .7} {x + 6} {y + l}", "none", stroke=purple, sw=w, cap="round")
+    out += path("M60 30C68 26 80 26 92 30L88 36L94 44L80 44C72 44 64 40 60 30Z", purple)
+    out += path("M66 30L69 36L72 30M78 30L80 35L82 30M70 44L73 39L76 44", "#ffffff")
+    out += path("M52 14C58 12 66 14 70 18C64 20 58 20 52 18Z", "#ffffff", stroke=purple, sw=1) + circle(61, 16.4, 2, purple)
+    return out + path("M80 18L92 24L86 28Z", purple) + path("M40 30C46 34 52 34 58 32", "none", stroke="#ffffff", sw=2.4, cap="round")
+
+
+@ar("Ouachita Baptist University")
+def ouachita(k):
+    purple = "#4a2a8a"
+    k.add(rect(0, 126, 300, 24, purple))
+    frame(k, "#eeeef2", purple, box="#8a8a96", hole_edge="#9a9a9a")
+    k.add(g(_tiger(), 8, 60, 1.12))
+    dies(k, "0AAA", 130, 288, "#1a1a1e", y=118, cap=62, edge="#c8c8d0")
+    bottom(k, "OUACHITA BAPTIST UNIVERSITY", WHITE, 150, 10.6, x=150, y=141.6, family=OLDSERIF, weight="400")
+
+
+@ar("Phi Beta Sigma Fraternity")
+def phi_beta_sigma(k):
+    blue = "#2a6ac8"
+    frame(k, "#ffffff", blue, box="#c8c8c8", hole_edge="#9a9a9a")
+    k.add(circle(258, 96, 30, "#ffffff", stroke=blue, sw=2.4), circle(258, 96, 21, "none", stroke=blue, sw=1),
+          arc_text(258, 96, 25, "PHI BETA SIGMA FRATERNITY", 4.4, blue, mid=-90, spread=200), shield(258, 82, 22, 26, blue),
+          text(258, 98, "ΦΒΣ", 7, WHITE, "700", OLDSERIF))
+    pair(k, "HU", 20, blue, top=52, y=114, w=16)
+    dies(k, "AAAA", 36, 220, blue, y=114, cap=64)
+    bottom(k, "\u201cOur Cause Speeds on Its Way\u201d", INK, 140, 10, x=150, y=137.6, family=SERIF, weight="700")
+
+
+@ar("Southern Arkansas University")
+def southern_arkansas(k):
+    navy, gold = "#0f3a6a", "#f2c21c"
+    k.add(path("M0 0H300V52C200 40 120 52 0 90Z", navy), path("M0 90C120 52 200 40 300 52V58C200 48 120 60 0 98Z", gold))
+    frame(k, "#ffffff", gold, box=None, hole_edge="#9a9a9a")
+    k.add(shield(48, 60, 46, 54, navy, gold, 2), text(48, 92, "SAU", 15, gold, "900", SLAB))
+    pair(k, "SA", 104, navy, top=52, y=117, w=18)
+    dies(k, "AAAA", 122, 286, navy, y=117, cap=64)
+    bottom(k, "SOUTHERN ARKANSAS UNIVERSITY", navy, 150, 10, x=168, y=137.6, family=OLDSERIF, weight="400", caps=True)
+
+
+def _helmet(c="#141414"):
+    """A crested Greek helmet in profile facing left, about 60x70 (generic)."""
+    out = path("M8 70C16 52 14 34 22 22C32 8 52 6 62 20C68 30 66 46 60 62", "none", stroke=c, sw=9, cap="round")
+    out += path("M16 36C16 26 26 18 38 18C50 18 58 28 58 42L56 64C52 70 42 72 36 68L36 54L26 54L22 64L14 60Z", c)
+    out += path("M15 39H40V43.6H30V58H25.6V43.6H15Z", "#ffffff")
+    return out + path("M20 34C24 24 34 22 44 24", "none", stroke="#ffffff", sw=1.2, opacity=.5)
+
+
+@ar("University of Arkansas at Little Rock")
+def ualr(k):
+    navy, maroon = "#2a2a7a", "#8e0a26"
+    frame(k, "#ffffff", navy, box="#b4b4b4", hole_edge="#9a9a9a")
+    k.add(g(_helmet(), 14, 54, .98))
+    number(k, "4AJA", 128, 270, maroon, y=113, cap=58)
+    k.add(text(116, 136, "UALR", 8, INK, "400", OLDSERIF))
+    bottom(k, "University of Arkansas at Little Rock", INK, 136, 9, x=196, y=136, family=OLDSERIF, weight="400", caps=True)
+
+
+@ar("University of Arkansas at Monticello")
+def monticello(k):
+    green = "#1f8a5a"
+    frame(k, k.lin([(0, "#e8f4ee"), (.6, "#a8dcc0"), (1, "#7ac8a0")]), green, box="#9ab0a0", hole_edge="#9a9a9a")
+    k.add(text(46, 114, "UAM", 32, green, "400", OLDSERIF, fit=74),
+          text(52, 98, "Centennial", 13, "#141414", "400", SCRIPT, style="italic"), text(46, 128, "1909-2009", 8, "#141414", "400", OLDSERIF))
+    number(k, "9BYK", 126, 286, "#141414", y=112, cap=58)
+    bottom(k, "THE UNIVERSITY OF ARKANSAS AT MONTICELLO", "#141414", 150, 8, x=190, y=137.6, family=OLDSERIF, weight="400")
+
+
+@ar("University of Arkansas Fort Smith")
+def uafs(k):
+    navy, sky = "#14244a", "#5ab0e8"
+    k.add(path("M120 0H300V20C240 10 180 30 150 60C140 40 130 20 120 0Z", sky, .55), path("M250 0H300V60C290 30 270 12 250 0Z", sky, .4))
+    frame(k, navy, WHITE, box=None, hole_edge="#9a9a9a")
+    k.add(rect(110, 54, 180, 70, WHITE, rx=6), shield(42, 62, 34, 38, "none", WHITE, 2), star(42, 78, 8, WHITE),
+          text(42, 118, "UAFS", 15, WHITE, "400", OLDSERIF, fit=52))
+    pair(k, "FS", 90, WHITE, top=58, y=118, w=17)
+    dies(k, "AAAA", 120, 282, navy, y=118, cap=58)
+    bottom(k, "UNIVERSITY OF ARKANSAS \u2013 FORT SMITH", WHITE, 140, 7.6, x=150, y=138, family=SANS, weight="700")
+
+
+@ar("University of Arkansas Medical Sciences")
+def uams(k):
+    k.add(rect(0, 0, 300, 150, "#d8d4cc"))
+    for i in range(7):
+        k.add(rect(20 + i * 40, 50 - (i % 3) * 8, 34, 90, "#b8b4ac"),
+              "".join(rect(24 + i * 40 + c * 8, 56 - (i % 3) * 8 + r * 9, 5, 5, "#8a9aa8") for c in range(4) for r in range(9)))
+    k.add(rect(0, 0, 300, 150, "#ffffff", .55))
+    frame(k, "none", "#d8202a", box=None, hole_edge="#9a9a9a")
+    pair(k, "MS", 24, INK, top=52, y=118, w=17)
+    dies(k, "AAAA", 40, 212, INK, y=118, cap=64)
+    k.add(text(250, 108, "UAMS", 22, INK, "400", SANS, fit=60))
+    bottom(k, "UNIVERSITY OF ARKANSAS FOR MEDICAL SCIENCES", "#2a2a2a", 156, 7.6, x=150, y=138)
+
+
+def _bear(c="#ffffff", line_c="#141414"):
+    """A roaring bear's head and forepaws facing left, white with black line work, about 76x76 (generic)."""
+    out = path("M14 30C10 16 22 4 40 4C58 4 72 16 72 34C72 52 60 64 44 66C28 66 16 54 14 42Z", c, stroke=line_c, sw=1.8)
+    out += circle(26, 8, 7, c, stroke=line_c, sw=1.8) + circle(60, 10, 7, c, stroke=line_c, sw=1.8) + circle(26, 8, 3, "#e8c8c8") + circle(60, 10, 3, "#e8c8c8")
+    out += path("M6 30C4 24 10 18 18 20L28 24C30 32 26 40 18 42C10 42 6 36 6 30Z", c, stroke=line_c, sw=1.8) + ellipse(8, 26, 4, 3, line_c)
+    out += path("M10 34C14 38 20 40 26 36L22 46C16 46 12 42 10 34Z", "#c84a5a", stroke=line_c, sw=1.4) + path("M14 36L15 39M20 38L20.5 41", line_c)
+    out += circle(32, 20, 2.4, line_c) + path("M28 16L36 18", "none", stroke=line_c, sw=1.6)
+    for x, y in ((6, 60), (58, 64)):
+        out += path(f"M{x} {y}C{x} {y - 10} {x + 18} {y - 12} {x + 20} {y - 2}C{x + 20} {y + 6} {x + 4} {y + 8} {x} {y}Z", c, stroke=line_c, sw=1.6)
+        out += "".join(path(f"M{x + 4 + i * 5} {y - 6}L{x + 2 + i * 5} {y - 11}", "none", stroke=line_c, sw=1.4) for i in range(3))
+    return out + path("M44 20C52 26 54 36 50 44M58 28C62 34 62 42 58 48", "none", stroke=line_c, sw=1)
+
+
+@ar("University of Central Arkansas (1st Design)")
+def uca_first(k):
+    purple, blue = "#4a2a7a", "#2a4ab8"
+    k.add(rect(0, 0, 300, 50, "#8e0a26"))
+    frame(k, "#ffffff", WHITE, box="#6d0719", hole_edge="#9a9a9a", head_x=146, head_y=43, head_w=143, head_h=32)
+    k.add(g(_bear(), 30, 52, .98), text(46, 112, "UCA", 24, purple, "900", SLAB, fit=56, stroke="#ffffff", sw=1.6))
+    number(k, "3AFX", 150, 282, blue, y=116, cap=58)
+    bottom(k, "GO BEARS!", purple, 90, 15, x=150, y=138, family=SANS, weight="800", style="italic")
+
+
+@ar("Zeta Phi Beta Sorority")
+def zeta_phi_beta(k):
+    blue = "#2a5ab0"
+    frame(k, "#ffffff", blue, box="#c8c8c8", hole_edge="#9a9a9a")
+    k.add(shield(40, 58, 46, 58, blue, "#a8c0e8", 2), text(40, 90, "ΖΦΒ", 12, WHITE, "700", OLDSERIF),
+          "".join(star(26 + i * 7, 70, 2, WHITE) for i in range(5)))
+    pair(k, "AZ", 96, blue, top=52, y=117, w=18)
+    dies(k, "AAAA", 116, 286, blue, y=117, cap=64)
+    bottom(k, "ZETA PHI BETA SORORITY, INC", "#3a3a3a", 150, 9.6, x=150, y=137.6)
+
+
+@ar("National Park College")
+def national_park(k):
+    k.add(rect(0, 0, 300, 70, k.lin([(0, "#8ac8e8"), (1, "#ffffff")])))
+    frame(k, "#ffffff", INK, box="#b4b4b4", hole_edge="#9a9a9a")
+    k.add(rect(14, 70, 62, 34, INK), text(45, 96, "NPC", 24, "#5ab0d8", "900", SANS, fit=54))
+    pair(k, "NP", 94, INK, top=52, y=117, w=18)
+    dies(k, "AAAA", 112, 286, INK, y=117, cap=64)
+    bottom(k, "NATIONAL PARK COLLEGE", "#5a5a5a", 120, 10, x=150, y=137.6)
+
+
+@ar("University of the Ozarks")
+def ozarks(k):
+    bronze = "#8a6a2a"
+    frame(k, k.lin([(0, "#f2f2f2"), (.5, "#c8c8cc"), (1, "#7a7a80")], 0, 0, 1, 0), bronze, box=None, hole_edge="#6a6a6a")
+    for i, (w, h) in enumerate(((48, 52), (34, 40), (20, 28))):
+        x0 = 18 + i * 7
+        k.add(path(f"M{x0} 112V{112 - h + w / 2}A{w / 2} {w / 2} 0 0 1 {x0 + w} {112 - h + w / 2}V112", "none", stroke=INK, sw=6))
+    number(k, "12BCI", 84, 286, INK, y=114, cap=60)
+    bottom(k, "UNIVERSITY OF THE OZARKS", bronze, 160, 12, x=160, y=138, family=SANS, weight="800")
