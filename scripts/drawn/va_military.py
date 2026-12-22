@@ -14,6 +14,7 @@ from kit import (BLOCK, CONDENSED, OLDSERIF, SANS, SCRIPT, SERIF, circle, ellips
                  text)
 import shapes as sh
 from va import NAVY, frame, number, va
+from va_college import eagle_r
 
 RED = "#c8202e"
 MAROON = "#9a2a3a"
@@ -153,7 +154,7 @@ def iraqi_freedom(k):
 def enduring_freedom(k):
     frame(k, GREY, head_fill=RED)
     k.add(rect(14, 42, 40, 22, "#ffffff"), "".join(rect(14, 42 + i * 3.2, 40, 1.6, RED) for i in range(7)), rect(14, 42, 17, 11, "#1f3a8a"),
-          g(sh.eagle_head("#3a2a1a", "#f7f5ef", "#f2b62a"), 8, 52, 1.0),
+          g(eagle_r("#3a2a1a", "#f7f5ef", "#f2b62a"), 4, 56, 1.0),
           rect(8, 124, 284, 3, "#1f6ad0"), rect(8, 128, 284, 3, "#f2c230"), rect(8, 135, 284, 3, RED), rect(8, 140, 284, 3, "#1f6ad0"))
     number(k, 186)
     k.over(rect(96, 129, 108, 8, GREY), text(150, 135.6, "ENDURING FREEDOM VETERAN", 6, RED, "700", OLDSERIF))
@@ -284,9 +285,13 @@ def heritage_bird(k):
           "".join(circle(x, y, 5, "#ffffff", stroke="#c8c8c8", sw=.6) + circle(x, y, 1.6, "#9ab83a")
                   for x, y in ((70, 20), (90, 14), (112, 18), (134, 14), (156, 18), (180, 16))),
           "".join(ellipse(x, y, 6, 3, "#3a8a3a", rotate=-20) for x, y in ((80, 22), (102, 24), (146, 24), (170, 24))),
-          path("M14 60 C14 46 30 38 42 46 L52 40 L48 52 C52 62 48 78 36 86 L44 108 L34 98 L26 112 L28 92 C18 86 14 74 14 60 Z", "#c8202e"),
-          path("M40 44 L48 34 L46 46 Z", "#c8202e"), path("M44 48 L54 50 L46 54 Z", "#f2a23a"), path("M38 48 C42 50 44 54 42 58 L36 54 Z", INK),
-          circle(42, 48, 1.4, "#ffffff"))
+          # A cardinal perched facing right: tall crest, black mask, orange beak, darker wing, long tail.
+          path("M16 66 C14 54 20 46 30 44 L28 30 L36 38 C42 36 48 40 50 46 L52 52 C54 66 48 80 38 88 L46 112 L36 102 L28 114 "
+               "L28 92 C20 86 16 76 16 66 Z", "#c8202e"),
+          path("M42 42 C48 42 52 46 52 52 L46 60 C42 56 40 48 42 42 Z", INK), path("M50 46 L62 50 L50 56 Z", "#f2a23a"),
+          circle(46, 47, 1.4, "#ffffff"),
+          path("M20 64 C28 58 40 64 42 78 C36 88 26 88 20 78 Z", "#9a1a1e"),
+          path("M24 68 L36 74 M24 74 L34 80", "none", stroke="#c8202e", sw=1))
     for x, label in ((14, "MONTH"), (258, "YEAR")):
         k.add(rect(x, 128, 28, 9, RED), text(x + 14, 135, label, 5, "#ffffff", "700", SANS))
     k.serial(184, 102, 62, NAVY, chars=k.number(3, 3), sx=.62)

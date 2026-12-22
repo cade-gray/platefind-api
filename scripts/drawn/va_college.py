@@ -93,6 +93,40 @@ def mascot_head(fill, eye=WHITE):
             path("M10 12 L16 10 L14 14 Z", eye) + path("M8 22 C12 24 16 24 20 22", "none", stroke=eye, sw=1.4))
 
 
+def eagle_r(body="#4a3222", head="#f7f5ef", beak="#f2b62a", ink="#2a2a2a"):
+    """A bald eagle's head and neck in profile, facing right, 60x60: white head, hooked yellow beak, brown neck."""
+    return (path("M4 60 C6 46 12 38 22 34 L40 40 C38 48 38 54 40 60 Z", body) +
+            path("M8 36 C6 20 18 8 32 8 C44 8 52 14 54 22 L46 30 C40 36 32 40 24 42 L18 38 L16 44 L12 38 L8 42 Z", head,
+                 stroke="#9a9a9a", sw=.6) +
+            path("M46 16 C54 14 62 18 62 26 C62 32 58 36 54 34 C56 30 54 28 48 30 L44 24 Z", beak, stroke="#b8861a", sw=.6) +
+            circle(43, 19, 2.2, ink) + path("M36 15 C40 13 46 14 48 17", "none", stroke=ink, sw=1.6))
+
+
+def eagle_flying(fill):
+    """An eagle with its wings raised, swooping left, 60x52."""
+    return (path("M2 30 C8 26 14 26 18 28 L22 14 L26 22 L30 4 L34 18 L40 0 L42 18 C46 22 48 26 48 30 L58 34 L52 38 "
+                 "L56 44 L46 42 C42 48 34 52 26 50 L20 52 L22 44 C16 40 12 36 8 36 Z", fill) +
+            path("M2 30 L-2 32 L4 34 Z", "#f2b62a") + circle(9, 31, 1.2, WHITE))
+
+
+def gator_head(c="#2a8a3a", jaw="#5aa84a"):
+    """An alligator's head in profile, facing left with its jaws open, 64x34."""
+    teeth = "".join(poly([(x, 20), (x + 2, 24), (x + 4, 20)], WHITE) for x in range(8, 52, 6))
+    return (path("M2 16 C6 10 24 6 44 6 C48 0 56 0 60 6 L64 18 L42 20 C28 20 12 20 2 16 Z", c) + teeth +
+            path("M6 26 C18 30 40 32 64 28 L64 20 L42 24 C30 24 16 24 6 26 Z", jaw) +
+            circle(52, 6, 4, "#f2e23a") + ellipse(52, 6, 1.2, 3, "#141414") + circle(6, 12, 1.4, "#141414") +
+            "".join(circle(20 + i * 8, 10, 1.4, "#1a5a2a") for i in range(4)))
+
+
+def cougar_head(fill, line_c=WHITE):
+    """A mountain lion's head in profile, facing left, 54x46."""
+    return (path("M50 10 C42 2 28 2 20 8 L16 2 L13 11 C8 15 5 21 5 26 L1 31 C3 35 7 36 11 36 L14 42 C20 45 28 44 32 40 "
+                 "L52 44 C56 32 56 18 50 10 Z", fill) +
+            path("M18 18 L26 17 L22 21 Z", line_c) + path("M1 31 L7 30", "none", stroke=line_c, sw=1.2) +
+            path("M11 36 C16 38 22 38 26 34", "none", stroke=line_c, sw=1.2) + ellipse(4, 27, 2, 1.4, "#141414") +
+            path("M30 10 C36 14 40 22 40 30", "none", stroke=line_c, sw=1))
+
+
 def bird(fill):
     """A generic bird in flight, 40 wide and 30 tall."""
     return path("M0 18 C10 6 22 4 30 10 L40 0 L36 14 C34 22 26 28 16 26 L6 30 L10 22 Z", fill)
@@ -230,7 +264,7 @@ school("George Mason University (redesign)", face="#fbfbfb", head="#f2c230", box
        text(34, 96, "MASON", 7, "#1f5a3a", "900", SANS) + text(34, 103, "UNIVERSITY.", 5, "#1f5a3a", "800", SANS),
        tag=("GEORGE MASON UNIVERSITY.", "#f2c230", 8.4, SANS, None, True))
 school("Georgetown University", face=grad((0, "#eef6fa"), (1, "#d8ecf4")), dots=True,
-       art=seal(34, 78, 20, "#8a8a8a", "#eef6fa", mark=g(sh.eagle_head("#8a8a8a", "#d8d8d8", "#8a8a8a"), 20, 66, .8)),
+       art=seal(34, 78, 20, "#8a8a8a", "#eef6fa", mark=g(eagle_r("#8a8a8a", "#eef6fa", "#b8b8b8", "#6a6a6a"), 21, 65, .44)),
        tag=("GEORGETOWN UNIVERSITY", "#5a5a6a", 9.4, OLDSERIF, None, True))
 school("Georgia Tech", face=grad((0, "#eef6fa"), (1, "#d8ecf4")), dots=True,
        art=mono(34, 90, "GT", 26, "#c9a23a", SERIF, stroke="#1f2a5a", sw=1.4),
@@ -336,7 +370,7 @@ school("Paul D Camp Community College", face="#fbfbfb", dots=False,
                                                            rect(14, 134, 90, 1.6, "#2a7a3a"), rect(196, 134, 90, 1.6, "#2a7a3a")),
        tag=("PAUL D. CAMP", "#1f5a3a", 12, OLDSERIF))
 school("Penn State University", face=grad((0, "#eef6fa"), (1, "#d8ecf4")), dots=True,
-       art=g(mascot_head("#3a6ad0", "#d8ecf4"), 14, 62, 1.1),
+       art=g(cougar_head("#1f3a8a", "#eef6fa"), 8, 56, 1.0),
        tag=("PENN STATE", "#1f2a5a", 13, SERIF, None, True))
 school("Piedmont Virginia Community College", face="#f6f7fa",
        art=path("M14 66 C24 56 44 56 54 66", "none", stroke="#c8202e", sw=2.4) + text(34, 82, "PVCC", 14, "#c8202e", "900", SANS, style="italic") +
@@ -409,7 +443,9 @@ school("UNC Tar Heels", face="#fbfbfb",
        art=mono(34, 92, "NC", 26, "#4a9ae0", SERIF, stroke="#1f2a5a", sw=1),
        tag=("UNC TAR HEELS", "#4a9ae0", 14, SANS))
 school("United States Air Force Academy", face="#e4e6ea",
-       art=g(sh.eagle_head("#6a4a2a", WHITE, "#f2b62a"), 14, 44, .9) + shield(16, 70, 36, 40, "#8ab8e0", "#c9a23a", 1.4) + poly([(26, 104), (34, 80), (42, 104)], "#5a6a8a"),
+       art=path("M6 74 C10 58 24 54 34 62 C44 54 58 58 62 74 L52 70 L46 78 L34 70 L22 78 L16 70 Z", "#6a4a2a") +
+       g(eagle_r("#6a4a2a", WHITE, "#f2b62a"), 22, 42, .4) +
+       shield(18, 72, 32, 38, "#8ab8e0", "#c9a23a", 1.4) + poly([(26, 104), (34, 80), (42, 104)], "#5a6a8a"),
        tag=("U.S. AIR FORCE ACADEMY", "#1f2a5a", 11, CONDENSED, None, True))
 school("United States Military Academy", face="#fbfbfb", dots=True, serial=INK,
        art=path("M12 70 L24 62 L34 70 L44 62 L56 70 L48 76 L20 76 Z", INK) + shield(24, 72, 20, 26, "#c9a23a", INK, 1.4) + line(34, 72, 34, 98, INK, 1.2),
@@ -430,11 +466,10 @@ school("Univ of Virginia - Wise", face="#f6f7fa",
        tag=("The University of Virginia's College at Wise", "#c8202e", 6, OLDSERIF))
 school("University of Florida", face="#fbfbfb", head=WHITE, box=WHITE, dots=False, tag_band="#1f3ac8",
        extra=lambda k, layer: layer == "under" and k.add(rect(6, 6, 288, 30, "#1f3ac8", rx=3), rect(6, 36, 288, 2, "#f2602a"), rect(6, 122, 288, 2, "#f2602a")),
-       art=path("M8 80 C10 70 30 66 52 72 L58 78 L40 80 L58 84 L50 90 C30 94 12 90 8 80 Z", "#2a8a3a") + circle(30, 72, 2, WHITE) +
-       text(34, 100, "The Gator Nation", 4.2, INK, "700", SANS),
+       art=g(gator_head("#2a8a3a", "#5aa84a"), 4, 62, .9) + text(34, 100, "The Gator Nation", 4.2, INK, "700", SANS),
        tag=("UNIVERSITY OF FLORIDA.", WHITE, 11, SANS))
 school("University of Mary Washington", face="#f4f6f8", sx=126,
-       art=g(bird("#1f2a5a"), 250, 60, 1.1, rotate=-20),
+       art=g(eagle_flying("#1f2a5a"), 232, 46, 1.0),
        tag=("UNIVERSITY OF MARY WASHINGTON", "#2a3a5a", 8.4, OLDSERIF))
 school("University of Maryland", face="#fbfbfb",
        art=g(sh.dog_sitting("#c9a23a", "#8a6a2a"), 14, 54, .7) + mono(36, 94, "M", 22, "#c8202e", SERIF, stroke=INK, sw=1),
