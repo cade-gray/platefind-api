@@ -32,8 +32,8 @@ _STROKES = {
     "C": "M1 .29 L1 .27 C1 .08 .86 0 .5 0 C.14 0 0 .08 0 .27 L0 .73 C0 .92 .14 1 .5 1 C.86 1 1 .92 1 .73 L1 .71",
     "E": "M1 0 L0 0 L0 1 L1 1 M0 .48 L.82 .48",
     "F": "M1 0 L0 0 L0 1 M0 .48 L.82 .48",
-    "G": "M1 .29 L1 .27 C1 .08 .86 0 .5 0 C.14 0 0 .08 0 .27 L0 .73 C0 .92 .14 1 .5 1 C.86 1 1 .92 1 .73 L1 .54 "
-         "L.52 .54",
+    "G": "M.97 .2 C.92 .06 .78 0 .5 0 C.14 0 0 .08 0 .27 L0 .73 C0 .92 .14 1 .5 1 C.86 1 1 .92 1 .73 L1 .56 "
+         "L.55 .56",
     "H": "M0 0 L0 1 M1 0 L1 1 M0 .48 L1 .48",
     "I": "M.5 0 L.5 1 M.1 0 L.9 0 M.1 1 L.9 1",
     "L": "M0 0 L0 1 L1 1",
@@ -1695,97 +1695,6 @@ from kit import decals, hills, tristar, SLAB, pine
 from tn import TN, _college, letter
 
 
-@tn("Tennessee Wildlife Federation - Hummingbird")
-def twf_hummingbird(k):
-    k.face = k.lin([(0, "#f2f0c8"), (1, "#e8e4b0")])
-    k.add(sh.flower_spray(70, 70, "#d8282a", 6), sh.flower_spray(260, 40, "#d8282a", 4, 2),
-          sh.flower_spray(250, 130, "#d8282a", 4, 3), g(sh.hummingbird(), 6, 54, 1.1), decals("#b0aa80", bl=True))
-    k.head("TENNESSEE", 31, 26, "#2a4a2a", OLDSERIF, "700", 1)
-    k.serial(206, 106, 62, "#141414", chars="0000", stack="HB")
-    k.tag("WILDLIFE", 141, 18, "#2a4a2a", OLDSERIF, "700", 3)
-
-
-@tn("Tennessee Wildlife Federation - Multi Animal")
-def twf_multi(k):
-    k.face = "#ffffff"
-    k.add(rect(0, 0, 300, 40, "#3a7a3a"), path("M0 112 C80 104 200 110 300 104 L300 150 L0 150 Z", "#b8b06a"),
-          g(sh.buck("#8a5a2a"), 8, 46, 1.15), g(sh.trout(), 196, 118, .32), g(sh.hummingbird(), 250, 6, .6),
-          decals("#9aa3ad", tl=False))
-    k.head("TENNESSEE", 31, 26, "#ffffff", OLDSERIF, "700", 1)
-    k.serial(176, 102, 60, "#141414", chars="0000")
-    k.over(text(262, 70, "W", 20, "#141414", sx=.8), text(262, 96, "F", 20, "#141414", sx=.8))
-    k.tag("WILDLIFE", 141, 20, "#3a7a3a", OLDSERIF, "700", 3, stroke="#ffffff", sw=2)
-
-
-@tn("Zeta Phi Beta")
-def zeta_phi_beta(k):
-    k.face = "#f6f7f9"
-    k.add(rect(80, 12, 160, 24, "#1f4fa8"), text(44, 54, "1920", 8, "#1f4fa8", "700", SERIF),
-          text(44, 86, "ZΦB", 22, "#1f4fa8", "700", SERIF), star(44, 64, 5, "#1f4fa8"), decals("#9aa3ad", bl=True))
-    k.head("TENNESSEE", 31, 24, "#ffffff", OLDSERIF, "400", 0.6)
-    k.serial(206, 104, 62, "#141414", chars="0000", stack="00")
-    k.add(rect(90, 118, 160, 26, "#1f4fa8"))
-    k.tag("Zeta Phi Beta Sorority", 137, 15, "#ffffff", CONDENSED, "400", 0.4, x=170)
-
-
-@tn("UT Knoxville")
-def ut_knoxville(k):
-    k.face = k.lin([(0, "#ffffff"), (.5, "#fde4cc"), (1, "#ffffff")], x2=1, y2=0)
-    k.add(ellipse(150, 75, 130, 72, "#f28a1e", .85), letter(40, 104, "T", 64, "#f28a1e", "#141414"),
-          rect(0, 40, 300, 2, "#141414"), rect(0, 112, 300, 2, "#141414"), decals("#9aa3ad", bl=True))
-    k.head("TENNESSEE", 33, 28, "#141414", OLDSERIF, "700", 1)
-    k.serial(196, 104, 60, "#141414", chars="0000", stack="VO")
-    k.tag("VOLUNTEERS", 140, 20, "#ffffff", OLDSERIF, "700", 1.4, stroke="#141414", sw=1.6)
-
-
-@tn("Middle Tennessee State University")
-def mtsu(k):
-    _college(k, None, "#0a3a8a", "#0a3a8a", "MIDDLE TENNESSEE", "#ffffff",
-             letter(48, 96, "MT", 40, "#0a3a8a", "#ffffff", BLOCK, ) + path("M10 100 L80 60", "none", stroke="#8a9aa8",
-                                                                            sw=2), "MT",
-             head_family=SANS, sub="STATE UNIVERSITY")
-
-
-@tn("University of Memphis")
-def memphis(k):
-    _college(k, "#0d3182", "#0d3182", "#ffffff", "University of Memphis", "#ffffff",
-             g(sh.skyline_nash("#a8c8e8"), 0, 74, 1, .7) + letter(40, 104, "M", 50, "#0d3182", "#8a9aa8"), "TG",
-             head_family=SANS, italic="italic")
-
-
-@tn("East Tennessee State University")
-def etsu(k):
-    _college(k, "#041e42", "#f2b81e", "#ffffff", "EAST TENNESSEE STATE UNIVERSITY", "#041e42",
-             path("M14 48 L64 48 L64 86 C64 98 50 106 39 110 C28 106 14 98 14 86 Z", "#141414", stroke="#f2b81e",
-                  sw=3) + letter(39, 96, "E", 40, "#f2b81e"), None)
-    k.over(text(268, 70, "E", 20, "#141414", sx=.8), text(268, 96, "T", 20, "#141414", sx=.8))
-
-
-@tn("Tennessee Tech University")
-def tn_tech(k):
-    k.face = k.lin([(0, "#f7d23a"), (1, "#e8b81e")])
-    k.add(rect(12, 46, 54, 56, "#4a2a8a"), letter(39, 94, "T", 52, "#f7d23a"), decals("#b0902a", bl=True))
-    k.head("TENNESSEE", 32, 26, "#4a2a8a", SANS, "900", 1)
-    k.add(rect(254, 12, 28, 24, "none", rx=3, stroke="#141414", sw=1.2), text(268, 30, "19", 16, "#141414"))
-    k.serial(200, 104, 60, "#141414", chars="0000", stack="TK")
-    k.tag("TENNESSEE TECH", 132, 12, "#4a2a8a", SANS, "700", 2.4)
-    k.tag("UNIVERSITY", 145, 12, "#4a2a8a", SANS, "700", 2.4)
-
-
-@tn("Tennessee State University")
-def tsu(k):
-    k.face = "#ffffff"
-    k.add(text(56, 100, "tsu", 44, "#1f2f6b", "900", SANS, stroke="#141414", sw=1), decals("#9aa3ad", bl=True))
-    k.head("TENNESSEE", 33, 30, "#141414", OLDSERIF, "400", 0.6)
-    k.serial(206, 106, 62, "#141414", chars="0000")
-
-
-@tn("Austin Peay State University")
-def austin_peay(k):
-    _college(k, "#c8202e", "#c8202e", "#ffffff", "Austin Peay", "#ffffff",
-             letter(42, 96, "AP", 40, "#c8202e", None, BLOCK), "AP", sub="State University")
-
-
 @tn("Vanderbilt University")
 def vanderbilt(k):
     k.face = "#ffffff"
@@ -1797,69 +1706,6 @@ def vanderbilt(k):
     k.tag("VANDERBILT", 142, 26, "#141414", CONDENSED, "900", 1, sx=.9)
 
 
-@tn("UT Chattanooga")
-def utc(k):
-    _college(k, "#0b1f5a", "#e0a03a", "#ffffff", "CHATTANOOGA", "#ffffff",
-             letter(42, 98, "C", 64, "#e0a03a", "#0b1f5a", BLOCK), None, head_family=SANS, italic="italic")
-    k.over(text(268, 70, "T", 20, "#141414", sx=.8), text(268, 96, "C", 20, "#141414", sx=.8))
-
-
-@tn("UT Martin")
-def ut_martin(k):
-    k.face = "#ffffff"
-    k.add(rect(0, 0, 300, 38, "#f28a1e"), rect(0, 112, 300, 38, "#0e2240"),
-          path("M10 40 C30 50 40 80 60 100 C70 110 90 112 100 104 C80 100 70 80 66 60 C62 46 40 34 10 40 Z", "#0e2240"),
-          path("M20 44 C34 52 44 70 54 84", "none", stroke="#f28a1e", sw=3), decals("#9aa3ad", bl=True))
-    k.head("TENNESSEE", 31, 26, "#ffffff", OLDSERIF, "400", 1)
-    k.serial(196, 98, 48, "#141414", chars="0000", sx=.78)
-    k.tag("UT", 142, 24, "#f28a1e", SANS, "900", 0, x=126)
-    k.tag("MARTIN", 142, 24, "#ffffff", OLDSERIF, "400", 1, x=206)
-
-
-@tn("Belmont University")
-def belmont(k):
-    _college(k, "#0e1a4a", "#0e1a4a", "#ffffff", "BELMONT", "#ffffff",
-             rect(24, 50, 34, 56, "none", stroke="#141414", sw=2.4) + poly([(24, 50), (41, 40), (58, 50)], "#141414") +
-             "".join(rect(30 + i * 8, 62, 4, 40, "#141414") for i in range(3)), "BU", sub="UNIVERSITY")
-
-
-@tn("Lipscomb University")
-def lipscomb(k):
-    k.face = "#2a1f7a"
-    k.add(letter(46, 100, "L", 62, "#f2a81e"), decals("#5a4ab0", bl=True))
-    k.head("TENNESSEE", 33, 28, "#ffffff", OLDSERIF, "400", 1)
-    k.serial(206, 104, 62, "#ffffff", chars="0000", stack="LI")
-    k.tag("LIPSCOMB", 142, 22, "#f2a81e", SLAB, "900", 1)
-
-
-@tn("Grand Ole Opry")
-def opry(k):
-    k.face = k.lin([(0, "#c8202e"), (.6, "#7a1010"), (1, "#3a0a0a")])
-    k.add(path("M140 120 L140 50 L180 30 L290 30 L290 120 Z", "#a8181e", .7),
-          "".join(rect(200 + i * 18, 50, 3, 70, "#5a0a0a", .6) for i in range(5)),
-          ellipse(200, 128, 90, 10, "#c89a5a"), rect(226, 60, 10, 66, "#2a2a2a"),
-          "".join(text(231, 72 + i * 12, ch, 9, "#ffffff", "800", SANS) for i, ch in enumerate("OPRY")),
-          rect(0, 126, 300, 24, "#1a1a4a", opacity=.7), decals("#8a3a3a", bl=True))
-    k.head("TENNESSEE", 33, 28, "#ffffff", SANS, "800", 0.4)
-    k.serial(120, 100, 46, "#ffffff", chars="0000", sx=.78)
-    k.tag("OPRY", 142, 18, "#ffffff", SANS, "800", 0, x=118)
-    k.tag("HOME OF COUNTRY MUSIC", 142, 8, "#ffffff", SANS, "700", 0.4, x=196)
-
-
-@tn("In God We Trust")
-def in_god_we_trust(k):
-    import build_plate_svgs as B
-    k.face = "#1b2a5e"
-    k.add(rect(5, 5, 290, 140, "none", rx=11, stroke="#ffffff", sw=2),
-          B.state_shape(TN, 110, 10, 150, stroke="#ffffff", sw=1.6),
-          tristar(150, 76, 14, "#ffffff", "#c8202e", "#ffffff"))
-    k.add(text(40, 20, "THE", 7, "#ffffff", "700", SANS, ls=1.4), text(40, 29, "VOLUNTEER", 7, "#ffffff", "700", SANS, ls=1.4),
-          text(40, 38, "STATE", 7, "#ffffff", "700", SANS, ls=1.4))
-    k.head("TENNESSEE", 31, 15, "#ffffff", SANS, "600", 2.6, x=186)
-    k.serial(150, 108, 46, "#ffffff", chars=k.number(4, 3), sx=.74)
-    k.tag("IN GOD WE TRUST", 138, 11, "#ffffff", SANS, "700", 1.6)
-
-
 @tn("Firefighter")
 def firefighter(k):
     k.face = "#f6f7f9"
@@ -1869,41 +1715,355 @@ def firefighter(k):
     k.tag("FIREFIGHTER", 140, 20, "#e8202a", SANS, "500", 0.6)
 
 
+# ---------------------------------------------------------------- plates 81-101, redrawn Dec 2026
+from tn import sm  # noqa: E402
+
+
+def _vine_flower(x, y, s, rot, red="#d8242a"):
+    """A trumpet-creeper bloom: a flared red tube, about 18 long at s=1."""
+    return g(path("M0 0C4 -3 10 -4 14 -7L18 -9C19 -4 18 1 15 3L13 2C9 3 4 3 0 2Z", red) +
+             path("M14 -7C16 -5 16 0 13 2", "none", stroke="#8a1414", sw=.7), x, y, s, rotate=rot)
+
+
+def _hummingbird():
+    """A ruby-throated hummingbird hovering, facing right, about 70x44: body slanting down to the left, wings up behind."""
+    out = path(sm([(30, 20), (14, 2, 1), (8, 0), (12, 6), (22, 16)]), "#8fa8a0", .9)
+    out += path(sm([(34, 18), (30, -2, 1), (38, 4), (40, 16)]), "#b8ccc4", .95)
+    out += path(sm([(4, 40, 1), (14, 32), (26, 24), (36, 18), (44, 14), (50, 16), (50, 22), (44, 26), (34, 30), (22, 36), (10, 42, 1)]), "#2f7a3e")
+    out += path(sm([(16, 36), (30, 30), (42, 26), (36, 32), (22, 38)]), "#f2efe4")
+    out += path(sm([(43, 20), (49, 18), (52, 22), (48, 27), (42, 26)]), "#c8202e")
+    out += path(sm([(42, 14), (48, 12), (52, 16), (48, 19)]), "#2a6a34")
+    out += path("M51 15L70 11", "none", stroke="#1a1a1a", sw=1.4, cap="round") + circle(47, 14.6, 1.5, "#141414") + circle(47.4, 14.2, .5, "#ffffff")
+    return out + path(sm([(6, 38), (-4, 44, 1), (0, 40), (-6, 40, 1), (2, 36)]), "#1f4a2a")
+
+
+@tn("Tennessee Wildlife Federation - Hummingbird")
+def twf_hummingbird(k):
+    green = "#2a4a24"
+    k.face = k.lin([(0, "#f2efc6"), (.5, "#faf8e4"), (1, "#eeeac0")])
+    k.add(curve("M0 42C40 38 80 44 120 40C160 36 220 40 300 34", "#5a7a3a", 1.6),
+          curve("M200 36C220 30 240 34 262 24C276 18 290 20 300 14", "#5a7a3a", 1.4))
+    for x, y, a in ((224, 30, -40), (246, 24, -20), (268, 18, -60), (288, 14, -30)):
+        k.add(leaf(x, y, x + 10, y - 8, 4, "#4a7a3a", "#2a4a24", 2))
+    for x, y, a in ((236, 30, 200), (258, 22, 170), (280, 16, 210), (82, 56, 160), (90, 74, 200), (70, 90, 170), (96, 100, 150), (254, 118, 190), (272, 124, 160)):
+        k.add(_vine_flower(x, y, 1.0, a))
+    curve_ = "M100 112C94 100 92 86 84 72C80 64 76 58 70 54M86 94C78 92 72 90 66 92"
+    k.add(curve(curve_, "#5a7a3a", 1.4))
+    for x, y in ((74, 58), (88, 84), (60, 90), (250, 128), (278, 130), (100, 106)):
+        k.add(leaf(x, y, x + 12, y + 6, 4.6, "#4a7a3a", "#2a4a24", 3))
+    k.add(g(_hummingbird(), 2, 38, 1.4), boxes(GREY), lab(150, 32, "TENNESSEE", 24, green, 152, OLDSERIF, "700"))
+    stack(k, "HB", 112)
+    dies(k, "0000", 140)
+    k.over(lab(150, 141, "WILDLIFE", 21, green, 120, OLDSERIF, "700", stroke="#f2efc6", sw=.6))
+
+
+def _buck_bust():
+    """A white-tailed buck's head and neck, three-quarter right, with a full rack, about 90x100."""
+    hide, tan, dark, bone = "#8a5a2e", "#b88850", "#2a1a0c", "#e6d8b8"
+    out = ""
+    for d in (-1, 1):
+        bx = 45 + d * 6
+        out += curve(f"M{bx} 30C{bx + d * 6} 22 {bx + d * 18} 18 {bx + d * 30} 18C{bx + d * 38} 18 {bx + d * 40} 10 {bx + d * 38} 4", bone, 2.6)
+        for i, (tx, ty) in enumerate(((10, 22), (20, 19), (30, 18))):
+            out += curve(f"M{bx + d * tx} {ty}L{bx + d * (tx - 2)} {ty - 13 + i * 2}", bone, 2)
+        out += path(sm([(bx + d * 8, 32), (bx + d * 22, 28), (bx + d * 24, 32, 1), (bx + d * 12, 38)]), hide)
+        out += path(sm([(bx + d * 11, 33), (bx + d * 20, 30.6), (bx + d * 13, 36)]), "#efe0c8")
+    out += path(sm([(22, 100, 1), (26, 76), (32, 58), (34, 42), (40, 32), (52, 32), (58, 42), (58, 56), (56, 70), (60, 80), (66, 100, 1)]), hide)
+    out += path(sm([(36, 40), (46, 36), (56, 40), (54, 58), (50, 70), (44, 72), (38, 58)]), tan)
+    out += path(sm([(38, 66), (52, 66), (50, 76), (44, 78)]), "#f2ebdc") + path(sm([(40, 70), (48, 70), (46, 76, 1), (42, 76, 1)]), dark)
+    out += path(sm([(32, 80), (46, 84), (56, 80), (60, 100, 1), (30, 100, 1)]), "#efe6d4")
+    for d in (-1, 1):
+        out += ellipse(45 + d * 8, 46, 2.6, 2, dark) + circle(45 + d * 8 + .8, 45.4, .6, "#ffffff")
+    return out
+
+
+def _trout():
+    """A brown trout swimming right, about 80x22."""
+    out = path(sm([(0, 10), (8, 4, 1), (10, 10), (24, 3), (48, 1), (68, 6), (80, 11, 1), (68, 16), (48, 20), (24, 18), (10, 12), (8, 18, 1)]), "#b8904a")
+    out += path(sm([(24, 14), (48, 17), (68, 15), (48, 20), (24, 18)]), "#efe0b0")
+    out += "".join(circle(20 + i * 7, 8 + (i % 3) * 2.4, 1.2, "#5a3a1a") for i in range(8)) + circle(72, 9, 1.4, "#141414")
+    return out + path("M64 6C62 10 62 14 64 16", "none", stroke="#6a4a22", sw=.8)
+
+
+@tn("Tennessee Wildlife Federation - Multi Animal")
+def twf_multi(k):
+    k.face = k.lin([(0, "#f4f5f2"), (1, "#e8ebe4")])
+    k.add(rect(0, 0, 300, 38, k.lin([(0, "#4a8a3a"), (1, "#2f6a2a")])), rect(0, 38, 300, 2, "#b89a4a"),
+          rect(0, 112, 300, 38, k.lin([(0, "#a8a650"), (1, "#7a7a2e")])), rect(0, 111, 300, 1.6, "#4a5a20"),
+          g(_buck_bust(), 4, 30, 1.0), g(_trout(), 196, 120, 1.0),
+          path(sm([(236, 4), (246, 0), (254, 8), (262, 4), (258, 14), (246, 18), (238, 14)]), "#6a5a4a"), circle(255, 6, 3, "#2a6a3a"),
+          boxes(GREY, tl=False), lab(158, 30, "TENNESSEE", 24, "#ffffff", 150, OLDSERIF, "700"))
+    dies(k, "0000", 104)
+    stack(k, "WF", 250)
+    k.over(lab(150, 142, "WILDLIFE", 22, "#f4ecc0", 124, OLDSERIF, "700", stroke="#2a4a1a", sw=1.2))
+
+
+@tn("Zeta Phi Beta")
+def zeta_phi_beta(k):
+    blue = "#2a4ab0"
+    k.face = "#f6f7fa"
+    k.add(boxes(GREY), rect(76, 12, 148, 26, blue), lab(150, 32, "TENNESSEE", 22, "#ffffff", 128, OLDSERIF, "400"),
+          lab(54, 52, "1920", 8, blue, 20, SERIF, "700"))
+    for i in range(5):
+        a = math.radians(-60 + i * 30)
+        k.add(star(54 + 18 * math.sin(a), 70 - 14 * math.cos(a), 3.4, blue))
+    k.add(lab(54, 86, "ΖΦΒ", 24, blue, 76, OLDSERIF, "700"), path("M44 90C48 98 60 98 64 90", "none", stroke=blue, sw=1.4))
+    stack(k, "00", 104)
+    dies(k, "0000", 136)
+    k.over(rect(76, 112, 148, 28, blue), lab(150, 132, "Zeta Phi Beta Sorority", 15, "#ffffff", 136, OLDSERIF, "400"))
+
+
+@tn("UT Knoxville")
+def ut_knoxville(k):
+    orange = "#f28a1e"
+    k.face = "#ffffff"
+    k.add(ellipse(150, 75, 146, 70, orange), ellipse(186, 75, 100, 38, k.rad([(0, "#fde4c8"), (1, "#f8b878")], r=.6)),
+          "".join(path(f"M110 75L{110 + 200 * math.cos(math.radians(a)):.0f} {75 + 200 * math.sin(math.radians(a)):.0f}", "none", stroke="#ffffff", sw=1.4, opacity=.35)
+                  for a in range(-30, 35, 8)),
+          rect(0, 42, 300, 1.4, "#141414"), rect(0, 108, 300, 1.4, "#141414"), boxes(GREY),
+          lab(150, 33, "TENNESSEE", 26, "#ffffff", 156, SLABB, "800", stroke="#141414", sw=1.4),
+          slab_t(18, 50, 70, 56, 17, "#e86a10", "#141414", 2.4), slab_t(18, 50, 70, 56, 17, "none", "#ffffff", .9))
+    dies(k, "0", 104, 44, h=62)
+    stack(k, "VO", 146, 44, h=25, gap=37)
+    dies(k, "000", 176, 44, h=62)
+    k.over(lab(150, 138, "VOLUNTEERS", 22, "#ffffff", 150, SLABB, "800", stroke="#141414", sw=1.4))
+
+
+def _band_plate(k, top, bottom, head, head_family=OLDSERIF, head_fill="#ffffff", head_w=150, yy=None, face="#f6f7fa", band_top=36, band_bot=110):
+    k.face = face
+    if top:
+        k.add(rect(0, 0, 300, band_top, top))
+    if bottom:
+        k.add(rect(0, band_bot, 300, 150 - band_bot, bottom))
+    k.add(boxes(GREY, tr=yy is None), lab(150, 29, head, 25, head_fill, head_w, head_family, "700"))
+    if yy:
+        k.add(year(yy, "#ffffff", field="none", stroke="#ffffff"))
+
+
+@tn("Middle Tennessee State University")
+def mtsu(k):
+    blue = "#0a3a8a"
+    _band_plate(k, blue, blue, "Tennessee", band_bot=106)
+    k.add(lab(52, 94, "MT", 46, blue, 76, HEAVY, "900", style="italic", stroke="#ffffff", sw=1),
+          path("M86 64L104 60L98 68Z", "#8a9aa8"), curve("M10 98H90", "#8a9aa8", 1.4))
+    stack(k, "MT", 116)
+    dies(k, "0000", 146)
+    k.over(lab(150, 125, "MIDDLE TENNESSEE", 14, "#ffffff", 132, OLDSERIF, "400"), lab(150, 141, "STATE UNIVERSITY", 12, "#ffffff", 104, OLDSERIF, "400"))
+
+
+@tn("University of Memphis")
+def memphis(k):
+    navy = "#1f3f8a"
+    _band_plate(k, navy, navy, "TENNESSEE", yy="19", band_bot=112)
+    k.add(path("M100 112V90H108V80H118V96H130V74H142V100H156V86H170V94H186V78H196V98H210V88H222V104H300V112Z", "#cfe4f6"),
+          curve("M200 100C220 86 244 86 264 100C278 88 292 88 300 94", "#9fc8ec", 1.6),
+          lab(52, 104, "M", 64, navy, 70, SLABB, "900", stroke="#a8b4c4", sw=2.4))
+    dies(k, "0", 100)
+    stack(k, "TG", 140)
+    dies(k, "000", 170)
+    k.over(lab(150, 136, "University of Memphis", 15, "#ffffff", 150, OLDSERIF, "700", style="italic"))
+
+
+@tn("East Tennessee State University")
+def etsu(k):
+    navy, gold = "#041e42", "#f2b81c"
+    _band_plate(k, navy, k.lin([(0, "#f6c84a"), (1, "#eaa81a")]), "TENNESSEE", yy="17", band_bot=112)
+    k.add(path("M14 52H68V84C68 98 52 106 41 110C30 106 14 98 14 84Z", navy, stroke=gold, sw=2.2),
+          path("M28 62H56V70H38V76H52V84H38V90H56V98H28Z", gold), curve("M24 79H60", gold, 1.4))
+    dies(k, "0000", 78)
+    stack(k, "ET", 230, 42)
+    k.over(lab(150, 133, "EAST TENNESSEE STATE UNIVERSITY", 10.5, navy, 196, OLDSERIF, "700"), curve("M52 137H248", navy, .8))
+
+
+@tn("Tennessee Tech University")
+def tennessee_tech(k):
+    purple = "#4f2984"
+    k.face = k.lin([(0, "#f8d23a"), (.5, "#f2c21c"), (1, "#eab012")], x2=1, y2=1)
+    k.add("".join(poly(pts, "#ffffff", .12) for pts in ([(0, 0), (80, 0), (30, 60)], [(140, 150), (220, 70), (260, 150)], [(220, 0), (300, 0), (300, 60)])),
+          boxes("#b08a10", tr=False), year("19", INK), lab(150, 30, "TENNESSEE", 23, "#1f2a5a", 150, SANS, "900"),
+          path("M14 48H82V64H58V108H38V64H14Z", purple))
+    gold = "#f2c21c"
+    for d in (-1, 1):
+        k.add(path(sm([(48 + d * 3, 72), (48 + d * 14, 60), (48 + d * 24, 50, 1), (48 + d * 22, 62), (48 + d * 18, 70), (48 + d * 8, 80)]), gold))
+        k.add("".join(curve(f"M{48 + d * (10 + i * 4)} {70 - i * 4}L{48 + d * (14 + i * 4)} {76 - i * 4}", purple, 1) for i in range(3)))
+    k.add(path(sm([(44, 72), (48, 66), (52, 72), (52, 86), (56, 96, 1), (40, 96, 1), (44, 86)]), gold),
+          circle(48, 64, 4, gold), poly([(51, 63), (55, 65), (51, 66)], gold), circle(49, 63, .9, purple))
+    stack(k, "TK", 112)
+    dies(k, "0000", 142)
+    k.over(lab(150, 128, "TENNESSEE TECH", 13, purple, 130, HUMANIST, "700"), lab(150, 142, "UNIVERSITY", 12, purple, 90, HUMANIST, "700"))
+
+
+@tn("Tennessee State University")
+def tsu(k):
+    navy = "#14204a"
+    k.face = "#f6f7fa"
+    k.add(boxes(GREY), lab(150, 32, "TENNESSEE", 26, navy, 160, OLDSERIF, "700"),
+          rect(10, 64, 28, 9, navy), rect(124, 92, 24, 9, navy), lab(82, 101, "tsu", 58, navy, 96, HEAVY, "900"), curve("M34 60H128", "#f6f7fa", 1.6))
+    dies(k, "0000", 154)
+
+
+@tn("Austin Peay State University")
+def austin_peay(k):
+    red = "#d6252d"
+    _band_plate(k, red, red, "TENNESSEE", band_bot=110)
+    k.add(lab(52, 98, "AP", 48, red, 72, HEAVY, "900", style="italic"), path("M28 104L60 54L66 54L34 104Z", "#ffffff"))
+    stack(k, "AP", 108)
+    dies(k, "0000", 140)
+    k.over(lab(150, 130, "Austin Peay", 17, "#ffffff", 104, HEAVY, "800"), lab(150, 145, "State University", 12, "#ffffff", 100, OLDSERIF, "400"))
+
+
+@tn("UT Chattanooga")
+def ut_chattanooga(k):
+    navy, gold = "#112e51", "#e0aa0f"
+    _band_plate(k, navy, gold, "TENNESSEE", head_family=SANS, yy="13", band_bot=112)
+    k.add(path("M88 52H40C30 52 24 58 22 68L18 90C16 100 22 106 32 106H76L80 88H50L54 70H84Z", gold, stroke=navy, sw=2.6))
+    dies(k, "0000", 104)
+    stack(k, "TC", 252)
+    k.over(path("M66 120H240L234 144H60Z", navy), lab(150, 139, "CHATTANOOGA", 16, "#ffffff", 156, SANS, "900", style="italic"))
+
+
+def _skyhawk(navy="#0e1f3a", orange="#f28a1e"):
+    """A hawk swooping down to the right: one great wing raised behind with fingered primaries, fierce head low right (generic)."""
+    out = ""
+    # the raised wing: a fan of long feathers from the shoulder up and to the left
+    for i in range(7):
+        a = math.radians(-150 + i * 13)
+        ln_ = 62 - i * 3
+        x1, y1 = 52 + ln_ * math.cos(a), 58 + ln_ * math.sin(a)
+        out += blade(52, 58, (52 + x1) / 2, (58 + y1) / 2, x1, y1, 4.6, (navy, "#24385a")[i % 2])
+        if i % 2 == 0:
+            out += blade(50, 60, (50 + x1) / 2 + 2, (60 + y1) / 2 + 2, x1 + 6, y1 + 6, 1.6, orange)
+    out += path(sm([(36, 46), (52, 40), (64, 50), (58, 64), (42, 62)]), navy)
+    # the body and far wing, then the head
+    out += path(sm([(42, 64), (56, 56), (72, 60), (80, 72), (76, 86), (64, 94), (52, 90), (46, 78)]), navy)
+    out += path(sm([(48, 72), (30, 80), (20, 92, 1), (36, 88), (50, 84)]), "#24385a")
+    out += path(sm([(62, 60), (74, 58), (86, 64), (92, 72, 1), (84, 74), (76, 72), (66, 70)]), navy)
+    out += path(sm([(70, 62), (80, 62), (86, 66), (80, 68), (72, 67)]), orange)
+    out += path(sm([(86, 64), (94, 70), (92, 76, 1), (88, 72)]), "#f2c230")
+    out += path(sm([(74, 63.6), (80, 63), (78, 66)]), "#ffffff") + circle(77.6, 64.6, 1.1, navy)
+    out += curve("M72 61L82 62", "#0a1424", 1.4)
+    return out + curve("M62 92L70 104M68 90L78 100M74 86L84 94", orange, 2.6)
+
+
+@tn("UT Martin")
+def ut_martin(k):
+    orange = "#f28a1e"
+    _band_plate(k, orange, "#2c3a52", "TENNESSEE", band_bot=108)
+    k.add(g(_skyhawk(), 2, 14, 1.0))
+    dies(k, "0000", 120, 48, h=54, w=23, pitch=30, s=5.6)
+    k.over(lab(122, 140, "UT", 22, orange, 30, HEAVY, "900"), lab(196, 140, "MARTIN", 24, "#ffffff", 104, OLDSERIF, "400"))
+
+
+@tn("Belmont University")
+def belmont(k):
+    navy = "#14204a"
+    _band_plate(k, navy, navy, "TENNESSEE", band_bot=110)
+    s = dict(fill="none", stroke=navy, sw=1.6)
+    k.add(path("M22 108V62H78V108M30 62V50C30 38 70 38 70 50V62M38 40C40 28 60 28 62 40M46 28V20H54V28", **s),
+          path("M26 108V76C26 70 34 70 34 76V108M42 108V76C42 70 50 70 50 76V108M58 108V76C58 70 66 70 66 76V108", **s),
+          path("M34 56C34 48 66 48 66 56", **s), rect(46, 14, 8, 6, navy))
+    stack(k, "BU", 106)
+    dies(k, "0000", 140)
+    k.over(lab(150, 133, "BELMONT", 20, "#ffffff", 106, OLDSERIF, "400"), lab(150, 145, "UNIVERSITY", 9, "#ffffff", 56, OLDSERIF, "400"))
+
+
+@tn("Lipscomb University")
+def lipscomb(k):
+    gold = "#f2a81c"
+    k.face = k.lin([(0, "#3a2a8a"), (.5, "#2f2078"), (1, "#271a64")], x2=1, y2=1)
+    k.add(boxes("#6a5aa8"), lab(150, 34, "TENNESSEE", 26, "#eeeef6", 156, OLDSERIF, "400"),
+          lab(52, 104, "L", 66, gold, 48, OLDSERIF, "700"))
+    stack(k, "LI", 106, fill="#eeeef6")
+    dies(k, "0000", 140, fill="#eeeef6")
+    k.over(lab(150, 141, "LIPSCOMB", 23, gold, 150, SLABB, "900"))
+
+
+@tn("Grand Ole Opry")
+def opry(k):
+    k.face = k.lin([(0, "#7a1010"), (.6, "#b0221e"), (1, "#5a0c0c")])
+    k.add(path("M150 112V40L210 16L270 40V112Z", "#8a1616"), path("M150 40L210 16L270 40", "none", stroke="#6a0c0c", sw=2),
+          "".join(rect(166 + i * 22, 56, 12, 16, "#6a0c0c") for i in range(5)),
+          rect(0, 112, 300, 38, k.lin([(0, "#3a0808"), (1, "#1a0404")])), ellipse(196, 118, 90, 10, k.rad([(0, "#f2a04a"), (1, "#7a3a10", 0)], r=.5)),
+          rect(234, 34, 12, 80, "#2a2a2a"), rect(230, 30, 20, 8, "#3a3a3a"), lab(240, 36, "WSM", 5.6, "#ffffff", 14, SANS, "800"),
+          "".join(text(240, 52 + i * 14, ch, 10, "#e8202a", "800", SANS) for i, ch in enumerate("OPRY")),
+          path("M228 114L240 106L252 114Z", "#2a2a2a"), boxes("#c8605a"), lab(150, 33, "TENNESSEE", 26, "#ffffff", 156, SANS, "700"))
+    dies(k, "0000", 46, 48, fill="#ffffff", h=54, w=23, pitch=30, s=5.6)
+    k.over(lab(126, 140, "OPRY", 18, "#ffffff", 46, HEAVY, "900"), lab(200, 139, "HOME OF COUNTRY MUSIC", 9, "#ffffff", 96, SANS, "700"))
+
+
+@tn("In God We Trust")
+def in_god_we_trust(k):
+    navy = "#1f2d5c"
+    k.face = navy
+    k.add(rect(4, 4, 292, 142, "none", rx=10, stroke="#ffffff", sw=2.2),
+          path("M98 14L236 13L272 11L266 18L258 24L252 32L246 38L100 39L96 32L100 25L96 19Z", "none", stroke="#ffffff", sw=2),
+          lab(178, 32, "TENNESSEE", 15, "#ffffff", 120, SANS, "500"),
+          lab(40, 20, "THE", 7, "#ffffff", 16, SANS, "700", anchor="start"), lab(40, 28, "VOLUNTEER", 7, "#ffffff", 44, SANS, "700"),
+          lab(40, 36, "STATE", 7, "#ffffff", 24, SANS, "700"),
+          circle(150, 82, 14, "#ffffff", stroke="#c8202f", sw=2.4))
+    for a in (-90, 30, 150):
+        r = math.radians(a)
+        k.add(star(150 + 6.4 * math.cos(r), 82 + 6.4 * math.sin(r), 5, navy, rot=a + 180))
+    k.add(rect(240, 22, 32, 22, "none", rx=3, stroke="#3a4a7a", sw=.8), rect(110, 128, 80, 16, "none", rx=3, stroke="#3a4a7a", sw=.8),
+          lab(150, 120, "IN GOD WE TRUST", 13, "#ffffff", 116, SANS, "700"))
+
+
+def _flag(x, y, w, h, wave=3):
+    """A US flag waving from a pole at its left edge."""
+    def yy(px, py):
+        return py + wave * math.sin((px - x) / w * math.pi * 2)
+    out = ""
+    for i in range(13):
+        t0, t1 = y + i * h / 13, y + (i + 1) * h / 13
+        pts = [(x + j * w / 10, yy(x + j * w / 10, t0)) for j in range(11)] + [(x + j * w / 10, yy(x + j * w / 10, t1)) for j in range(10, -1, -1)]
+        out += poly(pts, "#c8202a" if i % 2 == 0 else "#ffffff")
+    cw, ch = w * .42, h * 7 / 13
+    pts = [(x + j * cw / 6, yy(x + j * cw / 6, y)) for j in range(7)] + [(x + j * cw / 6, yy(x + j * cw / 6, y + ch)) for j in range(6, -1, -1)]
+    out += poly(pts, "#1f3a8a")
+    for r in range(4):
+        for c in range(5):
+            px = x + 3 + c * cw / 5.4
+            out += circle(px, yy(px, y + 3 + r * ch / 4.3), .9, "#ffffff")
+    return out + rect(x - 2.4, y - 4, 2.4, h + 30, "#8a8a8a")
+
+
 @tn("Honorably Discharged")
 def honorably_discharged(k):
-    k.face = "#ffffff"
-    k.add("".join(path(f"M20 {50 + i * 5} C40 {44 + i * 5} 50 {56 + i * 5} 80 {48 + i * 5}", "none",
-                       stroke="#c8202e" if i % 2 else "#ffffff", sw=5) for i in range(7)),
-          path("M20 50 C30 46 40 50 46 48 L46 66 C40 68 30 64 20 68 Z", "#1f3f8a"), line(20, 46, 20, 110, "#8a8a8a", 2),
-          rect(98, 116, 150, 26, "#1f3f8a"), decals("#9aa3ad", tl=False))
-    k.add(text(52, 112, "VETERAN", 14, "#c8202e", "800", SANS))
-    k.head(TN, 34, 32, "#e8202a", SANS, "800", 0.4, "italic")
-    k.add(rect(250, 12, 30, 24, "none", rx=3, stroke="#141414", sw=1.2), text(265, 30, "08", 16, "#141414"))
-    k.serial(196, 104, 60, "#141414", chars="0H000", sx=.66)
-    k.tag("HONORABLY DISCHARGED", 135, 13, "#ffffff", CONDENSED, "800", 0.4, x=173, sx=.9)
+    red = "#d6252d"
+    k.face = "#f6f7fa"
+    k.add(boxes(GREY, tr=False), year("08"), _flag(18, 42, 62, 34, 3.4), lab(152, 36, "Tennessee", 27, red, 150, SANS, "800", style="italic"),
+          lab(48, 106, "VETERAN", 14, red, 64, SANS, "800"))
+    dies(k, "0H000", 104)
+    k.over(rect(76, 116, 162, 26, "#1f3a8a"), lab(157, 135, "HONORABLY DISCHARGED", 15, "#ffffff", 148, CONDENSED, "700"))
 
 
 @tn("Purple Heart")
 def purple_heart(k):
-    k.face = "#f6f6f8"
-    k.add(path("M150 54 C138 42 124 52 130 64 L150 90 L170 64 C176 52 162 42 150 54 Z", "#5a2a8a",
-               stroke="#e2b53a", sw=3), ellipse(150, 64, 5, 7, "#e2b53a"), rect(144, 38, 12, 12, "#5a2a8a"),
-          decals("#9aa3ad", bl=True))
-    k.head("TENNESSEE", 31, 28, "#5a2a8a", OLDSERIF, "400", 0.4)
-    k.add(rect(252, 12, 34, 20, "none", rx=3, stroke="#5a2a8a", sw=1), text(269, 26, "PERM", 9, "#5a2a8a"))
-    k.serial(84, 104, 62, "#141414", chars="PHO", sx=.7)
-    k.over(text(226, 104, "000", 62 * 1.16, "#141414", "700", SANS, sx=.72))
-    k.tag("PURPLE HEART VETERAN", 128, 10, "#5a2a8a", SLAB, "900", 1.6)
-    k.tag("COMBAT WOUNDED", 140, 10, "#5a2a8a", SLAB, "900", 1.6)
+    purple = "#5a3a8a"
+    k.face = "#f6f7fa"
+    k.add(boxes(GREY, tr=False), rect(250, 11, 36, 22, "none", rx=4, stroke=purple, sw=.9), lab(268, 27, "PERM", 11, purple, 28, SANS, "500"),
+          lab(140, 33, "TENNESSEE", 27, purple, 164, OLDSERIF, "400"),
+          rect(146, 40, 20, 14, purple), rect(146, 40, 3, 14, "#ffffff"), rect(163, 40, 3, 14, "#ffffff"))
+    hrt = "M156 64C150 54 136 56 136 68C136 80 148 90 156 100C164 90 176 80 176 68C176 56 162 54 156 64Z"
+    k.add(path(hrt, "#4a2a7a", stroke="#d9b24a", sw=3), path("M156 58V54M151 56H161", "none", stroke="#d9b24a", sw=2.2),
+          path(sm([(152, 68), (158, 66), (162, 72), (160, 80), (158, 88), (150, 90), (152, 80), (150, 74)]), "#d9b24a"))
+    dies(k, "PH0", 22)
+    dies(k, "000", 186)
+    k.over(lab(150, 128, "PURPLE HEART VETERAN", 11, purple, 150, SLABB, "800", ls=1), lab(150, 142, "COMBAT WOUNDED", 11, purple, 150, SLABB, "800", ls=1))
 
 
 @tn("Gold Star Family")
 def gold_star(k):
-    k.face = "#f6f7f9"
-    k.add(star(50, 74, 22, k.rad([(0, "#f7d27a"), (1, "#e8862a")])), decals("#9aa3ad", bl=True),
-          text(46, 50, "SUPREME", 8, "#8a2a1a", "700", SERIF, rotate=-12),
-          text(50, 108, "SACRIFICE", 8, "#8a2a1a", "700", SERIF, rotate=10), rect(92, 118, 160, 24, "#d88a3a"))
-    k.head("TENNESSEE", 32, 28, "#141414", OLDSERIF, "400", 0.4)
-    k.add(rect(252, 12, 34, 20, "none", rx=3, stroke="#141414", sw=1), text(269, 26, "PERM", 9, "#141414"))
-    k.serial(200, 104, 60, "#141414", chars="0000", stack="GS")
-    k.tag("GOLD STAR FAMILY", 136, 15, "#141414", CONDENSED, "700", 0.6, x=172)
+    k.face = "#f6f7fa"
+    k.add(boxes(GREY, tr=False), rect(250, 11, 36, 22, "none", rx=4, stroke=INK, sw=.9), lab(268, 27, "PERM", 11, INK, 28, SANS, "500"),
+          lab(146, 33, "TENNESSEE", 28, INK, 164, OLDSERIF, "400"))
+    cx, cy = 44, 80
+    k.add(star(cx, cy, 22, "#e8862a", inner=.45), star(cx, cy, 22, "none", inner=.45, stroke="#a8521a", sw=.8))
+    for i in range(5):
+        a = math.radians(-90 + i * 72)
+        b = math.radians(-90 + i * 72 + 36)
+        k.add(poly([(cx, cy), (cx + 22 * math.cos(a), cy + 22 * math.sin(a)), (cx + 9.9 * math.cos(b), cy + 9.9 * math.sin(b))], "#f6c25a"))
+    k.add(lab(cx, 54, "SUPREME", 9, "#5a3a8a", 44, SERIF, "700", rotate=-8), lab(cx, 112, "SACRIFICE", 9, "#5a3a8a", 50, SERIF, "700", rotate=8))
+    stack(k, "GS", 88)
+    dies(k, "0000", 116)
+    k.over(rect(74, 116, 156, 26, "#d07a3a"), lab(152, 135, "GOLD STAR FAMILY", 15, INK, 138, SANS, "800"))
