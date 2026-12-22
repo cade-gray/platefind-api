@@ -1040,6 +1040,7 @@ def drawn_spec(state, design):
     import pa_military  # noqa: F401  (registers Pennsylvania military, fund and specialty plates)
     import pa_orgs  # noqa: F401  (registers Pennsylvania special organization plates)
     import tn  # noqa: F401  (registers Tennessee)
+    import tn_more  # noqa: F401  (registers the second half of Tennessee)
     import tn_military  # noqa: F401  (registers Tennessee military and emergency plates)
     import tn_college  # noqa: F401  (registers Tennessee college plates added in Dec 2026)
     import tn_orgs  # noqa: F401  (registers Tennessee organisation plates added in Dec 2026)
