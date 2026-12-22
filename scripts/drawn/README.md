@@ -31,6 +31,12 @@ like the real plates, so this folder replaces them state by state.
   ActiveVehicleRegistrations.pdf returns 403), don't work around it; use
   another source.
 - What worked so far:
+  - California: one static DMV page (`dmv.ca.gov/.../license-plates/special-interest-special-license-plates/`, "Choosing
+    Your License Plate") shows every special interest and special plate with plain-download images (mostly 154x78; the
+    49ers sample is 1024x520). It has no text about the plates: eligibility for the special recognition plates is on
+    page 3 of REG 17A (`dmv.ca.gov/portal/file/special-recognition-license-plate-application-reg-17a-pdf/`), and the
+    49ers plate's beneficiaries are in the team's own release on 49ers.com (49ersplates.com refuses scripted requests).
+    Nothing on dmv.ca.gov was blocked in Dec 2026. Special recognition plates link the DMV page (no beneficiary).
   - Missouri: the roster is the DOR's plate chart PDF (`dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf`, 181 rows,
     with each plate's requirement, fee and RSMo section). Images come from the Preview Specialty Plates widget on
     `dor.mo.gov/motor-vehicle/plates/personalized-specialty.html`: its `platescript.js` maps each plate to

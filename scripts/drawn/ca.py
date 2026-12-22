@@ -7,7 +7,7 @@ between two bolt dots."""
 
 import math
 
-from kit import (CONDENSED, OLDSERIF, SANS, circle, drawn, ellipse, g, line, mountains, path, poly, rect,
+from kit import (CONDENSED, OLDSERIF, SANS, SERIF, circle, drawn, ellipse, g, line, mountains, path, poly, rect,
                  star, text)
 
 CA = "California"
@@ -198,3 +198,110 @@ def kids(k):
           path("M22 112 L14 82 C13 78 18 76 20 80 L26 96 L22 66 C22 62 27 62 28 66 L32 92 L34 62 C34 58 39 58 39 62 "
                "L40 92 L44 68 C45 64 50 65 49 69 L46 100 L54 90 C57 87 61 90 58 94 L46 116 C42 122 28 122 22 112 Z", NAVY))
     number(k, 184, "SAM123")
+
+
+# ------------------------------------------------- added Dec 2026: the DMV's
+# San Francisco 49ers plate and its special recognition plates (REG 17A).
+# The older recognition plates sit on the 1980s and sunset bases the DMV
+# still shows for them: plain silver-white, CALIFORNIA in spaced red block
+# capitals, a blue serial.
+
+BLUE = "#2a3a9a"
+
+
+def block_frame(k, boxes="#d8d8d8"):
+    k.face = "#eeeff1"
+    k.add(rect(14, 14, 34, 22, "none", stroke=boxes, sw=1), rect(252, 14, 34, 22, "none", stroke=boxes, sw=1),
+          circle(74, 10, 2, "#ffffff"), circle(226, 10, 2, "#ffffff"))
+    k.over(circle(74, 140, 2, "#ffffff"), circle(226, 140, 2, "#ffffff"))
+    k.head("CALIFORNIA", 37, 22, "#d42a3a", SANS, "500", 5, fit=None)
+
+
+@ca("San Francisco 49ers")
+def niners(k):
+    frame(k, "#f6f6f7", boxes=RED, dots=None)
+    # the team mark becomes a plain red oval with a gold rim and SF in white
+    k.add(ellipse(32, 80, 26, 16, "#141414"), ellipse(32, 80, 24, 14, "#c9a23a"), ellipse(32, 80, 21.5, 12, "#aa0000"),
+          text(32, 86, "SF", 16, "#ffffff", "900", SERIF),
+          "".join(rect(8, y, 284, 2.4, c) for y, c in ((124, RED), (128, "#c9a23a"), (132, RED), (136, "#c9a23a"))),
+          rect(84, 121, 132, 20, RED))
+    number(k, 176, "A123A1", NAVY, 116, 74, .62)
+    k.tag("FAITHFUL to STATE PARKS", 136, 10, "#ffffff", SERIF, "800", .6, x=150, fit=124)
+
+
+@ca("Amateur Radio Call Letters")
+def amateur_radio(k):
+    frame(k, "#f2f2f4", boxes="#e0a0a0", dots="#ffffff")
+    k.serial(150, 120, 70, BLUE, chars="W6BXX", sx=.6, family=SANS, weight="700", ls=2)
+
+
+@ca("Congressional Medal of Honor")
+def medal_of_honor(k):
+    k.face = "#eeeae6"
+    k.add(rect(14, 26, 272, 3, "#f08a3a"), rect(14, 32, 272, 2, "#f08a3a"), rect(14, 37, 272, 3, "#f08a3a"),
+          circle(150, 30, 17, "#f6a040"), rect(130, 30, 40, 12, "#eeeae6"),
+          rect(132, 31, 36, 2, "#f08a3a"), rect(132, 36, 36, 2, "#f08a3a"),
+          text(32, 31, "MONTH", 5, "#e0803a", "700", SANS), text(268, 31, "YEAR", 5, "#e0803a", "700", SANS),
+          circle(46, 14, 2, "#ffffff"), circle(254, 14, 2, "#ffffff"))
+    k.head("CALIFORNIA", 38, 28, "#d42a2a", SANS, "800", 2, fit=None)
+    k.add(text(128, 80, "CONGRESSIONAL", 21, "#3a4aa8", "700", SANS, sx=.82),
+          text(128, 108, "MEDAL OF HONOR", 21, "#3a4aa8", "700", SANS, sx=.82))
+    k.serial(256, 108, 60, "#3a4aa8", chars="48", sx=.6, family=SANS, weight="500")
+    k.tag("The Golden State", 137, 9, "#e0803a", SANS, "500", .4, x=150)
+
+
+@ca("Gold Star Family")
+def gold_star(k):
+    frame(k, "#ffffff", boxes="#e0b0b0", dots="#141414")
+    k.add(circle(30, 86, 19, "#1c2a6a"), circle(30, 86, 15, "none", stroke="#c9a23a", sw=.8),
+          star(30, 86, 11, "#d8b040", stroke="#8a6a18", sw=.5),
+          rect(72, 122, 154, 14, "#1c2a6a", rx=3),
+          path("M262 132 L272 120 L282 132 Z", "#2a8ab0"))
+    number(k, 174, "SAMPLE", "#1c3a8a", 116, 72, .56)
+    k.tag("GOLD STAR FAMILY", 133, 9.5, "#e2c040", SANS, "900", 1, x=149, fit=146)
+
+
+@ca("Ex-Prisoner of War")
+def ex_pow(k):
+    frame(k, "#f2f2f4", head_fill="#e8502a", boxes="#f0b0a0", dots=None)
+    k.add(rect(14, 54, 26, 26, "#3a4a8a"), rect(20, 54, 4, 26, "#ffffff"), rect(30, 54, 4, 26, "#ffffff"),
+          rect(25, 54, 4, 26, "#141414"),
+          circle(27, 98, 11, "#9a7a3a", stroke="#5a4418", sw=.8), circle(27, 98, 7, "none", stroke="#5a4418", sw=.6),
+          rect(8, 128, 284, 12, "#e8502a"))
+    k.add(text(58, 68, "P", 20, "#2a2a7a", "700", SANS), text(72, 92, "O", 20, "#2a2a7a", "700", SANS),
+          text(86, 116, "W", 20, "#2a2a7a", "700", SANS))
+    k.serial(196, 118, 80, "#3a4ab0", chars="9999", sx=.62, family=SANS, weight="500")
+    k.tag("EX-PRISONER OF WAR", 137.5, 8.5, "#ffffff", SANS, "900", 2, x=150)
+
+
+@ca("Legion of Valor")
+def legion_of_valor(k):
+    block_frame(k)
+    k.add(text(52, 76, "LEGION", 15, "#3a4aa8", "500", SANS, ls=2), text(52, 98, "OF", 15, "#3a4aa8", "500", SANS, ls=2),
+          text(52, 120, "VALOR", 15, "#3a4aa8", "500", SANS, ls=2),
+          rect(236, 62, 40, 60, "#e6e6e8", stroke="#d8d8d8", sw=.8),
+          rect(249, 66, 14, 16, "#7a3aa8"), rect(249, 66, 3, 16, "#d42a2a"), rect(260, 66, 3, 16, "#d42a2a"),
+          g(path("M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z", "#c9902a", stroke="#7a5418", sw=.6), 256, 100, 1))
+    k.serial(160, 118, 72, "#2a2aa0", chars="140", sx=.62, family=SANS, weight="500", ls=4)
+
+
+@ca("Pearl Harbor Survivor")
+def pearl_harbor(k):
+    block_frame(k)
+    k.add(rect(20, 22, 22, 6, "#2a3aa0"), rect(258, 22, 22, 6, "#2a3aa0"))
+    for y, word in ((74, "PEARL"), (98, "HARBOR"), (122, "SURVIVOR")):
+        k.add(text(14, y, word[0], 22, "#2a3aa0", "700", SANS, anchor="start"),
+              text(30, y, word[1:], 15, "#2a3aa0", "700", SANS, anchor="start"))
+    k.serial(214, 120, 78, "#2a2aa0", chars="2911", sx=.6, family=SANS, weight="500", ls=2)
+
+
+@ca("Purple Heart")
+def purple_heart(k):
+    block_frame(k)
+    k.add(rect(20, 22, 22, 6, "#e8d82a"), rect(258, 22, 22, 6, "#e8d82a"),
+          text(30, 60, "PURPLE", 4.6, "#6a3a9a", "700", SANS), text(30, 65, "HEART", 4.6, "#6a3a9a", "700", SANS),
+          rect(19, 68, 22, 24, "#7a3aa8"), rect(19, 68, 2.5, 24, "#ffffff"), rect(38.5, 68, 2.5, 24, "#ffffff"),
+          path("M30 126 L16 106 C12 96 22 90 30 98 C38 90 48 96 44 106 Z", "#7a3aa8", stroke="#d8b040", sw=2.4),
+          ellipse(30, 106, 4, 6, "#d8b040"))
+    k.serial(172, 118, 74, "#4a3a9a", chars="6853PH", sx=.56, family=SANS, weight="500")
+    k.tag("COMBAT WOUNDED", 138, 10, "#6a3a9a", SANS, "700", 1, x=172)
