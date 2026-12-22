@@ -1028,6 +1028,8 @@ def drawn_spec(state, design):
     import fl_causes  # noqa: F401  (registers Florida military, sports and cause plates)
     import ga  # noqa: F401  (registers Georgia)
     import ar  # noqa: F401  (registers Arkansas)
+    import ar_college  # noqa: F401  (registers Arkansas school and fraternity plates)
+    import ar_orgs  # noqa: F401  (registers Arkansas organization and cause plates)
     import nc  # noqa: F401  (registers North Carolina)
     import nc_flight  # noqa: F401  (registers North Carolina plates on the First in Flight base)
     import nc_full  # noqa: F401  (registers North Carolina full-colour and NASCAR plates)
