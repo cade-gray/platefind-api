@@ -287,7 +287,7 @@ Two columns track each state, and each state's PR updates its row:
 | Alaska | ⬜ | ⬜ | 3 plates now, theme-composed stand-ins. |
 | Arizona | ⬜ | ✅ | 20 drawn (migration 008), from the MVD Now plate gallery. To do: the rest of the gallery. Descriptions and links verified in migration 011. |
 | Arkansas | ⬜ | ✅ | 20 drawn (migration 008), from the DFA specialty plate pages (7 gallery pages). To do: the rest of the gallery. The Game and Fish row is drawn as the 2026 painted bunting design. Descriptions and links verified in migration 011. |
-| California | ⬜ | ✅ | 14 drawn, every special interest plate the DMV sells (migration 008). To do: the DMV's military and veteran plates. The Environmental plate is the standard personalized plate and is left out. Descriptions and links verified in migration 011. |
+| California | ✅ | ✅ | All 22 drawn: every passenger plate on the DMV's Choosing Your License Plate page (Dec 2026). 14 special interest plates (migrations 008, 011), plus the new San Francisco 49ers plate, Amateur Radio Call Letters and the six special recognition plates (migration 022). Left out: Environmental (the standard personalized plate), disabled person/veteran plates, Press Photographer and Citizens Band (occupational and plain variants), historic, antique, exempt, occupational, legislative and discontinued (1984 Olympics, Bill of Rights) plates. |
 | Colorado | ⬜ | ⬜ | 19 plates now, theme-composed stand-ins. |
 | Connecticut | ⬜ | ⬜ | 10 plates now, theme-composed stand-ins. |
 | Delaware | ⬜ | ⬜ | 1 plate now, theme-composed stand-ins. |

@@ -89,7 +89,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Alaska | https://dmv.alaska.gov/vehicle-services/sample-license-plates | Images (only a few special plates); also https://dmv.alaska.gov/vehicle-services/license-plates |
 | Arizona | https://azmvdnow.gov/plates | 20 drawn. azdot.gov is Cloudflare-blocked; images via browser |
 | Arkansas | https://www.dfa.arkansas.gov/office/motor-vehicle/specialty-plates-placards/ | 20 drawn. Cloudflare-blocked; browser screenshots only |
-| California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | 14 special interest plates drawn. Static HTML, small images |
+| California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | All 22 drawn. Static HTML, small images; eligibility in REG 17A |
 | Colorado | https://dmv.colorado.gov/group-special-license-plates-new | Images, ~54 group plates; also https://dmv.colorado.gov/other-license-plates. |
 | Connecticut | https://portal.ct.gov/dmv/vehicle-services/get-vanity-special-plates | Plate list; ordering app with images: https://dmvcivls-wselfservice.ct.gov/SpecialPlate/Organization |
 | Delaware | https://citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/index.shtml | Links "available background plates" and "all organizational plates" pages |
