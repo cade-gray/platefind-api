@@ -683,3 +683,416 @@ def longear_sunfish(k):
              sh("216,286! 234,282 256,279 276,275 276,284 268,291 246,289 228,289", "#6aaaf0", stroke="#26519a", sw=1.6) + st("228,276 246,264 264,260", "#c5e2fb", 2.4) + st("238,286 258,284 272,282", "#c5e2fb", 2))
     scene(k, surface, limbs, bed, rnd_fins, skin, ear, fin, eye, mouth)
     gf(k, "AGFC", head="#c3143f", tag="#f0cf6e")
+
+
+# ---------------------------------------------------------------- the remaining Game and Fish plates
+# These are drawn straight on the 300x150 plate (no board), from a handful of shared animals.
+
+def P(k, *body):
+    k.add("".join(body))
+
+
+def yr(k, year):
+    """The sticker sample printed in the top right corner of the 2021-2027 plates."""
+    P(k, rect(254, 8, 34, 26, "#ffffff", rx=3, stroke="#3a3a3a", sw=.7), text(268, 27, "01", 16, INK, "900"),
+      f'<text transform="translate(284 21) rotate(90)" font-family="Arial,sans-serif" font-size="5.4" font-weight="700" '
+      f'text-anchor="middle" fill="{INK}">{year}</text>', text(268, 32.4, "ORIGIN ARKANSAS", 2.6, INK, "700"))
+
+
+def foliage(x0, y0, x1, y1, n, cols, seed=1, ln_=7, w=3, angle=-60):
+    rnd = random.Random(seed)
+    out = ""
+    for i in range(n):
+        x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        a = math.radians(angle + rnd.uniform(-70, 70))
+        out += path(fleck(x, y, a, ln_ * rnd.uniform(.7, 1.3), w, .5), cols[i % len(cols)])
+    return out
+
+
+def flower(cx, cy, r, petal, eye, n=8, rot=0):
+    out = ""
+    for i in range(n):
+        a = math.radians(rot + i * 360 / n)
+        out += ellipse(cx + r * .6 * math.cos(a), cy + r * .6 * math.sin(a), r * .55, r * .22, petal, rotate=math.degrees(a))
+    return out + circle(cx, cy, r * .3, eye)
+
+
+FISH = "14,22 30,10 52,4 80,4 100,8 114,14 122,22! 114,30 100,34 80,38 52,38 30,34"
+
+
+def _fish(k, back, belly, fins, mark="", mouth=False, spots_=None):
+    """A fish facing right, nose at (122, 22), tail at x=0: outline, fins, pattern clipped inside, eye and gill."""
+    out = sh("50,6 58,-6 72,-8 86,-2 94,8", fins, stroke="#3a3020", sw=.6) + sh("64,36 70,46 82,46 88,36", fins, stroke="#3a3020", sw=.6)
+    out += sh("18,18 2,2! 8,22 2,42! 18,26", fins, stroke="#3a3020", sw=.6) + rays("18,18 18,26", "3,4 3,40", 8, "#3a3020", .5)
+    body = sh(FISH, k.lin([(0, back), (.45, back), (.7, belly), (1, belly)]))
+    out += body + clip(k, FISH, mark, spots_ or "") + sh(FISH, "none", stroke="#2a2418", sw=.8)
+    out += st("98,8 94,22 98,34", "#2a2418", .9) + sh("92,26 82,34 88,26", fins, stroke="#3a3020", sw=.5)
+    out += circle(108, 16, 3.4, "#f0d070") + circle(108, 16, 2, "#141414") + circle(107.4, 15.4, .6, "#ffffff")
+    if mouth:
+        out += sh("106,22 124,14! 126,24 112,28 124,34! 104,28", "#2a1a14") + st("104,22 124,14", "#e8dcc0", .8)
+    else:
+        out += st("122,22 112,24", "#2a2418", 1)
+    return out
+
+
+def _duck(k, head, chest, body, wing, spec, bill="#e8c030", tail=None, stripe=False):
+    """A duck flying to the left on the upstroke, both wings raised in a V, about 120x76 from the wing tips."""
+    prim = "#4a4038"
+    out = sh("40,46 36,22 38,4 44,-8 50,-4 50,8 54,10 52,26 56,44", prim)
+    out += sh("14,52 24,44 44,40 70,42 92,48 104,54 96,60 70,64 40,64 22,60", body, stroke="#5a5a5a", sw=.6)
+    out += sh(tail or "100,52 114,50 106,60", "#2a2a2a")
+    out += sh("16,52 26,46 38,48 40,60 24,62", chest)
+    out += taper("24,50 17,45 12,42", (12, 10, 9), chest if stripe else head) + circle(9, 39, 8.6, head)
+    out += st("16,32 19,42 26,50", "#ffffff", 1.6) if stripe else st("20,47 27,51", "#ffffff", 2)
+    out += sh("2,38 -11,41 -11,45 2,44", bill) + circle(7, 36.4, 1.3, "#141414")
+    out += sh("46,46 52,26 62,8 76,-6 92,-14 88,-6 98,-8 90,2 98,2 86,12 92,14 76,24 70,34 64,46", wing, stroke="#4a4a4a", sw=.6)
+    out += rays("70,28 78,18 86,8", "92,-12 98,-6 98,2", 5, prim, 1.4)
+    out += sh("54,40 60,28 66,20 72,22 66,32 60,42", spec) + st("53,42 59,30 66,20", "#ffffff", .8) + st("61,43 67,32 73,22", "#ffffff", .8)
+    return out + st("66,62 72,68 78,66", "#e88a2a", 2.2)
+
+
+def _buck(k, hide="#8a7660", pale="#f4ecdc", dark="#2a1a0c", antler="#e8dcc0", flat=False):
+    """A white-tailed buck standing to the left with his head turned to us, about 100x146 (antler tips at y 0, hooves at 146)."""
+    def leg(s, w=(7, 4.4, 3)):
+        return taper(s, w, hide) + st(s.split()[-1] + " " + s.split()[-1].replace(",", ",", 1), dark, 3)
+    body = "22,78 36,70 62,68 86,72 100,80 100,112 88,116 50,116 30,110 20,96"
+    out = taper("50,112 48,130 50,146", (6, 4, 3), hide) + taper("90,110 94,128 92,146", (6, 4, 3), hide)
+    out += sh(body, hide)
+    if not flat:
+        out += clip(k, body, foliage(22, 68, 100, 116, 50, ("#7a6650", "#9a8670"), 31, 7, 1.6, 0), sh("20,104 100,104 100,120 20,120", "#5a4a38", opacity=.4))
+    out += sh("32,108 60,112 88,112 84,116 36,114", pale) + sh("96,80 104,76 102,92", pale)
+    out += taper("36,108 34,128 36,146", (7, 4.4, 3), hide) + taper("76,112 80,130 78,146", (7, 4.4, 3), hide)
+    out += "".join(sh(f"{x - 3},142 {x + 3},142 {x + 3},147 {x - 3},147", dark) for x in (36, 78, 50, 92))
+    out += taper("32,84 30,66 32,52", (22, 16, 12), hide) + sh("28,68 40,68 37,80 31,80", pale)
+    out += sh("10,38 6,30 18,34 24,42", hide, stroke=dark, sw=.5) + sh("40,38 58,30 54,40 42,44", hide, stroke=dark, sw=.5)
+    out += sh("13,37 10,33 18,36", "#e8c8b0") + sh("46,39 54,33 52,38", "#e8c8b0")
+    out += sh("22,48 26,36 36,32 46,36 50,48 44,60 38,66 34,66 28,60", hide) + sh("30,56 42,56 40,64 32,64", pale)
+    out += ellipse(36, 64, 4, 3, dark) + circle(29, 46, 1.6, dark) + circle(43, 46, 1.6, dark) + st("36,40 36,54", "#6a5440", 1.2, opacity=.6)
+    for d, x in ((-1, 32), (1, 40)):
+        out += st(f"{x},34 {x + d * 10},26 {x + d * 20},20 {x + d * 22},8", antler, 2.6)
+        for bx, by in ((x + d * 6, 29), (x + d * 13, 23), (x + d * 19, 20)):
+            out += st(f"{bx},{by} {bx + d * 1},{by - 12}", antler, 1.8)
+    return out
+
+
+def _bear(k, fur="#16141a", muzzle="#b08a62"):
+    """A black bear facing us, three-quarter left, about 72x100 from the ear tips."""
+    body = "2,50 8,30 22,22 46,22 62,32 72,50 72,100 10,100 0,80"
+    head = "6,24 10,8 22,2 36,6 42,16 40,30 32,38 20,40 10,36"
+    out = sh(body, fur) + clip(k, body, foliage(0, 22, 72, 100, 70, ("#2c2830", "#06040a"), 32, 7, 1.6, 90))
+    out += taper("14,62 12,82 14,100", (13, 12, 12), "#0c0a10") + taper("40,66 42,84 40,100", (13, 12, 12), "#0c0a10")
+    out += sh("10,10 6,0 16,2", fur) + sh("34,6 40,-2 44,8", fur) + sh(head, fur)
+    out += clip(k, head, foliage(6, 2, 42, 40, 30, ("#2c2830", "#06040a"), 33, 5, 1.3, 90))
+    out += sh("13,24 22,20 32,24 32,34 22,38 13,34", muzzle) + ellipse(22, 26, 4, 3, "#050505")
+    out += circle(16, 16, 1.6, "#3a2410") + circle(30, 16, 1.6, "#3a2410") + circle(15.6, 15.6, .5, "#ffffff") + circle(29.6, 15.6, .5, "#ffffff")
+    return out + st("18,33 22,34 26,33", "#3a2a1a", .9)
+
+
+def _eagle(k):
+    """A bald eagle gliding to the left: near wing raised behind, far wing lowered, about 114x110 (absolute plate units from x 186)."""
+    dk, mid = "#2e2012", "#4a3320"
+    out = sh("250,80 268,92 286,104 300,112 300,100 292,94 298,90 284,84 290,80 272,74", dk)
+    out += sh("212,72 226,64 250,62 272,68 288,76 282,84 256,88 232,84", mid)
+    out += sh("284,72 300,68 300,90 284,84", "#f4f2ea", stroke="#c8c4b8", sw=.4) + rays("286,74 286,82", "300,70 300,88", 6, "#cfc8bc", .5)
+    out += sh("196,70 202,62 214,60 224,64 226,72 216,78 202,78", "#f6f4ee", stroke="#cfcac0", sw=.4)
+    out += sh("197,66 186,70! 190,75 198,75", "#e8b830") + st("187,70 189,74", "#a87a10", .8) + circle(205, 66, 1.4, "#3a2a10") + st("202,64 208,63", "#c8c0b0", .7)
+    out += sh("232,70 238,48 250,28 266,14 290,4 284,16 298,14 286,26 298,28 282,38 290,42 270,52 258,68", dk, stroke="#1a1008", sw=.5)
+    out += rays("240,62 252,44 268,28", "262,60 280,40 292,12", 8, "#6a5238", .6)
+    return out + st("240,86 244,94 250,94", "#e8b830", 2) + st("250,86 256,94 262,92", "#e8b830", 2)
+
+
+def _wings(fore, hind, rim, dots="#ffffff", band=None, veins="#141414"):
+    """A butterfly seen from above, centred on its body at (0, 0), about 80x56."""
+    out = ""
+    for d in (-1, 1):
+        fw = f"{d * 2},-6 {d * 20},-26 {d * 38},-30 {d * 40},-20 {d * 30},-6 {d * 6},0"
+        hw = f"{d * 2},0 {d * 24},0 {d * 32},14 {d * 22},24 {d * 6},14"
+        out += sh(fw, fore, stroke=rim, sw=2.6) + sh(hw, hind, stroke=rim, sw=2.6)
+        if band:
+            out += st(f"{d * 10},8 {d * 22},6 {d * 28},14 {d * 20},20", band, 3.4)
+        out += st(f"{d * 2},-4 {d * 36},-26", veins, .8) + st(f"{d * 3},-3 {d * 30},-12", veins, .8) + st(f"{d * 2},2 {d * 22},20", veins, .8) + st(f"{d * 3},1 {d * 28},10", veins, .8)
+        out += "".join(circle(d * (38 - i * 5), -28 + i * 3.2, .8, dots) for i in range(6)) + "".join(circle(d * (28 - i * 5), 18 + i * 1.4, .7, dots) for i in range(4))
+    return out + taper("0,-10 0,4 0,16", (3.6, 3, 1.6), "#141414") + circle(0, -12, 2.4, "#141414") + st("-1,-13 -8,-24", "#141414", .6) + st("1,-13 8,-24", "#141414", .6)
+
+
+# ---- plates
+
+@ar("Game and Fish Monarch Butterfly")
+def monarch(k):
+    k.face = k.lin([(0, "#f6f7d2"), (.6, "#e8f2b8"), (1, "#bcd88a")], x2=1, y2=1)
+    leaves = foliage(0, 80, 110, 150, 46, ("#5c9a3c", "#7ab24a", "#3f7a2c"), 2, 12, 4, -80)
+    blooms = "".join(circle(x + 4 * math.cos(i), y + 4 * math.sin(i), 2.2, c) for x, y in ((16, 108), (40, 116), (66, 112), (90, 124), (28, 132), (8, 128), (58, 134))
+                     for i, c in zip(range(7), ("#f07a1a", "#e85a10", "#f8a030", "#f07a1a", "#e0401a", "#f8a030", "#f07a1a")))
+    P(k, leaves, blooms, g(_wings("#f08a1a", "#e8781a", "#141414"), 50, 46, 1.15, rotate=-18))
+    gf(k, "AGFC", tag="#ffffff")
+    yr(k, "2021")
+
+
+@ar("Game and Fish Red Cardinal")
+def red_cardinal(k):
+    k.face = "#ffffff"
+    dogwood = "".join(g("".join(ellipse(0, -5, 3.4, 5, "#f8f8f4", rotate=a) .replace("<ellipse", f'<ellipse transform="rotate({a})"', 1)
+                                for a in (0, 90, 180, 270)) + circle(0, 0, 1.6, "#8a9a3a"), x, y) for x, y in ((14, 20), (34, 14), (54, 26), (10, 46), (70, 12)))
+    P(k, foliage(0, 6, 90, 60, 30, ("#7aa85a", "#5a8a3a"), 4, 10, 4, -20), dogwood,
+      taper("0,120 30,108 70,96 96,90", (6, 5, 3), "#5a3a22"),
+      taper("40,104 48,124 54,142", (8, 11, 8), "#a81a1e"),
+      sh("28,70 36,58 46,52 56,58 58,74 54,92 46,106 38,108 32,96 28,82", "#d0201e"),
+      sh("40,64 54,62 56,80 48,98 40,92", "#a01418"),
+      sh("34,60 32,46 40,36! 42,48 50,54", "#d0201e"), sh("26,60 32,56 36,64 30,68", "#141414"),
+      sh("20,61 28,58 30,64 22,64", "#f08a3a"), circle(34, 60, 1.4, "#ffffff"), st("40,108 38,114 44,114", "#6a4a3a", 1.2))
+    gf(k)
+
+
+@ar("Game and Fish Black Bear")
+def black_bear(k):
+    k.face = k.lin([(0, "#dfeee6"), (.5, "#b8d6b0"), (1, "#6a9a52")])
+    P(k, path("M140 90L170 70L200 80L240 60L280 74L300 66V110H140Z", "#8ab0a0", .7),
+      foliage(150, 0, 300, 60, 70, ("#5a8a4a", "#7aa85a", "#3a6a3a"), 5, 10, 4, -90),
+      "".join(taper(f"{x},120 {x + 2},40 {x},0", (8, 6, 4), "#6a5a4a") for x in (176, 296)),
+      path("M0 118C80 112 180 114 300 110V150H0Z", "#4a7a3a"),
+      g(_bear(k), 228, 42, 1.0), g(_bear(k), 186, 104, .44),
+      "".join(flower(x, y, 5, c, "#3a2a10") for x, y, c in ((176, 142, "#f0c020"), (216, 146, "#c060c0"), (12, 140, "#f0c020"), (290, 146, "#f0c020"))))
+    natural(k, "AA01", 95)
+
+
+@ar("Game and Fish Black Lab")
+def black_lab(k):
+    k.face = k.lin([(0, "#e8eef4"), (.55, "#d8e2ea"), (1, "#c8b07a")])
+    P(k, path("M0 92C60 86 120 92 180 90V110H0Z", "#9ab4c6"), path("M0 100H180V108H0Z", "#c8d8e4", .6),
+      blades(140, 300, 150, 64, 70, "#c8a050", 3, 2.6, .3), blades(0, 160, 150, 36, 40, "#b08a40", 4, 2.4, .3))
+    lab = (sh("214,110 220,86 236,76 262,78 280,96 288,130 290,150 220,150", "#16161a") +
+           taper("228,120 226,138 230,150", (12, 10, 10), "#16161a") +
+           sh("228,62 236,44 254,38 270,44 276,58 268,74 252,80 238,78", "#1a1a1e") +
+           sh("208,62 214,54 232,52 238,60 232,70 214,70", "#1a1a1e") + ellipse(208, 60, 4, 3.2, "#050505") +
+           sh("254,42 268,44 276,62 268,82 262,66 256,50", "#0e0e12") + circle(234, 52, 1.6, "#5a3a1a") + circle(233.6, 51.6, .5, "#ffffff") +
+           st("238,76 248,80 262,80", "#b8402a", 3.2) + st("214,68 224,70", "#2a2a2e", 1) + st("240,46 254,44", "#3a3a40", 1.2, opacity=.7))
+    P(k, lab, blades(200, 300, 150, 22, 30, "#d8b060", 6, 2.4, .3))
+    natural(k, "AAA", 118, stack="GF")
+
+
+@ar("Game and Fish Butterfly")
+def butterfly(k):
+    k.face = k.lin([(0, "#c8dcb0"), (.5, "#9ab87a"), (1, "#5a8a3a")])
+    P(k, foliage(0, 80, 300, 150, 80, ("#4a7a3a", "#6a9a4a", "#3a5a2a"), 6, 14, 4, -90),
+      "".join(flower(x, y, r, c, "#4a2a10", 10) for x, y, r, c in ((14, 118, 9, "#f0c020"), (64, 128, 7, "#c060a0"), (200, 132, 9, "#c060a0"),
+                                                                    (240, 124, 8, "#c070b0"), (280, 136, 9, "#f0c020"), (110, 140, 7, "#f0c020"))),
+      g(_wings("#18161c", "#18161c", "#2a2a30", "#e8702a", "#4ab0e8", "#3a3a48"), 214, 82, 1.0, rotate=-12),
+      g(_wings("#f09030", "#e8802a", "#3a2010", "#3a2010"), 272, 40, .6, rotate=20))
+    natural(k, "AA01", 95)
+
+
+@ar("Game and Fish Deer (Design 2)")
+def deer_design2(k):
+    k.face = k.lin([(0, "#e8dcc4"), (.5, "#dcc49a"), (1, "#c8a870")])
+    P(k, foliage(0, 0, 300, 60, 90, ("#d8902a", "#c86a20", "#a8b05a", "#e8b040"), 7, 12, 5, -90),
+      "".join(taper(f"{x},110 {x + 3},50 {x},0", (5, 4, 3), "#8a7a6a") for x in (20, 150, 186, 292)),
+      blades(0, 300, 150, 40, 90, "#d8b878", 8, 2.6, .3), g(_buck(k), 200, 4, 1.0), blades(190, 300, 150, 16, 30, "#e0c890", 9, 2.4, .3))
+    natural(k, "AAA", 118, stack="GF")
+
+
+@ar("Game and Fish Deer (Design 1)")
+def deer_design1(k):
+    k.face = "#8a9e90"
+    P(k, path("M0 0H140C120 10 90 8 70 20C50 30 30 24 0 36Z", "#e8701a"), path("M0 36C30 24 50 30 70 20L80 26C50 40 30 36 0 48Z", "#2a6a4a"),
+      path("M196 0H300V150H210C236 120 200 100 226 70C236 50 206 30 196 0Z", "#1f5a3a"),
+      foliage(210, 0, 300, 140, 60, ("#3a8a4a", "#2a6a3a", "#5aa05a"), 9, 12, 4, -90),
+      g(_buck(k, "#a8642a", "#ffffff", "#2a1a0a", "#f4ecd8", flat=True), 196, 4, 1.0))
+    natural(k, "TW01", 95, head="#1f8a5a")
+
+
+@ar("Game and Fish Eagle")
+def eagle(k):
+    k.face = k.lin([(0, "#bcdcf2"), (.6, "#e2eef6"), (1, "#c8dcd0")])
+    P(k, path("M0 98L40 84L90 92L140 80L190 90L240 82L300 92V110H0Z", "#7a9a8a"), path("M0 106H300V120H0Z", "#6aa0c8"),
+      path("M0 112C60 108 120 116 200 110L300 114V124H0Z", "#9ac0d8"), foliage(0, 96, 300, 112, 40, ("#4a6a4a", "#6a8a5a"), 10, 6, 3, -90), _eagle(k))
+    natural(k, "AAA", 118, stack="GH")
+
+
+@ar("Game and Fish Elk")
+def elk(k):
+    k.face = k.lin([(0, "#e8dcc0"), (.5, "#d8c49a"), (1, "#b8985a")])
+    P(k, foliage(0, 30, 300, 100, 60, ("#c8b080", "#b09a60", "#d8c8a0"), 11, 14, 5, -90), blades(0, 300, 150, 30, 80, "#c8a060", 12, 2.6, .3))
+    hide, dark = "#b88a58", "#4a3220"
+    body = "226,84 244,76 276,74 300,78 300,126 240,128 228,116"
+    elk = (taper("250,120 250,138 252,150", (8, 6, 5), "#6a4a2a") + taper("292,118 294,138 292,150", (8, 6, 5), "#6a4a2a") +
+           sh(body, hide) + sh("280,76 300,78 300,124 284,122", "#e0c498") +
+           taper("236,122 234,140 236,150", (9, 6, 5), "#7a5432") + taper("278,124 280,140 278,150", (9, 6, 5), "#7a5432") +
+           sh("244,80 232,74 220,70 210,74 212,88 222,104 240,108", dark) +
+           sh("196,74 204,66 218,64 224,70 220,80 208,84 198,82", "#7a5432") + ellipse(197, 78, 3, 2.4, "#1a1008") + circle(210, 70, 1.4, "#1a1008") +
+           sh("220,66 232,58 228,70", "#7a5432"))
+    for beam, tines in (("216,64 222,46 236,30 256,18 278,12", ((222, 48, 206, 38), (234, 32, 224, 18), (254, 20, 250, 6), (272, 14, 276, 2))),
+                        ("220,66 232,48 248,32 268,22 292,16", ((232, 48, 224, 34), (246, 34, 242, 20), (266, 24, 266, 10)))):
+        elk += st(beam, "#5a4630", 4.4) + "".join(st(f"{a},{b} {c},{d}", "#5a4630", 3.4) for a, b, c, d in tines)
+        elk += st(beam, "#f2ead6", 2.6) + "".join(st(f"{a},{b} {c},{d}", "#f2ead6", 1.8) for a, b, c, d in tines)
+    P(k, elk)
+    natural(k, "AA01", 95)
+
+
+@ar("Game and Fish Hummingbird")
+def hummingbird(k):
+    k.face = k.lin([(0, "#7ab4e0"), (.7, "#b8d8f0"), (1, "#d8ecf4")])
+    stems = "".join(st(f"{x},150 {x + 4},{y + 10} {x},{y}", "#3a7a3a", 1.6) for x, y in ((10, 110), (24, 100), (40, 112), (60, 104), (84, 118), (108, 112)))
+    blooms = "".join(flower(x, y, 6, c, "#f0c020", 5) for x, y, c in ((10, 110, "#e8304a"), (24, 100, "#f0a020"), (40, 112, "#e8304a"), (60, 104, "#d82a3a"),
+                                                                      (84, 118, "#f0a020"), (108, 112, "#e8304a"), (286, 140, "#e8304a"), (150, 134, "#f0a020")))
+    bird = (sh("40,40 22,4 34,0 50,30", "#8a9aa0", opacity=.85) + sh("44,40 60,2 70,6 54,40", "#aab8bc", opacity=.9) +
+            sh("10,46 24,40 44,38 62,44 66,52 52,56 30,54", "#2a8a4a") + sh("20,48 40,48 56,52 40,56", "#f2f2ea") +
+            sh("8,44 16,40 22,46 16,50", "#c8102a") + circle(10, 40, 5, "#1f6a3a") + circle(9, 38.6, 1.1, "#141414") +
+            st("5,40 -24,36", "#141414", 1.2) + sh("62,46 78,42 74,50 64,52", "#1a4a2a"))
+    P(k, stems, blooms, foliage(0, 120, 300, 150, 40, ("#3a7a3a", "#5a9a4a"), 13, 10, 4, -90), g(bird, 222, 20, 1.5))
+    natural(k, "EN84", 95)
+
+
+@ar("Game and Fish Largemouth Bass")
+def largemouth_bass(k):
+    k.face = k.lin([(0, "#d8ecdc"), (1, "#a8d4b8")])
+    reeds = "".join(taper(f"{x},150 {x - 6},90 {x - 18},{20 + (x % 30)}", (3, 2, .6), "#4a8a3a") for x in range(240, 300, 6))
+    tails = "".join(ellipse(x, y, 2.6, 9, "#6a3a1a") for x, y in ((250, 40), (270, 30), (290, 46)))
+    mark = sh("20,16 50,20 70,16 96,20 110,22 96,26 70,24 50,26 20,24", "#2a3a1a", opacity=.75) + foliage(20, 4, 110, 18, 30, ("#3a4a20",), 14, 6, 2, 0)
+    bass = _fish(k, "#4a6a2a", "#f0ecc8", "#7a8a4a", mark, mouth=True)
+    P(k, reeds, tails, path("M150 122C190 116 240 120 300 118V150H150Z", "#8ac8b8", .6),
+      "".join(circle(200 + 8 * math.cos(i), 118 + 4 * math.sin(i * 2), 2 + i % 3, "none", stroke="#ffffff", sw=.8) for i in range(8)),
+      g(bass, 196, 150, .92, rotate=-90),
+      "".join(flower(x, y, 5, "#ffffff", "#f0c020", 6) for x, y in ((180, 140), (290, 142))))
+    natural(k, "GS63", 95)
+
+
+@ar("Game and Fish Mallard Duck")
+def mallard(k):
+    k.face = k.lin([(0, "#8ac0e8"), (.6, "#c8e0f0"), (1, "#e8e0c8")])
+    trees = "".join(taper(f"{x},120 {x + 2},60 {x - 2},10", (6, 3, 1.4), "#5a4a3a") + foliage(x - 14, 8, x + 14, 60, 14, ("#c88a3a", "#a86a2a", "#7a8a4a"), x, 8, 3, -90)
+                    for x in (200, 236, 262, 290))
+    P(k, trees, path("M0 112C100 106 200 112 300 108V124H0Z", "#c8a860"), path("M0 120H300V150H0Z", "#9ab4c0"))
+    P(k, g(_duck(k, "#1f7a3a", "#7a3a20", "#cfcfd0", "#8a7a6a", "#3a4ab8"), 186, 48, 1.1))
+    natural(k, "NZ01", 95)
+
+
+@ar("Game and Fish Rainbow Trout")
+def rainbow_trout(k):
+    k.face = k.lin([(0, "#eef4f4"), (1, "#c8dce0")])
+    mark = sh("14,20 50,18 90,18 120,22 90,28 50,28 14,26", "#e8708a", opacity=.85)
+    dots = "".join(circle(20 + (i * 37) % 96, 4 + (i * 13) % 30, .9, "#2a2a20") for i in range(40))
+    trout = _fish(k, "#7a8a5a", "#eef0ea", "#c8b8a0", mark, mouth=True, spots_=dots)
+    P(k, path("M140 120C180 110 240 116 300 112V150H140Z", "#a8c8d8", .7),
+      "".join(st(f"{x},{y} {x + 10},{y - 6} {x + 18},{y}", "#ffffff", 1.2) for x, y in ((180, 120), (220, 112), (260, 118))),
+      g(trout, 292, 140, .92, sy=-.92, rotate=-135))
+    natural(k, "TW01", 95)
+
+
+@ar("Game and Fish Red Fox")
+def red_fox(k):
+    k.face = "#ffffff"
+    o, dk = "#d0601e", "#2a1a10"
+    fox = (taper("66,98 82,96 96,86 100,72", (10, 16, 14, 8), "#c8561a") + circle(100, 70, 4.6, "#f6f2ea") +
+           sh("24,84 34,72 54,68 72,74 80,88 74,100 44,102 28,98", o) + sh("22,86 30,80 36,94 28,100", "#f6f2ea") +
+           taper("34,98 30,108", (5, 4), dk) + taper("70,98 72,108", (5, 4), dk) +
+           sh("10,68 16,58 28,54 38,58 40,68 32,76 20,76", o) + sh("10,68 2,72! 12,76 20,76", "#f6f2ea") + circle(3, 71.6, 1.6, dk) +
+           sh("20,56 18,42! 28,54", o, stroke=dk, sw=1) + sh("30,54 36,42! 38,58", o, stroke=dk, sw=1) + circle(20, 62, 1.4, dk) + st("16,64 12,66", dk, .7))
+    P(k, path("M0 0H100V150H0Z", k.lin([(0, "#3a6a3a"), (1, "#1f4a2a")])), foliage(0, 0, 100, 80, 70, ("#4a8a3a", "#2a6a2a", "#7aa84a"), 15, 10, 4, -90),
+      taper("0,112 50,106 104,110", (14, 12, 10), "#6a4a2a"), foliage(0, 116, 100, 150, 30, ("#3a6a2a", "#5a8a3a"), 16, 10, 4, -90), fox)
+    gf(k)
+
+
+@ar("Game and Fish Smallmouth Bass")
+def smallmouth_bass(k):
+    k.face = k.lin([(0, "#f2f2ee"), (1, "#dcdcd4")])
+    bars = "".join(sh(f"{x},4 {x + 6},4 {x + 4},38 {x - 2},38", "#5a4a1a", opacity=.6) for x in range(30, 106, 12))
+    bass = _fish(k, "#8a7a3a", "#e8dcb0", "#9a8a4a", bars)
+    P(k, foliage(0, 100, 110, 150, 24, ("#8a9a6a", "#6a7a4a"), 17, 10, 3, -90), g(bass, 106, 46, -.8, sy=.8, rotate=8))
+    gf(k)
+
+
+@ar("Game and Fish Squirrel")
+def squirrel(k):
+    k.face = "#ffffff"
+    sq = (taper("54,96 72,84 78,60 70,36 58,24 50,30", (16, 24, 24, 18, 10), "#a06a3a") +
+          sh("22,64 26,48 38,42 52,50 56,70 50,92 34,96 22,86", "#8a5a30") + sh("28,72 40,64 48,76 44,92 30,90", "#e8dcc4") +
+          sh("12,42 16,30 30,26 38,34 36,46 22,50", "#8a5a30") + sh("26,28 28,18! 32,28", "#8a5a30") +
+          circle(22, 36, 1.6, "#141414") + ellipse(12, 42, 2, 1.6, "#2a1a10") + ellipse(24, 56, 6, 5, "#7a4a1a") + st("20,58 30,54", "#6a3a10", 1.4) +
+          taper("26,92 18,100 10,102", (6, 5, 3), "#8a5a30"))
+    P(k, taper("0,110 50,104 108,96", (10, 8, 5), "#5a3a22"), foliage(0, 0, 100, 40, 40, ("#c8501e", "#e8902a", "#a8301a", "#7a9a3a"), 18, 10, 5, -90),
+      foliage(60, 80, 110, 110, 14, ("#c8501e", "#e8902a"), 19, 9, 4, -90), g(sq, 8, 20, 1.0))
+    gf(k)
+
+
+@ar("Game and Fish Wild Turkey")
+def wild_turkey(k):
+    k.face = "#d8ccb0"
+    body = "236,80 244,64 262,58 284,66 294,84 290,106 274,118 252,118 238,104"
+    turkey = (sh("280,78 298,94 300,132 284,128 286,110", "#3a2a1a") + rays("286,84 286,110", "298,96 296,128", 7, "#c8a878", 1.2) +
+              taper("256,114 254,134 252,146", (3.4, 2.6, 2), "#c88a7a") + taper("272,114 274,134 276,146", (3.4, 2.6, 2), "#c88a7a") +
+              st("252,146 246,148", "#c88a7a", 1.6) + st("276,146 270,148", "#c88a7a", 1.6) +
+              sh(body, "#5a4630") + clip(k, body, foliage(236, 58, 294, 118, 90, ("#8a6a3a", "#2a1e14", "#6a7a3a", "#a8844a"), 34, 7, 3, 80)) +
+              sh("250,82 270,78 288,90 282,106 256,100", "#4a3a26") + rays("256,88 266,90 278,96", "258,98 270,102 282,104", 8, "#e8e0d0", 1) +
+              st("244,84 240,100", "#141414", 1.8) +
+              taper("244,70 238,54 236,42", (10, 6, 5), "#c86a7a") + ellipse(234, 38, 5.4, 4.6, "#a8c0e0") + sh("230,36 223,38! 230,41", "#c8a070") +
+              st("236,42 234,54", "#c82a2a", 2.6) + st("232,34 228,46", "#c82a2a", 1.4) + circle(233, 36.6, .9, "#141414"))
+    P(k, path("M180 0H300V120H190C220 90 170 60 180 0Z", "#3a8a4a"), foliage(176, 0, 300, 110, 70, ("#4a9a4a", "#2a6a3a", "#7ab85a"), 20, 12, 4, -90),
+      path("M0 118C100 110 200 114 300 112V150H0Z", "#5a9a6a"), turkey)
+    natural(k, "LT62", 95)
+
+
+@ar("Game and Fish Pintail Duck")
+def pintail(k):
+    k.face = k.lin([(0, "#e4eef0"), (.6, "#d0e0dc"), (1, "#a8c4b0")])
+    P(k, path("M0 96C80 90 200 96 300 92V108H0Z", "#9ab0a0"), blades(0, 120, 150, 44, 50, "#7a9a5a", 21, 2.4, .3),
+      path("M0 106H300V112H0Z", "#c8dce0", .7),
+      g(_duck(k, "#6a4a2a", "#f4f2ea", "#d4d4d4", "#8a8a8a", "#2a6a4a", "#5a6a7a", tail="100,54 130,52! 106,60", stripe=True), 8, 46, .78))
+    gf(k, "AGFC")
+
+
+@ar("Game and Fish Black Bear (2023)")
+def black_bear_2023(k):
+    k.face = k.lin([(0, "#e8f2e0"), (1, "#c0dca8")])
+    head = (sh("4,40 18,16 44,8 70,14 90,36 96,70 88,100 70,120 40,124 18,112 4,90", "#141218") +
+            sh("12,22 6,6 22,4 28,16", "#141218") + sh("70,14 80,2 92,10 86,24", "#141218") +
+            clip(k, "4,40 18,16 44,8 70,14 90,36 96,70 88,100 70,120 40,124 18,112 4,90", foliage(4, 8, 96, 124, 120, ("#2a2630", "#08060a"), 22, 7, 1.6, 90)) +
+            sh("34,74 44,64 60,64 70,76 66,96 52,104 40,100 32,88", "#a8845a") + ellipse(52, 76, 8, 5.4, "#0a0808") +
+            circle(34, 56, 2.6, "#3a2410") + circle(68, 56, 2.6, "#3a2410") + circle(33.4, 55.4, .7, "#ffffff") + circle(67.4, 55.4, .7, "#ffffff") +
+            st("44,92 52,94 60,92", "#3a2a1a", 1.2))
+    P(k, foliage(0, 0, 110, 150, 60, ("#c8501e", "#e8902a", "#d8b02a", "#7a9a3a"), 23, 10, 5, -90), g(head, 4, 26, 1.0),
+      foliage(0, 120, 300, 150, 50, ("#7aa84a", "#5a8a3a", "#e8902a"), 24, 10, 4, -90))
+    gf(k, "AGFC", tag="#e0a020")
+    yr(k, "2023")
+
+
+@ar("Game and Fish Brown Trout (2025)")
+def brown_trout(k):
+    k.face = k.lin([(0, "#8ab8a0"), (.5, "#6a9a80"), (1, "#3a6a50")])
+    dots = "".join(circle(20 + (i * 37) % 96, 6 + (i * 13) % 28, 1.3, ("#2a1a10", "#c8301a")[i % 4 == 0]) for i in range(46))
+    trout = _fish(k, "#8a6a2a", "#f0d890", "#c8a050", "", spots_=dots)
+    P(k, "".join(path(f"M{x} 0L{x + 30} 0L{x - 20} 150L{x - 50} 150Z", "#ffffff", .06) for x in range(20, 320, 70)),
+      pebbles(0, 120, 300, 150, 40, 9, ("#8a8a6a", "#6a6a4a", "#a8a080"), 25) if "pebbles" in globals() else "",
+      g(trout, 10, 46, .84, rotate=20))
+    gf(k, "AGFC", head="#1f5a3a", tag="#e8c040")
+    yr(k, "2025")
+
+
+@ar("Game and Fish American Alligator (2027)")
+def alligator(k):
+    k.face = k.lin([(0, "#a8b07a"), (.5, "#8a9a5a"), (1, "#5a6a3a")])
+    hide, scute = "#3e4230", "#1e2016"
+    gator = "0,94 20,86 56,82 88,84 104,80 116,82 124,86 144,88 149,93 143,97 112,99 80,102 40,104 10,102"
+    beast = (taper("26,100 18,112 12,116", (8, 7, 6), hide) + taper("80,100 88,110 94,114", (8, 7, 6), hide) + sh(gator, hide, stroke="#141610", sw=.9) +
+             clip(k, gator, "".join(sh(f"{x},83 {x + 5},80 {x + 6},87 {x},88", scute) for x in range(4, 100, 7)),
+                  sh("0,100 150,95 150,106 0,106", "#7a7c58"), st("4,92 100,88", "#5a5e44", 1.2)) +
+             sh("108,82 114,76 120,80 118,85", hide, stroke="#141610", sw=.6) + circle(114.6, 80, 2.2, "#d8c040") + ellipse(114.6, 80, .7, 1.8, "#141414") +
+             circle(144, 89, 1.2, "#141414") + st("112,93 147,93", "#141610", 1.1) +
+             "".join(st(f"{x},92 {x + .5},95.4", "#f4eed6", .9) for x in range(116, 146, 3)) + "".join(st(f"{x},94 {x + .4},91", "#f4eed6", .8) for x in range(118, 144, 4)))
+    P(k, "".join(taper(f"{x},120 {x + 4},50 {x},0", (14, 6, 4), "#5a4a32") for x in (14, 70, 250, 292)),
+      foliage(0, 0, 300, 40, 50, ("#7a8a3a", "#5a6a2a", "#a8a04a"), 26, 12, 4, -90),
+      path("M0 106H300V150H0Z", "#5a7a62"), path("M0 106H300V112H0Z", "#8aa88a", .7),
+      "".join(st(f"{x},{y} {x + 14},{y}", "#a8c0a0", 1, opacity=.6) for x, y in ((20, 130), (160, 124), (220, 140), (80, 144))),
+      g(beast, -16, -62, .8, 1.5),
+      flower(150, 132, 6, "#ffffff", "#f0c020", 8), flower(240, 136, 6, "#ffffff", "#f0c020", 8))
+    gf(k, "AGFC", head="#c8a040", ink="#f4f0e4", tag="#e8c040")
+    yr(k, "2027")
+
+
+@ar("Ducks Unlimited (Design 2)")
+def ducks_unlimited_2(k):
+    k.face = k.lin([(0, "#f4dcc8"), (.5, "#f0e4d0"), (1, "#c8b890")])
+    P(k, path("M0 96C80 90 200 94 300 90V108H0Z", "#c8b8a0"), blades(0, 300, 150, 40, 100, "#b8a070", 27, 2.4, .3),
+      g(_duck(k, "#1f7a3a", "#7a3a20", "#cfcfd0", "#8a7a6a", "#3a4ab8"), 12, 50, .9))
+    k.head("Arkansas", 42, 40, "#1f4a8a", "'Times New Roman',serif", "900", -1.4, fit=None)
+    k.serial(190, 113, 76, "#9a1a3a", chars="1AJJA", sx=.62, ls=1)
+    k.tag("DUCKS UNLIMITED", 137, 15, "#2a2a2a", "Georgia,serif", "400", 1, fit=150)
