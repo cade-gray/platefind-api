@@ -1022,6 +1022,8 @@ def drawn_spec(state, design):
     import al  # noqa: F401  (registers Alabama)
     import al_causes  # noqa: F401  (registers Alabama cause, organisation and wildlife plates)
     import al_military  # noqa: F401  (registers Alabama military plates)
+    import al_generic  # noqa: F401  (registers Alabama generic distinctive plates)
+    import al_college  # noqa: F401  (registers Alabama college plates)
     import az  # noqa: F401  (registers Arizona)
     import ca  # noqa: F401  (registers California)
     import fl  # noqa: F401  (registers Florida)
