@@ -348,3 +348,256 @@ MASCOTS = dict(gator=(gator, 108, 68), lion=(lion_front, 100, 114), tigerp=(tige
                lionoval=(lion_oval, 100, 72), falcon=(falcon, 44, 56), horse=(horse, 100, 104), prowl=(tiger_prowl, 80, 84),
                tface=(tiger_face, 100, 102), bear=(bear_face, 100, 104), hawk=(hawk_eyes, 100, 74), bds=(bulldog_stand, 94, 100),
                bdc=(bulldog_crouch, 112, 72))
+
+
+# ------------------------------------------------------------------ plates 105-134
+
+from al import al, bands, head, heart, number  # noqa: E402
+from al_causes import decal  # noqa: E402
+
+INK = "#141414"
+WHITE = "#ffffff"
+
+
+def college(design, top=None, bottom=None, face="#ffffff", head_fill=INK, y1=37, y2=117, x0=68, hrt=None, dec=False):
+    """Register a college plate: bands, ALABAMA, serial; fn(k) adds the mark and the name."""
+    def wrap(fn):
+        @al(design)
+        def plate(k):
+            k.face = face
+            bands(k, top, bottom, y1, y2)
+            fn(k)
+            head(k, head_fill)
+            number(k, x0, 289, 113, 70)
+            if hrt:
+                k.over(heart(*hrt))
+            if dec:
+                decal(k)
+        return plate
+    return wrap
+
+
+def name(k, body, y, size, fill, width=200, family=SERIF, weight="400", x=150, style=None, ls=0.6):
+    k.tag(body, y, size, fill, family, weight, ls, x=x, fit=width, style=style)
+
+
+@college("University of Florida", face="#d4e6ea", hrt=(270, 132, .8, "#d8202a"))
+def florida(k):
+    k.add(g(gator(), 4, 46, .54))
+    k.add(text(34, 90, "FLORIDA", 8.6, "#1f3a8a", "900", SANS, fit=48), text(34, 100, "GATORS", 8.6, "#1f3a8a", "900", SANS, fit=48))
+
+
+@college("Oakwood University", top="#1f4ab0", bottom="#f2c21c", face="#ffffff", head_fill="#f2c21c", hrt=(270, 132, .8, "#d8202a"))
+def oakwood(k):
+    for x in (10, 22, 34):
+        k.add(rect(x, 62, 8, 46, "#f2b81c"), rect(x - 1, 58, 10, 4, "#d89a10"))
+    k.add(path("M8 58C8 44 46 44 46 58", "none", stroke="#f2b81c", sw=4))
+    name(k, "Oakwood", 134, 17, "#1f4ab0", 80, SANS, "900")
+    k.over(text(150, 142, "UNIVERSITY", 5.6, "#1f4ab0", "700", SANS, ls=2))
+
+
+@college("Gadsden State Community College", top="#b8202a", bottom=INK, face="#e8e8e8", head_fill=INK, dec=True)
+def gadsden(k):
+    k.add(path("M8 84C14 62 40 56 56 66L50 70C40 64 24 68 20 82C30 76 44 78 52 84Z", "#c8202a"))
+    name(k, "GADSDEN STATE", 131, 12, "#d8202a", 110, SANS, "900", ls=2)
+    k.over(text(150, 141, "COMMUNITY COLLEGE", 6.4, "#d8202a", "800", SANS, ls=2))
+
+
+@college("Calhoun Community College", top="#1f8a9a", bottom=None, face="#f0f4f4", head_fill=WHITE, hrt=(234, 21, .6, "#d8202a"))
+def calhoun(k):
+    k.add(rect(5, 112, 290, 8, "#1f8a9a"), g(rect(-20, -20, 40, 40, "none", stroke="#1f8a9a", sw=4) + rect(-11, -11, 22, 22, "none", stroke="#1f8a9a", sw=4)
+                                              + rect(-3, -3, 6, 6, "#1f8a9a"), 34, 80, rotate=45))
+    name(k, "CALHOUN", 134, 15, INK, 90, SERIF, "400", ls=2)
+    k.over(text(150, 142, "COMMUNITY COLLEGE", 6, INK, "400", SERIF, ls=1.4))
+
+
+@college("Wallace State Community College", top="#f04a1a", bottom="#1f2a8a", head_fill=WHITE, hrt=(234, 21, .6, "#1f2a8a"))
+def wallace_state(k):
+    k.add(g(lion_front("#1f2a8a"), 8, 44, .5))
+    name(k, "WALLACE STATE", 132, 14, WHITE, 120, SERIF, "400", ls=1.6)
+    k.over(text(150, 141, "HANCEVILLE • ONEONTA", 5, WHITE, "700", SANS, ls=1))
+
+
+@college("University of West Alabama", top="#8a2a1a", bottom="#8a2a1a", head_fill=WHITE)
+def west_alabama(k):
+    k.add(g(tiger_profile("#8a2a1a"), 6, 40, .42), text(32, 96, "UWA", 17, "#8a2a1a", "900", SERIF, style="italic", fit=50))
+    name(k, "The UNIVERSITY of WEST ALABAMA", 136, 10, WHITE, 170, SERIF)
+
+
+@college("University of South Alabama", face="#ffffff", head_fill="#1f2a6a")
+def south_alabama(k):
+    k.add(rect(64, 116, 231, 14, "#1f2a6a"), rect(5, 130, 290, 4, "#c8202a"), rect(5, 5, 54, 140, "#ffffff"),
+          g(jaguar("#c8202a"), 4, 40, .46), text(32, 118, "USA", 20, "#1f2a6a", "400", SERIF, fit=50))
+    k.over(text(180, 126, "UNIVERSITY OF SOUTH ALABAMA", 6.6, WHITE, "700", SANS, ls=1.6), heart(282, 123, .4, WHITE))
+
+
+@college("University of North Alabama", bottom="#3a2a8a", head_fill="#1f2a6a", hrt=(282, 131, .5, "#f2c21c"))
+def north_alabama(k):
+    k.add(g(lion_oval("#3a2a8a"), 6, 54, .5), text(32, 102, "ROAR", 9, "#3a2a8a", "900", SANS, fit=40), text(32, 111, "LIONS", 9, "#3a2a8a", "900", SANS, fit=40))
+    name(k, "University of NORTH ALABAMA", 135, 12, WHITE, 180, SERIF)
+
+
+@college("University of Montevallo", top="#f2c21c", bottom="#3a2a7a", head_fill="#3a2a7a", hrt=(270, 132, .7, "#f2c21c"))
+def montevallo(k):
+    k.add(g(falcon("#3a2a7a"), 14, 44, .7), text(32, 112, "M", 36, "#3a2a7a", "400", SERIF))
+    name(k, "UNIVERSITY of MONTEVALLO", 136, 9, "#f2c21c", 140, SERIF)
+
+
+@college("University of Mobile", top="#8a1a2a", face="#dcdcdc", head_fill=WHITE, hrt=(270, 132, .7, "#8a1a2a"), dec=True)
+def mobile(k):
+    k.add(path("M28 112L24 76H40L36 112Z", "#8a1a2a"), path("M22 76H42L40 70H24Z", "#8a1a2a"),
+          path("M32 68C24 60 28 50 32 44C34 52 40 54 38 62C36 66 34 68 32 68Z", "#8a1a2a"))
+    name(k, "UNIVERSITY of MOBILE", 134, 10.6, "#8a1a2a", 130, SERIF)
+
+
+@college("University of Mississippi", hrt=(266, 132, .6, "#c8202a"))
+def ole_miss(k):
+    k.add(text(30, 80, "Ole", 26, "#c8202a", "700", SCRIPT, style="italic", stroke="#1f2a6a", sw=1),
+          text(32, 104, "Miss", 26, "#c8202a", "700", SCRIPT, style="italic", stroke="#1f2a6a", sw=1, fit=58))
+    name(k, "HOTTY TODDY", 135, 13, "#c8202a", 100, SANS, "900", ls=1.6)
+
+
+@college("The University of Georgia", top=INK, bottom="#c8202a", head_fill="#c8202a", hrt=(18, 20, .7, "#c8202a"), dec=True)
+def georgia(k):
+    k.add(path("M8 80C8 64 20 56 34 56C48 56 60 64 60 80C60 96 48 104 34 104C20 104 8 96 8 80Z", "#c8202a"),
+          path("M14 80C14 68 22 62 34 62C46 62 54 68 54 80C54 92 46 98 34 98C22 98 14 92 14 80Z", WHITE),
+          text(34, 88, "UGA", 17, INK, "900", SERIF, fit=36))
+    name(k, "THE UNIVERSITY OF GEORGIA.", 134, 12, INK, 220, SANS, "900", ls=.6)
+
+
+@college("University of Alabama in Huntsville", face="#ffffff", head_fill="#1f6ab0", hrt=(220, 20, .6, "#1f6ab0"))
+def uah(k):
+    k.add(path("M5 116H295V137C295 142 292 145 287 145H13C8 145 5 142 5 137Z", "#5a8ac8", .55),
+          "".join(rect(8 + i * 14, 112 - (i * 37) % 22, 11, 8 + (i * 37) % 22, "#8ab0d8", .5) for i in range(21)),
+          g(horse(), 4, 38, .5))
+    name(k, "THE UNIVERSITY OF ALABAMA IN HUNTSVILLE", 140, 5.6, WHITE, 160, SANS, "700")
+
+
+@college("Tuskegee University", top="#c8902a", bottom="#7a1a1a", head_fill="#7a1a1a", dec=True)
+def tuskegee(k):
+    k.add(path("M8 52H40V60H30V90H18V60H8Z", "#7a1a1a"), g(tiger_prowl(), 18, 50, .5))
+    name(k, "TUSKEGEE UNIVERSITY", 134, 15, WHITE, 180, SERIF, "400", ls=1)
+    k.over(text(150, 142, "www.tuskegee.edu", 5.6, WHITE, "400", SANS))
+
+
+@college("Talladega College", head_fill="#c8202a", hrt=(24, 18, .7, "#c8202a"), dec=True)
+def talladega(k):
+    # a painted crowd scene, faded behind the serial, in the murals' colours
+    for i in range(34):
+        x, y = (i * 47) % 300, 40 + (i * 29) % 70
+        c = ("#a85a3a", "#3a5a8a", "#c8a050", "#6a3a2a", "#e8d0a0", "#2a3a2a")[i % 6]
+        k.add(circle(x, y, 6, c, .45), path(f"M{x - 8} {y + 30}C{x - 8} {y + 12} {x + 8} {y + 12} {x + 8} {y + 30}Z", c, .45))
+    name(k, "TALLADEGA COLLEGE", 134, 15, "#3a3aa8", 170, SERIF, ls=1.4)
+    k.over(text(196, 143, "\"Home of the Amistad Murals.\"", 6, "#8a1a1a", "400", SCRIPT))
+
+
+@college("Stillman College", top="#e8b020", bottom="#1f3a8a", face="#e0e4e8", head_fill=INK, hrt=(232, 20, .6, INK), dec=True)
+def stillman(k):
+    k.add(circle(32, 80, 24, "#c8902a"), circle(32, 80, 18, "#8a2a1a"), circle(32, 80, 12, "#c8902a"), text(32, 84, "SC", 10, "#8a2a1a", "900", SERIF))
+    name(k, "STILLMAN COLLEGE", 136, 17, WHITE, 170, SANS, "400", ls=1)
+
+
+@college("Spring Hill College", face="#ececf0", head_fill="#5a2a8a", hrt=(240, 20, .6, "#5a2a8a"), dec=True)
+def spring_hill(k):
+    k.add(circle(160, 76, 56, "none", stroke="#d8d8e0", sw=14))
+    for i, (w, c) in enumerate((("INFLUENCE", "#3aa040"), ("INSPIRE", "#1f6ab0"), ("IGNITE", "#5a2a8a"))):
+        k.add(text(32, 70 + i * 11, w, 10, c, "900", SANS, fit=52))
+    name(k, "SPRING HILL COLLEGE", 138, 18, "#5a2a8a", 200, SANS, "900", ls=.6)
+
+
+@al("Selma University")
+def selma(k):
+    k.face = "#ffffff"
+    k.add(text(150, 32, "ALABAMA", 26, "#c8202a", "900", SANS, fit=130))
+    k.add(circle(32, 80, 24, WHITE, stroke="#1f3aa8", sw=2), circle(32, 80, 15, "none", stroke="#1f3aa8", sw=1), text(32, 84, "FIAT LUX", 6, "#1f3aa8", "800", SERIF),
+          circle(270, 24, 12, WHITE, stroke="#1f3aa8", sw=1), text(270, 27, "SU", 7, "#1f3aa8", "900", SERIF))
+    from al_military import arc
+    k.add(arc(32, 80, 19.6, "SELMA UNIVERSITY", -90, 4.4, "#1f3aa8"))
+    number(k, 66, 289, 112, 68, "#1f3aa8")
+    k.tag("SELMA UNIVERSITY", 136, 14, "#1f3aa8", SERIF, "900", .4, x=150, fit=130)
+    k.over(line(84, 139, 216, 139, "#1f3aa8", 1))
+
+
+@college("Samford University", top=INK, bottom="#c8202a", head_fill=WHITE, hrt=(270, 133, .7, WHITE))
+def samford(k):
+    k.add(g(bulldog_stand(), 2, 46, .62))
+    name(k, "SAMFORD", 138, 20, WHITE, 120, SANS, "900", style="italic", ls=1)
+
+
+@college("Mississippi State University", face="#e8e8ea", head_fill=INK, hrt=(240, 20, .6, "#6a1a2a"), dec=True)
+def mississippi_state(k):
+    k.add(rect(10, 66, 46, 28, "#6a1a2a"), text(33, 90, "M", 26, WHITE, "900", SERIF), rect(12, 75, 42, 8, WHITE), text(33, 81.6, "STATE", 6.4, "#6a1a2a", "900", SANS))
+    name(k, "MISSISSIPPI STATE", 134, 11, "#6a1a2a", 120, SERIF, "700", ls=1)
+    k.over(text(150, 142, "UNIVERSITY.", 5, "#6a1a2a", "700", SERIF, ls=1))
+
+
+@college("Miles College", top="#1f2a8a", bottom="#f2c21c", head_fill=WHITE, hrt=(270, 133, .7, "none"))
+def miles(k):
+    k.add(path("M20 56H44V72C44 80 38 84 32 86C26 84 20 80 20 72Z", "#1f2a8a"), text(32, 70, "MC", 7, "#f2c21c", "900", SERIF),
+          text(32, 100, "MILES", 11, "#1f2a8a", "900", SERIF, fit=44), text(32, 108, "COLLEGE", 6, "#1f2a8a", "700", SERIF))
+    name(k, "The Home of Southern Beauty", 136, 12, INK, 140, SERIF, style="italic", ls=0)
+    k.over(heart(270, 133, .7, "none"), path("M262 128C262 124 270 124 270 130C270 124 278 124 278 128C278 134 270 138 270 140C270 138 262 134 262 128Z", "none", stroke=INK, sw=1))
+
+
+@college("Lurleen B. Wallace Community College", top="#1f2a6a", bottom="#1f2a6a", face="#ebebf0", head_fill=WHITE, hrt=(232, 20, .6, WHITE))
+def lurleen(k):
+    k.add(path("M32 50C26 60 26 72 32 82C38 72 38 60 32 50Z", "#1f3a8a"), path("M30 82C18 82 12 72 16 62C22 64 26 74 30 80Z", "#1f3a8a"),
+          path("M34 82C46 82 52 72 48 62C42 64 38 74 34 80Z", "#1f3a8a"), rect(18, 84, 28, 4, "#1f3a8a"), path("M32 88V102", "none", stroke="#1f3a8a", sw=3))
+    name(k, "Lurleen B. Wallace Community College", 136, 11, WHITE, 200, SERIF, ls=0)
+
+
+@college("Louisiana State University", face="#ffffff", head_fill="#3a1a7a", hrt=(270, 132, .8, "#3a1a7a"))
+def lsu(k):
+    k.add(path("M8 13C8 8 8 8 13 8H287C292 8 292 8 292 13V137C292 142 292 142 287 142H13C8 142 8 142 8 137Z", "none", stroke="#f2c21c", sw=3),
+          g(tiger_face(), 8, 52, .48))
+    name(k, "LSU", 140, 22, "#3a1a7a", 60, SANS, "900", ls=1)
+
+
+@college("Jefferson State Community College", top="#4a2a8a", bottom="#4a2a8a", head_fill=WHITE, hrt=(270, 133, .7, WHITE))
+def jefferson_state(k):
+    k.add(text(32, 82, "Jefferson State", 7, "#4a2a8a", "700", SCRIPT, fit=52), text(32, 90, "COMMUNITY COLLEGE", 4, "#4a2a8a", "700", SANS))
+    name(k, "JEFFERSON STATE", 134, 13, WHITE, 120, SANS, "800", ls=.4)
+    k.over(text(150, 142, "COMMUNITY COLLEGE", 5.4, WHITE, "700", SANS))
+
+
+@college("Huntingdon College", bottom="#d8202a", face="#e8e8e8", head_fill="#c8202a", hrt=(240, 20, .6, "#c8202a"), dec=True)
+def huntingdon(k):
+    k.add(text(34, 102, "H", 46, "#c8202a", "900", SERIF, style="italic", stroke=INK, sw=1.2))
+    name(k, "HUNTINGDON", 140, 20, WHITE, 220, SERIF, "400", ls=4)
+
+
+@college("Florida State University", face="#e8e0c8", head_fill="#7a1a2a", dec=True)
+def florida_state(k):
+    k.add(rect(5, 116, 290, 29, "#7a1a2a", rx=6), rect(5, 116, 290, 10, "#7a1a2a"))
+    k.add(path("M10 52H56V84C56 100 42 108 33 112C24 108 10 100 10 84Z", "#7a1a2a", stroke="#c8a040", sw=2.4),
+          text(33, 88, "FSU", 15, "#c8a040", "900", SERIF), path("M14 60L52 60", "none", stroke="#c8a040", sw=1))
+    name(k, "FLORIDA STATE UNIVERSITY", 128, 8, "#c8a040", 120, SERIF, "700", ls=1)
+    name(k, "UNCONQUERED", 141, 14, "#c8a040", 140, SERIF, "900", ls=1.6)
+
+
+@college("Faulkner University", top="#1f2a8a", bottom="#1f2a8a", head_fill=WHITE, hrt=(232, 20, .6, WHITE))
+def faulkner(k):
+    k.add(path("M14 108V64C14 50 50 50 50 64V108Z", "none", stroke="#1f2a8a", sw=3), path("M26 108V70H38V108Z", "#1f2a8a"),
+          path("M26 70L32 58L38 70Z", "#1f2a8a"), text(32, 100, "F", 9, WHITE, "900", SERIF), text(32, 118, "1942", 6, "#1f2a8a", "700", SERIF))
+    name(k, "FAULKNER UNIVERSITY", 136, 16, WHITE, 200, SERIF, ls=1)
+
+
+@college("Bishop State Community College", top="#1f8a4a", bottom="#1f8a4a", head_fill=WHITE, hrt=(270, 133, .7, WHITE))
+def bishop_state(k):
+    k.add(rect(5, 114, 290, 6, "#f2c21c"), path("M30 100C20 90 24 76 30 66C32 76 38 80 36 90C40 86 40 80 38 76C44 84 42 96 30 100Z", "#f2c21c"))
+    name(k, "BISHOP STATE", 134, 12, "#e8e8c8", 110, SERIF, ls=1)
+    k.over(text(150, 142, "COMMUNITY COLLEGE", 5.6, "#e8e8c8", "400", SERIF, ls=1))
+
+
+@college("Athens State University", top="#1f2a6a", bottom="#1f6ab0", head_fill=WHITE, hrt=(232, 20, .6, WHITE))
+def athens_state(k):
+    k.add(g(bear_face(), 8, 52, .48))
+    name(k, "ATHENS STATE UNIVERSITY", 134, 11, WHITE, 160, SANS, "800", ls=.4)
+    k.over(text(150, 142, "EST. 1822", 5, WHITE, "700", SANS, ls=1))
+
+
+@college("Auburn University at Montgomery", top="#f04a1a", bottom=INK, head_fill=INK, hrt=(240, 20, .6, INK), dec=True)
+def aum(k):
+    k.add(rect(10, 56, 46, 12, INK), text(33, 66, "AUM", 10, WHITE, "900", SANS), g(hawk_eyes(), 8, 70, .48))
+    name(k, "AUBURN UNIVERSITY", 132, 11, WHITE, 140, SANS, "800", ls=.2)
+    name(k, "AT MONTGOMERY", 142, 11, WHITE, 120, SANS, "800", ls=.2)
