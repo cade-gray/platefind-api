@@ -88,10 +88,15 @@ def band(k, y0, y1, fill, trim=None):
         k.add(line(3.8, y0, W - 3.8, y0, trim, 1.6), line(3.8, y1, W - 3.8, y1, trim, 1.6))
 
 
+TABLE = {}   # design -> its table entry, read by the rows generator
+
+
 def plate(design, e=None, s="0000", sc=INK, cd="", cc=None, t="", tc=RED, tf=SERIF, ts=12, tw="700", tstyle=None,
           hc=INK, county="box", face=FACE, bands=(), sx=170, sy=112, ssize=88, sfit=None, cx=268, ctop=44, cbot=100,
           month=True, year=True, year_c=NAVY, extra=None, sfam=CONDENSED, sstroke=None, ty=132):
     """Register one plate from its table entry. e(k) draws the emblem."""
+    TABLE[design] = dict(s=s, sc=sc, cd=cd, cc=cc or sc, t=t, tc=tc, hc=hc, face=face, bands=bands)
+
     @ms(design)
     def draw(k):
         frame(k, face, county=county, month=month, year=year, year_c=year_c)

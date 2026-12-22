@@ -38,6 +38,8 @@ wildlife("Wildlife Butterfly",
               "C72 92 58 82 44 76 C58 78 76 74 76 62 C76 48 58 50 44 76 Z", "#f2d020", stroke="#1a1a1a", sw=2.4) +
          path("M44 70 L44 92", "none", stroke="#1a1a1a", sw=3), "WY")
 wildlife("Wildlife Deer", put(sh.deer_head(), 90, 90, 44, 72, 72), "WD")
+# The existing "Wildlife" row stands for the whole Wildlife, Fisheries and Parks series; drawn with its deer.
+wildlife("Wildlife", put(sh.deer_head(), 90, 90, 44, 72, 72), "WD")
 wildlife("Wildlife Hummingbird", put(sh.hummingbird(), 60, 40, 40, 64, 56) +
          path("M30 104 C34 90 40 84 50 80 M42 104 C44 94 50 90 58 92", "none", stroke="#3a7a3a", sw=2.5) +
          circle(58, 92, 4, "#c8202a"), "WH")
