@@ -8,7 +8,7 @@ right colours; medals carry their real ribbon stripes and pendant shape."""
 import math
 
 from al import INK, al, alabama_shape, bands, dixie, head, heart, number
-from kit import BLOCK, OLDSERIF, SANS, SERIF, circle, ellipse, g, line, path, poly, rect, star, text
+from kit import OLDSERIF, SANS, SCRIPT, SERIF, circle, ellipse, g, line, path, poly, rect, star, text
 
 RED = "#9c2417"      # the brick red of the service plates
 BRIGHT = "#b3271a"   # the brighter red of the medal and campaign plates
@@ -430,3 +430,226 @@ def service(design, emblem, words, size):
 
 for _design, _row in SERVICE.items():
     service(_design, *_row)
+
+
+# ------------------------------------------------------------------ medals, campaigns and the white-face plates
+
+def ribbon_drape(stripes, x=12, y=41, w=26, h=26):
+    """A medal ribbon hanging from the band: equal vertical stripes, w wide, h tall, narrowing to a clasp."""
+    n = len(stripes)
+    out = "".join(rect(x + i * w / n, y, w / n + .2, h, c) for i, c in enumerate(stripes))
+    return out + rect(x, y, w, h, "none", stroke="#5a5a5a", sw=.5) + rect(x + w / 2 - 3, y + h, 6, 4, "#b8902a")
+
+
+def pendant(kind, cx=25, cy=88, metal="#c8902a", dark="#6a4a10"):
+    if kind == "star":
+        return star(cx, cy, 16, metal, .44, stroke=dark, sw=.8) + star(cx, cy, 6, "#e8e8ec", .44)
+    if kind == "bronze_star":
+        return star(cx, cy, 16, "#b87a3a", .44, stroke="#5a3a10", sw=.8) + star(cx, cy, 5, "#d8a050", .44)
+    if kind == "disc":
+        return circle(cx, cy, 15, metal, stroke=dark, sw=1) + circle(cx, cy, 11, "none", stroke=dark, sw=.8) + star(cx, cy, 6, dark, .45)
+    if kind == "compass":
+        out = "".join(g(path("M0 -17L3 -4L0 0L-3 -4Z", metal, stroke=dark, sw=.4), cx, cy, rotate=a) for a in range(0, 360, 45))
+        out += "".join(g(path("M0 -11L2 -3L0 0L-2 -3Z", "#a87a2a"), cx, cy, rotate=a) for a in range(22, 360, 45))
+        return out + circle(cx, cy, 4, "#e8c060", stroke=dark, sw=.5)
+    if kind == "heart":
+        h = "M0 15C-12 6 -15 -2 -12 -8C-9 -13 -3 -12 0 -7C3 -12 9 -13 12 -8C15 -2 12 6 0 15Z"
+        return g(path(h, "#c8a040", stroke=dark, sw=.8) + g(path(h, "#5a1a6a"), 0, 1, .74) + circle(0, -1, 4, "#c8a040"), cx, cy)
+    if kind == "cross":
+        arm = "M-4 -4L-6 -17H6L4 -4Z"
+        out = "".join(g(path(arm, "#b07a3a", stroke="#4a2a10", sw=.6), cx, cy, rotate=a) for a in (0, 90, 180, 270))
+        out += g(path("M-14 -2C-6 -4 6 -4 14 -2L14 2C6 4 -6 4 -14 2Z", "#d8a860"), cx, cy, rotate=45)
+        return out + circle(cx, cy, 3.4, "#d8a860", stroke="#4a2a10", sw=.5)
+    return ""
+
+
+def medal(k, stripes, kind, x=12):
+    k.add(ribbon_drape(stripes, x, h=30), g(pendant(kind, 0, 0), x + 13, 94, 1.3))
+
+
+def medal_plate(design, words, stripes, kind, top=RED, bottom=BLACK, size=13, rows=None):
+    @al(design)
+    def fn(k):
+        banded(k, rows or words, top, bottom, size=size, y=138.2)
+        medal(k, stripes, kind)
+    return fn
+
+
+medal_plate("Operation Inherent Resolve", "OPERATION INHERENT RESOLVE", ("#c8a868", "#3a4a2a", "#141414", "#ffffff", "#c8202a", "#2a6a3a", "#c8a868"), "disc", size=10.4)
+medal_plate("Air Medal", "AIR MEDAL", ("#1f2a6a", "#f2b830", "#1f2a6a", "#f2b830", "#1f2a6a"), "compass", size=14)
+medal_plate("Silver Star", "SILVER STAR MEDAL", ("#1f3a8a", "#ffffff", "#1f3a8a", "#ffffff", "#c8202a", "#ffffff", "#1f3a8a", "#ffffff", "#1f3a8a"), "star", size=12.6)
+medal_plate("Purple Heart", "COMBAT WOUNDED", ("#ffffff", "#5a1a6a", "#5a1a6a", "#5a1a6a", "#ffffff"), "heart", top=NAVY, bottom=NAVY, size=12.6)
+medal_plate("Distinguished Flying Cross", "", ("#1f3a8a", "#ffffff", "#c8202a", "#ffffff", "#1f3a8a"), "cross", size=9.6,
+            rows=("DISTINGUISHED FLYING", "CROSS"))
+medal_plate("Bronze Star", "BRONZE STAR MEDAL", ("#c8202a", "#ffffff", "#1f3a8a", "#ffffff", "#c8202a"), "bronze_star", bottom=NAVY, size=12.6)
+
+
+def ww2(design, words):
+    @al(design)
+    def fn(k):
+        banded(k, words, size=11.6, y=138.2)
+        for i, row in enumerate(("WORLD", "WAR II", "VETERAN")):
+            k.add(text(33, 60 + i * 13, row, 11.4, "#c8202a", "800", SANS, fit=46))
+    return fn
+
+
+ww2("WWII European Campaign", "EUROPEAN CAMPAIGN")
+ww2("WWII Asiatic Campaign", "ASIATIC PACIFIC CAMPAIGN")
+ww2("WWII American Campaign", "AMERICAN CAMPAIGN")
+ww2("Battle of the Bulge", "BATTLE OF THE BULGE")
+
+
+@al("Pearl Harbor Survivor")
+def pearl_harbor(k):
+    banded(k, "DECEMBER 7, 1941", size=12.6, y=138.2)
+    for i, row in enumerate(("PEARL", "HARBOR", "SURVIVOR")):
+        k.add(text(32, 63 + i * 13, row, 10.4, "#c8202a", "400", SANS, fit=46))
+    k.add(line(10, 72, 54, 74, "#c8202a", 1))
+
+
+@al("Vietnam Veteran")
+def vietnam(k):
+    banded(k, "VIETNAM VETERAN", size=12.6, y=138.2)
+    k.add(circle(31, 80, 26, "#1f3a8a"), circle(31, 80, 18, "#f2d23a"),
+          "".join(rect(14 + i * 9, 66, 4, 28, "#c8202a") for i in range(4)),
+          circle(31, 80, 18, "none", stroke="#ffffff", sw=1.2))
+    k.add(arc(31, 80, 22, "VIETNAM VETERANS", -90, 5.2, WHITE), arc(31, 80, 22, "OF AMERICA", 90, 5.2, WHITE, up=False))
+
+
+@al("Operation Iraqi Freedom")
+def iraqi_freedom(k):
+    banded(k, ("OPERATION IRAQI FREEDOM", "VETERAN"), size=9.4)
+    shape = "M14 52L30 44L38 50L50 50L56 62L52 74L58 88L54 104L42 106L30 96L18 92L10 80L8 64Z"
+    k.defs.append(f'<clipPath id="{k.id("iq")}"><path d="{shape}"/></clipPath>')
+    k.add(f'<g clip-path="url(#{k.id("iq")})">' + "".join(rect(0, 40 + i * 6, 70, 3.4, ("#c8a868", "#8a6a3a", "#5a4a2a", "#e8d8b0")[i % 4]) for i in range(12)) + "</g>",
+          path(shape, "none", stroke="#3a2a1a", sw=1))
+
+
+@al("Operation Enduring Freedom – Afghanistan")
+def enduring_freedom(k):
+    banded(k, ("OPERATION ENDURING FREEDOM", "AFGHANISTAN VETERAN"), size=9.4)
+    shape = "M8 82L18 70L30 66L40 56L54 52L60 58L52 66L50 78L40 88L32 100L20 104L12 96Z"
+    k.defs.append(f'<clipPath id="{k.id("af")}"><path d="{shape}"/></clipPath>')
+    k.add(f'<g clip-path="url(#{k.id("af")})">' + rect(0, 40, 24, 70, "#141414") + rect(24, 40, 16, 70, "#c8202a") + rect(40, 40, 30, 70, "#2a7a3a") + "</g>",
+          path(shape, "none", stroke="#ffffff", sw=1.2))
+
+
+@al("Legion of Valor")
+def legion_of_valor(k):
+    banded(k, "LEGION OF VALOR", bottom="#1f3aa8", size=13.6, y=138.2)
+    shield = "M8 52H54V80C54 98 40 106 31 110C22 106 8 98 8 80Z"
+    k.defs.append(f'<clipPath id="{k.id("lv")}"><path d="{shield}"/></clipPath>')
+    k.add(f'<g clip-path="url(#{k.id("lv")})">' + "".join(rect(8 + i * 7.6, 52, 3.8, 60, "#c8202a") for i in range(7)) + rect(8, 52, 46, 14, "#1f2a6a") + "</g>",
+          path(shield, "none", stroke="#1f2a6a", sw=2.4), "".join(star(16 + i * 7.5, 59, 2, WHITE) for i in range(5)),
+          path("M2 58C-2 70 4 82 10 86M60 58C64 70 58 82 52 86", "none", stroke="#1f2a6a", sw=3, cap="round"))
+
+
+@al("Korean War")
+def korean_war(k):
+    banded(k, "NEVER FORGOTTEN", size=13, y=138.2)
+    k.add(path("M14 56L30 48L44 52L40 66L50 80L46 98L34 104L26 94L20 76Z", "none", stroke="#9a9a9a", sw=1.2),
+          text(30, 72, "KOREAN", 11, "#c8202a", "400", SERIF, fit=50), text(30, 88, "VETERAN", 11, "#c8202a", "400", SERIF, fit=52),
+          text(32, 102, "Korea", 7, "#6a6a6a", "400", SCRIPT))
+
+
+def ribbon_bar(x, y, stripes, w=26, h=9):
+    n = len(stripes)
+    return "".join(rect(x + i * w / n, y, w / n + .2, h, c) for i, c in enumerate(stripes)) + rect(x, y, w, h, "none", stroke="#6a6a6a", sw=.4)
+
+
+@al("Global War on Terrorism")
+def gwot(k):
+    banded(k, "GLOBAL WAR ON TERRORISM", size=11.4, y=138.2)
+    k.add(ribbon_bar(8, 62, ("#1f3a8a", "#ffffff", "#c8202a", "#f2b830", "#c8202a", "#ffffff", "#1f3a8a"), 46, 11),
+          ribbon_bar(8, 82, ("#f2b830", "#1f3a8a", "#ffffff", "#c8202a", "#ffffff", "#1f3a8a", "#f2b830"), 46, 11))
+
+
+@al("Desert Shield/Desert Storm")
+def desert_storm(k):
+    banded(k, "DESERT SHIELD DESERT STORM", size=10.6, y=138.2)
+    shield = "M6 48H58V82C58 98 44 106 32 110C20 106 6 98 6 82Z"
+    k.defs.append(f'<clipPath id="{k.id("ds")}"><path d="{shield}"/></clipPath>')
+    k.add(path(shield, "#1a1a1a"), f'<g clip-path="url(#{k.id("ds")})">' +
+          "".join(rect(10 + i * 6.4, 62, 4, 44, c) for i, c in enumerate(("#c8a868", "#141414", "#ffffff", "#2a6a3a", "#c8202a", "#ffffff", "#c8a868"))) + "</g>",
+          path(shield, "none", stroke="#c8c8c8", sw=1.4), text(32, 58, "PERSIAN GULF", 5.6, WHITE, "800", SANS, fit=46),
+          text(32, 104, "VETERAN", 4.4, WHITE, "800", SANS))
+
+
+@al("Cold War Veteran")
+def cold_war(k):
+    banded(k, "• COLD WAR VETERAN •", size=14.6, y=138.6)
+    wing = "M30 72C24 62 14 56 4 56C6 60 8 62 10 64C6 64 4 66 4 68C8 68 10 70 10 72C6 72 6 76 8 78C14 78 22 80 30 80Z"
+    eagle = path(wing, "#8a8a90", stroke="#3a3a40", sw=.7) + flip(path(wing, "#8a8a90", stroke="#3a3a40", sw=.7), 32)
+    eagle += path("M26 70H38V84C38 90 34 94 32 94C30 94 26 90 26 84Z", "#e8e8ec", stroke="#3a3a40", sw=.8)
+    eagle += path("M26 70H38V74H26Z", "#6a6a74") + "".join(rect(27.4 + i * 2.4, 74, 1.2, 16, "#6a6a74") for i in range(5))
+    eagle += circle(32, 64, 4.4, "#e8e8ec", stroke="#3a3a40", sw=.7) + path("M33 64L37 65L33 67Z", "#c8a040")
+    eagle += path("M28 94L32 102L36 94Z", "#6a6a74") + "".join(star(26 + i * 4, 54, 1.2, "#6a6a74") for i in range(4))
+    k.add(rect(250, 9, 38, 24, "#141414"), eagle, text(32, 114, "1945 - 1991", 6.6, "#3a3a3a", "400", SERIF, style="italic"))
+
+
+@al("Atomic Nuked")
+def atomic(k):
+    banded(k, "ATOMIC VETERAN", size=12.6, y=138.2)
+    k.add(alabama_shape(12, 50, 1.3, "#d8202a"))
+    for a in (0, 60, 120):
+        k.add(g(ellipse(0, 0, 12, 4.4, "none") .replace('fill="none"', 'fill="none" stroke="#ffffff" stroke-width="1.2"'), 32, 80, rotate=a))
+    k.add(circle(32, 80, 2.4, WHITE))
+
+
+@al("Active Reserve")
+def active_reserve(k):
+    banded(k, "ACTIVE RESERVE", size=13.2, y=138.2)
+    for (x, y), c, ring in zip(((18, 68), (42, 68), (18, 92), (42, 92)), ("#1f3a6a", "#c8a040", "#2a5a2a", "#1f2a6a"), ("#c8a040", "#8a1a1a", "#e8c040", "#e8e8e8")):
+        k.add(circle(x, y, 10.6, c, stroke=ring, sw=1.6), star(x, y, 4.6, ring))
+
+
+def white_guard(design, words):
+    @al(design)
+    def fn(k):
+        k.face = "#ffffff"
+        k.add(text(140, 30, "Alabama", 30, NAVY, "700", SANS, fit=120), heart(214, 18, .7, "#c8202a"))
+        place(k, guard_seal(k, "sans"), 3.4, 46, 1 / 9)
+        number(k, 66, 290, 110, 70)
+        k.over(color_flag(12, 112, .7), state_flag(258, 114, .74))
+        k.tag(words, 137, 15, NAVY, x=158, fit=154, ls=.2, weight="800")
+    return fn
+
+
+white_guard("National Guard Retired", "RETIRED NATIONAL GUARD")
+white_guard("National Guard Active", "NATIONAL GUARD")
+
+
+@al("Prisoner of War")
+def pow_plate(k):
+    k.face = "#ffffff"
+    k.add(text(150, 38, "ALABAMA", 34, "#c8202a", "400", OLDSERIF, fit=170))
+    number(k, 50, 250, 110, 66)
+    k.over(color_flag(8, 108, .82), dixie(268, 128, .95, "#c8202a"))
+    k.tag("GOD BLESS AMERICA", 133, 15, "#c8202a", x=150, fit=150, style="italic", weight="800")
+
+
+@al("Medal of Honor")
+def medal_of_honor(k):
+    k.face = "#ffffff"
+    k.add(text(150, 30, "Alabama", 26, NAVY, "700", SANS, fit=106))
+    chars = k.number(6)
+    number(k, 14, 118, 112, 66, "#c83a2a", chars=chars[:3])
+    number(k, 184, 288, 112, 66, "#c83a2a", chars=chars[3:])
+    k.add(path("M144 42L150 50L156 42", "none", stroke="#d8b878", sw=2), star(150, 76, 20, "none", .46, stroke="#d8b070", sw=1.4),
+          circle(150, 77, 6, "none", stroke="#d8b070", sw=1.2), path("M132 96C140 102 160 102 168 96", "none", stroke="#d8b070", sw=1))
+    k.tag("MEDAL OF HONOR", 130, 8.4, "#d8a070", x=150, fit=80, ls=.6, weight="700")
+
+
+@al("Alabama State Defense Force")
+def state_defense(k):
+    k.face = "#ffffff"
+    k.add(rect(3, 3, 294, 144, "none", stroke="#c8202a", sw=2.4, rx=8),
+          text(150, 32, "ALABAMA", 26, "#c8202a", "900", SERIF, fit=128), text(150, 43, "HEART OF DIXIE", 9, "#c8202a", "800", SERIF, style="italic", fit=86),
+          heart(150, 40, .44, "#c8202a"))
+    k.over(color_flag(14, 8, .8), state_flag(252, 8, .86))
+    number(k, 14, 222, 112, 64)
+    shield = "M236 60H284V86C284 102 270 110 260 114C250 110 236 102 236 86Z"
+    k.add(path(shield, "#ffffff", stroke="#c8202a", sw=3), path("M242 66H278V86C278 98 268 104 260 108C252 104 242 98 242 86Z", "#1f3a7a"),
+          text(260, 72, "ALABAMA", 4.6, WHITE, "800", SANS), alabama_shape(252, 76, .5, "#e8e8f0"))
+    k.tag("WE DARE DEFEND OUR RIGHTS", 128.6, 9.6, "#c8202a", x=150, fit=126, weight="800")
+    k.tag("STATE DEFENSE FORCE", 141, 13, "#c8202a", x=150, fit=134, weight="900")
