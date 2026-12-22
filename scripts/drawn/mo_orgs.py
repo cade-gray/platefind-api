@@ -260,3 +260,7 @@ org("Tribe of Mic-O-Say (St. Joseph)", circle(46, 72, 25, "#1f3f8a") +
             for a in (0, 90)) + circle(46, 72, 5, "#e8a82a") + line(30, 56, 62, 88, "#c8202e", 1.4) + line(62, 56, 30, 88, "#c8202e", 1.4),
     two("TRIBE OF MIC-O-SAY", "SHOW-ME STATE", "#1f3f8a", "#1f3f8a", 15, 7.5, SANS, SANS, "400"), die="darkblue", hfill="#1f3f8a",
     jfill="#1f3f8a", yfill="#1f3f8a")
+# Added Dec 21, 2026, when the DOR's widget gained an image (wilcreek.gif).
+org("Wilson's Creek National Battlefield", g(sh.cannon("#2a8aa8"), 8, 40, 1.45),
+    two("Wilson's Creek National Battlefield", "SHOW-ME STATE", "#2a7ab8", "#2a7ab8", 14, 5.5, OLDSERIF, SANS, "700", sx1=.82),
+    hfill="#1a9a4a")

@@ -110,7 +110,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Michigan | https://www.michigan.gov/sos/vehicle/license-plates/special-cause-fundraising-options | Images, 18 fundraising plates |
 | Minnesota | https://dps.mn.gov/divisions/dvs/vehicle/license-plates/specialized-license-plates | Images; brochure https://assets.dps.mn.gov/files/dvs/dvs-special-license-plates-brochure.pdf |
 | Mississippi | https://www.dor.ms.gov/motor-vehicle/available-license-plates/specialty-license-plates | DOR specialty plate list |
-| Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | 153 of 158 drawn. Plate chart PDF: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf; images from the page's preview widget, see `scripts/drawn/README.md` |
+| Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | 154 of 158 drawn (owner marked complete). Plate chart PDF: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf; images from the page's preview widget, see `scripts/drawn/README.md` |
 | Montana | https://mvdmt.gov/license-plate-lookup/type-plate-sponsored/ | Images, paged (`/page/N`) |
 | Nebraska | https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf | Text only, no images; find each plate's image on dmv.nebraska.gov |
 | Nevada | https://dmv.nv.gov/platescharitable.htm | Charitable and collegiate plates; index https://dmv.nv.gov/platesmain.htm |
