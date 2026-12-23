@@ -96,10 +96,17 @@ like the real plates, so this folder replaces them state by state.
     eligibility and, for revenue-sharing plates, the beneficiary and its share. The full-size image is the
     card's `src` with `/styles/max_650x650/public` removed (mostly 216x144). Locality plates (Chesapeake,
     Manassas, Fairfax City, Poquoson, Virginia Beach, Vienna) count as county plates and are left out.
-    All drawn: `va.py` (the first 21), `va_military.py` (Military and Other; medal plates are one
-    table), `va_college.py` (College; its `school()` helper is shared) and `va_special.py` (Special
-    Interest). Some schools' and charities' sites refuse automated requests (403); those links are
+    The images have a white margin, and a white plate's left edge is lost in it: crop by the drop
+    shadow, or an automatic crop can cut off the emblem at the left. All drawn: `va.py` (the shared
+    frame, the `plate` decorator and the first 21), `va_military.py` (Military and Other),
+    `va_college.py` and `va_campus.py` (College), `va_orgs.py` and `va_causes.py` (Special Interest). Some schools' and charities' sites refuse automated requests (403); those links are
     listed in the PR as not checked by script.
+  - Oklahoma: Service Oklahoma's *Specialty Plates Catalog* PDF ("UPDATED 10-16-26") downloads with plain
+    curl. Its table has 288 rows on pages 3-38 with each plate's image, form, price and a note on who can get it
+    or where the fee goes; the images are embedded, so take them with PyMuPDF. The fee split and
+    funds are in 47 O.S. 1104.x, 1135.2, 1135.3, 1135.5 and 1135.6. Three rows show one plate per service branch and are one
+    CSV row per branch. Drawn in `ok.py` and the `ok_*.py` modules. Plates whose sponsor has no working site link the
+    Service Oklahoma page.
   - North Carolina: no web gallery (it's behind the myNCDMV sign-in), but NCDMV's
     Special Registration Plate Guidebook PDF (milvets.nc.gov, March 2025) has
     every plate. Crop the image under each heading. Many images stack three

@@ -1,493 +1,502 @@
-"""Virginia's Military plates and the passenger plates in the DMV's "Other"
-category, drawn against the DMV plate search pages
-(dmv.virginia.gov/vehicles/license-plates/search/<plate>). The frame and the
-existing Marine Corps, Purple Heart, Support Our Troops, scenic and Great Seal
-plates are in `va.py`.
+"""Virginia's military and veteran plates, drawn against the DMV plate search
+pages. The frame, the Marine Corps, Purple Heart and Support Our Troops plates
+are in va.py. Most plates here are one layout (`MEDALS`): the award on its
+ribbon at the left and its name along the bottom. Medals, seals and emblems
+come from insignia.py, ok_service.py and ok_art.py, all drawn as plain shapes."""
 
-Most military plates share one layout: Virginia's white frame with the medal
-on its ribbon at the left and the medal's name along the bottom, so those are
-one table (`MEDALS`). Medals, unit insignia and seals are generic shapes in
-their colours (a striped ribbon and a plain pendant, a ring seal, a shield);
-no emblem is traced."""
+import insignia as ins
+import ok_art
+import ok_service
+from emblems import ellipse
+from kit import OLDSERIF, SANS, circle, g, line, path, poly, rect, star, text
+from va import (GOUDY, GREY, INK, MYRIAD, NAVY, RED, ROMAN, WHITE, caps, chars, clip, ega, frame, lab, number, stickers, tag, va, virginia)
 
-from kit import (BLOCK, CONDENSED, OLDSERIF, SANS, SCRIPT, SERIF, circle, ellipse, g, line, path, poly, rect, star,
-                 text)
-import shapes as sh
-from va import NAVY, frame, number, va
-from va_college import eagle_r
+BRICK = "#b03a30"
+GOLD = "#dcab3c"
+HIGH = "'Highway Gothic','Interstate','DIN Alternate','Avenir Next',Arial,sans-serif"
 
-RED = "#c8202e"
-MAROON = "#9a2a3a"
-INK = "#141414"
-GREY = "#e9ebee"
-GOLD = "#c9a23a"
-BRONZE = "#a8743a"
-
-
-def head_dots(k, fill=INK, y=18):
-    """The small black dots either side of VIRGINIA on some military plates."""
-    k.add(circle(80, y, 2.2, fill), circle(220, y, 2.2, fill))
-
-
-def dtag(k, body, fill, size=12, family=OLDSERIF, style=None, x=176, y=140, weight="700"):
-    """The bottom line between two dots, sized up a quarter to match the
-    references (va.dots_tag's dots sit too close for these longer lines)."""
-    size *= 1.2
-    per = .27 if family == CONDENSED else (.37 if body.isupper() else .31)
-    half = min(len(body) * size * per, 112)
-    k.tag(body, y, size, fill, family, weight, 0.4, style, x=x, fit=224)
-    k.add(circle(x - half - 7, y - size * .33, 2.2, INK), circle(x + half + 7, y - size * .33, 2.2, INK))
-
-
-def lines(k, rows, y, size, fill, family=OLDSERIF, x=176, lh=1.1, weight="700", ls=0.4):
-    for i, body in enumerate(rows):
-        k.over(text(x, y + i * size * lh, body, size, fill, weight, family, ls=ls, fit=200))
-
-
-def ring_seal(cx, cy, r, ring, field, label="", tc="#ffffff", centre=""):
-    """A plain ring seal: coloured ring with lettering, field and a centre picture."""
-    out = circle(cx, cy, r, ring) + circle(cx, cy, r * .68, field)
-    if label:
-        out += text(cx, cy - r * .74, label, r * .26, tc, "800", SANS, fit=r * 1.3)
-    return out + centre
-
-
-def minuteman(c):
-    """A generic standing militiaman with a musket, in a 24x40 box."""
-    return (circle(12, 4, 3.4, c) + path("M7 9 L17 9 L19 24 L15 24 L15 40 L12 40 L12 26 L11 26 L10 40 L7 40 L7 24 L5 24 Z", c) +
-            path("M3 4 L9 3 L15 3 L21 4 L15 5 L9 5 Z", c) + line(20, 2, 18, 30, c, 1.4))
-
-
-def jet(c="#8a949e"):
-    """A swept-wing fighter seen from above-left, in a 40x20 box, nose right."""
-    return (path("M0 10 L30 8 L40 10 L30 12 Z", c) + poly([(14, 9), (22, 0), (26, 9)], c) + poly([(14, 11), (22, 20), (26, 11)], c) +
-            poly([(2, 9), (6, 4), (8, 9)], c) + poly([(2, 11), (6, 16), (8, 11)], c))
+ins.MEDAL_RIBBON.setdefault("va_afem", ins._mirror([("#1f7a4a", 2.4), ("#f2d58a", 2.6), ("#5a3a20", 3.4), ("#6a9fd4", 8)], [("#27408c", 2.6), ("#ffffff", 2.2), ("#c8303a", 2.6)]))
 
 
 # ------------------------------------------------------------------ medal plates
 
-# design: (ribbon stripes, pendant, metal, tagline rows, tag colour, tag family, tag size, serial colour, face, head dots)
+# design: (medal, ribbon, x, y, scale, (serial x0, x1), tag rows, tag colour, family, width, frame options, serial colour)
+S = (78, 278)
 MEDALS = {
-    "Air Force Cross": (("#1f2a8a", "#1f2a8a", "#ffffff", RED, "#ffffff", "#1f2a8a", "#1f2a8a"), "cross", GOLD,
-                        ("AIR FORCE CROSS",), RED, SERIF, 11, INK, "#fbfbf6", True),
-    "Air Medal": (("#1f3a8a", "#f2a52a", "#1f3a8a", "#f2a52a", "#1f3a8a"), "compass", GOLD,
-                  ("AIR MEDAL",), MAROON, SANS, 12, NAVY, "#f6f7fa", False),
-    "Armed Forces Expeditionary Medal": (("#2a8a4a", "#f2c230", "#1f3a8a", "#ffffff", RED, "#ffffff", "#1f3a8a", "#f2c230", "#2a8a4a"),
-                                         "disc", BRONZE, ("Armed Forces Expeditionary",), RED, OLDSERIF, 9, NAVY, GREY, False),
-    "Bronze Star": ((RED, RED, "#ffffff", "#1f3a8a", "#ffffff", RED, RED), "star", BRONZE,
-                    ("BRONZE STAR",), RED, SERIF, 11, NAVY, "#f6f7fa", False),
-    "Bronze Star Awards (multiple)": ((RED, RED, "#ffffff", "#1f3a8a", "#ffffff", RED, RED), "star", BRONZE,
-                                      ("TWO AWARDS", "BRONZE STAR"), RED, SERIF, 9.5, NAVY, GREY, False),
-    "Bronze Star Valor": ((RED, RED, "#ffffff", "#1f3a8a", "#ffffff", RED, RED), "star", BRONZE,
-                          ("BRONZE STAR ★ VALOR",), RED, SERIF, 10.5, NAVY, "#f6f7fa", False),
-    "Distinguished Flying Cross": (("#1f3a8a", "#ffffff", RED, RED, "#ffffff", "#1f3a8a"), "flycross", "#7a2a1a",
-                                   ("DISTINGUISHED FLYING CROSS",), "#1f3a9a", OLDSERIF, 8.4, INK, "#fbfbf6", True),
-    "Distinguished Service Cross": ((RED, "#ffffff", "#1f3a8a", "#1f3a8a", "#1f3a8a", "#ffffff", RED), "cross", "#e8c42a",
-                                    ("DISTINGUISHED SERVICE CROSS",), RED, OLDSERIF, 8.4, INK, "#fbfbf6", True),
-    "Korean War Veteran": (("#1f3aa8", "#1f3aa8", "#ffffff", "#1f3aa8", "#1f3aa8"), "disc", "#e0c040",
-                           ("KOREAN  WAR  VETERAN",), RED, SANS, 9, "#1f3aa8", "#fbfbfb", False),
-    "Legion of Merit": (("#ffffff", "#8a1a3a", "#8a1a3a", "#8a1a3a", "#8a1a3a", "#ffffff"), "legion", GOLD,
-                        ("LEGION OF MERIT",), RED, SANS, 12, NAVY, GREY, False),
-    "Legion of Merit Awards (multiple)": (("#ffffff", "#8a1a3a", "#8a1a3a", "#8a1a3a", "#8a1a3a", "#ffffff"), "legion", GOLD,
-                                          ("TWO AWARDS", "LEGION OF MERIT"), RED, SANS, 11, NAVY, GREY, False),
-    "Navy & Marine Corps Medal": (("#1f2a6a", "#1f2a6a", "#f2c230", "#f2c230", RED, RED), "disc", GOLD,
-                                  ("NAVY & MARINE CORPS MEDAL",), RED, OLDSERIF, 8.4, NAVY, GREY, False),
-    "Navy Cross": (("#1f2a5a", "#1f2a5a", "#1f2a5a", "#ffffff", "#1f2a5a", "#1f2a5a", "#1f2a5a"), "navycross", "#e8c42a",
-                   ("NAVY CROSS",), RED, SERIF, 11, INK, "#fbfbf6", True),
-    "Purple Heart Awards (multiple)": (("#ffffff", "#5a2a8a", "#5a2a8a", "#5a2a8a", "#5a2a8a", "#ffffff"), "heart", GOLD,
-                                       ("TWO AWARDS", "COMBAT WOUNDED"), RED, OLDSERIF, 10.5, NAVY, GREY, False),
-    "Silver Star": (("#1f3a8a", "#ffffff", RED, RED, "#ffffff", "#1f3a8a"), "star", BRONZE,
-                    ("SILVER STAR",), RED, SERIF, 10, NAVY, "#f6f7fa", False),
-    "Vietnam Veteran": (("#f2d23a", "#2a8a3a", "#f2d23a", RED, RED, RED, "#f2d23a", "#2a8a3a", "#f2d23a"), "disc", "#c9b23a",
-                        ("VIETNAM VETERAN",), RED, SANS, 12, NAVY, "#fbfbfb", False),
-    "World War II Veteran": ((RED, "#f2c230", "#f28a1e", RED, "#f2c230", RED), "disc", GOLD,
-                             ("WORLD WAR II VETERAN",), NAVY, SANS, 10, NAVY, "#fbfbfb", False),
+    "Air Force Cross": ("af_cross", None, 40, 40, 1.2, S, ("AIR FORCE CROSS",), "#a8323a", ROMAN, 148, dict(dots=True, face="#fdfdf8", head="#2f3fd0", box="#3b46c8"), INK),
+    "Air Medal": ("air", None, 30, 29, 1.45, (70, 268), ("AIR MEDAL",), "#9a2a4a", MYRIAD, 98, dict(head="#2f7fc4", box="#2f8fd0"), NAVY),
+    "Armed Forces Expeditionary Medal": ("campaign", "va_afem", 34, 43, 1.22, (84, 262), ("Armed Forces Expeditionary",), "#c0483f", GOUDY, 154, dict(face=GREY, head="#3a6ab0", box="#3a72b8"), "#33335c"),
+    "Bronze Star": ("bronze_star", None, 42, 43, 1.4, (76, 278), ("BRONZE STAR",), RED, "Rockwell,'Roboto Slab',Georgia,serif", 104, dict(face="#fdfdfd", head="#2f3fd0", box="#3b46c8"), NAVY),
+    "Bronze Star Awards (multiple)": ("bronze_star", None, 42, 49, 1.42, (76, 278), ("TWO AWARDS", "BRONZE STAR"), "#b8403a", "Rockwell,'Roboto Slab',Georgia,serif", 104, dict(face=GREY, head="#3f64b0", box="#4a6cb4"), NAVY),
+    "Bronze Star Valor": ("bronze_star", None, 38, 47, 1.4, (76, 278), ("BRONZE STAR ★ VALOR",), RED, "Rockwell,'Roboto Slab',Georgia,serif", 154, dict(face="#fdfdfd", head="#2f55c0", box="#3b56c8"), NAVY),
+    "Distinguished Flying Cross": ("dfc", None, 34, 42, 1.22, (76, 276), ("DISTINGUISHED FLYING CROSS",), "#3b4fc0", ROMAN, 158, dict(face="#fdfdf8", head="#2f3fd0", box="#3b46c8", dots=True), INK),
+    "Distinguished Service Cross": ("dsc", None, 30, 43, 1.24, (68, 278), ("DISTINGUISHED SERVICE CROSS",), "#d83a34", ROMAN, 176, dict(face="#fdfdfd", head="#2f3fd0", box="#3b46c8", dots=True), INK),
+    "Korean War Veteran": ("campaign", "korea", 30, 43, 1.3, (68, 280), ("KOREAN  WAR  VETERAN",), "#d8303c", SANS, 172, dict(head="#2f3fd0", box="#2f3fd0"), "#1f3fa8"),
+    "Legion of Merit": ("legion_of_merit", None, 32, 40, 1.24, S, ("LEGION OF MERIT",), BRICK, MYRIAD, 158, dict(face=GREY, head="#3f62b8", box="#4a6cb4"), "#2a3a78"),
+    "Legion of Merit Awards (multiple)": ("legion_of_merit", None, 32, 39, 1.24, S, ("TWO AWARDS", "LEGION OF MERIT"), BRICK, MYRIAD, 158, dict(face=GREY, head="#3f62b8", box="#4a6cb4"), "#2a3a78"),
+    "Navy & Marine Corps Medal": ("hex", "navy_marine", 36, 46, 1.34, (82, 262), ("NAVY & MARINE CORPS MEDAL",), "#b8482f", MYRIAD, 160, dict(face=GREY, head="#3a5ea8", box="#4a66ac"), "#3a3a68"),
+    "Navy Cross": ("navy_cross", None, 38, 38, 1.22, (78, 276), ("NAVY CROSS",), "#a02c30", ROMAN, 100, dict(face="#fdfdf8", head="#2f3fd0", box="#3b46c8", dots=True), INK),
+    "Purple Heart Awards (multiple)": ("purple_heart", None, 39, 46, 1.22, S, ("TWO AWARDS", "COMBAT WOUNDED"), "#c03a34", ROMAN, 146, dict(face=GREY, head="#3a5ab0", box="#4a66ac"), "#2a3a78"),
+    "Silver Star": ("silver_star", None, 34, 47, 1.26, (76, 278), ("SILVER STAR",), RED, "Rockwell,'Roboto Slab',Georgia,serif", 98, dict(face="#fdfdfd", head="#2f55c0", box="#3b56c8"), NAVY),
+    "Vietnam Veteran": ("campaign", "vietnam", 30, 39, 1.32, (68, 280), ("VIETNAM VETERAN",), RED, SANS, 176, dict(head="#2f3fd0", box="#3b46c8"), NAVY),
+    "World War II Veteran": ("campaign", "ww2", 38, 40, 1.32, S, ("WORLD WAR II VETERAN",), "#1f3a68", "Optima,'Gill Sans',sans-serif", 166, dict(head="#3a55c8", box="#4a5cc8"), NAVY),
 }
 
 
-def medal_plate(design, stripes, pendant, metal, rows, tag_fill, family, size, serial, face, dots):
+# the metals as each reference shows them: recolour insignia.py's greens and reds
+METAL = {
+    "bronze": (("#8e8a2a", "#c8823c"), ("#d6d07a", "#eebb7e"), ("#b8b048", "#d8944e"), ("#eeeaa8", "#f6d4a4"), ("#4a4410", "#4a2810")),
+    "copper": (("#8e8a2a", "#b4602c"), ("#d6d07a", "#dc9258"), ("#b8b048", "#c8743c"), ("#eeeaa8", "#eebc90"), ("#4a4410", "#40200e")),
+    "rust": (("#a8a040", "#8a4a30"), ("#e8e29a", "#c07a58"), ("#c8c062", "#a86444"), ("#4e4810", "#3a1a0e")),
+    "dark": (("#b8ae32", "#6e2a1c"), ("#ece68c", "#a04a34"), ("#5a5410", "#2c0e08")),
+    "yellow": (("#b08a4a", "#e4c82c"), ("#e2c78c", "#f6ea8a"), ("#6a4c20", "#6a540c")),
+    "gold": (("#b08a4a", "#d8b03a"), ("#e2c78c", "#f4dc8c")),
+}
+TINT = {"Bronze Star": "bronze", "Bronze Star Awards (multiple)": "bronze", "Bronze Star Valor": "copper", "Silver Star": "rust", "Distinguished Flying Cross": "dark",
+        "Korean War Veteran": "yellow", "Vietnam Veteran": "gold", "World War II Veteran": "gold", "Armed Forces Expeditionary Medal": "gold", "Navy Cross": "yellow",
+        "Air Medal": "gold"}
+RIBBON = {"Korean War Veteran": (("#4f8fd0", "#1f45d0"),), "Legion of Merit": (("#cc2448", "#a02c44"),), "Legion of Merit Awards (multiple)": (("#cc2448", "#a02c44"),),
+          "Air Force Cross": (("#7fb4c4", "#1a1a26"),), "Navy Cross": (("#26396e", "#17171f"),), "Distinguished Service Cross": (("#2a5cb4", "#1d2a6c"),)}
+
+
+def _tinted(design, body):
+    for a, b in METAL.get(TINT.get(design), ()) + RIBBON.get(design, ()):
+        body = body.replace(a, b)
+    return body
+
+
+def _medal_plate(design, medal, ribbon, x, y, s, sx, rows, ink, family, w, opts, digits):
+    @va(design)
     def draw(k):
-        frame(k, face)
-        if dots:
-            head_dots(k)
-        k.add(sh.medal(17, 34, stripes, pendant, metal, 1.25))
-        number(k, 184, serial)
+        frame(k, **opts)
+        k.add(_tinted(design, ins.medal(medal, x, y, s, ribbon)))
         if len(rows) == 1:
-            if dots:
-                dtag(k, rows[0], tag_fill, size, family)
-            else:
-                k.tag(rows[0], 141, size * 1.25, tag_fill, family, "700", 0.5, x=176, fit=224)
+            number(k, *sx, digits)
+            tag(k, rows[0], ink, 17 if w < 160 else 15, w, family, y=137)
         else:
-            k.over(text(176, 128, rows[0], size * .8, tag_fill, "700", family, ls=.6))
-            k.tag(rows[1], 143, size * 1.35, tag_fill, family, "700", 0.4, x=176, fit=224)
-    draw.__name__ = "medal_" + "".join(c for c in design.lower() if c.isalnum())
-    return va(design)(draw)
+            number(k, *sx, digits, h=62)
+            k.over(lab(150, 122, rows[0], 11, ink, w * .56, family))
+            tag(k, rows[1], ink, 16.5, w, family, y=137.6)
 
 
 for _design, _row in MEDALS.items():
-    medal_plate(_design, *_row)
+    _medal_plate(_design, *_row)
 
 
-# ------------------------------------------------------------------ campaign ribbons
+# ------------------------------------------------------------------ campaigns
 
 @va("Desert Shield/Storm Veteran")
 def desert_storm(k):
-    frame(k, "#fbfbfb", head_fill=RED)
-    k.add(sh.medal(17, 34, ("#c8b48a", "#2a6a3a", "#ffffff", INK, "#ffffff", RED, "#ffffff", "#2a6a3a", "#c8b48a"), "disc", BRONZE, 1.18),
-          rect(8, 128, 284, 14, "#1f3aa8"))
-    number(k, 184)
-    k.over(text(150, 125, "OPERATION DESERT SHIELD/STORM", 7.4, RED, "800", SANS),
-           "".join(star(x, 135, 4, "#ffffff") for x in (20, 34, 48, 62, 76, 90, 210, 224, 238, 252, 266, 280)),
-           text(150, 139, "VETERAN", 11, "#ffffff", "700", SANS, ls=1))
+    frame(k, head="#d8202c", box="#17171b", low=False)
+    k.add(ins.medal("campaign", 34, 38, 1.12, "southwest_asia"), rect(4, 124, 292, 15, "#2436a4"))
+    number(k, 80, 280, y=41, h=62)
+    k.over(lab(150, 120, "OPERATION DESERT SHIELD/STORM", 9.6, RED, 172, SANS, "800"), lab(150, 136, "VETERAN", 13, WHITE, 72, OLDSERIF),
+           "".join(star(x, 131.8, 5, WHITE) for x in (12, 27, 42, 57, 72, 87, 102, 198, 213, 228, 243, 258, 273, 288)))
 
 
 @va("Iraqi Freedom Veteran")
 def iraqi_freedom(k):
-    frame(k, "#fbfbfb", head_fill=RED)
-    k.add(sh.medal(17, 34, ("#2a6a3a", "#ffffff", INK, "#ffffff", RED, "#ffffff", INK, "#ffffff", "#2a6a3a"), "disc", BRONZE, 1.18),
-          "".join(rect(18, y, 264, 1.6, c) for y, c in ((124, RED), (128, INK), (138, INK), (142, RED))))
-    number(k, 184)
-    k.over(rect(110, 127, 132, 13, "#fbfbfb"), text(176, 137, "IRAQI FREEDOM VETERAN", 9, INK, "700", OLDSERIF))
+    frame(k, "#f6f8fb", "#d8485a", "#d8485a", low=False)
+    k.add(ins.medal("campaign", 34, 44, 1.14, "iraq_medal"))
+    for y, c in ((122.4, BRICK), (126.2, INK), (130, "#8a8f94"), (133.8, INK), (137.6, BRICK)):
+        k.add(rect(18, y, 264, 1.9, c))
+    k.over(rect(74, 124.8, 152, 12, "#f6f8fb"))
+    number(k, 80, 280, "#23518c")
+    k.over(lab(150, 135, "IRAQI FREEDOM VETERAN", 12, INK, 146, GOUDY))
+
+
+def bald_eagle(dk="#2b2320"):
+    """A bald eagle's head and shoulders facing right, about 62 wide and 60 tall."""
+    return (path("M0 34C2 22 10 12 20 10L46 34C46 44 48 54 44 62C28 66 8 62 2 52C-1 46 -1 40 0 34Z", "#4f5257", stroke=dk, sw=1) +
+            path("M4 38L12 46M4 48L16 54M14 36L22 46M18 54L30 58M26 44L34 54M36 46L40 56", "none", stroke="#8d939a", sw=1.4, cap="round") +
+            path("M8 24C10 10 20 0 34 0C46 0 54 6 56 14L52 22C48 26 44 28 42 34L36 32L34 40L28 34L24 44L19 35L12 40L13 32L4 34Z", "#fbfbf9", stroke=dk, sw=1) +
+            path("M18 14L26 22M14 20L22 28M28 26L32 30M24 8L30 14", "none", stroke="#c3c7cc", sw=1.1, cap="round") +
+            path("M48 10C56 6 66 12 67 20C67.6 26 65 30 62 30C62 25 58 23 52 23L46 20Z", "#f0a92a", stroke=dk, sw=1) + path("M46 20C52 22 57 21 61 24C57 27 51 27 47 24Z", "#d8871c", stroke=dk, sw=.8) +
+            circle(43, 13, 2.8, "#f3d34a", stroke=dk, sw=.8) + circle(43.6, 13, 1.4, INK) + path("M37 9C41 6.6 46 7.6 49 11", "none", stroke=dk, sw=1.6) + circle(54, 15.4, .8, dk))
 
 
 @va("Enduring Freedom Veteran")
 def enduring_freedom(k):
-    frame(k, GREY, head_fill=RED)
-    k.add(rect(14, 42, 40, 22, "#ffffff"), "".join(rect(14, 42 + i * 3.2, 40, 1.6, RED) for i in range(7)), rect(14, 42, 17, 11, "#1f3a8a"),
-          g(eagle_r("#3a2a1a", "#f7f5ef", "#f2b62a"), 4, 56, 1.0),
-          rect(8, 124, 284, 3, "#1f6ad0"), rect(8, 128, 284, 3, "#f2c230"), rect(8, 135, 284, 3, RED), rect(8, 140, 284, 3, "#1f6ad0"))
-    number(k, 186)
-    k.over(rect(96, 129, 108, 8, GREY), text(150, 135.6, "ENDURING FREEDOM VETERAN", 6, RED, "700", OLDSERIF))
+    frame(k, "#eef0f4", "#a82a3a", "#c0485a", low=False)
+    k.add(g(ins.wave(0, 0, 56, 32, phase=.6), 14, 39, 1, rotate=4), line(15, 38, 24, 72, "#8a8f96", 1.4), g(bald_eagle(), 15, 47, .98))
+    for y, h, c in ((117, 4, "#3f7fd0"), (123, 2.4, "#efc24a"), (127, 2, BRICK), (133, 2, BRICK), (136.4, 2.4, "#efc24a"), (140, 3.4, "#3f7fd0")):
+        k.add(rect(4, y, 292, h, c))
+    k.over(rect(82, 126, 136, 10, "#eef0f4"))
+    number(k, 80, 282, "#26428c", y=42, h=62)
+    k.over(lab(150, 134.2, "ENDURING FREEDOM VETERAN", 8.6, "#a82a3a", 128, ROMAN))
 
 
-# ------------------------------------------------------------------ service and unit plates
+# ------------------------------------------------------------------ units and services
 
 @va("173rd Airborne")
 def airborne_173(k):
-    frame(k, "#e6eaf2")
-    k.add(path("M12 42 L56 42 L56 96 C56 108 44 114 34 118 C24 114 12 108 12 96 Z", "#1f3aa8", stroke="#ffffff", sw=1.4),
-          rect(14, 44, 40, 9, "#1f3aa8", stroke="#ffffff", sw=1), text(34, 51.5, "AIRBORNE", 6.4, "#ffffff", "800", SANS),
-          path("M24 104 C22 86 26 70 40 58 C38 70 40 82 44 92 C38 92 32 96 24 104 Z", "#ffffff"),
-          path("M28 100 C30 86 34 74 42 64", "none", stroke="#1f3aa8", sw=1), line(22, 102, 44, 72, RED, 2))
-    number(k, 186)
-    k.tag("173 ABN BDE Sky Soldiers", 140, 11.5, RED, OLDSERIF, "400", 0.2, x=176)
+    b = "#1b35a8"
+    frame(k, "#dfe7f1", "#26389c", "#33479c")
+    k.add(path("M18 65H63V119C48 126 33 126 18 119Z", b, stroke="#f0f3fa", sw=1.2), path("M16 56C32 48 49 48 65 56V66C49 59 32 59 16 66Z", b, stroke="#f0f3fa", sw=1.2),
+          ins.arc_text("AIRBORNE", 78, 0, 9, WHITE, cx=40.5, cy=139, span=33, family=SANS, weight="900"),
+          path("M32 114L50 107", "none", stroke="#d8303c", sw=3.4, cap="round"),
+          # a white wing rising from a hand grip, the red bayonet across its foot
+          path("M44 116C36 112 27 106 27 97C27 89 34 86 37 80C40 74 38 69 41 64C49 68 56 77 54 87C53 95 44 98 42 104C41 108 44 111 47 113Z", WHITE),
+          path("M41 70C46 76 48 82 46 88M44 72C50 78 51 84 49 90M36 86L46 94M33 91L42 99M31 96L40 104M39 78C42 84 42 88 40 92", "none", stroke=b, sw=1.1),
+          path("M27 111L56 117", "none", stroke="#d8303c", sw=2.6, cap="round"), circle(40, 118.6, 2.6, WHITE))
+    number(k, 80, 283, "#1f3a8a")
+    tag(k, "173 ABN BDE Sky Soldiers", "#c03a48", 15, 156, GOUDY, y=138, weight="400")
 
 
 @va("Air Force Reserve")
 def af_reserve(k):
-    frame(k, "#fbfbf6")
-    head_dots(k)
-    k.add(path("M14 58 L56 58 L56 80 C56 90 46 98 35 102 C24 98 14 90 14 80 Z", "#1f3a2a", stroke="#c9a23a", sw=2),
-          path("M18 74 C26 66 44 66 52 74 L35 78 Z", "#c9a23a"), circle(35, 84, 5, "#c9a23a"), rect(24, 52, 22, 6, "#c9a23a"))
-    number(k, 186, INK, chars="AF" + k.number(4))
-    dtag(k, "U. S. AIR FORCE RESERVE", "#1f3a9a", 8.6, OLDSERIF, x=176)
+    n, gold = "#1a2a4a", "#a8a03a"
+    frame(k, "#fdfdf6", "#2f3fd0", "#3b46c8", dots=True)
+    k.add(path("M12 60C22 60 30 58 38 56C46 58 54 60 64 60C65 72 62 80 62 88C54 98 46 103 38 107C30 103 22 98 14 88C14 80 11 72 12 60Z", n, stroke=gold, sw=2),
+          # the reserve's eagle face on, wings raised
+          path("M38 70L33 64L34 72C28 70 26 64 27 60C21 66 21 76 26 82C22 82 20 80 19 78C19 88 27 95 38 97C49 95 57 88 57 78C56 80 54 82 50 82C55 76 55 66 49 60C50 64 48 70 42 72L43 64Z", gold, stroke="#5a5a1c", sw=.8),
+          path("M38 74C33 74 31 80 34 85L38 91L42 85C45 80 43 74 38 74Z", "#f6f3dc", stroke="#5a5a1c", sw=.8), circle(35.6, 79.6, 1.3, n), circle(40.4, 79.6, 1.3, n), poly([(36, 83), (40, 83), (38, 89)], "#e0a82a"),
+          path("M8 86L14 84C22 96 30 101 38 105C46 101 54 96 62 84L69 86L66 92L69 96C58 106 48 112 38 116C28 112 18 106 7 96L10 92Z", gold, stroke=n, sw=1.2),
+          ins.arc_text("AIR FORCE RESERVE", 60, 180, 6, n, cx=38, cy=49, span=54, inside=True, family=SANS, weight="800"))
+    number(k, 80, 280, INK, st="AF" + k.number(4))
+    tag(k, "U. S. AIR FORCE RESERVE", "#2f3fd0", 13, 162, ROMAN, y=137, weight="400")
 
 
 @va("Amateur Radio")
 def amateur_radio(k):
-    frame(k, "#fbfbfb", head_fill=NAVY, head_family=SANS, boxes=False)
-    number(k, 150)
-    k.tag("AMATEUR RADIO", 141, 13, NAVY, SANS, "700", 1.6)
+    frame(k, "#f8f9fb", None, None)
+    k.over(lab(150, 29, "VIRGINIA", 20, "#24508f", 106, HIGH, "500", ls=1))
+    number(k, 50, 252, "#1f3f8a", y=42)
+    tag(k, "AMATEUR RADIO", "#24508f", 19, 160, HIGH, y=138, weight="500")
 
 
 @va("Army")
 def army(k):
-    frame(k, GREY)
-    k.add(ring_seal(34, 80, 22, "#141414", "#141414", centre=circle(34, 80, 16, "#141414", stroke="#f2c230", sw=1.6) +
-                    star(34, 76, 8, "#f2c230") + text(34, 92, "U.S. ARMY", 4.4, "#f2c230", "800", SANS)),
-          path("M14 92 C20 104 48 104 54 92", "none", stroke="#f2c230", sw=4), text(34, 103, "SOLDIER FOR LIFE", 3.6, "#141414", "800", SANS))
-    number(k, 186)
-    k.tag("WWW.GOARMY.COM", 140, 11, INK, OLDSERIF, "700", 0.8, x=176)
+    frame(k, GREY, "#2a6aa8", "#2f74b0")
+    k.add(circle(34, 78, 29, INK), circle(34, 78, 22, "#f0bd2e"), rect(20, 61, 28, 27, INK, rx=1.5, stroke="#6a5a20", sw=.8), star(34, 75, 11, "#c9b26a", .4), star(34, 75, 8.6, WHITE, .4),
+          rect(20, 89, 28, 9, INK, rx=1.2, stroke="#6a5a20", sw=.6), lab(34, 96, "U.S.ARMY", 6.6, WHITE, 24, SANS, "800"),
+          ins.arc_text("SOLDIER FOR LIFE", 23.4, 180, 5.4, "#f0bd2e", cx=34, cy=78, span=150, inside=True, family=SANS, weight="800"))
+    number(k, 76, 283, "#33365f")
+    tag(k, "WWW.GOARMY.COM", INK, 14.5, 150, "Rockwell,'Bookman Old Style',Georgia,serif", y=136)
 
 
 @va("Army Reserve")
 def army_reserve(k):
-    frame(k, "#f2f3f6")
-    k.add(circle(34, 80, 22, "#d4b04a"), circle(34, 80, 17, "#1f3a6a"),
-          path("M22 80 C26 72 30 70 34 70 C38 70 42 72 46 80 L40 78 L34 90 L28 78 Z", "#d4b04a"), circle(34, 70, 3.4, "#d4b04a"))
-    number(k, 186)
-    dtag(k, "U. S.  ARMY  RESERVE", NAVY, 10, OLDSERIF, x=176)
+    n, gold = "#2f3c62", "#ddb04a"
+    frame(k, "#f3f4f6", "#3f62b8", "#4a6cb4")
+    k.add(circle(48, 76, 28.4, gold), circle(48, 76, 27, n), circle(48, 76, 20.6, "none", stroke=gold, sw=1),
+          ins.arc_text("UNITED STATES ARMY RESERVE", 22.4, 0, 5.4, "#f0d28a", cx=48, cy=76, span=196, family=SANS, weight="800"),
+          # the reserve's gold bust in a cocked hat between laurel branches
+          "".join(g(ellipse(0, 0, 4, 1.8, "#c98a3a", stroke="#8a5a1c", sw=.4), 48 + sx * x, y, 1, rotate=sx * r) for sx in (-1, 1) for x, y, r in ((7, 93, 20), (11, 90, 35), (14, 86, 50), (16, 81, 65), (17, 75, 80), (17, 69, 95), (15, 64, 110))),
+          path("M34 66C38 62 44 61 48 63C52 61 58 62 62 66L57 72L54 70L55 78C55 84 53 87 48 92C43 87 41 84 41 78L42 70L39 72Z", gold, stroke="#8a5a1c", sw=.7),
+          path("M42 71C46 73 50 73 54 71M46 78L48 82L51 80", "none", stroke="#8a5a1c", sw=.8), circle(48, 95, 2.6, gold))
+    number(k, 80, 283, "#242b54")
+    tag(k, "U. S.   ARMY   RESERVE", "#34406c", 14, 156, GOUDY, y=138, weight="400")
 
 
 @va("Chosin Reservoir Survivor")
 def chosin(k):
-    frame(k, "#fbfbfb", head_fill=NAVY, head_family=SANS, boxes=False)
-    number(k, 150)
-    k.tag("CHOSIN RESERVOIR SURV.", 141, 12, NAVY, SANS, "700", 1.2)
+    frame(k, "#f8fafd", None, None)
+    k.over(lab(150, 29, "VIRGINIA", 21, "#24508f", 138, HIGH, "500", ls=1))
+    number(k, 50, 252, "#1f3f8a", y=41)
+    tag(k, "CHOSIN RESERVOIR SURV.", "#24508f", 19, 236, HIGH, y=138, weight="500")
 
 
 @va("Coast Guard")
 def coast_guard(k):
-    k.face = k.lin([(0, "#f2f3f6"), (.6, "#dde0e5"), (1, "#c8ccd2")])
-    k.add(path("M168 118 L176 104 L210 104 L216 96 L230 96 L234 104 L262 104 L256 118 Z", "#b4b8be", .7),
-          poly([(28, 0), (84, 0), (30, 150), (0, 150), (0, 76)], RED), poly([(16, 0), (24, 0), (0, 60), (0, 40)], "#1f2a6a"),
-          circle(34, 82, 14, "#ffffff", stroke="#1f2a6a", sw=1.4), path("M28 74 L40 74 L40 86 C40 90 34 92 34 92 C34 92 28 90 28 86 Z", "#ffffff",
-                                                                        stroke=RED, sw=1.4), rect(28, 74, 12, 4, "#1f2a6a"))
-    frame(k, k.face)
-    number(k, 186)
+    n = "#232a5c"
+    frame(k, k.lin([(0, "#e4e4e8"), (.55, "#d3d4d9"), (1, "#bdbfc6")]), n, None)
+    stickers(k, INK, "#9aa0ac", y=16)
+    k.add(path("M150 132L156 122L188 120V108H196V92H204V72H207V92H212V106H222L226 114H252L262 122L296 118L284 134Z", "#a5a8b0", .8), path("M120 136C170 130 240 138 296 132V146H120Z", "#c9cbd1"),
+          clip(k, "M4 0H300V150H4Z", poly([(28, 4), (96, 4), (48, 146), (4, 146), (4, 78)], "#d8232c") + poly([(16, 4), (26, 4), (4, 66), (4, 38)], n)),
+          g(ok_service.cg_emblem(0, 0, 1), 40, 74, .19))
+    number(k, 78, 280, "#1c2650")
 
 
 @va("Coast Guard Reserve")
 def coast_guard_reserve(k):
-    frame(k, "#fbfbfb")
-    k.add(circle(34, 78, 18, "none", stroke="#1f3aa8", sw=1.2), path("M20 66 L48 90 M48 66 L20 90", "none", stroke="#1f3aa8", sw=2.4),
-          path("M27 68 L41 68 L41 82 C41 87 34 90 34 90 C34 90 27 87 27 82 Z", "#ffffff", stroke="#1f3aa8", sw=1.2),
-          "".join(rect(28.5 + i * 2.4, 74, 1.2, 10, RED) for i in range(5)), rect(27, 68, 14, 5, "#1f3aa8"))
-    number(k, 186)
-    lines(k, ("U. S. COAST GUARD", "RESERVE"), 128, 8.4, NAVY)
+    frame(k, "#fbfcfe", "#2f62c4", "#2f6fc8")
+    k.add(g(ok_service.cg_emblem(0, 0, 1), 37, 74, .222))
+    number(k, 78, 284, "#1f3278", y=41, h=62)
+    k.over(lab(150, 123, "U. S. COAST GUARD", 11.6, "#2a4a94", 120, GOUDY), lab(150, 136, "RESERVE", 11.6, "#2a4a94", 56, GOUDY))
 
 
 @va("Combat Infantryman")
 def combat_infantryman(k):
-    frame(k, "#fbfbfb")
-    k.add(text(34, 52, "United States", 7, RED, "400", OLDSERIF, sx=None, fit=44),
-          path("M12 66 C18 82 50 82 56 66", "none", stroke="#8a949e", sw=3), rect(12, 60, 44, 10, "#4a8ad0", stroke="#8a949e", sw=1.2),
-          line(16, 65, 52, 65, "#e0e4e8", 2), text(34, 96, "ARMY", 9, RED, "400", OLDSERIF))
-    number(k, 186)
-    k.tag("COMBAT INFANTRYMAN", 140, 12, "#1f3aa8", CONDENSED, "700", 0.2, x=176)
+    frame(k, "#fdfdfe", "#2f4fc4", "#3a55c8")
+    k.add(lab(41, 53, "United States", 11, "#d8303c", 50, ROMAN, "400"), g(ok_art.cib("#24449c", "#8d929a", "#26282e"), 41, 78, .82), lab(41, 114, "ARMY", 13, "#d8303c", 30, ROMAN, "400"))
+    number(k, 80, 282, "#26438f")
+    tag(k, "COMBAT INFANTRYMAN", "#2a4aa0", 20, 166, "'Times New Roman Condensed','Times New Roman',serif", y=139)
 
 
 @va("Disabled Veteran")
 def disabled_veteran(k):
-    k.face = "#f2f3f5"
-    for x in (14, 258):
-        k.add(rect(x, 14, 28, 9, RED), text(x + 14, 21, "MONTH" if x == 14 else "YEAR", 5, "#ffffff", "700", SANS))
-    k.head("VIRGINIA", 33, 26, RED, OLDSERIF, "700", 0.6)
-    k.add(text(34, 76, "D", 30, RED, "900", SANS), text(34, 112, "V", 30, RED, "900", SANS))
-    number(k, 186)
-    k.tag("Disabled Veteran", 140, 13, RED, OLDSERIF, "400", 0.6, x=176)
+    r = "#dc3c34"
+    frame(k, "#f1f2f4", r, r)
+    k.add(path("M17 45H40C46 45 49 48 49 53V66C49 72 46 75 40 75H17ZM28 54V66H38V54Z", r), path("M17 84H28L33 104L38 84H49L39 114H27Z", r))
+    k.add(rect(27, 54, 12, 12, "#f1f2f4", rx=1.5))
+    number(k, 78, 282, "#2c3f86")
+    tag(k, "Disabled Veteran", "#cf4238", 17, 138, ROMAN, y=138, weight="400")
 
 
 @va("Eyes on the Road")
 def eyes_road(k):
-    k.face = "#a8d8e4"
-    frame(k, k.face)
-    k.add(path("M14 150 L46 98 L60 98 L80 150 Z", "#8a8e94"), path("M40 150 L50 128 M54 118 L58 108", "none", stroke="#f2c230", sw=3),
-          path("M8 68 C20 54 44 54 56 68 C44 82 20 82 8 68 Z", "#ffffff", stroke=INK, sw=2.4), circle(32, 68, 9, "#2a6ac8"), circle(32, 68, 4, INK),
-          path("M10 60 L6 54 M18 55 L16 48 M28 53 L28 46", "none", stroke=INK, sw=2))
-    number(k, 186)
-    k.tag("Eyes on the Road", 141, 14, NAVY, OLDSERIF, "400", 0.4, x=180)
+    frame(k, "#b1dbe4", "#1f62a0", INK, ink="#c9e6ec", low=False)
+    k.add(path("M22 88L50 84L134 146H52Z", "#a9a5a8"), "".join(poly(p, "#efb83c") for p in (((40, 88), (46, 87.4), (55, 97), (48, 98)), ((58, 107), (67, 105), (82, 118), (72, 121)), ((86, 130), (98, 127), (116, 141), (102, 144)))),
+          path("M8 74C18 62 40 60 54 76C42 88 20 90 8 74Z", WHITE), circle(33, 75, 10.4, "#3a74b8", stroke=INK, sw=1), circle(33, 75, 4.6, INK), circle(36, 71.6, 2, WHITE),
+          path("M4 78C14 60 40 54 56 76L52 77C40 62 20 62 10 76C22 90 40 88 50 79L51 81C38 94 18 92 4 78Z", INK),
+          path("M12 65L6 60M19 60L15 52M28 57L27 48M37 58L39 49M45 62L50 54M51 67L58 62", "none", stroke=INK, sw=2.4, cap="round"))
+    number(k, 78, 280, "#34538c")
+    tag(k, "Eyes on the Road", INK, 19, 146, GOUDY, y=138, weight="400")
 
 
 @va("Former Prisoner of War")
 def former_pow(k):
-    frame(k, "#ece2b8")
-    k.add(rect(14, 54, 42, 42, "#1f3a8a"), path("M14 54 L56 96 L56 54 Z", RED, .7), circle(35, 75, 17, "#c8d0da", stroke="#1f3a8a", sw=2),
-          circle(35, 75, 11, "#1f3a8a"), text(35, 79, "POW", 7, "#ffffff", "800", SANS))
-    number(k, 186)
-    dtag(k, "Former Prisoner Of War", NAVY, 11, OLDSERIF, x=176)
+    n = "#1f3f86"
+    frame(k, "#dfd09a", "#283a94", "#5a6a9c")
+    k.add(rect(7, 51, 62, 62, "#2848a0"), clip(k, "M7 51H69V113H7Z", "".join(path(f"M{34 + i * 8} 51L{69} {51 + 28 - i * 7}V{51 + 24 - i * 7}L{38 + i * 8} 51Z", c) for i, c in enumerate((WHITE, RED, WHITE, RED))) +
+                                                               "".join(path(f"M7 {88 + i * 6}C16 {94 + i * 6} 24 {104 + i * 6} 28 113H20C16 {106 + i * 6} 12 {98 + i * 6} 7 {93 + i * 6}Z", c) for i, c in enumerate((RED, WHITE, RED)))),
+          circle(38, 82, 25.6, "#e8edf4", stroke=n, sw=1.2), circle(38, 82, 18, "#2f5cae", stroke=n, sw=.8),
+          ins.arc_text("AMERICAN EX-PRISONERS OF WAR", 19.6, 0, 5, n, cx=38, cy=82, span=290, family=SANS, weight="800"),
+          path("M26 88H50L47 74H42V70H34V74H29Z", "#dfe6f0", stroke=n, sw=.7), path("M29 80H47M33 74V88M43 74V88", "none", stroke=n, sw=.8), star(38, 94.6, 3, "#f0c84a"), circle(38, 77, 2.4, n))
+    number(k, 80, 282, "#24366e")
+    tag(k, "Former Prisoner Of War", "#2a3c80", 14.6, 158, GOUDY, y=137.5)
 
 
 @va("Heritage - State Bird")
 def heritage_bird(k):
-    k.face = k.lin([(0, "#cfe6f4"), (1, "#f6fafc")])
-    k.add(path("M60 26 C100 12 150 14 196 20", "none", stroke="#6a4a2a", sw=2.4),
-          "".join(circle(x, y, 5, "#ffffff", stroke="#c8c8c8", sw=.6) + circle(x, y, 1.6, "#9ab83a")
-                  for x, y in ((70, 20), (90, 14), (112, 18), (134, 14), (156, 18), (180, 16))),
-          "".join(ellipse(x, y, 6, 3, "#3a8a3a", rotate=-20) for x, y in ((80, 22), (102, 24), (146, 24), (170, 24))),
-          # A cardinal perched facing right: tall crest, black mask, orange beak, darker wing, long tail.
-          path("M16 66 C14 54 20 46 30 44 L28 30 L36 38 C42 36 48 40 50 46 L52 52 C54 66 48 80 38 88 L46 112 L36 102 L28 114 "
-               "L28 92 C20 86 16 76 16 66 Z", "#c8202e"),
-          path("M42 42 C48 42 52 46 52 52 L46 60 C42 56 40 48 42 42 Z", INK), path("M50 46 L62 50 L50 56 Z", "#f2a23a"),
-          circle(46, 47, 1.4, "#ffffff"),
-          path("M20 64 C28 58 40 64 42 78 C36 88 26 88 20 78 Z", "#9a1a1e"),
-          path("M24 68 L36 74 M24 74 L34 80", "none", stroke="#c8202e", sw=1))
-    for x, label in ((14, "MONTH"), (258, "YEAR")):
-        k.add(rect(x, 128, 28, 9, RED), text(x + 14, 135, label, 5, "#ffffff", "700", SANS))
-    k.serial(184, 102, 62, NAVY, chars=k.number(3, 3), sx=.62)
-    k.tag("VIRGINIA", 142, 24, RED, OLDSERIF, "700", 0.6, x=176)
+    k.face = k.lin([(0, "#cfe9f4"), (.6, "#eaf5fa"), (1, "#f5fafc")])
+    red = "#d8232c"
+    stickers(k, red, y=121.4)
+    k.over(virginia(red, y=117, h=21, w=142))
+    lf = lambda x, y, r, s=1: g(path("M0 0C4 -6 11 -6 15 0C11 5 4 5 0 0Z", "#2f7a3e", stroke="#12301a", sw=.6) + path("M1 0H13", "none", stroke="#12301a", sw=.5), x, y, s, rotate=r)
+    fl = lambda x, y, r=0, s=1: g("".join(path("M0 0C-5 -3 -6 -9 -2 -10L0 -8.6L2 -10C6 -9 5 -3 0 0Z", WHITE, stroke="#3a3f44", sw=.7) if a == 0 else g(path("M0 0C-5 -3 -6 -9 -2 -10L0 -8.6L2 -10C6 -9 5 -3 0 0Z", WHITE, stroke="#3a3f44", sw=.7), rotate=a)
+                                          for a in (0, 90, 180, 270)) + circle(0, 0, 2, "#d9cf5a", stroke="#5a5a1c", sw=.4), x, y, s, rotate=r)
+    k.add(path("M78 30C86 24 94 18 104 17C128 14 150 20 172 28M120 15C126 10 134 8 142 9", "none", stroke="#4a3626", sw=2.2, cap="round"),
+          lf(108, 17, 30), lf(134, 18, -30), lf(154, 21, 30), lf(168, 26, 10), lf(142, 9, 0, .8), 
+          fl(92, 17, 10), fl(104, 26, 30, .9), fl(120, 14, 0, .95), fl(136, 24, 20, .9), fl(152, 13, 40, .8),
+          path("M4 60L18 47M6 61C24 62 40 62 56 60M20 56L30 60M42 62L52 70M62 38L78 30L104 17M40 26L46 22M33 22L36 17", "none", stroke="#17201c", sw=2.4, cap="round"),
+          lf(38, 21, -40, 1.1), lf(46, 25, -8, .95), lf(43, 24, 60, .8), lf(40, 77, -20, .9), lf(51, 69, 10, .85),
+          # a cardinal braking onto the branch: one wing up, tail fanned below, crest swept back
+          path("M28 58L11 72C8 76 9 82 12 85C20 89 32 88 37 84L38 78C38 72 36 66 34 60Z", "#b01a28", stroke="#1c080a", sw=1.2),
+          path("M29 62L14 82M31 62L21 86M32 62L29 87M33 62L35 84", "none", stroke="#3a0c10", sw=1.1),
+          path("M36 48L26 55C18 50 13 40 13 28C13 22 14 17 17 13L19 18L21 9L24 17L27 12C27 20 31 26 36 31L41 40Z", "#a81a26", stroke="#1c080a", sw=1.2),
+          path("M17 18C17 32 22 44 29 52M21 16C21 28 26 40 33 47M25 18C26 28 30 36 36 43M15 34L24 36M17 41L27 42M15 27L24 29", "none", stroke="#2c0a0c", sw=1),
+          path("M33 28L40 36L38 44L31 34Z", "#d8232c"),
+          path("M27 59C28 50 31 42 39 36C45 33 52 34 57 27C59 31 59 35 57 38C52 46 48 55 42 59C37 62 31 62 27 59Z", "#e02330", stroke="#1c080a", sw=1.1),
+          path("M53 37C57 34 60 36 59 41C56 44 51 46 49 48C49 43 50 39 53 37Z", "#17171b"), path("M58 37L65 36L59 41.6Z", "#e8502c", stroke="#1c080a", sw=.7), circle(53.4, 35.4, 1, "#17171b"), path("M32 60V64M38 60V64", "none", stroke="#17201c", sw=1.6))
+    number(k, 70, 282, "#232f68", y=43, h=62)
 
 
 @va("Legion of Valor of the USA")
 def legion_valor(k):
-    frame(k, "#fbfbfb")
-    k.add(text(34, 50, "Legion of", 8, "#1f3a9a", "700", SANS),
-          path("M18 56 L50 56 L50 80 C50 90 40 96 34 98 C28 96 18 90 18 80 Z", "#ffffff", stroke="#c9a23a", sw=2),
-          "".join(rect(21 + i * 5, 64, 2.6, 26, RED) for i in range(6)), rect(19, 57, 30, 7, "#1f3a8a"),
-          text(34, 110, "Valor", 8, "#1f3a9a", "700", SANS))
-    number(k, 186)
-    k.over("".join(text(x, 140, s, 10, NAVY, "700", OLDSERIF) for x, s in ((40, "MOH"), (108, "DSC"), (170, "NC"), (234, "AFC"))),
-           "".join(star(x, 136, 4.4, "#e0b040") for x in (74, 140, 202)))
+    b = "#24408c"
+    frame(k, "#fbfcfe", "#2f5fc0", "#3a62c0", low=False)
+    k.add(lab(40, 48, "Legion of", 12, b, 54, MYRIAD), lab(40, 110.5, "Valor", 11, b, 30, MYRIAD),
+          path("M16 58C22 60 28 58 32 56H48C52 58 58 60 64 58C62 70 58 74 54 78V84C54 92 48 98 40 102C32 98 26 92 26 84V78C22 74 18 70 16 58Z", "#8fd0dc", stroke="#c79a3a", sw=1.2),
+          path("M27 66H53V84C53 91 47 96 40 100C33 96 27 91 27 84Z", WHITE, stroke="#8a6a24", sw=.8), "".join(rect(28.6 + i * 6.6, 72, 3.2, 20 + (4 if i in (1, 2) else 0), RED) for i in range(4)), rect(27, 66, 26, 7, b),
+          "".join(star(31 + i * 6, 69.6, 2, WHITE) for i in range(4)))
+    number(k, 78, 282, "#24427c", y=41, h=62)
+    k.over("".join(lab(x, 126, s, 13, "#24427c", w, GOUDY) for x, s, w in ((42, "MOH", 36), (118, "DSC", 32), (188, "NC", 24), (258, "AFC", 32))), "".join(star(x, 121.6, 6.6, "#e9b063") for x in (80, 154, 222)))
 
 
 @va("Marine Corps League")
 def marine_league(k):
-    frame(k, "#fbfbfb")
-    k.add(ring_seal(34, 80, 22, RED, "#ffffff", "MARINE CORPS LEAGUE",
-                    centre=circle(34, 82, 12, "#d4a02a") + path("M22 82 L46 82 M34 70 L34 94", "none", stroke="#8a6a1a", sw=1.2) +
-                    path("M24 72 C30 66 38 66 44 72", "none", stroke="#d4a02a", sw=2.4)))
-    number(k, 186)
-    dtag(k, "Marine Corps League", RED, 11, SANS, x=176)
+    frame(k, "#fbfbfd", "#2f55c0", "#2f55c0")
+    k.add(circle(37, 78, 31, WHITE, stroke=INK, sw=1.6), circle(37, 78, 21.4, "#d8202a", stroke=INK, sw=1.2), g(ega("#ecb84a", "#5a3a08", "#ecb84a", "#f6f3ea"), 37, 78, .38),
+          ins.arc_text("MARINE CORPS LEAGUE", 24, 0, 7.4, INK, cx=37, cy=78, span=176, family=SANS, weight="800"),
+          ins.arc_text("SEMPER FIDELIS", 24, 180, 6.4, INK, cx=37, cy=78, span=110, inside=True, family=SANS, weight="800"))
+    number(k, 78, 282, "#1f3578")
+    tag(k, "Marine Corps League", RED, 15.5, 154, SANS, y=137)
 
 
 @va("Marine Corps Reserve")
 def marine_reserve(k):
-    frame(k, "#fbfbfb")
-    k.add(ring_seal(34, 80, 22, INK, "#ffffff", "MARINE CORPS",
-                    centre=circle(34, 82, 11, "#e0b040") + line(23, 82, 45, 82, "#8a6a1a", 1) +
-                    path("M25 72 C30 67 38 67 43 72", "none", stroke="#e0b040", sw=2.4) + text(34, 100, "RESERVE", 4.4, INK, "800", SANS)))
-    number(k, 186)
-    dtag(k, "U. S. MARINE RESERVE", "#3a5ab8", 10, OLDSERIF, x=176)
+    frame(k, "#fbfbfe", "#2f45c8", "#3a4cc8")
+    k.add(circle(38, 78, 29, WHITE, stroke=INK, sw=1.5), circle(38, 78, 20.4, "#fbf4d4", stroke=INK, sw=1), g(ega("#e8c22c", "#3a2c08", "#e8c22c", "#fdfaf0"), 38, 78, .38),
+          ins.arc_text("MARINE FORCES", 22.6, 0, 6.6, INK, cx=38, cy=78, span=130, family=SANS, weight="800"),
+          ins.arc_text("RESERVE", 22.6, 180, 6.6, INK, cx=38, cy=78, span=74, inside=True, family=SANS, weight="800"))
+    number(k, 78, 280, "#1a2350")
+    tag(k, "U. S. MARINE RESERVE", "#5a78cc", 14, 162, ROMAN, y=137, weight="400")
 
 
 @va("National Guard")
 def national_guard(k):
-    k.face = "#fbfbfb"
-    for x in (14, 258):
-        k.add(rect(x, 14, 28, 9, RED), text(x + 14, 21, "MONTH" if x == 14 else "YEAR", 5, "#ffffff", "700", SANS))
-    k.head("VIRGINIA", 33, 26, RED, OLDSERIF, "700", 0.6)
-    k.add(circle(34, 80, 22, "#ffffff", stroke="#1f3a8a", sw=1.6), g(minuteman("#1f3a8a"), 22, 60, 1.0))
-    k.serial(186, 108, 64, "#1f3aa8", chars=k.number(2, 3), sx=.62)
-    k.tag("NATIONAL GUARD", 140, 13, RED, SANS, "700", 0.4, x=176)
+    n, r = "#24447c", "#d83a44"
+    frame(k, "#fbfcfd", r, r)
+    k.add(circle(40, 80, 31, "#fdfdfd", stroke=n, sw=2.6), g(ok_art.militia(n, "#fdfdfd"), 20, 50, .99))
+    number(k, 82, 268, "#1f3a7c", st=chars(k, 2, 3))
+    tag(k, "NATIONAL GUARD", r, 17, 160, SANS, y=138)
 
 
 @va("National Guard Retired")
 def national_guard_retired(k):
-    green = "#1f8a3a"
-    frame(k, "#fbfbfb", head_fill=green, head_family=SANS, boxes=False)
-    k.add(circle(34, 80, 22, "#ffffff", stroke=green, sw=2), g(minuteman(green), 22, 58, 1.0),
-          path("M10 96 C20 106 48 106 58 96 L58 104 C48 114 20 114 10 104 Z", green), text(34, 108, "RETIRED", 5.6, "#ffffff", "800", SANS))
-    number(k, 186, green)
-    k.tag("NATIONAL GUARD", 141, 13, green, BLOCK, "400", 1.4, x=176)
+    gr = "#1f8a3c"
+    frame(k, "#fbfdfb", None, None)
+    k.add(circle(38, 76, 28, "#fdfefd", stroke=gr, sw=2.4), g(ok_art.militia(gr, "#fdfefd"), 20.5, 48, .9), path("M8 98C22 112 54 112 68 98L72 108C56 124 20 124 4 108Z", gr),
+          ins.arc_text("★ RETIRED ★", 66, 180, 8, WHITE, cx=38, cy=47, span=44, inside=True, family=SANS, weight="800"))
+    k.over(lab(150, 29, "VIRGINIA", 21, gr, 124, HIGH, "600", ls=1))
+    number(k, 78, 282, gr, y=42)
+    tag(k, "NATIONAL GUARD", gr, 19, 184, HIGH, y=138, weight="600")
 
 
 @va("Naval Aviator")
 def naval_aviator(k):
-    k.face = k.lin([(0, "#c8d6ea"), (1, "#e4ebf4")])
-    for x, label in ((14, "MONTH"), (258, "YEAR")):
-        k.add(rect(x, 14, 28, 9, "#1f3a9a"), text(x + 14, 21, label, 5, "#ffffff", "700", SANS))
-    k.add(path("M120 14 C132 10 144 14 150 18 C156 14 168 10 180 14 C172 18 160 22 150 22 C140 22 128 18 120 14 Z", "#c9a23a"),
-          circle(150, 18, 5, "#c9a23a", stroke="#8a6a1a", sw=.8))
-    k.add(text(118, 30, "NAVAL", 10, NAVY, "800", SANS, anchor="end"), text(182, 30, "AVIATOR", 10, NAVY, "800", SANS, anchor="start"))
-    number(k, 150, INK)
-    k.tag("VIRGINIA", 142, 22, NAVY, OLDSERIF, "700", 0.6)
+    n = "#27317c"
+    k.face = k.lin([(0, "#a9b6dc"), (.5, "#b9c5e4"), (1, "#a3b2dc")])
+    stickers(k, "#6a7cb8", "#d6def0", y=16)
+    w = "".join(path(f"M4 {-5 + i * 2.6}C14 {-9 + i * 2.8} 26 {-9 + i * 2.4} {38 - i * 5} {-7 + i * 2.4}C{30 - i * 4} {-3 + i * 2.2} 16 {-2 + i * 2.6} 4 {-1 + i * 2.4}Z", c, stroke="#5a3a10", sw=.6)
+                for i, c in enumerate(("#c98a34", "#b9742a", "#a8601f")))
+    k.over(g(w, 150, 18), g(w, 150, 18, -1, 1), line(150, 9, 150, 28, "#c98a34", 2.2), path("M142 22C144 28 156 28 158 22M146 12H154", "none", stroke="#c98a34", sw=2),
+           path("M144 13H156V20C156 25 152 27 150 28C148 27 144 25 144 20Z", "#d8a044", stroke="#5a3a10", sw=.7), rect(144, 13, 12, 4, "#a8501f"))
+    k.over(lab(141, 36, "NAVAL", 10.6, n, 44, SANS, "800", anchor="end"), lab(162, 36, "AVIATOR", 10.6, n, 52, SANS, "800", anchor="start"), virginia(n, y=119, h=20, w=136))
+    number(k, 50, 250, "#332848", y=44, h=66)
 
 
 @va("Navy Reserve")
 def navy_reserve(k):
-    frame(k, GREY)
-    k.add(path("M8 78 C18 70 26 72 34 76 C42 72 50 70 60 78 C50 80 42 82 34 84 C26 82 18 80 8 78 Z", "#c9a23a"),
-          circle(34, 76, 5, "#c9a23a", stroke="#8a6a1a", sw=.8), path("M30 84 L34 92 L38 84 Z", "#c9a23a"))
-    number(k, 186)
-    dtag(k, "U.S. NAVY RESERVE", NAVY, 10, OLDSERIF, x=176)
+    gold, dk = "#dcab5a", "#7a5418"
+    frame(k, GREY, "#3a5ea8", "#4a66ac")
+    wing = path("M6 -4C14 -14 24 -16 32 -13C38 -10 42 -6 45 -6C41 0 36 1 32 1C30 6 25 8 20 7C17 12 11 12 6 10Z", gold, stroke=dk, sw=.9) + path("M10 0C18 -7 26 -9 34 -7M10 4C17 -1 24 -3 31 -2M10 8C15 5 20 3 24 4", "none", stroke=dk, sw=.7)
+    # a gold eagle spread above crossed laurel, a plain shield on its breast
+    k.add(g(wing + g(wing, 0, 0, -1, 1) + path("M-6 -8C-6 -15 6 -15 6 -8L8 4L0 12L-8 4Z", gold, stroke=dk, sw=.9) + path("M-3 -13C-4 -20 6 -20 6 -14L10 -12L5 -10Z", "#f3dca4", stroke=dk, sw=.8) +
+            ins.shield_us(0, 4, 6, 7.5) + path("M-6 12L-12 20M6 12L12 20M-14 21C-6 16 6 16 14 21", "none", stroke=dk, sw=1.6), 38, 78, .74))
+    number(k, 78, 282, "#27407c")
+    tag(k, "U.S. NAVY RESERVE", "#2f4078", 15, 140, GOUDY, y=137.5, weight="400")
 
 
 @va("Navy, U.S")
 def navy(k):
-    frame(k, "#f6f7fa")
-    k.add(path("M184 42 L184 116 M166 54 L202 54 M150 96 C160 118 208 118 218 96", "none", stroke="#9aa0a8", sw=6, opacity=.5),
-          circle(184, 40, 6, "none", stroke="#9aa0a8", sw=3, opacity=.5),
-          circle(34, 80, 20, "#c9a23a"), circle(34, 80, 16, "#1f2a5a"), path("M24 82 C28 74 40 74 44 82 L34 86 Z", "#ffffff"),
-          star(34, 72, 3.6, "#ffffff"))
-    number(k, 186)
-    dtag(k, "U. S.   NAVY", NAVY, 12, OLDSERIF, x=176)
+    frame(k, "#f3f3f4", "#1f6cb0", "#1f7ab8")
+    gr = "#c2c4c8"
+    k.add(circle(150, 14, 9, "none", stroke=gr, sw=5), path("M150 22V136M116 40H184", "none", stroke=gr, sw=10), path("M100 92L108 78L120 92C116 94 112 96 111 98C116 114 132 126 150 130C168 126 184 114 189 98C188 96 184 94 180 92L192 78L200 92C198 118 176 140 150 146C124 140 102 118 100 92Z", gr),
+          path("M158 4C176 24 128 44 142 66C150 80 168 86 152 108C142 122 128 128 132 140", "none", stroke="#b2b4b9", sw=4), path("M158 4C176 24 128 44 142 66C150 80 168 86 152 108C142 122 128 128 132 140", "none", stroke="#dcdde0", sw=2),
+          ins.seal("navy", 41, 76, 27.5))
+    number(k, 80, 278, "#1f3f80")
+    tag(k, "U.S.   NAVY", "#26406f", 18, 142, GOUDY, y=138, weight="600")
+
+
+def _strike_fighter():
+    """A twin-tailed carrier fighter seen from above, nose right, about 52 by 66."""
+    c, dk, lt = "#aab0ac", "#4a5048", "#cfd3cf"
+    return (path("M19 26L3 21L2 23L16 29ZM16 37L-1 36L-1 38L17 40Z", "#7c8278", stroke=dk, sw=.8) +
+            path("M20 0L24 0L29 16L32 20C42 16 50 15 54 17C52 24 42 29 32 32L26 36L22 48L8 62L6 61L14 40L15 32L17 25Z", c, stroke=dk, sw=.9) +
+            path("M20 1L22 1L26 18L20 40L8 59L15 40L18 26Z", lt) + path("M24 26C32 22 44 18 53 17.6C48 24 38 29 26 31Z", "#6f7566", stroke=dk, sw=.6) +
+            path("M24 22L36 16L34 20L26 25Z", "#22281f") + path("M40 20C44 18 48 17.4 51 18C49 20 45 22 41 23Z", "#b9beb8") +
+            path("M25 34L32 32L30 37L26 39Z", "#22281f") + ellipse(30, 11, 1.6, 2.4, dk, rotate=60) + ellipse(20, 45, 2.6, 1.6, dk))
 
 
 @va("Oceana Naval Air Station")
 def oceana(k):
-    k.face = k.lin([(0, "#6aa8e8"), (.6, "#d8e8f6"), (1, "#f2f6fa")])
-    frame(k, k.face)
-    k.add(g(jet("#6a7480"), 10, 54, 1.1, rotate=-16), g(jet("#7a848e"), 14, 92, 1.1, rotate=-30),
-          path("M8 118 L292 118 L292 140 L8 140 Z", "#1f4ac8"),
-          path("M250 140 C256 120 262 100 270 90 M262 140 C266 116 276 104 284 96 M276 140 C278 124 286 112 292 108", "none",
-               stroke="#e8c84a", sw=3))
-    number(k, 186)
-    k.over(text(160, 127, "OCEANA", 9, "#f2d23a", "700", OLDSERIF), text(160, 137, "NAVAL AIR STATION", 9, "#f2d23a", "700", OLDSERIF))
+    b = "#1f47c4"
+    frame(k, k.lin([(0, "#6f9be8"), (.3, "#a9c6f2"), (.7, "#e6eef9"), (1, "#f0f4fb")]), "#2236a8", "#3a52b8", dots=True, ink="#c9d6f4")
+    k.add(g(_strike_fighter(), 13, 38, .95), g(_strike_fighter(), 28, 76, .8, rotate=14), rect(8, 116, 284, 26, b),
+          "".join(path(f"M{x0} 142C{x0 + 4} 124 {x0 + 6 + b0} 106 {x0 + b0} {y}", "none", stroke="#d8b83a", sw=1.3) + "".join(ellipse(x0 + b0 + (1.8 if j % 2 else -1.8), y + j * 2.6, 2.3, 1.2, "#f0d44a", rotate=-50 if j % 2 else 50) for j in range(7))
+                  for x0, b0, y in ((246, 8, 100), (254, 12, 88), (262, 8, 80), (270, 12, 92), (276, 10, 84), (282, 8, 98), (238, 4, 116))))
+    number(k, 78, 280, "#22398c", y=41, h=64)
+    k.over(lab(150, 128, "OCEANA", 13, "#f3dc4a", 62, ROMAN), lab(150, 140, "NAVAL AIR STATION", 12, "#f3dc4a", 134, ROMAN))
 
 
 @va("Pearl Harbor Survivor")
 def pearl_harbor(k):
-    frame(k, "#fbfbfb", head_fill=NAVY, boxes=False)
-    k.add(ring_seal(40, 80, 24, RED, "#ffffff", "PEARL HARBOR SURVIVORS",
-                    centre=path("M28 82 L50 74 L54 76 L46 82 L54 92 L50 92 L40 84 L32 88 Z", RED) + text(40, 98, "DEC. 7, 1941", 3.8, RED, "800", SANS)))
-    k.serial(194, 108, 64, NAVY, chars=k.number(2, 3), sx=.62)
-    k.tag("PEARL  HARBOR  SURVIVOR", 141, 12, NAVY, OLDSERIF, "700", 0.6)
+    r = "#e0475a"
+    frame(k, "#f9fafc", "#26346c", None, low=False)
+    k.add(circle(42, 74, 32, "none", stroke=r, sw=1.4), circle(42, 74, 22, "none", stroke=r, sw=1),
+          ins.arc_text("PEARL HARBOR SURVIVORS", 25, 0, 7.6, r, cx=42, cy=74, span=190, family=SANS, weight="800"),
+          ins.arc_text("DEC. 7, 1941", 25, 180, 6.6, r, cx=42, cy=74, span=92, inside=True, family=SANS, weight="800"),
+          # an eagle stooping over the harbor
+          path("M22 70C28 62 38 60 46 66C50 58 58 56 63 60C60 64 58 68 54 72C58 74 60 78 61 82L52 79C46 84 38 84 34 80L26 84L29 77C25 76 23 73 22 70Z", "#fbeef0", stroke=r, sw=1.3),
+          path("M28 70C34 66 40 68 44 72M52 62C50 66 48 70 47 74M36 76C40 78 44 78 48 76M22 90C30 86 36 92 44 88C50 86 56 90 62 88", "none", stroke=r, sw=1), circle(27, 69.6, .8, r))
+    number(k, 92, 266, "#26346c", st=chars(k, 2, 3))
+    tag(k, "PEARL  HARBOR  SURVIVOR", "#2b3f86", 17, 268, GOUDY, y=131, weight="400")
 
 
 @va("Special Forces Association")
 def special_forces(k):
-    k.face = k.lin([(0, "#f6f7f4"), (.55, "#dfe4dc"), (1, "#8ea88a")])
-    frame(k, k.face)
-    k.add(path("M10 82 C12 64 32 56 50 62 C60 66 62 74 58 80 C46 86 24 88 10 82 Z", "#1f3a1f"),
-          path("M40 66 L48 64 L48 74 L40 74 Z", RED), circle(44, 69, 2, "#e0b040"))
-    number(k, 186)
-    dtag(k, "Special Forces Association", NAVY, 10.5, OLDSERIF, style="italic", x=176)
+    frame(k, k.lin([(0, "#e3e9e6"), (.4, "#d6ded6"), (.75, "#8ba08a"), (1, "#5c7560")]), "#2f55b0", "#4a66a8", low=True)
+    k.add(path("M8 84C6 78 8 70 14 66C24 56 42 50 54 54C64 58 66 68 62 78C54 80 46 78 38 80C28 82 18 90 10 88Z", "#2c4a3a", stroke="#14241c", sw=1.2), path("M9 84C20 80 28 76 38 74C48 72 56 74 62 74L62 79C54 81 46 79 38 81C28 83 18 91 10 88Z", "#121a16"),
+          path("M16 68C24 62 36 58 46 58", "none", stroke="#5d7d6a", sw=1.2), path("M40 58H53V70C53 74 49 76 46.5 77C44 76 40 74 40 70Z", "#d83a34", stroke="#e8c45a", sw=1), path("M46.5 61V73M42.6 65H50.4", "none", stroke="#f0d27a", sw=1.6))
+    number(k, 78, 282, "#24406c")
+    tag(k, "Special Forces Association", "#1c2a2e", 16, 162, ROMAN, y=139.5, style="italic", weight="400")
 
 
 @va("Support Women Veterans")
 def women_veterans(k):
-    k.face = "#f6f7fa"
-    k.add(rect(14, 22, 28, 6, "#1f6ad0"), rect(258, 22, 28, 6, "#1f6ad0"))
-    k.head("VIRGINIA", 33, 26, NAVY, SANS, "700", 0.6)
-    k.add(text(36, 62, "Virginia", 9, NAVY, "700", OLDSERIF), line(14, 66, 58, 66, NAVY, .8), text(36, 76, "WOMEN", 9.4, RED, "900", SANS),
-          text(36, 86, "VETERANS", 7.6, NAVY, "800", SANS), rect(14, 89, 44, 5, RED), text(36, 93, "LEAD THE WAY", 3.6, "#ffffff", "800", SANS))
-    number(k, 186)
-    k.over(text(176, 133, "Support Women Veterans", 10, RED, "800", SANS), line(124, 138, 202, 138, "#1f3a9a", 1.2),
-           text(220, 140, "dvs.virginia.gov", 5, NAVY, "700", SANS))
+    n, r = "#24508f", "#d8323a"
+    frame(k, "#f4f5f7", "#1f6cae", None)
+    k.over(rect(23, 26, 28, 7.6, "#1f6cae"), rect(253, 26, 28, 7.6, "#1f6cae"))
+    k.add(lab(45, 66, "Virginia", 13, n, 46, "'Trajan Pro',Georgia,'Times New Roman',serif"), rect(22, 69, 46, 1.6, r), lab(45, 80, "WOMEN", 10.4, n, 46, SANS, "800"), lab(45, 89.6, "VETERANS", 9.4, n, 46, SANS, "800"),
+          rect(22, 92.4, 46, 7, r), lab(45, 98.2, "LEAD THE WAY", 5.8, WHITE, 41, ROMAN))
+    number(k, 80, 282, serif=False, s=7)
+    k.over(lab(153, 134, "Support Women Veterans", 11.4, r, 122, SANS), rect(92, 138.8, 78, 1.6, n), lab(194, 142, "dvs.virginia.gov", 7, n, 42, SANS))
 
 
 @va("U.S. 3rd Infantry Regiment")
 def old_guard(k):
-    frame(k, "#fbfbfb")
-    k.add(path("M14 70 C14 92 26 106 34 108 C42 106 54 92 54 70", "none", stroke="#c9a23a", sw=4),
-          path("M22 62 L46 62 L46 82 C46 92 38 98 34 100 C30 98 22 92 22 82 Z", "#ffffff", stroke="#1f3a8a", sw=1.6),
-          rect(23, 63, 22, 9, "#1f3a8a"), "".join(rect(25 + i * 4, 74, 2, 18, RED) for i in range(5)),
-          path("M20 58 C26 48 42 48 48 58 C40 54 28 54 20 58 Z", INK), path("M14 108 L54 64 M54 108 L14 64", "none", stroke="#c9a23a", sw=1))
-    number(k, 186)
-    lines(k, ("3rd U.S. Infantry Regiment", "(The Old Guard)"), 129, 8.6, NAVY)
+    n, gold = "#2438a4", "#ecd43a"
+    frame(k, "#fdfdfe", "#2a3ac8", "#2a3ac8")
+    k.add(path("M22 50L70 98M70 50L22 98", "none", stroke=INK, sw=2.2), circle(46, 76, 21, gold, stroke=INK, sw=1.4), circle(46, 76, 14.6, WHITE, stroke=INK, sw=1),
+          ins.arc_text("NOLI ME TANGERE", 16.2, 180, 4.8, INK, cx=46, cy=76, span=170, inside=True, family=SANS, weight="800"),
+          path("M35 66H57V78C57 85 51 88 46 91C41 88 35 85 35 78Z", WHITE, stroke=INK, sw=1), path("M35 66H57V73H35Z", n), path("M46 73V91M35 78C35 85 41 88 46 91V78Z", RED), path("M40 78H57L56 82H36Z", n), star(46, 69.6, 2.4, WHITE),
+          # the old cocked hat with its plume, above
+          path("M34 50C36 42 44 38 50 40C56 40 60 45 60 50C52 47 42 47 34 50Z", INK), path("M46 40C44 32 52 30 56 34C52 34 50 38 51 41Z", INK), path("M36 49C44 45.6 52 45.6 58 48.6", "none", stroke="#c8d0e8", sw=.9))
+    number(k, 82, 282, "#1b2a8c", y=41, h=62)
+    bl = "'UnifrakturCook','Old English Text MT','Engravers Old English BT','Goudy Text MT',Georgia,serif"
+    k.over(lab(150, 122, "3rd U.S. Infantry Regiment", 11.6, "#24389c", 132, bl), lab(150, 134, "(The Old Guard)", 11.6, "#24389c", 78, bl))
 
 
 @va("USS Cole")
 def uss_cole(k):
-    frame(k)
-    k.add(path("M120 112 L128 100 L170 100 L178 88 L192 88 L196 78 L204 78 L206 88 L240 88 L246 100 L280 100 L272 112 Z", "none",
-               stroke="#8a9ab8", sw=1, opacity=.8),
-          ellipse(32, 72, 16, 22, "#1f2a6a"), ellipse(32, 72, 12, 18, "#ffffff", ), ellipse(32, 72, 10, 16, "#c8202e"),
-          path("M24 64 L40 80 M40 64 L24 80", "none", stroke="#e0b040", sw=2.4), text(32, 56, "USS COLE", 3.6, "#ffffff", "800", SANS),
-          text(32, 108, "OCT 12, 2000", 6.4, NAVY, "800", SANS))
-    number(k, 186)
-    k.tag("Remember the USS COLE", 140, 13, RED, CONDENSED, "400", 0.2, x=176)
+    n, gold = "#232f78", "#e9bf3e"
+    frame(k, "#eef1f7", "#2f45b8", "#4a5cc0")
+    ln = "#b3bfdd"
+    k.add(path("M96 118H278L292 104L270 106H250V98H238V88H226L222 74H214V88H206V80H196V94H178V104H150L146 98H132V106H98L88 104Z", "none", stroke=ln, sw=1.3), path("M218 74V52M210 60H226M202 80V66M196 72H208M182 94V84M88 122C130 126 230 116 294 122M100 110H280M140 98V90M160 104V96H172V104", "none", stroke=ln, sw=1),
+          ellipse(42, 74, 25, 34, INK), ellipse(42, 74, 24, 33, n), ellipse(42, 74, 17.4, 26, WHITE), ellipse(42, 74, 16.4, 25, "#24449c"),
+          ins.arc_text("USS COLE", 19, 0, 6, "#f0d060", cx=42, cy=66, span=96, family=SANS, weight="800"), ins.arc_text("DDG 67", 18.6, 180, 5.4, "#f0d060", cx=42, cy=82, span=72, inside=True, family=SANS, weight="800"),
+          path("M31 56L42 60L53 56L49 66L55 72L47 74L42 84L37 74L29 72L35 66Z", gold, stroke="#5a3a08", sw=.8), path("M33 82H51V90C48 94 45 96 42 97C39 96 36 94 33 90Z", "#d8303a", stroke=WHITE, sw=.8), circle(42, 68, 4.4, "#d8303a", stroke=WHITE, sw=.7), path("M32 90L52 78M52 90L32 78", "none", stroke=gold, sw=1.3),
+          lab(42, 121, "OCT 12, 2000", 8, n, 54, SANS))
+    number(k, 82, 284, "#222e6a")
+    tag(k, "Remember the USS COLE", "#c83a44", 19, 156, "'Times New Roman Condensed','Times New Roman',serif", y=138.5, weight="400")
 
 
 @va("Veteran Armed Forces")
 def veteran_armed_forces(k):
-    frame(k, "#f6f7fa")
-    for i, ch in enumerate("VET"):
-        k.add(text(26, 62 + i * 24, ch, 22, RED, "400", SANS))
-    number(k, 182)
-    dtag(k, "ARMED FORCES", RED, 14, SANS, x=176)
+    r = "#e03a48"
+    frame(k, "#e9eff6", "#2f62b0", "#4a72b4")
+    k.add("".join(lab(24, 62 + i * 28, ch, 23, r, 15 if ch != "E" else 13, SANS, "600") for i, ch in enumerate("VET")))
+    number(k, 62, 264, "#2a4a84")
+    tag(k, "ARMED FORCES", r, 19, 158, SANS, y=139, weight="600")
 
 
 @va("Veterans of Foreign Wars")
 def vfw(k):
-    frame(k, "#f2f3f6")
-    k.add(g(sh.maltese_cross("#9a1a2a", "#e0b040"), 14, 58, 1.0), circle(34, 80, 9, "#1f3a8a", stroke="#e0b040", sw=1.4),
-          star(34, 78, 3.6, "#ffffff"))
-    number(k, 186)
-    dtag(k, "VETERANS OF FOREIGN WARS", MAROON, 9.4, OLDSERIF, x=176)
+    m = "#8c2c34"
+    frame(k, "#e9eff3", "#2f66ae", "#3f70b2")
+    arm = path("M-7 -10L-13 -27C-8 -25 -4 -25 0 -28C4 -25 8 -25 13 -27L7 -10Z", m, stroke="#4a1218", sw=1.2) + path("M-4.4 -12L-8 -22M4.4 -12L8 -22M0 -12V-23", "none", stroke="#c88a8a", sw=.8)
+    ray = poly([(-3, -12), (0, -26), (3, -12)], "#b4646a", stroke="#4a1218", sw=.7)
+    k.add(g("".join(g(ray, rotate=a) for a in (45, 135, 225, 315)) + "".join(arm if a == 0 else g(arm, rotate=a) for a in (0, 90, 180, 270)), 40, 79, 1),
+          circle(40, 79, 14.4, "#2f4f94", stroke="#e9d9c0", sw=1), circle(40, 79, 9, "#c9d6ea", stroke="#4a1218", sw=.7), g(ins.eagle_up("#7a4a2a", "#2a1a10", shield=True), 40, 80, .15),
+          ins.arc_text("VETERANS OF FOREIGN WARS OF THE U.S.", 10.6, 0, 3.2, WHITE, cx=40, cy=79, span=330, family=SANS, weight="800"))
+    number(k, 80, 283, "#2a4a80")
+    caps(k, "VETERANS OF FOREIGN WARS", 150, 138, 164, 14.5, "#a8343e", ROMAN, "400")
 
 
 @va("Vietnam Veterans of America")
 def vva(k):
-    frame(k, "#fbfbfb")
-    k.add(ring_seal(34, 80, 20, "#ffffff", "#ffffff", centre=circle(34, 80, 20, "none", stroke=RED, sw=1.4) +
-                    circle(34, 80, 13, "#f2d23a") + "".join(rect(27 + i * 4.6, 70, 1.8, 20, RED) for i in range(3)) +
-                    circle(34, 80, 13, "none", stroke="#1f3a8a", sw=1.2)),
-          path("M18 70 A18 18 0 0 1 50 70", "none", stroke="#1f3a8a", sw=2.4))
-    number(k, 186)
-    k.tag("VIETNAM VETERANS OF AMERICA", 140, 8.6, "#1f3aa8", SANS, "800", 0.4, x=176)
+    b, r = "#2f62c0", "#d8303c"
+    frame(k, "#fbfcfe", "#2f62c4", "#2f62c4")
+    k.add(circle(37, 80, 27, WHITE, stroke=b, sw=1.8), circle(37, 80, 17, "#f0c22c", stroke="#2f8a4a", sw=1.6), clip(k, "M37 64A16 16 0 1 0 37.1 64Z", "".join(rect(30 + i * 5.2, 62, 2.6, 36, r) for i in range(3)) + rect(20, 62, 4, 36, "#2f8a4a") + rect(50, 62, 4, 36, "#2f8a4a")),
+          ins.arc_text("VIETNAM VETERANS", 20, 0, 7, r, cx=37, cy=80, span=180, family=SANS, weight="800"), ins.arc_text("OF AMERICA", 20, 180, 6.8, r, cx=37, cy=80, span=100, inside=True, family=SANS, weight="800"))
+    number(k, 80, 284, "#1f3f88")
+    tag(k, "VIETNAM VETERANS OF AMERICA", "#2a4aa8", 11.4, 170, SANS, y=135)
 
 
 @va("Virginia Defense Force")
 def defense_force(k):
-    k.face = "#f8f8fa"
-    k.add(rect(14, 22, 28, 6, "#1f6ad0"), rect(258, 22, 28, 6, "#1f6ad0"),
-          path("M66 6 L236 6 L236 30 L66 30 Z", "#ffffff", stroke="#c8ccd2", sw=.8),
-          "".join(rect(120, 8 + i * 4.4, 114, 2.2, RED) for i in range(5)), rect(68, 8, 52, 20, "#1f3a8a"),
-          "".join(star(76 + (i % 4) * 12, 13 + (i // 4) * 9, 3, "#ffffff") for i in range(8)))
-    k.head("Virginia", 26, 22, RED, SCRIPT, "700", 0.4, stroke="#ffffff", sw=1.6)
-    k.add(path("M14 52 L54 52 L54 82 C54 96 42 104 34 108 C26 104 14 96 14 82 Z", "#1f3a9a"),
-          path("M18 56 L50 56 L50 82 C50 92 40 100 34 102 C28 100 18 92 18 82 Z", RED),
-          circle(34, 80, 9, "#ffffff"), text(34, 84, "S", 11, "#1f3a9a", "900", SANS), text(34, 64, "VIRGINIA", 4.6, "#ffffff", "800", SANS))
-    number(k, 186)
-    k.tag("VIRGINIA DEFENSE FORCE", 140, 11, NAVY, CONDENSED, "700", 0.6, x=176)
+    b, r = "#2447c0", "#e02c34"
+    frame(k, "#fbfcfd", None, None)
+    stickers(k, b, y=18)
+    k.over(clip(k, "M45 5H254V31H45Z", rect(45, 5, 209, 26, "#e9ebf0") + "".join(path(f"M92 {4 + i * 7}C140 {-2 + i * 7} 200 {12 + i * 7} 256 {4 + i * 7}V{7.6 + i * 7}C200 {15.6 + i * 7} 140 {1.6 + i * 7} 92 {7.6 + i * 7}Z", "#b8323c") for i in range(5)) +
+                rect(45, 5, 50, 26, "#26356c") + "".join(star(x, y, 4.4, "#eef1f7", rot=q) for x, y, q in ((54, 12, -80), (66, 22, -100), (78, 11, -90), (88, 23, -70), (54, 27, -90))) + rect(45, 5, 209, 26, "none", stroke="#30304a", sw=1.4)))
+    script = "'Brush Script MT','Segoe Script',cursive"
+    k.over(text(150, 27, "Virginia", 26, WHITE, "700", script, style="italic", fit=108, stroke=WHITE, sw=4), text(150, 27, "Virginia", 26, r, "700", script, style="italic", fit=108))
+    k.add(path("M12 50C26 50 32 46 37 43C42 46 48 50 62 50V84C62 98 48 108 37 115C26 108 12 98 12 84Z", b, stroke=INK, sw=1), path("M16.6 54C27 54 33 50 37 48C41 50 47 54 57.4 54V84C57.4 95 46 104 37 109.6C28 104 16.6 95 16.6 84Z", "#d8232c"),
+          lab(37, 64, "VIRGINIA", 8.4, WHITE, 34, SANS, "800"), circle(37, 80, 11, WHITE, stroke=INK, sw=.8), path("M37 69C44 72 45 79 37 80C29 81 30 88 37 91C28 90 24 82 27 76C29 72 33 69 37 69Z", b), circle(33, 76, 2.2, "#d8232c"), circle(41, 85, 2.2, b),
+          ins.arc_text("DEFENSE FORCE", 40, 180, 5.4, WHITE, cx=37, cy=61, span=46, inside=True, family=SANS, weight="800"))
+    number(k, 78, 282, "#22428a")
+    tag(k, "VIRGINIA DEFENSE FORCE", "#2447c0", 14.4, 160, "Rockwell,'Bookman Old Style',Georgia,serif", y=138.6)
