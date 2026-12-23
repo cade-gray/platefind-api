@@ -357,7 +357,7 @@ def ribbon(stripes, w=26, top=0, side=17, foot=6, bottom=27):
 
     def low(px):
         a = abs(px)
-        return bottom if a <= foot / 2 else bottom - (bottom - side) * (a - foot / 2) / (w / 2 - foot / 2)
+        return bottom if a <= foot / 2 + 1e-6 else bottom - (bottom - side) * (a - foot / 2) / (w / 2 - foot / 2)
     for c, n in stripes:
         x2 = x + w * n / tot
         pts = [(x, top), (x2, top), (x2, low(x2))]

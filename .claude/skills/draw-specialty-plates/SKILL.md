@@ -55,7 +55,7 @@ text).
 - **Never edit or regenerate a migration that is already on `main`.** Each batch
   gets a new file. The number is the next one after the highest prefix in
   `migrations/` (two files share 009: `009_user_sync.sql` and
-  `009_florida_rest_art.sql`; 010 added `info_url`, so the next is 011).
+  `009_florida_rest_art.sql`; 010 added `info_url`, so check the folder, don't count).
 - **Never trace logos or trademarks.** Team, school, agency and charity marks
   become plain lettering in their colours or a generic shape (a generic gator,
   a shield, a seal ring, Greek letters on a plain shield). Real people become
@@ -128,7 +128,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | South Carolina | https://dmv.sc.gov/vehicle-owners/registration/plate-gallery | All 233 drawn. SCDMV plate gallery, static HTML with images and fee text; see `scripts/drawn/README.md` |
 | South Dakota | https://dor.sd.gov/individuals/motor-vehicle/cars-trucks-vans/personalized-specialty-plates/ | Images |
 | Tennessee | https://www.tn.gov/revenue/title-and-registration/license-plates/available-license-plates.html (one page per plate) | All 206 drawn. List is plain JSON (`plates-gallery-search/plates.json`); see `scripts/drawn/README.md` |
-| Texas | https://www.myplates.com/design/personalized/passenger/black-white-premium-embossed | My Plates, TxDMV's official specialty plate vendor ("View all Designs"); TxDMV: https://www.txdmv.gov/motorists/license-plates |
+| Texas | https://www.myplates.com/design/personalized/passenger/black-white-premium-embossed | 531 of 535 drawn (4 have no image yet). My Plates, TxDMV's official specialty plate vendor ("View all Designs"), see `scripts/drawn/README.md`; TxDMV: https://www.txdmv.gov/motorists/license-plates |
 | Utah | https://dmv.utah.gov/plates/license-plates/utah-special-group-plate-program | Special group plates, one page each |
 | Vermont | https://dmv.vermont.gov/registrations/license-plates/specialty-plates | Plus https://dmv.vermont.gov/sites/dmv/files/documents/VD-169-Vermont_License_Plates.pdf |
 | Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | All 258 drawn. Static HTML, 35 pages; category filter in `scripts/drawn/README.md` |
@@ -206,12 +206,14 @@ PR. Example (California, Coastal Commission Whale Tail):
   official gallery, brochure PDF or plate pages per state; avoid per-plate
   searching. Image search, collector sites and Wikipedia/Commons
   (standard and vintage plates only) have not worked.
-- Save them in a scratch folder outside the repo, numbered in roster order
+- Save them in the repo as you work, in `reference-images/<state>/` (lower
+  case, hyphens for spaces), numbered in roster order
   (`000.jpg`, `001.jpg`, ...), next to a `roster.json`:
   `[{"design": "<design_name exactly as in the CSV>"}, ...]`.
 - From a PDF, crop each plate by its caption (PyMuPDF) at 300 dpi. From a
   browser, screenshot and crop to 600x300.
-- Reference images are never committed.
+- Commit them with the batch. A redraw starts from these files, with no new
+  research.
 
 ## 4. Drawing
 
@@ -253,7 +255,10 @@ def virginia_tech(k):
 - Reusable silhouettes are in `scripts/drawn/shapes.py` (bear, eagle head,
   dog, cat, barn, bee, trout, helmet ...). Each draws in its own local box
   noted on the function; place it with `g(sh.bear(), x, y, scale)`. Add a new
-  silhouette there when a second plate could use it.
+  silhouette there when a second plate could use it. College marks and military
+  medals repeat from state to state: reuse the drawing in `honors.py`,
+  `medals.py`, `insignia.py`, `varsity.py` or `mascots.py` unless the state's
+  image is clearly different.
 - The frame is 300x150. Gradient and clip ids come from `k.lin`/`k.rad`/`k.id`,
   which prefix the plate slug; never hand-write an id.
 - Match the reference: background colours and gradient, header lettering (font

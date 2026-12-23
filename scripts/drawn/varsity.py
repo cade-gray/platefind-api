@@ -124,6 +124,15 @@ def banner(cx, cy, w, h, body, fill, edge, ink, size, tails=True):
     return out + arc_text(body, r, 0, size, ink, span=span, family="Rockwell,'Roboto Slab',Georgia,serif", weight="800", cx=cx, cy=cy + r + size * .36 - up * .62)
 
 
+def profile_roundel(g_="#7a2536", gold="#c8ae72", sk="#f6f1e8"):
+    """An anonymous profile in a garnet and black roundel, a plain feathered spear
+    below; radius 28 round (40, 76)."""
+    return "".join((circle(40, 76, 27, "#17171b"), path("M40 49A27 27 0 0 1 40 103Z", g_), circle(40, 76, 27, "none", stroke=gold, sw=2.2), circle(40, 76, 28.4, "none", stroke="#17171b", sw=1),
+          path("M32 62C35 55 48 54 52 60C55 64 54 67 53 69L57 75L54 77C55 80 54 82 52 83C53 88 49 90 44 88L43 97C36 97 32 92 32 86C28 82 28 70 32 62Z", sk, stroke="#17171b", sw=1),
+          path("M30 64C32 54 46 50 53 57C46 57 40 61 38 67L36 78C32 77 29 72 30 64Z", "#17171b"), path("M45 67C48 65 51 66 52 68M46 70H50", "none", stroke="#17171b", sw=1.4), path("M42 74L50 71M41.6 78L49.4 75.4", "none", stroke="#c8303a", sw=1.8), path("M47 84L53 83", "none", stroke="#17171b", sw=1),
+          path("M22 82L56 100", "none", stroke=gold, sw=2.4), path("M26 82C36 82 48 90 60 103C46 102 34 96 26 82Z", "#a8424e", stroke=gold, sw=1.2), path("M28 84L56 101M36 86L38 92M43 89L46 97", "none", stroke="#f0e0b0", sw=.9), circle(22, 81.4, 4.4, "#b8604a", stroke=gold, sw=1.2)))
+
+
 # ------------------------------------------------------------------ mascots
 
 def both(body):

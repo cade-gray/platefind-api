@@ -22,11 +22,16 @@ like the real plates, so this folder replaces them state by state.
 | `kit.py` | Drawing kit: `Kit`, the `@drawn(state, design)` registry, primitives and fonts |
 | `shapes.py` | Reusable silhouettes, each in its own local box |
 | `emblems.py`, `badges.py`, `insignia.py`, `greek.py` | Seals, badges, service emblems and medals, Greek letter crests |
+| `honors.py`, `medals.py` | Unit patches, academy crests and service medals shared by Kentucky and Texas; use these before drawing a new one |
 | `mascots.py`, `varsity.py`, `fauna.py` | Mascots, block-letter marks, wildlife and scenery |
 | `motifs.py`, `lettering.py`, `dies.py` | Small cause symbols, fitted lettering, embossed serial dies |
 | `<abbr>.py` | One module per state (Florida is split by theme) |
 | `compare.py` | Side-by-side sheets of reference images and drawings |
 | `check_state.py` | Pre-PR check of one state's CSV rows, drawings and serials |
+
+Reference images are in `reference-images/<state>/` at the top of the repo,
+numbered in the order of the `roster.json` beside them (Kentucky and Texas so
+far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -185,8 +190,17 @@ like the real plates, so this folder replaces them state by state.
     name; they are older versions of current plates. A few remark links are dead or wrong (Quail Unlimited points to a
     hotel site, alz.org/kyin is 404, kentucky-nurses.nursingnetwork.com fails TLS), so those rows link KYTC's own plate
     page (`LicensePlate/Index/<LicensePlateId>`). Private colleges' remarks all link AIKCU; their rows link the school.
-    `ky.py` holds the frame; plates are split into `ky_causes.py`, `ky_college.py` and `ky_military.py` (flag swoosh
-    and Army unit star-band bases).
+    `ky.py` holds the frame; plates are split into `ky_causes.py`, `ky_college.py`, `ky_military.py` (flag swoosh
+    and Army unit star-band bases), `ky_special.py` and `ky_wild.py`.
+  - Texas: My Plates (`myplates.com`), the TxDMV's plate vendor, serves its whole catalog as JSON (647 designs) and
+    an image and page per plate; nothing there was blocked. A plate page with a wrong slug silently shows the "Black &
+    White Premium Embossed" page with status 200, so check the page title, not the status. Eligibility comes from the
+    plate pages, the TxDMV Specialty Plate Guide (rev. 12/2025) and Transportation Code ch. 504, which also names where
+    each fee goes. Some vendor images don't match their plate's name (disabled-veteran Air Force shows the Academy
+    crest; disabled-veteran Air Force Cross and Army Distinguished Service Cross show other emblems); the drawings follow
+    the images and `design_reasoning` says so. Some sponsor sites answer 403 to scripts but open in a browser.
+    `tx.py` holds the frame and lists the other `tx_` modules. Texas file names keep 80 characters of the design
+    name instead of 36 (`LONG_SLUGS` in `scripts/specialty_plates.py`), because many medal plates differ only at the end.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate

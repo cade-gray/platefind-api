@@ -34,7 +34,8 @@ The rules that break production if missed:
 - Never edit generated files (`plate-svgs/**`, the generated migrations); edit
   the CSVs or the Python and regenerate.
 - Never edit a migration already on `main`. Each batch is a new numbered file;
-  two files share 009, and 010 added `info_url`, so the next is 011.
+  two files share 009, and 010 added `info_url`, so check the folder for
+  the highest number rather than counting files.
 - Never trace logos or trademarks; use lettering in the right colours or a
   generic shape.
 
