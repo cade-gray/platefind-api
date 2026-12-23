@@ -28,7 +28,7 @@ for r in rows:
     d = r["design_description"]
     # quoted plate text and the plate's own name can carry a company number ("Fire Company #1")
     bare = re.sub(r'"[^"]*"', "", d).replace(r["design_name"], "")
-    if re.search(r"#\d|\brank|publishes no|specialty plate|Source:", bare, re.I):
+    if re.search(r"#\d|\brank(ed|ing|s)?\b|publishes no|specialty plate|Source:", bare, re.I):
         problems.append(f"description talks about rank or source (move it to design_reasoning): {r['design_name']}")
     if len(d) < 80:
         problems.append(f"description too short to say the design and what it supports: {r['design_name']}")

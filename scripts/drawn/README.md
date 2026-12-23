@@ -21,6 +21,9 @@ like the real plates, so this folder replaces them state by state.
 | --- | --- |
 | `kit.py` | Drawing kit: `Kit`, the `@drawn(state, design)` registry, primitives and fonts |
 | `shapes.py` | Reusable silhouettes, each in its own local box |
+| `emblems.py`, `badges.py`, `insignia.py`, `greek.py` | Seals, badges, service emblems and medals, Greek letter crests |
+| `mascots.py`, `varsity.py`, `fauna.py` | Mascots, block-letter marks, wildlife and scenery |
+| `motifs.py`, `lettering.py`, `dies.py` | Small cause symbols, fitted lettering, embossed serial dies |
 | `<abbr>.py` | One module per state (Florida is split by theme) |
 | `compare.py` | Side-by-side sheets of reference images and drawings |
 | `check_state.py` | Pre-PR check of one state's CSV rows, drawings and serials |
@@ -125,13 +128,13 @@ like the real plates, so this folder replaces them state by state.
     SpecialPlatesViewer.aspx`) shows every plate with its image. Fees, eligibility and recipients are in the OMV's
     public policies on PowerDMS (`public.powerdms.com/ladpsc/documents/<id>`); the policies for groups of plates
     (universities, organisations, military) end in fee charts. A few plates have no policy. All drawn in `la.py`
-    (frame), `la_college.py`, `la_orgs.py`, `la_special.py`, `la_more.py` and `la_schools.py`.
+    (frame), `la_military.py`, `la_college.py`, `la_orgs.py`, `la_special.py`, `la_more.py` and `la_schools.py`.
   - Mississippi: dor.ms.gov's HTML pages refuse curl (403) but load in a real browser; the gallery
     (`/motor-vehicle/available-license-plates/specialty-license-plates`, 306 images) and the Special Tag Fee
     Distribution table (`.../special-tag-fee-distribution`: title, fee, each share and its Code section, Title 27
     ch. 19) were read there. The image files under `/sites/default/files` download with curl (one a second).
-    `ms.py` holds the frame, the military plates and a `TABLE` of each plate's layout that the rows generator
-    reads; `ms_schools.py` the colleges and schools; `ms_orgs.py` the rest.
+    `ms.py` holds the two frames (the older one with COUNTY, MONTH and YEAR tabs, the newer one with a sticker
+    box); the plates are in `ms_military.py`, `ms_nature.py`, `ms_schools.py`, `ms_orgs.py` and `ms_causes.py`.
   - Alabama: revenue.alabama.gov's WordPress REST API lists every plate
     (`/wp-json/wp/v2/license-plates?per_page=100`, 405 plates), but its `/media`
     endpoint returns 403. Each plate's public page (`/license-plates/<slug>/`)
@@ -150,6 +153,10 @@ like the real plates, so this folder replaces them state by state.
     linking every plate's `PlateDetails.aspx?PlateCode=XX` page, which shows the image
     (`images/2004/XX_Large.jpg`, 432x216) and the eligibility rules. DOR publishes no counts;
     SIXT (via WSB-TV) and the AJC (July 2025) printed figures from DOR data.
+    Each page also names where the fee goes ("Funds Benefit") and who qualifies. Nothing was blocked in
+    Dec 2026. `ga.py` holds the frame and the first 20; the rest are in `ga_military.py`,
+    `ga_college.py`, `ga_nature.py` and `ga_causes.py`. Names the DOR cuts short or misspells
+    ("Rotary Internati", "Distinquished") are written out in full, and the row's reasoning gives the DOR's.
   - California: the DMV's Special Interest License Plates page (dmv.ca.gov) is static HTML with
     every plate's image in `/portal/uploads/`. Most are only 150px wide; Breast Cancer and Snoopy
     have larger files.

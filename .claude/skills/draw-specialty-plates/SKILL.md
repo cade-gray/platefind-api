@@ -95,7 +95,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Delaware | https://citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/index.shtml | Links "available background plates" and "all organizational plates" pages |
 | District of Columbia | https://dmv.dc.gov/service/specialty-vehicle-tags | Specialty tags list |
 | Florida | FLHSMV license plate brochure PDF (rev. Oct 2026); https://services.flhsmv.gov/specialtyplates/ | 150 drawn; military plates (brochure pp. 15-23) to do. services.flhsmv.gov blocked from the cloud |
-| Georgia | https://mvd.dor.ga.gov/motor/plates/PlateSelection.aspx | 20 drawn. Static HTML, `PlateDetails.aspx?PlateCode=XX` |
+| Georgia | https://mvd.dor.ga.gov/motor/plates/PlateSelection.aspx | All 246 drawn. Static HTML, `PlateDetails.aspx?PlateCode=XX` |
 | Hawaii | https://vrl.hawaiicounty.gov/motor-vehicle-registration/specialty-license-plates and https://www.honolulu.gov/csd/license-plates/ | Plates are issued by the counties; take only designs offered in every county. Honolulu's page has no specialty images |
 | Idaho | https://apps.itd.idaho.gov/Apps/Fund/Dealer/InteractivePlateProgramsGuide/LaunchPlateGuide.html | ITD's interactive special plate guide (40+ plates), linked from https://itd.idaho.gov/dmv/registrations-plates-titles/license-plates/ |
 | Illinois | https://www.ilsos.gov/departments/vehicles/license-plate-guide.html | robots.txt blocks WebFetch; use a browser |
@@ -103,13 +103,13 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Iowa | https://iowadot.gov/registration-plates/license-plates/personalized-specialty-plates | Links each plate's page on ia.iowadot.gov |
 | Kansas | https://ksrevenue.gov/dovplates.html | List of ~69 distinctive plates, no images on the list; each links its own page |
 | Kentucky | https://secure2.kentucky.gov/kytc/plates/web/ | All 151 drawn. KYTC Plate List app; JSON endpoints in `scripts/drawn/README.md` |
-| Louisiana | https://expresslane.dps.louisiana.gov/SpecialPlatesPublic/SpecialPlates1.aspx | OMV special plates list; overview at https://expresslane.la.gov/omv/vehicles/plates/special-personalized-plates |
+| Louisiana | https://expresslane.dps.louisiana.gov/SpecialPlatesPublic/SpecialPlates1.aspx | All 228 drawn. OMV special plates list; overview at https://expresslane.la.gov/omv/vehicles/plates/special-personalized-plates |
 | Maine | https://www.maine.gov/sos/bmv/vehicles/specialty-plates | One page per plate |
 | Maryland | https://mva.maryland.gov/title-registration/license-plates/organizational-license-plates/view-all-organizational-plates | Plus https://mva.maryland.gov/title-registration/license-plates/specialty-personalized-license-plates |
 | Massachusetts | https://www.mass.gov/doc/special-plates-brochure/download | RMV brochure PDF; also https://www.mass.gov/how-to/order-a-special-license-plate-to-support-a-favorite-cause |
 | Michigan | https://www.michigan.gov/sos/vehicle/license-plates/special-cause-fundraising-options | Images, 18 fundraising plates |
 | Minnesota | https://dps.mn.gov/divisions/dvs/vehicle/license-plates/specialized-license-plates | Images; brochure https://assets.dps.mn.gov/files/dvs/dvs-special-license-plates-brochure.pdf |
-| Mississippi | https://www.dor.ms.gov/motor-vehicle/available-license-plates/specialty-license-plates | DOR specialty plate list |
+| Mississippi | https://www.dor.ms.gov/motor-vehicle/available-license-plates/specialty-license-plates | All 230 drawn. DOR specialty plate list; see `scripts/drawn/README.md` |
 | Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | 154 of 158 drawn (owner marked complete). Plate chart PDF: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf; images from the page's preview widget, see `scripts/drawn/README.md` |
 | Montana | https://mvdmt.gov/license-plate-lookup/type-plate-sponsored/ | Images, paged (`/page/N`) |
 | Nebraska | https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf | Text only, no images; find each plate's image on dmv.nebraska.gov |
