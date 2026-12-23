@@ -47,11 +47,14 @@ def both(lo, hi):
 
 def butterfly(c="#f2c230", edge=INK):
     """A swallowtail butterfly seen from above, 40x40, head up."""
-    wing = "M20 20 C10 4 0 6 2 16 C4 22 12 22 20 22 Z"
-    low = "M20 22 C12 24 6 30 10 38 C14 40 18 32 20 26 Z"
-    return (path(wing, c, stroke=edge, sw=1.2) + g(path(wing, c, stroke=edge, sw=1.2), 40, 0, -1, 1) +
-            path(low, c, stroke=edge, sw=1.2) + g(path(low, c, stroke=edge, sw=1.2), 40, 0, -1, 1) +
-            ellipse(20, 22, 1.6, 10, edge) + "".join(line(6 + i * 4, 10 + i * 2, 10 + i * 4, 18, edge, .8) for i in range(3)))
+    # Left half: forewing with tiger stripes, hindwing with a blue spot and a tail; the right half mirrors it.
+    fore = "M19 19 C12 8 4 2 0 4 C0 10 6 18 19 22 Z"
+    hind = "M19 22 C12 22 6 26 8 32 C10 34 12 34 13 33 L12 40 L15 34 C17 32 19 28 19 25 Z"
+    stripes = "M4 5 L7 11 M9 6 L11 13 M13 9 L15 15"
+    half = (path(fore, c, stroke=edge, sw=1.4) + path(stripes, "none", stroke=edge, sw=1.6) +
+            path(hind, c, stroke=edge, sw=1.4) + circle(11, 30, 1.4, "#3a6ad8") + path("M3 6 C6 12 12 18 18 21", "none", stroke=edge, sw=.8))
+    return (half + g(half, 40, 0, -1, 1) + ellipse(20, 22, 1.6, 10, edge) +
+            path("M19 12 C17 6 15 4 13 3 M21 12 C23 6 25 4 27 3", "none", stroke=edge, sw=.8))
 
 
 def runner(c):
@@ -180,9 +183,11 @@ plate("Drive Smart", face="#e8eaee",
       extra=under(shield(110, 44, 80, 80, "#c8ccd4"), text(150, 74, "DRIVE SMART", 14, "#b0b6c0", "900", SANS), text(150, 90, "VIRGINIA", 9, "#b0b6c0", "900", SANS)),
       sx=150, tag=("drivesmartva.org", "#1f2a6b", 12, SANS), tx=150)
 plate("Ducks Unlimited", face="#fbfbfb", dots=True, serial=INK,
+      # A navy tile lettered DUCKS UNLIMITED over a drake mallard's head facing left (green head, white ring, yellow bill).
       art=rect(12, 52, 40, 50, "#1f2a4a") + text(32, 62, "DUCKS", 6, WHITE, "400", OLDSERIF) + text(32, 69, "UNLIMITED", 5, WHITE, "400", OLDSERIF) +
-      path("M18 100 C16 86 24 78 34 80 C42 76 50 82 46 88 L38 88 C42 94 40 100 34 100 Z", "#f2d21e") +
-      path("M30 82 C34 78 42 78 46 84 L52 86 L44 90 Z", "#2a8a3a"),
+      path("M28 102 C24 94 26 88 30 86 C28 80 30 74 36 74 C42 74 46 80 44 86 C48 90 50 96 48 102 Z", "#2a8a3a") +
+      path("M28 76 L18 80 L20 82 L29 81 Z", "#f2d21e") + circle(33, 78, 1.2, WHITE) +
+      path("M29 88 C34 90 40 90 45 87", "none", stroke=WHITE, sw=1.6) + path("M30 90 C34 92 42 92 47 90 L48 102 L28 102 Z", "#8a4a2a"),
       tag=("DUCKS  UNLIMITED", "#1f2a5a", 11, OLDSERIF, None, True))
 plate("Eastern Shore", face=grad((0, "#8ac4e8"), (.55, "#e8eef4"), (.75, "#e8dcb8"), (1, "#c8a46a")), head=RED, box=RED, dots=True,
       centre=path("M146 46 C156 50 160 64 154 80 C148 96 140 108 134 112 C138 96 142 80 142 66 C142 56 142 50 146 46 Z", "#2a8a6a"),
@@ -206,8 +211,15 @@ plate("Firefighter (volunteer)", face="#fbfbfb", head=NAVY, head_family=SANS, bo
                stroke="#1f3aa8", sw=1.8) + circle(34, 80, 10, "none", stroke="#1f3aa8", sw=1.6) + text(34, 84, "FD", 9, "#1f3aa8", "700", SANS),
       tag=("FIRE  FIGHTER", "#1f2a8a", 13, SANS))
 plate("Fox Hunting License Plate", face="#fbfbfb", head=INK, box="#2a2a2a", sx=150,
-      art=g(sh.dog_sitting("#c8902a", "#2a2a2a"), 8, 88, .75) + path("M258 120 C266 110 280 110 288 116 L296 112 L292 122 C284 128 266 128 258 120 Z", "#e8582a") +
-      path("M240 124 C248 118 256 118 260 120", "none", stroke="#e8582a", sw=4),
+      # A foxhound in full cry at the lower left (white with a black saddle and tan head) and a running red fox at the lower right.
+      art=g(path("M0 14 C6 8 14 6 24 8 L40 8 C46 6 50 2 54 2 L60 6 L56 10 L50 12 L52 20 L58 28 L54 30 L46 20 L34 18 "
+                 "L26 22 L18 30 L14 28 L20 18 C12 18 6 20 2 26 L0 24 C2 18 4 16 0 14 Z", "#f6f4ee", stroke="#3a2a1a", sw=1) +
+            path("M24 8 L40 8 C42 12 40 16 34 16 L26 16 C22 14 22 10 24 8 Z", "#2a2a2a") +
+            path("M50 2 L60 6 L56 10 L50 12 C46 10 46 4 50 2 Z", "#c8862a") + path("M50 4 C48 8 48 12 50 14 L52 8 Z", "#8a5a1a"),
+            12, 108, 1.0) +
+      g(path("M0 10 C8 4 18 10 22 10 L38 8 C42 4 46 2 50 4 L56 8 L50 10 L48 16 L52 22 L48 22 L42 14 L30 16 L24 22 L20 22 "
+             "L24 14 C16 16 6 16 0 10 Z", "#e8582a") + path("M0 10 C2 6 6 6 8 8 L4 12 Z", "#fbfbfb") +
+        path("M46 2 L48 -4 L50 3 Z", "#e8582a") + circle(50, 6, .9, INK), 234, 112, 1.0),
       tag=("FOXHUNTING", INK, 12, SERIF), tx=150)
 plate("Fraternal Order of Police", face="#fbfbfb", sx=150,
       art=g(sh.badge_star("#f2d21e", "#1f2a6b"), 244, 52, .9),
@@ -255,10 +267,16 @@ plate("Internet Capital", face="#fbfbfb", sx=150, boxes=False, dots=True,
       extra=under(rect(80, 126, 140, 16, "#f2e21e")),
       tag=("Internet C@pital", INK, 12, SANS, None, True), tx=150)
 plate("James River Park System", face="#fbfbfb", head=INK, box="#2a2a2a", sx=150,
-      art="".join(path(f"M{150 + i * 30} 106 C{150 + i * 30} 92 {170 + i * 30} 92 {170 + i * 30} 106", "none", stroke="#b8bcc4", sw=4) for i in range(5)) +
-      rect(140, 86, 160, 6, "#b8bcc4") + path("M210 150 L216 128 L226 130 L232 120 L240 124 L250 116 L262 124 L278 120 L300 130 L300 150 Z", INK) +
-      g(bird(INK), 262, 60, .9),
-      tag=("JAMES RIVER PARK SYSTEM", INK, 9, OLDSERIF), tx=150)
+      # A grey arched bridge low at the right with dark river rocks below it.
+      art="".join(path(f"M{236 + i * 16} 118 C{236 + i * 16} 108 {250 + i * 16} 108 {250 + i * 16} 118", "none", stroke="#b8bcc4", sw=3) for i in range(4)) +
+      rect(232, 104, 68, 4, "#b8bcc4") +
+      path("M238 150 L240 134 L246 136 L248 126 L250 130 L258 124 L270 130 L284 126 L300 134 L300 150 Z", INK) +
+      # The heron in flight: neck folded back, broad wings raised, legs trailing.
+      ellipse(272, 54, 9, 4, INK, rotate=-10) + path("M264 52 C258 50 258 44 262 42 L256 42", "none", stroke=INK, sw=2) +
+      path("M268 52 L276 36 L284 50 Z", INK) + line(280, 55, 294, 60, INK, 1.2) +
+      # A figure sitting on the rocks, knees up.
+      circle(262, 114, 3.4, INK) + path("M258 118 L266 118 L268 128 L276 126 L276 130 L258 132 Z", INK),
+      tag=("JAMES RIVER PARK SYSTEM", INK, 9, OLDSERIF), tx=140)
 plate("Kappa Alpha Psi", face="#f2f3f5", head=INK, box="#2a2a2a",
       art=shield(16, 60, 36, 44, WHITE, "#8a1a2a", 1.6) + rect(16, 60, 36, 12, "#8a1a2a") + rect(18, 76, 14, 26, "#8a1a2a") +
       path("M24 56 L34 44 L44 56 Z", "#c9a23a"),
@@ -306,9 +324,15 @@ plate("National Rifle Association", face="#fbfbfb",
       g(sh.eagle_head("#4a3222", WHITE, "#f2b62a"), 142, 70, .25),
       tag=("The National Rifle Association", RED, 10, OLDSERIF))
 plate("Natural Bridge", face=grad((0, "#eef2f4"), (1, "#c8d8c8")), head=RED, box=RED,
-      art=path("M10 140 L12 60 C20 44 52 44 60 56 L62 140 L48 140 C46 110 40 96 34 96 C28 96 24 112 22 140 Z", "#c8a06a") +
-      path("M22 140 C24 120 30 108 36 108 C42 108 46 124 48 140 Z", "#3a6ac8"),
-      extra=under("".join(circle(x, y, 8, "#6a9a6a", .5) for x, y in ((80, 50), (110, 120), (240, 46), (270, 110), (200, 130), (284, 70)))),
+      # The limestone arch at the left: tan rock with darker strata, trees along its top and sides, the creek under it.
+      art=path("M8 150 L10 66 C12 54 20 48 30 48 L52 48 C62 48 68 56 68 66 L70 150 L52 150 C50 120 46 104 38 104 "
+               "C30 104 26 120 26 150 Z", "#b8875a") +
+      "".join(path(f"M{12 + d} {y} C30 {y - 3} 50 {y + 3} {66 - d} {y}", "none", stroke="#8a5a32", sw=1, opacity=.7)
+              for y, d in ((62, 2), (74, 0), (86, 0), (98, 0), (114, 0), (130, 0))) +
+      path("M26 150 C28 126 32 110 38 110 C46 110 50 126 52 150 Z", "#3a6ac8") +
+      "".join(circle(x, y, r, c) for x, y, r, c in ((14, 50, 7, "#2a5a2a"), (26, 44, 8, "#3a7a3a"), (40, 42, 8, "#2a5a2a"),
+                                                       (54, 44, 8, "#3a7a3a"), (66, 50, 7, "#2a5a2a"), (6, 70, 6, "#3a7a3a"),
+                                                       (74, 72, 6, "#2a5a2a"), (76, 96, 6, "#3a7a3a"), (4, 100, 6, "#2a5a2a"))),
       tag=("NATURAL BRIDGE", RED, 14, CONDENSED))
 plate("Newport News Shipbuilding", face=grad((0, "#e8dcb8"), (.5, "#f2f3f5"), (1, "#e4e6ea")),
       art=circle(34, 78, 18, WHITE, stroke="#1f2a6b", sw=1.6) + text(34, 80, "NN", 11, "#1f2a6b", "800", SERIF) + circle(34, 92, 5, "none", stroke="#c9a23a", sw=2),
@@ -346,8 +370,13 @@ plate("Parrotheads", face=grad((0, "#cfe2f6"), (.6, "#f2ecc0"), (1, "#e8d898")),
       extra=under(path("M180 150 C200 120 240 110 300 112 L300 150 Z", "#5ab0e0", .5), path("M250 130 L262 112 L268 130 Z", "#2a5ab8")),
       tag=("PARROTHEADS", "#1f3aa8", 13, CONDENSED, "italic"))
 plate("Peace", face="#f2f3f5", head="#8a1a3a", sx=150,
-      art=path("M244 86 C252 70 270 60 292 44 C284 60 286 74 278 84 C290 82 296 92 286 98 C270 104 252 100 244 86 Z", WHITE, stroke="#3a6ad8", sw=1.6) +
-      text(276, 96, "PEACE", 9, "#3a9a6a", "800", SANS),
+      # A white dove flying left with its wings raised, outlined in blue, over PEACE in green.
+      art=g(path("M6 30 C10 24 18 22 26 24 L40 28 L58 22 L52 30 L58 36 L42 36 C32 40 16 40 6 34 Z", WHITE, stroke="#3a6ad8", sw=1.4) +
+            path("M22 26 C22 12 32 2 50 0 C46 8 44 14 46 18 C40 20 36 26 34 30 Z", WHITE, stroke="#3a6ad8", sw=1.4) +
+            path("M30 26 C34 14 42 10 54 8 C50 14 50 20 48 26", "none", stroke="#3a6ad8", sw=1) +
+            circle(8, 29, 4, WHITE, stroke="#3a6ad8", sw=1.4) + path("M4 29 L-2 31 L4 32 Z", "#f2a23a") + circle(7, 28, .9, INK),
+            236, 52, 1.0) +
+      text(270, 104, "PEACE", 9, "#3a9a6a", "800", SANS),
       tag=("COMMUNITY PEACEBUILDING", "#5a5a6a", 9, OLDSERIF), tx=150)
 plate("Peace Begins at Home", face=grad((0, "#bcd8ee"), (.55, "#eef2f6"), (1, "#f4f6f8")),
       extra=under(path("M0 128 C80 118 200 126 300 120 L300 150 L0 150 Z", "#e8e85a")), sx=150,
@@ -410,9 +439,13 @@ plate("Surfrider Foundation", face="#e8eaee",
                   "".join(path(f"M{100 + i * 18} 150 C{110 + i * 18} 120 {150 + i * 14} 90 {200 + i * 8} 80", "none", stroke="#a8b8e0", sw=1) for i in range(6))),
       tag=("KEEPERS OF THE COAST", "#1f3aa8", 10, SANS, None, True))
 plate("TeamTommie", face="#7aa4b8", head="#1f2a5a",
-      art=path("M8 140 C6 110 12 80 26 66 C34 58 50 58 56 70 C62 84 58 100 52 108 L56 140 Z", "#5a2a1a") +
-      path("M30 76 C38 72 50 76 54 88 C50 100 40 104 34 100 Z", WHITE) + circle(46, 82, 2, INK) + ellipse(54, 92, 3, 2.4, INK) +
-      path("M24 66 L20 50 L34 62 Z", "#5a2a1a"),
+      # A brown and white pit bull's face, looking out: folded ears, a white blaze and muzzle, white chest.
+      art=path("M18 116 L50 116 L58 150 L10 150 Z", WHITE) +
+      path("M10 78 C10 60 22 50 34 50 C46 50 58 60 58 78 C60 94 54 110 44 116 C38 120 30 120 24 116 C14 110 8 94 10 78 Z", "#6a3a22") +
+      path("M14 62 L2 58 L8 80 Z M54 62 L66 58 L60 80 Z", "#4a2414") +
+      path("M30 54 L38 54 L42 86 L26 86 Z", WHITE) + ellipse(34, 100, 15, 13, WHITE) +
+      circle(23, 76, 3.4, "#2a1a10") + circle(45, 76, 3.4, "#2a1a10") + circle(24, 75, 1, WHITE) + circle(46, 75, 1, WHITE) +
+      ellipse(34, 92, 6, 4, INK) + path("M34 96 L34 102 M26 104 C30 108 38 108 42 104", "none", stroke=INK, sw=1.4),
       extra=over(circle(270, 134, 4, WHITE), "".join(circle(270 + dx, 125 + dy, 2, WHITE) for dx, dy in ((-6, 0), (-2, -3), (2, -3), (6, 0)))),
       tag=("#teamt♡mmie", WHITE, 13, SANS))
 plate("Tobacco Heritage", face="#fbfbfb", dots=True, serial=INK,
@@ -455,7 +488,14 @@ plate("Washington Capitals", face="#fbfbfb",
       art=path("M8 66 L24 58 L34 86 L44 58 L60 66 L42 104 L34 90 L26 104 Z", "#c8202e", stroke="#1f2a5a", sw=1.6),
       tag=("WASHINGTON CAPITALS", "#2a2a3a", 11, CONDENSED))
 plate("Wildlife Bass", face="#fbfbfb",
-      art=g(sh.bass("#7a6a3a", "#e8d8a0", "#4a3a1a"), 0, 66, .72, rotate=-40),
+      # A largemouth bass leaping head-up with its mouth open: olive back, pale belly, a dark broken stripe, spiny dorsal fin.
+      art=g(path("M48 70 L58 72 L52 78 L58 84 L52 88 L56 94 L48 96 Z", "#4a5a2a") +
+            path("M34 48 C44 52 50 64 50 78 C50 92 44 104 36 110 L46 126 L34 118 L24 128 L28 110 C20 102 16 90 18 76 C20 62 26 52 34 48 Z", "#6a7a3a") +
+            path("M22 68 C20 84 22 98 30 108 C26 96 25 84 27 70 Z", "#e8e0b0") +
+            path("M40 62 L35 72 L41 82 L35 92 L39 102", "none", stroke="#2a3a1a", sw=2.6, join="round") +
+            path("M27 50 L20 38 L33 45 L42 36 L40 52 Z", "#3a4a1a") + path("M28 48 L24 42 L33 46 L38 41", "none", stroke="#c8b888", sw=.8) +
+            circle(36, 57, 2.8, "#e8c23a") + circle(36, 57, 1.5, "#141414") +
+            path("M24 80 L14 86 L24 88 Z", "#5a6a2a"), 0, 2, 1.0, rotate=-8),
       tag=("WILDLIFE CONSERVATIONIST", WILD, 9, OLDSERIF))
 plate("Wildlife Bear", face=grad((0, "#e8f0f8"), (1, "#f4f6f8")), box="#2a5ab8",
       art=rect(36, 30, 18, 120, "#8a5a3a") + g(sh.bear("#141414"), 18, 104, .5, rotate=-70) + rect(284, 40, 8, 110, "#a87a5a"),

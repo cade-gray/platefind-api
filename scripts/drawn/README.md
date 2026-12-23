@@ -86,7 +86,8 @@ like the real plates, so this folder replaces them state by state.
     text has typos ("Oficers", "Sherifs", "Mofitt"): fix names by hand. The
     cloud proxy refuses services.flhsmv.gov (403).
   - Virginia: `dmv.virginia.gov/vehicles/license-plates/search?page=N` is static
-    HTML with every plate's name and image (35 pages, 343 entries in Dec 2026). Its counts report PDF
+    HTML with every plate's name and image (35 pages, 343 entries in Dec 2026; robots.txt asks for a 30 s
+    crawl delay, so the listing takes ~17 minutes and the 258 images ~2 hours). Its counts report PDF
     refuses automated downloads. Filter by category with `?f%5B0%5D=plate_category%3AN` (301 Special
     Interest, 286 College, 291 Military, 296 Other). Each plate's page (`/search/<slug>`) gives the fee,
     eligibility and, for revenue-sharing plates, the beneficiary and its share. The full-size image is the
@@ -120,6 +121,17 @@ like the real plates, so this folder replaces them state by state.
     Organization plates are one table in `pa_orgs.py`; a contact sheet of 24 catalog
     images per page (headless Chrome screenshot) was enough to read each plate's
     letters, bottom line and emblem.
+  - Louisiana: the OMV's Special Plates Viewer (`expresslane.dps.louisiana.gov/SpecialPlatesPublic/
+    SpecialPlatesViewer.aspx`) shows every plate with its image. Fees, eligibility and recipients are in the OMV's
+    public policies on PowerDMS (`public.powerdms.com/ladpsc/documents/<id>`); the policies for groups of plates
+    (universities, organisations, military) end in fee charts. A few plates have no policy. All drawn in `la.py`
+    (frame), `la_college.py`, `la_orgs.py`, `la_special.py`, `la_more.py` and `la_schools.py`.
+  - Mississippi: dor.ms.gov's HTML pages refuse curl (403) but load in a real browser; the gallery
+    (`/motor-vehicle/available-license-plates/specialty-license-plates`, 306 images) and the Special Tag Fee
+    Distribution table (`.../special-tag-fee-distribution`: title, fee, each share and its Code section, Title 27
+    ch. 19) were read there. The image files under `/sites/default/files` download with curl (one a second).
+    `ms.py` holds the frame, the military plates and a `TABLE` of each plate's layout that the rows generator
+    reads; `ms_schools.py` the colleges and schools; `ms_orgs.py` the rest.
   - Alabama: revenue.alabama.gov's WordPress REST API lists every plate
     (`/wp-json/wp/v2/license-plates?per_page=100`, 405 plates), but its `/media`
     endpoint returns 403. Each plate's public page (`/license-plates/<slug>/`)

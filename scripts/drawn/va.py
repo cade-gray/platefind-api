@@ -38,8 +38,10 @@ def dots_tag(k, body, fill, size=12, family=OLDSERIF, style=None, y=140, x=150):
 def va250(k):
     frame(k, "#f4f5f8", boxes=False)
     k.add(rect(14, 22, 16, 5, BLUE), rect(270, 22, 16, 5, BLUE),
-          text(38, 76, "VA", 13, BLUE, "900", SANS), text(62, 76, "250", 13, "#c8202e", "900", SANS),
-          text(46, 86, "VIRGINIA'S HISTORY", 4.6, "#c8202e", "800", SANS), text(46, 92, "IS AMERICA'S STORY", 4.6, "#c8202e", "800", SANS))
+          text(32, 82, "VA", 20, BLUE, "900", SANS, sx=.9), text(64, 82, "250", 20, "#c8202e", "900", SANS, sx=.9),
+          rect(14, 86, 72, 1.4, "#c8202e"),
+          text(50, 94, "VIRGINIA'S HISTORY", 5.6, "#c8202e", "800", SANS, fit=70),
+          text(50, 101, "IS AMERICA'S STORY", 5.6, BLUE, "800", SANS, fit=70))
     number(k, 186)
     k.tag("VA250.ORG", 140, 15, BLUE, SANS, "800", 0.4)
 
@@ -47,12 +49,22 @@ def va250(k):
 @va("Scenic Patriot")
 def scenic_patriot(k):
     frame(k)
-    for x, y in ((40, 26), (96, 22), (126, 30), (190, 24), (220, 32)):
-        k.add(circle(x, y + 8, 2.6, "#141414"), line(x + 2.4, y + 8, x + 2.4, y - 2, "#141414", 1.2))
-    k.add(circle(234, 58, 8, "#e8c4a0"), poly([(220, 52), (234, 42), (248, 52)], "#141414"),
-          path("M222 66 L246 66 L250 110 L218 110 Z", "#c8202e"), rect(226, 66, 16, 44, "#ffffff"),
-          line(206, 70, 236, 62, "#5a3a1a", 2.4), rect(220, 110, 10, 22, "#141414"), rect(238, 110, 10, 22, "#141414"))
-    number(k, 118)
+    # Eighth notes drifting from the fife across the top.
+    for x, y in ((22, 40), (50, 48), (78, 40), (196, 46)):
+        k.add(ellipse(x, y + 8, 3, 2.2, "#141414", rotate=-20), line(x + 2.6, y + 8, x + 2.6, y - 4, "#141414", 1.2),
+              path(f"M{x + 2.6} {y - 4} C{x + 6} {y - 1} {x + 8} {y + 1} {x + 6} {y + 5}", "none", stroke="#141414", sw=1.2))
+    # The fifer, facing left: tricorn, red coat with tails over a buff waistcoat, white stockings, fife to the lips.
+    s = 1.22   # drawn at 1:1 around (246, 92), then scaled up about that point
+    k.add(g("".join([path("M216 74 C222 66 250 66 256 74 L266 128 L248 118 L236 130 L224 118 L206 128 Z", "#c8202e"),
+          rect(229, 72, 14, 40, "#efe6c8"), line(229, 72, 243, 104, "#ffffff", 2.4), line(243, 72, 229, 104, "#ffffff", 2.4),
+          rect(226, 112, 20, 12, "#efe6c8"),
+          rect(232, 64, 8, 8, "#e8c4a0"), circle(236, 58, 8.5, "#e8c4a0"), path("M240 54 C246 56 246 64 242 66 Z", "#f2f2ee"),
+          path("M216 50 C224 44 248 42 258 50 L252 52 C244 48 228 48 222 53 Z", "#141414"),
+          path("M222 52 C228 40 246 38 252 50 Z", "#141414"),
+          path("M224 76 L206 66 L203 70 L222 84 Z", "#c8202e"), path("M246 78 L216 64 L214 69 L244 86 Z", "#c8202e"),
+          circle(205, 67, 2.6, "#e8c4a0"), circle(215, 66, 2.6, "#e8c4a0"),
+          line(186, 66, 232, 62, "#5a3a1a", 2.6)]), 246 * (1 - s), 92 * (1 - s), s))
+    number(k, 98)
 
 
 @va("Lighthouses")
@@ -84,8 +96,18 @@ def chesapeake(k):
     for i in range(14):
         x = 10 + i * 20
         k.add(path(f"M{x} 150 C{x + 4} 126 {x - 2} 110 {x + 6} {94 + (i * 7) % 18}", "none", stroke="#3aa04a", sw=1.8, opacity=.8))
-    k.add(ellipse(34, 104, 16, 9, "#2f6fd0"), path("M20 100 L10 90 M48 100 L58 90", "none", stroke="#2f6fd0", sw=3),
-          path("M0 136 C80 126 200 132 300 124", "none", stroke="#6ab0e0", sw=3), ellipse(270, 126, 12, 6, "#d8b080"))
+    crab = "#2f6fd0"
+    legs = "".join(path(f"M{30 - 6 * i} 98 L{18 - 8 * i} {102 + 4 * i} L{14 - 8 * i} {110 + 4 * i} "
+                        f"M{50 + 6 * i} 98 L{62 + 8 * i} {102 + 4 * i} L{66 + 8 * i} {110 + 4 * i}", "none",
+                        stroke=crab, sw=2.4, cap="round", join="round") for i in range(3))
+    k.add(legs, path("M24 94 L16 84 L12 76 M56 94 L64 84 L68 76", "none", stroke=crab, sw=3.2, cap="round"),
+          path("M6 70 C6 62 16 62 18 68 L14 72 L18 76 C14 80 6 78 6 70 Z", "#c8302a"),
+          path("M74 70 C74 62 64 62 62 68 L66 72 L62 76 C66 80 74 78 74 70 Z", "#c8302a"),
+          path("M18 96 L22 88 C30 82 50 82 58 88 L62 96 C54 104 26 104 18 96 Z", crab),
+          path("M22 88 L14 86 L20 92 M58 88 L66 86 L60 92", "none", stroke=crab, sw=2.4),
+          circle(34, 84, 1.8, "#141414"), circle(46, 84, 1.8, "#141414"),
+          path("M0 136 C80 126 200 132 300 124", "none", stroke="#6ab0e0", sw=3), ellipse(270, 126, 12, 6, "#d8b080"),
+          path("M260 126 L280 126 M262 122 L278 130 M262 130 L278 122", "none", stroke="#b08850", sw=1))
     number(k, 176)
     k.tag("FRIEND OF THE CHESAPEAKE", 142, 7.5, NAVY, OLDSERIF, "700", 0.6)
 
@@ -113,11 +135,14 @@ def scenic(k):
 @va("Scenic: Autumn Leaves")
 def autumn(k):
     frame(k, head=VA, head_fill="#2a2a2a", head_family=SCRIPT)
-    leaf = "M0 -10 L3 -4 L9 -6 L6 0 L10 4 L3 4 L0 10 L-3 4 L-10 4 L-6 0 L-9 -6 L-3 -4 Z"
+    # A maple leaf: three pointed lobes, two small base lobes and a stem.
+    leaf = ("M0 -13 L3 -7 L7 -9 L6 -3 L12 -4 L10 0 L13 2 L6 4 L7 7 L2 6 L1 11 L-1 11 L-2 6 L-7 7 L-6 4 L-13 2 "
+            "L-10 0 L-12 -4 L-6 -3 L-7 -9 L-3 -7 Z")
+    vein = "M0 10 L0 -9 M0 2 L8 -2 M0 2 L-8 -2 M0 5 L5 5 M0 5 L-5 5"
     for x, y, c, r in ((20, 50, "#e8862a", 10), (14, 90, "#d8282a", -20), (30, 126, "#f2c230", 30), (80, 134, "#e8862a", 0),
                        (280, 50, "#d8282a", 15), (286, 92, "#f2c230", -10), (270, 128, "#e8862a", 25), (220, 136, "#d8282a", 5),
                        (60, 18, "#d8282a", 40), (240, 18, "#e8862a", -30)):
-        k.add(g(path(leaf, c), x, y, 1.4, rotate=r))
+        k.add(g(path(leaf, c) + path(vein, "none", stroke="#8a3a12", sw=.5, opacity=.6), x, y, 1.5, rotate=r))
     number(k, 150, "#141414")
 
 
@@ -155,7 +180,16 @@ def uva(k):
 def jmu(k):
     k.face = k.lin([(0, "#d8c290"), (.5, "#e8d6a8"), (1, "#c8ae78")])
     frame(k, k.face, head_fill="#45286b")
-    k.add(g(sh.bear_head("#8a8a8a", "#ffffff"), 10, 48, 1.0), poly([(14, 52), (22, 40), (30, 48), (40, 36), (50, 48), (58, 40), (66, 52)], "#c8a23a"))
+    # A crowned bulldog's face: broad grey head, dark folded ears, pale jowls, black nose and an underbite.
+    k.add(path("M16 66 C14 56 22 50 36 50 C50 50 58 56 56 66 C60 76 56 92 46 96 C40 100 32 100 26 96 C16 92 12 76 16 66 Z", "#8a8a90"),
+          path("M18 58 L10 52 L14 66 Z M54 58 L62 52 L58 66 Z", "#4a4a50"),
+          ellipse(28, 70, 3.4, 3, "#ffffff"), ellipse(44, 70, 3.4, 3, "#ffffff"), circle(28, 70, 1.8, "#141414"), circle(44, 70, 1.8, "#141414"),
+          path("M24 64 L32 66 M48 64 L40 66", "none", stroke="#3a3a40", sw=1.6),
+          path("M20 84 C20 76 30 74 36 78 C42 74 52 76 52 84 C52 92 44 96 36 94 C28 96 20 92 20 84 Z", "#d8d8dc"),
+          ellipse(36, 79, 5, 3.4, "#141414"), path("M26 90 C32 86 40 86 46 90", "none", stroke="#3a3a40", sw=1.4),
+          poly([(29, 89), (31, 85), (33, 89)], "#ffffff"), poly([(39, 89), (41, 85), (43, 89)], "#ffffff"),
+          poly([(20, 52), (22, 38), (29, 46), (36, 34), (43, 46), (50, 38), (52, 52)], "#e0b43a", stroke="#8a6a1a", sw=.8),
+          circle(36, 40, 2, "#c8202e"), circle(24, 44, 1.6, "#45286b"), circle(48, 44, 1.6, "#45286b"))
     number(k, 186, "#45286b")
     k.tag("JAMES MADISON UNIVERSITY", 141, 9.5, "#45286b", OLDSERIF, "700", 0.8)
 
@@ -203,7 +237,7 @@ def kids_first(k):
 @va("Wildlife: Whitetail Deer")
 def whitetail(k):
     frame(k)
-    k.add(g(sh.buck("#2a2a2a", "#c8b088", "#ffffff"), 6, 50, .9))
+    k.add(g(sh.deer_head("#2a2420", "#f2f0ea", "#d8c8a8"), 0, 38, .84))
     number(k, 186)
     k.tag("WILDLIFE CONSERVATIONIST", 141, 8, "#1f3a2a", OLDSERIF, "700", 0.8, x=176)
 
