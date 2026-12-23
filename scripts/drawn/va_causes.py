@@ -262,9 +262,9 @@ def _(k):
 
 @plate("Tobacco Heritage", dots=True, digits=INK, sx=(80, 280), head="#2f3fd0", box="#3b46c8", face="#fdfdf8")
 def _(k):
-    y, d = "#f0dc28", "#8a7414"
-    leaf = lambda x, q, ln, w, a: g(path(f"M0 0C{-w} {ln * .25:.1f} {-w} {ln * .7:.1f} 0 {ln}C{w} {ln * .7:.1f} {w} {ln * .25:.1f} 0 0Z", y, stroke=d, sw=1.1) + path(f"M0 2V{ln - 3}M0 {ln * .3:.1f}L{-w * .5:.1f} {ln * .42:.1f}M0 {ln * .3:.1f}L{w * .5:.1f} {ln * .42:.1f}M0 {ln * .52:.1f}L{-w * .55:.1f} {ln * .64:.1f}M0 {ln * .52:.1f}L{w * .55:.1f} {ln * .64:.1f}", "none", stroke=d, sw=.8), x, q, 1, rotate=a)
-    k.add("".join(leaf(*q) for q in ((40, 50, 66, 11, 30), (42, 50, 66, 11, -30), (38, 48, 70, 12, 18), (44, 48, 70, 12, -18), (30, 66, 50, 10, 12), (52, 66, 50, 10, -12), (41, 50, 68, 13, 6), (42, 58, 60, 12, -7))), path("M34 54C34 44 40 40 41 40C44 40 50 44 49 54C45 58 38 58 34 54Z", y, stroke=d, sw=1.2), path("M35 47L48 45M34.4 51L49 49", "none", stroke=d, sw=1.1))
+    y, d = "#f2dc26", "#8a7010"
+    k.add(g(path("M24 49L29 48L35 55C42 55 48 61 52 69C57 78 59 88 60 96L64 111L57 107L53 117L45 111L42 107L38 111L28 111L33 104C36 98 35 92 33 90C28 88 30 82 27 78C30 74 24 70 25 66C30 64 28 60 30 58Z", y, stroke=d, sw=1.2, join="round")
+            + path("M33 58C40 66 48 82 50 104M35 57C46 66 54 82 56 104M31 62C38 72 40 88 42 104M29 68L39 65L46 60M29 76L41 74L49 66M31 84L43 84L52 75M35 92L46 94L55 85M35 100L48 102L57 94M33 70L36 78M42 66L45 74M45 80L49 88M37 80L39 88M40 94L36 104M50 92L53 100", "none", stroke=d, sw=1), -1, -2))
     tag(k, "Tobacco Heritage", "#3a3240", 16, 126, ROMAN, y=138.4, weight="500")
 
 
@@ -363,7 +363,7 @@ def _firtree(x, base, h, c, o=1):
     return g(firs(0, 1, 0, h, h, c), x, base, 1, opacity=o)
 
 
-@plate("Wildlife Bear", dots=False, box=None, digits="#1f2f5c", sx=(68, 266), low=False, head="#2a3aa8", face=lambda k: k.lin([(0, "#dbe8ee"), (.6, "#eef4f6"), (1, "#c9d8d8")]))
+@plate("Wildlife Bear", dots=True, box=None, digits="#1f2f5c", sx=(68, 266), low=False, head="#2a3aa8", face=lambda k: k.lin([(0, "#dbe8ee"), (.6, "#eef4f6"), (1, "#c9d8d8")]))
 def _(k):
     d, br, bh = "#1b1719", "#7a5a52", "#b0948a"
     k.add("".join(_firtree(x, y, h, "#8fb8b0", .8) for x, y, h in ((14, 146, 110), (62, 146, 60), (30, 146, 80), (90, 146, 40), (264, 146, 70))), path("M58 4H74C68 30 62 60 54 90C50 110 48 130 52 146H28C32 120 40 90 46 60C50 40 56 20 58 4Z", br), path("M64 6C58 36 52 66 46 96M70 8C64 40 58 70 50 100L46 144M40 104C36 120 34 134 34 144", "none", stroke=bh, sw=1.8), path("M56 20L40 30L30 28M50 44L38 38", "none", stroke="#5a4640", sw=1.8), path("M282 4C276 40 272 90 268 146H290C292 100 292 50 294 4Z", br, opacity=.75), path("M286 10C282 50 278 100 276 144", "none", stroke=bh, sw=2),
@@ -372,7 +372,7 @@ def _(k):
     for x, t in ((14, "MONTH"), (253, "YEAR")):
         k.over(rect(x, 130, 29, 8, "#3a45b4"), text(x + 14.5, 136.1, t, 5.6, WHITE, "700", SANS, fit=22))
     _wild(k, "#3a45a8", 137, 156)
-    k.over(spots((60, 18), (240, 18), (60, 134), (240, 134), fill="#16171c"))
+    k.over(spots((60, 134), (240, 134), fill="#16171c"))
 
 
 @plate("Wildlife Bluebird", digits="#1f3a80", sx=(78, 285), low=False, face=lambda k: k.lin([(0, "#6fb8d8"), (.4, "#a4d4dc"), (.65, "#e4e0b4"), (1, "#efcf6a")]), head="#17191c", box=INK)
@@ -413,8 +413,11 @@ def _(k):
     d, w, y = "#33261f", "#f6f6f2", "#eab22c"
     br = "#c9a99c"
     k.add(path("M294 30C260 34 230 26 206 40M250 30C240 50 230 60 210 66M270 146C262 110 264 60 280 10M268 80C250 84 236 78 220 90M272 100C288 90 292 84 296 76M290 10C284 40 280 70 284 146", "none", stroke=br, sw=2.4), "".join(ellipse(x, q, 13, 4, "#a9cfd8", opacity=.75) for x, q in ((214, 40), (232, 30), (250, 24), (222, 66), (240, 56), (268, 34), (228, 90), (288, 60), (246, 78))), path("M4 132C60 120 120 134 180 122C220 116 260 124 296 116V146H4Z", "#b4d2de"), "".join(path(f"M{x} 140l-3 -12M{x} 140l3 -14M{x} 140l8 -9", "none", stroke="#5f8a9c", sw=1) for x in (218, 228, 240, 250, 286)),
-          path("M34 72L22 60L12 62L20 54L10 52L24 50C34 54 42 60 46 66C44 46 48 26 56 14L58 20L62 12L63 20L68 14L67 24L72 20C74 40 70 58 66 74C68 82 66 90 64 96L52 104C42 106 36 98 36 88Z", d, stroke="#1a120e", sw=.8), path("M56 24C52 40 52 54 54 66M62 24C60 40 60 52 60 64M68 28C68 42 66 54 64 64M44 76C48 84 48 90 46 98M52 74C56 82 56 90 54 98", "none", stroke="#6a5446", sw=1.2), path("M38 92L22 82L18 86L24 88L18 91L28 94L22 98L40 100Z", w, stroke=d, sw=.7), path("M62 88C68 86 76 88 78 94L74 97C70 100 64 100 60 98Z", w, stroke=d, sw=.7), path("M76 91C81 91 83 95 81 99C79 96 77 96 74 96.6Z", y, stroke=d, sw=.6), circle(73, 92, .9, INK), path("M48 104L46 114M54 103L58 112M44 116L46 113L49 116M56 114L58 111L62 113", "none", stroke=y, sw=1.8))
-    k.over(rect(14, 130, 29, 8, "#2f3fc0"), rect(253, 130, 29, 8, "#2f3fc0"), spots((60, 18), (240, 18), (62, 134), (240, 134)))
+          g(path("M47 98L45 104L48 112M54 98L56 104L61 109", "none", stroke=d, sw=3.4) + path("M46 114L48 110L51 115M59 111L60 107L64 110", "none", stroke=y, sw=1.8)
+            + path("M44 67C48 62 51 56 51 50L48 44L52 45L49 36L54 39L53 31L58 35L59 28L63 34L66 27L68 34L71 33C73 42 73 50 71 57C70 65 64 72 64 78C64 82 66 85 68 88L67 94C62 97 57 97 52 100L44 97C46 94 47 91 46 87C42 82 39 76 37 70C31 69 26 67 22 65L26 64L17 61L25 61L18 57L29 59C35 61 40 63 44 67Z", d, stroke="#1a120e", sw=.7, join="round")
+            + path("M56 38C58 48 57 58 53 66M60 34C62 46 61 58 57 68M65 33C67 46 66 56 61 68M69 38C70 48 68 56 65 63M46 72C48 78 52 84 56 90M52 72C54 78 57 84 61 88M44 77C46 82 49 88 52 94", "none", stroke="#75604f", sw=1)
+            + path("M46 87C40 84 32 83 24 82L27 85L24 86L30 89L28 91C36 93 42 94 46 93Z", w, stroke=d, sw=.7) + path("M66 86C70 85 75 87 76 91L73 95C70 96 67 95 65 94Z", w, stroke=d, sw=.7) + path("M74.6 88.6C79 89 80 93 78 97C77 94 75 94 73 94.6Z", y, stroke=d, sw=.6) + circle(72, 89.4, .9, INK), -4, -2))
+    k.over(rect(14, 130, 29, 8, "#2f3fc0"), rect(253, 130, 29, 8, "#2f3fc0"), spots((62, 134), (240, 134)))
     _wild(k, "#26369c", 137.6, 164)
 
 
@@ -425,14 +428,14 @@ def _(k):
     _wild(k)
 
 
-@plate("Wildlife Turkey", digits="#26247c", sx=(78, 283), low=False, face=lambda k: k.lin([(0, "#a4aee6"), (.35, "#d4d8f2"), (.62, "#f2eef0"), (.85, "#cfa08c"), (1, "#a8684c")]), head="#2f3cc4", box="#4a55c4")
+@plate("Wildlife Turkey", dots=True, digits="#26247c", sx=(78, 283), low=False, face=lambda k: k.lin([(0, "#a4aee6"), (.35, "#d4d8f2"), (.62, "#f2eef0"), (.85, "#cfa08c"), (1, "#a8684c")]), head="#2f3cc4", box="#4a55c4")
 def _(k):
     br, d = "#a8644a", "#2c2324"
     k.add(path("M12 40L18 146H30L22 38ZM34 36V146M48 40L46 146M22 60L34 54M34 70L48 62M22 84L46 78", br, stroke=br, sw=1.8, opacity=.8), "".join(circle(12 + (i * 23) % 44, 44 + (i * 17) % 78, 1.3, "#c48a72") for i in range(36)), path("M276 40L268 146M286 30L282 146M276 70L290 58M272 100L284 90", "none", stroke=br, sw=2.4, opacity=.8), "".join(circle(266 + (i * 13) % 26, 60 + (i * 19) % 70, 1.3, "#c48a72") for i in range(24)),
           path("M34 104C28 92 28 82 34 74L37 84L40 70L43 82L47 68L49 82L54 69L54 84L61 74L58 88L65 82L60 94C58 100 56 104 52 107Z", "#3a3032", stroke="#17100f", sw=.8), path("M38 100L36 86M43 100L42 82M48 101L49 82M53 101L57 86", "none", stroke="#8d7f7c", sw=1), path("M12 104L22 101L30 104L22 107ZM11 110L21 107L30 107L22 112ZM14 116L23 111L32 109L25 116Z", "#4a3a34", stroke="#17100f", sw=.7),
           path("M24 104C32 98 48 100 58 100C63 99 66 95 70 92L74 90.6C77 90 79 92 78 94L73 97C69 101 66 105 60 109C50 115 34 114 24 110Z", d, stroke="#17100f", sw=.8), path("M32 107C40 110 50 109 58 104M36 103C42 105 48 105 54 103", "none", stroke="#8a5a44", sw=1.2), path("M69 93L74 90.8L77.6 92L73.6 95.6L70 97Z", "#c84440"), path("M77 91.6L81 93L77.4 94.4Z", "#e0b85c"), circle(75, 92.4, .7, INK))
     _wild(k, "#4a3a9c", 137.4, 146)
-    k.over(spots((60, 134), (240, 134), (60, 18), (240, 18), fill="#17181c"))
+    k.over(spots((60, 134), (240, 134), fill="#17181c"))
 
 
 @plate("Zeta Phi Beta Sorority, Inc", digits="#3a3468", sx=(75, 283), face="#d6d9dd", head="#2a6ca4", box="#2f72a8")

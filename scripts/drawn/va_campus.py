@@ -151,8 +151,8 @@ def _(k):
 @college("UNC Tar Heels", digits="#17205a", head="#2430d0", box="#2f45c8", face="#fdfdfe")
 def _(k):
     c, n = "#4fa8e4", "#1a2470"
-    cee = "M66 72L74 64V60H66L63 57H30L22 64V94L30 101H63L66 98H74V93L66 86H61V91H34V67H61V72Z"
-    k.add(path(cee, c, stroke=WHITE, sw=5), path(cee, c, stroke=n, sw=2.6), v.word("N", 13, 60, 33, 39, c, n, s=7.4, ew=1.4, edge2=WHITE, ew2=1.6))
+    mark = "M65 64L59 57H28C20 59 15 65 15 73C15 81 20 87 28 89H59L65 82M30 54V92M54 54V92M29 57L55 89M26 54H34M50 54H58M26 92H34M50 92H58"
+    k.add(path(mark, "none", stroke=n, sw=9.6, join="round"), path(mark, "none", stroke=c, sw=6.6))
     tag(k, "UNC TAR HEELS", "#3f9ae0", 17, 146, OPT, y=139, weight="800")
 
 
