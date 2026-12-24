@@ -41,7 +41,7 @@ def slugify(value):
 
 # States whose plate names only differ after the usual 36 characters
 # ("Distinguished Flying Cross with Valor - Air Force" / "... - Army").
-LONG_SLUGS = {"Texas": 80, "Maryland": 90}
+LONG_SLUGS = {"Texas": 80, "Maryland": 90, "Connecticut": 80, "Delaware": 80}
 
 
 def plate_slug(state, design):
@@ -1131,6 +1131,20 @@ def drawn_spec(state, design):
     import nj_dedicated  # noqa: F401  (registers New Jersey dedicated plates)
     import nj_sports  # noqa: F401  (registers New Jersey team and NASCAR plates)
     import nj_orgs  # noqa: F401  (registers New Jersey organization, military and professional plates)
+    import ct  # noqa: F401  (registers Connecticut: pictures and the University of Connecticut)
+    import ct_orgs  # noqa: F401  (registers Connecticut: schools, service, clubs and causes)
+    import me  # noqa: F401  (registers Maine)
+    import vt  # noqa: F401  (registers Vermont)
+    import nh  # noqa: F401  (registers New Hampshire)
+    import dc  # noqa: F401  (registers the District of Columbia)
+    import ri  # noqa: F401  (registers Rhode Island: charity plates)
+    import ri_state  # noqa: F401  (registers Rhode Island: state and military plates)
+    import ma  # noqa: F401  (registers Massachusetts: charity plates)
+    import ma_military  # noqa: F401  (registers Massachusetts: military, medal and other plates)
+    import de  # noqa: F401  (registers Delaware: background plates)
+    import de_orgs  # noqa: F401  (registers Delaware: organizations)
+    import de_schools  # noqa: F401  (registers Delaware: schools, colleges and Greek societies)
+    import de_military  # noqa: F401  (registers Delaware: military and veterans)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None
