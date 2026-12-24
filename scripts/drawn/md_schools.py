@@ -46,6 +46,12 @@ def clipper(c="#3a4244", w=WHITE):
     return masts + sails + path("M16 -16L34 7L20 8Z", w, stroke=c, sw=1) + path("M-29 11L-24 13H26L36 7L27 22C10 26 -12 26 -24 22Z", c) + path("M-30 26C-20 22 -10 30 0 26C10 22 20 30 32 25", "none", stroke=c, sw=1.6)
 
 
+def lighthouse_beam():
+    """A stack of flat stones shaped like a lighthouse, with a beam and a wave."""
+    stones = "".join(rect(round(-w / 2, 1), y, w, 5.4, "#6a6660", stroke=INK, sw=.6, rx=1) for w, y in ((9, -14), (12, -8), (15, -2), (18, 4), (22, 10), (26, 16)))
+    return path("M4 -20L37 -31V-19Z", "#c8b48a") + g(stones + rect(-3, -21, 6, 7, "#c8b48a", stroke=INK, sw=.8) + path("M-5 -21L0 -26L5 -21Z", INK), -2, 0) + path("M-37 30C-24 20 -12 30 0 26C10 22 18 28 30 24C16 34 -12 36 -37 30Z", "#6ab0d8")
+
+
 def portrait(c, ink, hair=None):
     """A man's head and shoulder in profile, facing right, 30 wide and 40 tall."""
     return path("M-13 20C-13 13 -9 11 -7 7C-13 0 -13 -13 -4 -17C4 -20 11 -15 11 -8L14 -1L11 0L11.6 3L10 4.6L10 9C7 11 4 9 2 10L3 13C8 14 11 16 12 20Z", c, stroke=ink, sw=1.1) + path("M-7 7C-15 0 -14 -14 -4 -18C4 -21 11 -16 11 -11C6 -13 2 -11 0 -6L-2 0L-4 1C-6 -1 -5 -4 -4 -5C-7 -3 -7 4 -7 7Z", hair or ink)

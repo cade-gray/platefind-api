@@ -94,6 +94,7 @@ def foot(k, tag, bold=False):
 def put(design, letters, tag, em, n=4, line_=False, mark=None, x=39, y=78, s=1.0):
     """Register one plate. `line_` sets the letters in the number instead of stacked."""
     assert design not in ROWS, design
+    tag = " ".join(tag.split()).replace(" ,", ",")
     ROWS[design] = (letters, tag, em.words, line_)
 
     @drawn(MD, design)
@@ -144,7 +145,7 @@ def ringed(body, r, a, size, fill, span=60, family=SANS):
 
 
 def clip(k, d, body):
-    i = k.id("c")
+    i = k.id(f"c{len(k.defs)}")  # a plate may clip more than once
     k.defs.append(f'<clipPath id="{i}"><path d="{d}"/></clipPath>')
     return f'<g clip-path="url(#{i})">{body}</g>'
 
