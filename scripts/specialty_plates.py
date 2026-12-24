@@ -1096,6 +1096,12 @@ def drawn_spec(state, design):
     import ms_schools  # noqa: F401  (registers Mississippi college and school plates)
     import ms_causes  # noqa: F401  (registers Mississippi health, children's and community plates)
     import ms_orgs  # noqa: F401  (registers Mississippi organisation plates)
+    import oh_military  # noqa: F401  (registers Ohio military plates)
+    import oh_college  # noqa: F401  (registers Ohio college and team plates)
+    import oh_schools  # noqa: F401  (registers Ohio high school and district plates)
+    import oh_orgs  # noqa: F401  (registers Ohio organization plates)
+    import oh_causes  # noqa: F401  (registers Ohio health, children and other cause plates)
+    import oh_nature  # noqa: F401  (registers Ohio wildlife, park and history plates)
     import ok_medals  # noqa: F401  (registers Oklahoma medal, campaign and Guard plates)
     import ok_service  # noqa: F401  (registers Oklahoma service-branch and veteran plates)
     import ok_college  # noqa: F401  (registers Oklahoma college, school, fraternity and sorority plates)
@@ -1112,6 +1118,9 @@ def drawn_spec(state, design):
     import mo_military  # noqa: F401  (registers Missouri military plates)
     import mo_college  # noqa: F401  (registers Missouri college plates)
     import mo_orgs  # noqa: F401  (registers Missouri organization plates)
+    import nj_dedicated  # noqa: F401  (registers New Jersey dedicated plates)
+    import nj_sports  # noqa: F401  (registers New Jersey team and NASCAR plates)
+    import nj_orgs  # noqa: F401  (registers New Jersey organization, military and professional plates)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None

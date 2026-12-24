@@ -23,15 +23,17 @@ like the real plates, so this folder replaces them state by state.
 | `shapes.py` | Reusable silhouettes, each in its own local box |
 | `emblems.py`, `badges.py`, `insignia.py`, `greek.py` | Seals, badges, service emblems and medals, Greek letter crests |
 | `honors.py`, `medals.py` | Unit patches, academy crests and service medals shared by Kentucky and Texas; use these before drawing a new one |
-| `mascots.py`, `varsity.py`, `fauna.py` | Mascots, block-letter marks, wildlife and scenery |
+| `clubs.py` | Veterans' groups, service clubs, unions and lodges that repeat from state to state (Kiwanis, Lions, Freemasons, Knights of Columbus ...) |
+| `mascots.py`, `varsity.py`, `sports.py` | Mascots, block-letter marks, and helmets, balls and script lines for team plates |
+| `fauna.py`, `flora.py` | Wildlife and scenery; flowers, fruit, leaves and pond life |
 | `motifs.py`, `lettering.py`, `dies.py` | Small cause symbols, fitted lettering, embossed serial dies |
 | `<abbr>.py` | One module per state (Florida is split by theme) |
 | `compare.py` | Side-by-side sheets of reference images and drawings |
 | `check_state.py` | Pre-PR check of one state's CSV rows, drawings and serials |
 
 Reference images are in `reference-images/<state>/` at the top of the repo,
-numbered in the order of the `roster.json` beside them (Kentucky and Texas so
-far; add each state you draw).
+numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio
+and New Jersey so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -201,6 +203,19 @@ far; add each state you draw).
     the images and `design_reasoning` says so. Some sponsor sites answer 403 to scripts but open in a browser.
     `tx.py` holds the frame and lists the other `tx_` modules. Texas file names keep 80 characters of the design
     name instead of 36 (`LONG_SLUGS` in `scripts/specialty_plates.py`), because many medal plates differ only at the end.
+  - New Jersey: the MVC's pages (`nj.gov/mvc/vehicles/`) are static HTML with an image per plate and nothing was
+    blocked: one page per dedicated plate, plus `community`, `serviceorg`, `alumni`, `military`, `volunteer`,
+    `professionals`, `nfl`, `mlb`, `nba`, `nhl` and `nascar`. The dedicated plates' pages say where the fee goes; the
+    sports pages name no beneficiary. `nj.py` holds the frame and stacked letters; plates are split into
+    `nj_dedicated.py`, `nj_orgs.py` and `nj_sports.py`.
+  - Ohio: the BMV's gallery (`bmv.ohio.gov/vr-sp-geninfo.aspx`, and `military-license-plates.aspx` and
+    `military-veteran-license-plates.aspx`) lists every plate with an image, fees, eligibility and its Revised Code
+    section. The images are small, so tiny lettering was read from the plate's caption where possible. `codes.ohio.gov`
+    disallows all robots; two sections (4501.21 and 4503.29) were read before that was noticed, so don't fetch it
+    again and use search results for the recipient of each fee. The BMV cites the wrong section for P.A.W.S. (it is
+    4503.582). `oh.py` holds the frame and tagline, `oh_layout.py` the measured tagline boxes, and plates are split into
+    `oh_military.py`, `oh_college.py`, `oh_schools.py`, `oh_orgs.py`, `oh_causes.py` and `oh_nature.py`. Don't link
+    buckeyecorvettes.com or ohiocitizensforthearts.org: both now belong to other sites.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
