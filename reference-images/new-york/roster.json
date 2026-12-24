@@ -1,0 +1,641 @@
+[
+ {
+  "design": "Medical Doctor"
+ },
+ {
+  "design": "U.S. Veteran"
+ },
+ {
+  "design": "Volunteer Firefighter"
+ },
+ {
+  "design": "U.S. Army Veteran"
+ },
+ {
+  "design": "NY Bluebird"
+ },
+ {
+  "design": "U.S. Marine Corps Veteran"
+ },
+ {
+  "design": "New York Yankees"
+ },
+ {
+  "design": "U.S. Navy Veteran"
+ },
+ {
+  "design": "Vietnam Veteran"
+ },
+ {
+  "design": "War on Terror Veteran"
+ },
+ {
+  "design": "Fraternal Order of Police"
+ },
+ {
+  "design": "Buffalo Bills"
+ },
+ {
+  "design": "9/11 Remembrance"
+ },
+ {
+  "design": "U.S. Air Force"
+ },
+ {
+  "design": "Volunteer Ambulance Service"
+ },
+ {
+  "design": "#1 Ross Chastain"
+ },
+ {
+  "design": "#8 Kyle Busch"
+ },
+ {
+  "design": "40 & 8"
+ },
+ {
+  "design": "Agriculture in the Classroom"
+ },
+ {
+  "design": "Air Force Reserve"
+ },
+ {
+  "design": "Air National Guard"
+ },
+ {
+  "design": "Airborne"
+ },
+ {
+  "design": "America's 250th Anniversary"
+ },
+ {
+  "design": "American Legion"
+ },
+ {
+  "design": "American Motorcyclist Association"
+ },
+ {
+  "design": "AMVETS"
+ },
+ {
+  "design": "Ancient Order of Hibernians"
+ },
+ {
+  "design": "Army National Guard"
+ },
+ {
+  "design": "Army Reserve"
+ },
+ {
+  "design": "Association of Chiefs of Police"
+ },
+ {
+  "design": "Association of Former NYS Troopers, Inc."
+ },
+ {
+  "design": "Autism Society of America"
+ },
+ {
+  "design": "Bethpage Black Ryder Cup 2025"
+ },
+ {
+  "design": "Birthplace of Baseball"
+ },
+ {
+  "design": "Blue Knights"
+ },
+ {
+  "design": "BMW Car Club of America"
+ },
+ {
+  "design": "Brooklyn Dodgers"
+ },
+ {
+  "design": "Brooklyn Nets"
+ },
+ {
+  "design": "Buffalo Bandits"
+ },
+ {
+  "design": "Buffalo Sabres"
+ },
+ {
+  "design": "Capital Region"
+ },
+ {
+  "design": "Catholic War Veterans of America"
+ },
+ {
+  "design": "Cayuga Nation"
+ },
+ {
+  "design": "Central New York Region"
+ },
+ {
+  "design": "City College of New York"
+ },
+ {
+  "design": "Clarkson University"
+ },
+ {
+  "design": "Coast Guard Auxiliary"
+ },
+ {
+  "design": "Coast Guard Reserve"
+ },
+ {
+  "design": "Coast Guard Veteran"
+ },
+ {
+  "design": "Combat Infantrymen"
+ },
+ {
+  "design": "Congressional Medal of Honor"
+ },
+ {
+  "design": "Conserve Habitat"
+ },
+ {
+  "design": "Cure Childhood Cancer"
+ },
+ {
+  "design": "Dale Earnhardt NASCAR Hall of Fame"
+ },
+ {
+  "design": "Denny Hamlin"
+ },
+ {
+  "design": "Disabled American Veteran"
+ },
+ {
+  "design": "Down Syndrome Awareness"
+ },
+ {
+  "design": "Drive for the Cure"
+ },
+ {
+  "design": "Drive Out Diabetes"
+ },
+ {
+  "design": "Ducks Unlimited"
+ },
+ {
+  "design": "Eighth Air Force Historical Society"
+ },
+ {
+  "design": "Empire State Flower"
+ },
+ {
+  "design": "End Domestic Violence"
+ },
+ {
+  "design": "Erie Canal Bicentennial"
+ },
+ {
+  "design": "Finger Lakes Region"
+ },
+ {
+  "design": "Firefighter's Association of the State of New York"
+ },
+ {
+  "design": "Fordham University"
+ },
+ {
+  "design": "Former Prisoner of War"
+ },
+ {
+  "design": "Giants Super Bowl Champs 2012"
+ },
+ {
+  "design": "Gold Star Family"
+ },
+ {
+  "design": "Gold Star Mother"
+ },
+ {
+  "design": "I Love NY"
+ },
+ {
+  "design": "I Love NY Fishing - Striped Bass"
+ },
+ {
+  "design": "I Love NY Fishing - Trout"
+ },
+ {
+  "design": "I Love NY Fishing - Walleye"
+ },
+ {
+  "design": "I Love NY Hunting - Deer"
+ },
+ {
+  "design": "I Love NY Hunting - Duck"
+ },
+ {
+  "design": "I Love NY Hunting - Turkey"
+ },
+ {
+  "design": "I Love NY Parks - Beach Scene"
+ },
+ {
+  "design": "I Love NY Parks - Bridge Scene"
+ },
+ {
+  "design": "I Love NY Parks - Niagara Falls Scene"
+ },
+ {
+  "design": "Indiana University"
+ },
+ {
+  "design": "International Law Enforcement Officers Association"
+ },
+ {
+  "design": "Iona University"
+ },
+ {
+  "design": "Jewish War Veterans of America"
+ },
+ {
+  "design": "Kappa Alpha Psi"
+ },
+ {
+  "design": "Keep Kids Drug Free"
+ },
+ {
+  "design": "Kevin Harvick"
+ },
+ {
+  "design": "Kiwanis International"
+ },
+ {
+  "design": "Knights of Columbus"
+ },
+ {
+  "design": "Korean War Veterans"
+ },
+ {
+  "design": "Land Surveyors"
+ },
+ {
+  "design": "Life... Pass It On"
+ },
+ {
+  "design": "Lions Club"
+ },
+ {
+  "design": "Long Island Ducks"
+ },
+ {
+  "design": "Long Island Region"
+ },
+ {
+  "design": "Love Your Library"
+ },
+ {
+  "design": "Lupus Awareness"
+ },
+ {
+  "design": "Marine and Coastal District of New York Environmental"
+ },
+ {
+  "design": "Marine Corps League"
+ },
+ {
+  "design": "Marine Corps Reserve"
+ },
+ {
+  "design": "Martin Truex, Jr."
+ },
+ {
+  "design": "Masons"
+ },
+ {
+  "design": "Mental Health Awareness"
+ },
+ {
+  "design": "Mid-Hudson Region"
+ },
+ {
+  "design": "Mohawk Valley Region"
+ },
+ {
+  "design": "NASCAR Fan"
+ },
+ {
+  "design": "NASCAR Five Bar Plate"
+ },
+ {
+  "design": "NASCAR Track Plate"
+ },
+ {
+  "design": "National Multiple Sclerosis Society"
+ },
+ {
+  "design": "National Police Defense Foundation"
+ },
+ {
+  "design": "Naval Armed Guard"
+ },
+ {
+  "design": "Naval Militia"
+ },
+ {
+  "design": "Navy Reserve"
+ },
+ {
+  "design": "New York City Region"
+ },
+ {
+  "design": "New York Giants"
+ },
+ {
+  "design": "New York Honorary Fire Chiefs Association"
+ },
+ {
+  "design": "New York Islanders"
+ },
+ {
+  "design": "New York Jets"
+ },
+ {
+  "design": "New York Knicks"
+ },
+ {
+  "design": "New York Mets"
+ },
+ {
+  "design": "New York State Conference of Operating Engineers"
+ },
+ {
+  "design": "New York State Cultural Institutions and Museums"
+ },
+ {
+  "design": "New York State Fair"
+ },
+ {
+  "design": "New York State Police Investigators Association - Surgeons Group"
+ },
+ {
+  "design": "New York Yankees World Series Champions 2009"
+ },
+ {
+  "design": "North Country Region"
+ },
+ {
+  "design": "NYS Association of Realtors, Inc."
+ },
+ {
+  "design": "Olympic Spirit"
+ },
+ {
+  "design": "Our Best Friends"
+ },
+ {
+  "design": "Paws of War"
+ },
+ {
+  "design": "Pearl Harbor Survivor"
+ },
+ {
+  "design": "Penn State"
+ },
+ {
+  "design": "People for the Ethical Treatment of Animals"
+ },
+ {
+  "design": "Persian Gulf Veteran"
+ },
+ {
+  "design": "Phi Beta Sigma"
+ },
+ {
+  "design": "Police Benevolent Association"
+ },
+ {
+  "design": "Police Surgeon's Benevolent Association"
+ },
+ {
+  "design": "Purple Heart Recipient"
+ },
+ {
+  "design": "Richard Petty Historical"
+ },
+ {
+  "design": "Rochester Americans"
+ },
+ {
+  "design": "Rochester Institute of Technology"
+ },
+ {
+  "design": "Rochester Raging Rhinos"
+ },
+ {
+  "design": "Rochester Red Wings"
+ },
+ {
+  "design": "Rotary International"
+ },
+ {
+  "design": "Saratoga Horse Racing"
+ },
+ {
+  "design": "Saratoga National Cemetery Honor Guard Association"
+ },
+ {
+  "design": "Saratoga/Cortez Horse Racing"
+ },
+ {
+  "design": "Schenectady/Proctor's Theatre"
+ },
+ {
+  "design": "Shriners"
+ },
+ {
+  "design": "Siena University"
+ },
+ {
+  "design": "Ski Areas of NYS"
+ },
+ {
+  "design": "Skidmore College"
+ },
+ {
+  "design": "Southern Tier Region"
+ },
+ {
+  "design": "Special Olympics New York"
+ },
+ {
+  "design": "St. Lawrence University"
+ },
+ {
+  "design": "State Guard"
+ },
+ {
+  "design": "State of the Arts"
+ },
+ {
+  "design": "Stony Brook University"
+ },
+ {
+  "design": "Submarine Veterans"
+ },
+ {
+  "design": "Survivors of the Shield"
+ },
+ {
+  "design": "Syracuse University"
+ },
+ {
+  "design": "Tesla Owners Club of New York State"
+ },
+ {
+  "design": "Uniformed Firefighter - Firefighter"
+ },
+ {
+  "design": "Uniformed Firefighter - Retired Firefighter"
+ },
+ {
+  "design": "Union College"
+ },
+ {
+  "design": "University at Albany"
+ },
+ {
+  "design": "University of Michigan"
+ },
+ {
+  "design": "Veterans of Foreign Wars"
+ },
+ {
+  "design": "Vietnam Veterans of America"
+ },
+ {
+  "design": "Watkins Glen International"
+ },
+ {
+  "design": "West Point"
+ },
+ {
+  "design": "Western New York Region"
+ },
+ {
+  "design": "World War II Veterans"
+ },
+ {
+  "design": "Zodiac Aquarius"
+ },
+ {
+  "design": "Zodiac Aries"
+ },
+ {
+  "design": "Zodiac Cancer"
+ },
+ {
+  "design": "Zodiac Capricorn"
+ },
+ {
+  "design": "Zodiac Gemini"
+ },
+ {
+  "design": "Zodiac Leo"
+ },
+ {
+  "design": "Zodiac Libra"
+ },
+ {
+  "design": "Zodiac Pisces"
+ },
+ {
+  "design": "Zodiac Sagittarius"
+ },
+ {
+  "design": "Zodiac Scorpio"
+ },
+ {
+  "design": "Zodiac Taurus"
+ },
+ {
+  "design": "Zodiac Virgo"
+ },
+ {
+  "design": "Acupuncturist"
+ },
+ {
+  "design": "Certified Public Accountant"
+ },
+ {
+  "design": "Chiropractor DCH"
+ },
+ {
+  "design": "Chiropractor NYSCA"
+ },
+ {
+  "design": "Civil Air Patrol"
+ },
+ {
+  "design": "Doctor of Dental Surgery"
+ },
+ {
+  "design": "Emergency Medical Technician"
+ },
+ {
+  "design": "Emergency Medical Technician Paramedic"
+ },
+ {
+  "design": "Ham Radio Operator"
+ },
+ {
+  "design": "Midwife"
+ },
+ {
+  "design": "New York Press"
+ },
+ {
+  "design": "New York State Dental Association"
+ },
+ {
+  "design": "New York State United Teachers (NYSUT)"
+ },
+ {
+  "design": "Nurse Practitioner"
+ },
+ {
+  "design": "Optometrist/Ophthalmic Dispenser/Optician"
+ },
+ {
+  "design": "Pharmacist"
+ },
+ {
+  "design": "Physical Therapist"
+ },
+ {
+  "design": "Physician Assistant"
+ },
+ {
+  "design": "Podiatrist"
+ },
+ {
+  "design": "Professional Engineer"
+ },
+ {
+  "design": "Psychologist"
+ },
+ {
+  "design": "Registered Architect"
+ },
+ {
+  "design": "Registered Nurse"
+ },
+ {
+  "design": "Respiratory Therapist"
+ },
+ {
+  "design": "Veterinarian"
+ },
+ {
+  "design": "Visiting Nurse"
+ },
+ {
+  "design": "Water Rescue Team"
+ }
+]
