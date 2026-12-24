@@ -41,7 +41,7 @@ def slugify(value):
 
 # States whose plate names only differ after the usual 36 characters
 # ("Distinguished Flying Cross with Valor - Air Force" / "... - Army").
-LONG_SLUGS = {"Texas": 80}
+LONG_SLUGS = {"Texas": 80, "Maryland": 90}
 
 
 def plate_slug(state, design):

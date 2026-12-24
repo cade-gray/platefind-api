@@ -9,7 +9,10 @@ drawing, centred on (0, 0) in a 74-unit box, and the words that describe the
 real plate's emblem. `python3 md.py` is not run; the CSV text is written from
 ROWS, so drawing and description can't drift apart.
 
-The tables are md_fire, md_service, md_schools, md_groups and md_causes."""
+The tables are md_fire, md_service, md_schools, md_groups and md_life; md_state
+draws the state's own picture plates."""
+
+import colorsys
 
 import dies
 from build_plate_svgs import STATE_SHAPES
@@ -59,7 +62,29 @@ PALE = hue("#d8d6c8", "pale gray")
 
 
 def colour(c):
-    return NAMES.get(c, "")
+    """A colour's plain name: the registered one, or one read off its hue."""
+    if c in NAMES or not (isinstance(c, str) and c.startswith("#")):
+        return NAMES.get(c, "")
+    h = c[1:] if len(c) == 7 else "".join(x * 2 for x in c[1:])
+    hu, li, sa = colorsys.rgb_to_hls(*(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)))
+    hu *= 360
+    if li > .93:
+        return "white"
+    if li < .13:
+        return "black"
+    if sa < .14:
+        return "pale gray" if li > .72 else "dark gray" if li < .32 else "gray"
+    if 18 <= hu < 70 and sa < .42:
+        return "cream" if li > .82 else "tan" if li > .45 else "brown"
+    name = next(n for top, n in ((14, "red"), (24, "red" if li < .4 else "orange"), (38, "brown" if li < .4 else "orange"),
+                                 (50, "gold"), (68, "yellow"), (160, "green"), (190, "teal"), (252, "blue"), (300, "purple"), (342, "pink"), (361, "red")) if hu < top)
+    if name == "red" and li > .75:
+        return "pink"
+    if name == "red" and li < .27:
+        return "maroon"
+    if name == "blue" and li < .24:
+        return "navy"
+    return ("light " if li > .7 else "dark " if li < .24 else "") + name
 
 
 # ------------------------------------------------------------------ the sheet
