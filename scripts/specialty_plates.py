@@ -41,7 +41,7 @@ def slugify(value):
 
 # States whose plate names only differ after the usual 36 characters
 # ("Distinguished Flying Cross with Valor - Air Force" / "... - Army").
-LONG_SLUGS = {"Texas": 80}
+LONG_SLUGS = {"Texas": 80, "Maryland": 90}
 
 
 def plate_slug(state, design):
@@ -1114,6 +1114,16 @@ def drawn_spec(state, design):
     import wv  # noqa: F401  (registers West Virginia)
     import wv_orgs  # noqa: F401  (registers West Virginia organization and college plates)
     import wv_military  # noqa: F401  (registers West Virginia military plates)
+    import ny  # noqa: F401  (registers New York veteran, first responder and professional plates)
+    import ny_sports  # noqa: F401  (registers New York team, NASCAR and college plates)
+    import ny_orgs  # noqa: F401  (registers New York cause, club and organization plates)
+    import ny_scenes  # noqa: F401  (registers New York wildlife, region, I Love NY and zodiac plates)
+    import md_fire  # noqa: F401  (registers Maryland: fire companies)
+    import md_service  # noqa: F401  (registers Maryland: rescue, police, military, lodges)
+    import md_schools  # noqa: F401  (registers Maryland: colleges and schools)
+    import md_groups  # noqa: F401  (registers Maryland: associations and causes)
+    import md_life  # noqa: F401  (registers Maryland: animals, sports, clubs, faith, towns)
+    import md_state  # noqa: F401  (registers Maryland: the state picture plates)
     import mo  # noqa: F401  (registers Missouri)
     import mo_military  # noqa: F401  (registers Missouri military plates)
     import mo_college  # noqa: F401  (registers Missouri college plates)

@@ -32,8 +32,8 @@ like the real plates, so this folder replaces them state by state.
 | `check_state.py` | Pre-PR check of one state's CSV rows, drawings and serials |
 
 Reference images are in `reference-images/<state>/` at the top of the repo,
-numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio
-and New Jersey so far; add each state you draw).
+numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
+New Jersey, West Virginia, New York and Maryland so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -208,6 +208,20 @@ and New Jersey so far; add each state you draw).
     `professionals`, `nfl`, `mlb`, `nba`, `nhl` and `nascar`. The dedicated plates' pages say where the fee goes; the
     sports pages name no beneficiary. `nj.py` holds the frame and stacked letters; plates are split into
     `nj_dedicated.py`, `nj_orgs.py` and `nj_sports.py`.
+  - New York: the DMV's galleries (`dmv.ny.gov/plates/picture-plates?page=N` and
+    `dmv.ny.gov/plates/professional-custom-plates`) are static HTML with an image and a page per plate that gives
+    eligibility, fees and, for cause plates, the fund. About 26 sponsor sites (.mil, nascar.com, cmohs.org, lionsclubs.org
+    and others) refuse scripts but are the official sites. `ny.py` holds the frame and lists the other `ny_` modules.
+  - Maryland: the MVA's organizational list (`mva.maryland.gov/title-registration/license-plates/organizational-license-plates/view-all-organizational-plates`,
+    44 pages of 18, 778 results counting both vehicle types), the military list
+    (`/your-mva-guide/military-service-members/license-plates/view-all-military-veteran-license-plates`, 75) and the
+    specialty page. Images come from signed `cdn.maryland.gov` links that expire after ten minutes, so download each
+    page's images as you read it. Many images are 400px sketches in muted colours; the drawings follow the image shown.
+    The MVA gives a name, a category and an image, never what a group does or how money is used, so descriptions stop at
+    who the plate supports. Check page titles as well as status codes when linking groups: several old club domains now
+    belong to strangers. `md.py` holds the sheet, the emblem builders and `ROWS`, the wording the descriptions were built
+    from; plates are in `md_fire.py`, `md_service.py`, `md_schools.py`, `md_groups.py`, `md_life.py` and `md_state.py`.
+    Maryland file names keep 90 characters (`LONG_SLUGS`).
   - Ohio: the BMV's gallery (`bmv.ohio.gov/vr-sp-geninfo.aspx`, and `military-license-plates.aspx` and
     `military-veteran-license-plates.aspx`) lists every plate with an image, fees, eligibility and its Revised Code
     section. The images are small, so tiny lettering was read from the plate's caption where possible. `codes.ohio.gov`
