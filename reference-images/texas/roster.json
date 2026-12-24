@@ -1,0 +1,4250 @@
+[
+ {
+  "design": "Black & White Premium Embossed",
+  "official_name": "Black & White Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/auto.Embossed_WhiteBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/black-white-premium-embossed",
+  "my_plates_id": 2565
+ },
+ {
+  "design": "Classic Black Silver",
+  "official_name": "Classic Black Silver",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.ClassicBlackSilver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/classic-black-silver",
+  "my_plates_id": 2485
+ },
+ {
+  "design": "Classic Black",
+  "official_name": "Classic Black",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.ClassicBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/classic-black",
+  "my_plates_id": 176
+ },
+ {
+  "design": "Texas A&M University",
+  "official_name": "Texas A&M University - Maroon",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TAMU_Maroon.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-am-university-maroon",
+  "my_plates_id": 49
+ },
+ {
+  "design": "University of Texas",
+  "official_name": "UT Longhorns Orange",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.T_UT.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/ut-longhorns-orange",
+  "my_plates_id": 21
+ },
+ {
+  "design": "Texas Tech University",
+  "official_name": "Texas Tech University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TxTech.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-tech-university",
+  "my_plates_id": 72
+ },
+ {
+  "design": "Dallas Cowboys",
+  "official_name": "Dallas Cowboys - Blue",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.Cowboys.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dallas-cowboys-blue",
+  "my_plates_id": 57
+ },
+ {
+  "design": "Dallas Stars",
+  "official_name": "Dallas Stars",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.DallasStarsRedesign.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dallas-stars",
+  "my_plates_id": 155
+ },
+ {
+  "design": "Houston Texans",
+  "official_name": "Houston Texans",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.HoustonTexans.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-texans",
+  "my_plates_id": 62
+ },
+ {
+  "design": "Texas Parks & Wildlife Bluebonnet",
+  "official_name": "Texas Parks and Wildlife - Bluebonnet",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0172.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-bluebonnet",
+  "my_plates_id": 2061
+ },
+ {
+  "design": "Texas Parks & Wildlife Horned Lizard",
+  "official_name": "Texas Parks and Wildlife - Horned Lizard",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0178.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-horned-lizard",
+  "my_plates_id": 2060
+ },
+ {
+  "design": "Texas Parks & Wildlife Monarch Butterfly",
+  "official_name": "Texas Parks and Wildlife - Monarch Butterfly",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0175.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-monarch-butterfly",
+  "my_plates_id": 2376
+ },
+ {
+  "design": "4-H",
+  "official_name": "4-H",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.texas4h.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/4-h",
+  "my_plates_id": 2021
+ },
+ {
+  "design": "A Fine Cause",
+  "official_name": "A Fine Cause",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.afinecau.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/a-fine-cause",
+  "my_plates_id": 2086
+ },
+ {
+  "design": "Adopt a Beach",
+  "official_name": "Adopt a Beach",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.adoptabc.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/adopt-a-beach",
+  "my_plates_id": 2077
+ },
+ {
+  "design": "Aerospace Commission",
+  "official_name": "Aerospace Commission",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.spcomm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/aerospace-commission",
+  "my_plates_id": 2056
+ },
+ {
+  "design": "Air Force Association",
+  "official_name": "Air Force Association",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.airforce.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/air-force-association",
+  "my_plates_id": 2022
+ },
+ {
+  "design": "Alamo",
+  "official_name": "Alamo",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.alamo.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/alamo",
+  "my_plates_id": 2108
+ },
+ {
+  "design": "American Quarter Horse Association",
+  "official_name": "American Quarter Horse Association",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.qtrhorse.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/american-quarter-horse-association",
+  "my_plates_id": 2023
+ },
+ {
+  "design": "Animal Friendly",
+  "official_name": "Animal Friendly",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.animalfr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/animal-friendly",
+  "my_plates_id": 2024
+ },
+ {
+  "design": "Autism Awareness",
+  "official_name": "Autism Awareness",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.autm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/autism-awareness",
+  "my_plates_id": 2383
+ },
+ {
+  "design": "Be A Blood Donor",
+  "official_name": "Be A Blood Donor",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.blddonr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/be-a-blood-donor",
+  "my_plates_id": 2025
+ },
+ {
+  "design": "Big Bend National Park",
+  "official_name": "Big Bend National Park",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.bigbend.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/big-bend-national-park",
+  "my_plates_id": 2026
+ },
+ {
+  "design": "Big Brothers Big Sisters",
+  "official_name": "Big Brothers Big Sisters",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.bgbrosis.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/big-brothers-big-sisters",
+  "my_plates_id": 2027
+ },
+ {
+  "design": "Boy Scouts",
+  "official_name": "Boy Scouts",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.boyscout.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/boy-scouts",
+  "my_plates_id": 2028
+ },
+ {
+  "design": "Buffalo Soldiers",
+  "official_name": "Buffalo Soldiers",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.bsnm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/buffalo-soldiers",
+  "my_plates_id": 2088
+ },
+ {
+  "design": "Burn Pits 360 Veterans Organization",
+  "official_name": "Burn Pits 360 Veterans Organization",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.burnplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/burn-pits-360-veterans-organization",
+  "my_plates_id": 2508
+ },
+ {
+  "design": "CASA - Court Appointed Special Advocate",
+  "official_name": "CASA - Court Appointed Special Advocate",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.voladv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/casa-court-appointed-special-advocate",
+  "my_plates_id": 2042
+ },
+ {
+  "design": "Central Catholic High School",
+  "official_name": "Central Catholic High School",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.cchplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/central-catholic-high-school",
+  "my_plates_id": 2586
+ },
+ {
+  "design": "Childhood Cancer Awareness",
+  "official_name": "Childhood Cancer Awareness",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.childcan.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/childhood-cancer-awareness",
+  "my_plates_id": 2109
+ },
+ {
+  "design": "Citrus Industry",
+  "official_name": "Citrus Industry",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.citrus.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/citrus-industry",
+  "my_plates_id": 2048
+ },
+ {
+  "design": "Coastal Conservation Association",
+  "official_name": "Coastal Conservation Association",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.redfish.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/coastal-conservation-association",
+  "my_plates_id": 2029
+ },
+ {
+  "design": "College for all Texans",
+  "official_name": "College for all Texans",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.colltxan.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/college-for-all-texans",
+  "my_plates_id": 2078
+ },
+ {
+  "design": "Conserve Water",
+  "official_name": "Conserve Water",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.water.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/conserve-water",
+  "my_plates_id": 2089
+ },
+ {
+  "design": "Cotton Boll",
+  "official_name": "Cotton Boll",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.ctnbol.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/cotton-boll",
+  "my_plates_id": 2030
+ },
+ {
+  "design": "Daughters of the American Revolution",
+  "official_name": "Daughters of the American Revolution",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.darplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/daughters-of-the-american-revolution",
+  "my_plates_id": 2101
+ },
+ {
+  "design": "Deaf and Hard of Hearing",
+  "official_name": "Deaf and Hard of Hearing",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.hearing.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/deaf-and-hard-of-hearing",
+  "my_plates_id": 2039
+ },
+ {
+  "design": "Ducks Unlimited - Blue Heron",
+  "official_name": "Ducks Unlimited - Blue Heron",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.dublue.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/ducks-unlimited-blue-heron",
+  "my_plates_id": 2020
+ },
+ {
+  "design": "Ducks Unlimited - Three Dogs",
+  "official_name": "Ducks Unlimited - Three Dogs",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.duthreed.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/ducks-unlimited-three-dogs",
+  "my_plates_id": 2110
+ },
+ {
+  "design": "Eastern Star",
+  "official_name": "Eastern Star",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.easterns.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/eastern-star",
+  "my_plates_id": 2111
+ },
+ {
+  "design": "El Paso Mission Valley",
+  "official_name": "El Paso Mission Valley",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.mvalley.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/el-paso-mission-valley",
+  "my_plates_id": 2032
+ },
+ {
+  "design": "F-35 Fighter Jet",
+  "official_name": "F-35 Fighter Jet",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.f35jet.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/f-35-fighter-jet",
+  "my_plates_id": 2115
+ },
+ {
+  "design": "Fallen Law Enforcement Officer",
+  "official_name": "Fallen Law Enforcement Officer",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.feoplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/fallen-law-enforcement-officer",
+  "my_plates_id": 2509
+ },
+ {
+  "design": "Family First",
+  "official_name": "Family First",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.famfst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/family-first",
+  "my_plates_id": 2391
+ },
+ {
+  "design": "Fight Terrorism",
+  "official_name": "Fight Terrorism",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.fgttrsm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/fight-terrorism",
+  "my_plates_id": 2033
+ },
+ {
+  "design": "Girl Scouts",
+  "official_name": "Girl Scouts",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.grlscout.v2.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/girl-scouts",
+  "my_plates_id": 2034
+ },
+ {
+  "design": "Go Texan I - Agriculture",
+  "official_name": "Go Texan I - Agriculture",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.gotexan.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/go-texan-i-agriculture",
+  "my_plates_id": 2035
+ },
+ {
+  "design": "Go Texan II - Agriculture",
+  "official_name": "Go Texan II - Agriculture",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.gotexan2.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/go-texan-ii-agriculture",
+  "my_plates_id": 2073
+ },
+ {
+  "design": "God Bless America",
+  "official_name": "God Bless America",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.blessam.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/god-bless-america",
+  "my_plates_id": 2036
+ },
+ {
+  "design": "God Bless Texas",
+  "official_name": "God Bless Texas",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.blesstx.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/god-bless-texas",
+  "my_plates_id": 2037
+ },
+ {
+  "design": "Guadalupe Mountains National Park",
+  "official_name": "Guadalupe Mountains National Park",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.gumo.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/guadalupe-mountains-national-park",
+  "my_plates_id": 2567
+ },
+ {
+  "design": "Houston Audubon (Birds and Habitat)",
+  "official_name": "Houston Audubon (Birds and Habitat)",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.birdhabt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-audubon",
+  "my_plates_id": 2379
+ },
+ {
+  "design": "Houston Livestock Show and Rodeo",
+  "official_name": "Houston Livestock Show and Rodeo",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.houslssr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-livestock-show-and-rodeo",
+  "my_plates_id": 2038
+ },
+ {
+  "design": "In God We Trust",
+  "official_name": "In God We Trust",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.godwtrst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/in-god-we-trust",
+  "my_plates_id": 2017
+ },
+ {
+  "design": "Insure Texas Kids",
+  "official_name": "Insure Texas Kids",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.instxkid.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/insure-texas-kids",
+  "my_plates_id": 2080
+ },
+ {
+  "design": "Juneteenth",
+  "official_name": "Juneteenth",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.juneteen.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/juneteenth",
+  "my_plates_id": 2104
+ },
+ {
+  "design": "K9S4COPS",
+  "official_name": "K9S4COPS",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.k9s4cops.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/k9s4cops",
+  "my_plates_id": 2105
+ },
+ {
+  "design": "K9S4KIDS",
+  "official_name": "K9S4KIDS",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.k9kplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/k9s4kids",
+  "my_plates_id": 2510
+ },
+ {
+  "design": "Keep Texas Beautiful",
+  "official_name": "Keep Texas Beautiful",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.txbtyfl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/keep-texas-beautiful",
+  "my_plates_id": 2040
+ },
+ {
+  "design": "Knights of Columbus",
+  "official_name": "Knights of Columbus",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.knghtco.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/knights-of-columbus",
+  "my_plates_id": 2041
+ },
+ {
+  "design": "Make A Wish",
+  "official_name": "Make A Wish",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.mkwish.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/make-a-wish",
+  "my_plates_id": 2392
+ },
+ {
+  "design": "March of Dimes",
+  "official_name": "March of Dimes",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.dimes.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/march-of-dimes",
+  "my_plates_id": 2043
+ },
+ {
+  "design": "Marine Mammal Recovery",
+  "official_name": "Marine Mammal Recovery",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.mmrecvr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/marine-mammal-recovery",
+  "my_plates_id": 2044
+ },
+ {
+  "design": "Master Gardener",
+  "official_name": "Master Gardener",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.gardner.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/master-gardener",
+  "my_plates_id": 2058
+ },
+ {
+  "design": "Mothers Against Drunk Driving",
+  "official_name": "Mothers Against Drunk Driving",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.maddplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/mothers-against-drunk-driving",
+  "my_plates_id": 2081
+ },
+ {
+  "design": "Native Texan",
+  "official_name": "Native Texan",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.ntexan.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/native-texan",
+  "my_plates_id": 2045
+ },
+ {
+  "design": "Organ Donor",
+  "official_name": "Organ Donor",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.orgdonor.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/organ-donor",
+  "my_plates_id": 2046
+ },
+ {
+  "design": "PGA Foundation",
+  "official_name": "PGA Foundation",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.pgafdn.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/pga-foundation",
+  "my_plates_id": 2373
+ },
+ {
+  "design": "Quail",
+  "official_name": "Quail",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.quail.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/quail",
+  "my_plates_id": 2097
+ },
+ {
+  "design": "Read to Succeed",
+  "official_name": "Read to Succeed",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.read.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/read-to-succeed",
+  "my_plates_id": 2047
+ },
+ {
+  "design": "Register to Vote",
+  "official_name": "Register to Vote",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.vote.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/register-to-vote",
+  "my_plates_id": 2116
+ },
+ {
+  "design": "Rotary International",
+  "official_name": "Rotary International",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.ri.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/rotary-international",
+  "my_plates_id": 2084
+ },
+ {
+  "design": "San Jacinto Texas Historic District",
+  "official_name": "San Jacinto Texas Historic District",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.sjthd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/san-jacinto-texas-historic-district",
+  "my_plates_id": 2083
+ },
+ {
+  "design": "Save Texas Ocelots",
+  "official_name": "Save Texas Ocelots",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.ocelot.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/save-texas-ocelots",
+  "my_plates_id": 2090
+ },
+ {
+  "design": "Sea Turtle",
+  "official_name": "Sea Turtle",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.turtle.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sea-turtle",
+  "my_plates_id": 2113
+ },
+ {
+  "design": "Share The Road",
+  "official_name": "Share The Road",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.sharerd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/share-the-road",
+  "my_plates_id": 2049
+ },
+ {
+  "design": "Sheriff's Association of Texas",
+  "official_name": "Sheriff's Association of Texas",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.satplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sheriffs-association-of-texas",
+  "my_plates_id": 2511
+ },
+ {
+  "design": "Sickle Cell Disease Awareness",
+  "official_name": "Sickle Cell Disease Awareness",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.sckl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sickle-cell-disease-awareness",
+  "my_plates_id": 2366
+ },
+ {
+  "design": "Smile Texas Style",
+  "official_name": "Smile Texas Style",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.smiletx.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/smile-texas-style",
+  "my_plates_id": 2050
+ },
+ {
+  "design": "Smokey Bear",
+  "official_name": "Smokey Bear",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.smokey.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/smokey-bear",
+  "my_plates_id": 2098
+ },
+ {
+  "design": "Space Shuttle Columbia",
+  "official_name": "Space Shuttle Columbia",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.shtlclm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/space-shuttle-columbia",
+  "my_plates_id": 2051
+ },
+ {
+  "design": "Spay. Neuter. Adopt",
+  "official_name": "Spay. Neuter. Adopt",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.snaplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/spay-neuter-adopt",
+  "my_plates_id": 2587
+ },
+ {
+  "design": "State Capitol",
+  "official_name": "State Capitol",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.stcap.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/state-capitol",
+  "my_plates_id": 2053
+ },
+ {
+  "design": "State Fair of Texas",
+  "official_name": "State Fair of Texas",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.stfair.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/state-fair-of-texas",
+  "my_plates_id": 2583
+ },
+ {
+  "design": "Stop Child Abuse",
+  "official_name": "Stop Child Abuse",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.childabu.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/stop-child-abuse",
+  "my_plates_id": 2079
+ },
+ {
+  "design": "Stop Human Trafficking",
+  "official_name": "Stop Human Trafficking",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.shtf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/stop-human-trafficking",
+  "my_plates_id": 2500
+ },
+ {
+  "design": "Take Care of Texas",
+  "official_name": "Take Care of Texas",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.tcotplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/take-care-of-texas",
+  "my_plates_id": 2103
+ },
+ {
+  "design": "Texans Conquer Cancer",
+  "official_name": "Texans Conquer Cancer",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.conqcncr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texans-conquer-cancer",
+  "my_plates_id": 2055
+ },
+ {
+  "design": "Texas is Home",
+  "official_name": "Texas is Home",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.txhome.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-is-home",
+  "my_plates_id": 2374
+ },
+ {
+  "design": "Texas It's Like a Whole Other Country",
+  "official_name": "Texas It's Like a Whole Other Country",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.othcntry.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-its-like-a-whole-other-country",
+  "my_plates_id": 2066
+ },
+ {
+  "design": "Texas Lions Camp",
+  "official_name": "Texas Lions Camp",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.txlions.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-lions-camp",
+  "my_plates_id": 2057
+ },
+ {
+  "design": "Texas Masons",
+  "official_name": "Texas Masons",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.masons.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-masons",
+  "my_plates_id": 2085
+ },
+ {
+  "design": "Texas Medical Center",
+  "official_name": "Texas Medical Center",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.txmedc.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-medical-center",
+  "my_plates_id": 2107
+ },
+ {
+  "design": "Texas Music",
+  "official_name": "Texas Music",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.txmusic.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-music",
+  "my_plates_id": 2059
+ },
+ {
+  "design": "Texas Our Texas",
+  "official_name": "Texas Our Texas",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.totplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-our-texas",
+  "my_plates_id": 2512
+ },
+ {
+  "design": "Texas Parks and Wildlife - Bighorn Sheep",
+  "official_name": "Texas Parks and Wildlife - Bighorn Sheep",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0223.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-bighorn-sheep",
+  "my_plates_id": 2112
+ },
+ {
+  "design": "Texas Parks and Wildlife - Largemouth Bass",
+  "official_name": "Texas Parks and Wildlife - Largemouth Bass",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0163.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-largemouth-bass",
+  "my_plates_id": 2062
+ },
+ {
+  "design": "Texas Parks and Wildlife - Roadrunner",
+  "official_name": "Texas Parks and Wildlife - Roadrunner",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0180.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-roadrunner",
+  "my_plates_id": 2490
+ },
+ {
+  "design": "Texas Parks and Wildlife - Texas Rivers",
+  "official_name": "Texas Parks and Wildlife - Texas Rivers",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0227.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-texas-rivers",
+  "my_plates_id": 2019
+ },
+ {
+  "design": "Texas Parks and Wildlife - Whitetail Deer",
+  "official_name": "Texas Parks and Wildlife - Whitetail Deer",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0164.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife-whitetail-deer",
+  "my_plates_id": 2063
+ },
+ {
+  "design": "Texas Parks and Wildlife -Camping",
+  "official_name": "Texas Parks and Wildlife -Camping",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0495.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife--camping",
+  "my_plates_id": 2091
+ },
+ {
+  "design": "Texas Parks and Wildlife -Hummingbird",
+  "official_name": "Texas Parks and Wildlife -Hummingbird",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0225.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife--hummingbird",
+  "my_plates_id": 2102
+ },
+ {
+  "design": "Texas Parks and Wildlife -Rattlesnake",
+  "official_name": "Texas Parks and Wildlife -Rattlesnake",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wildlife0226.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-parks-and-wildlife--rattlesnake",
+  "my_plates_id": 2099
+ },
+ {
+  "design": "Texas Reads",
+  "official_name": "Texas Reads",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.newmill.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-reads",
+  "my_plates_id": 2064
+ },
+ {
+  "design": "Texas Realtor Association",
+  "official_name": "Texas Realtor Association",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.txrealtr2021.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-realtors",
+  "my_plates_id": 2344
+ },
+ {
+  "design": "Texas Trails",
+  "official_name": "Texas Trails",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.trails.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-trails",
+  "my_plates_id": 2072
+ },
+ {
+  "design": "Texas Urban Forestry Council",
+  "official_name": "Texas Urban Forestry Council",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.urbnfrst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-urban-forestry-council",
+  "my_plates_id": 2069
+ },
+ {
+  "design": "Texas Wildflowers",
+  "official_name": "Texas Wildflowers",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wldflowr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-wildflowers",
+  "my_plates_id": 2018
+ },
+ {
+  "design": "United We Stand",
+  "official_name": "United We Stand",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.westand.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/united-we-stand",
+  "my_plates_id": 2068
+ },
+ {
+  "design": "YMCA",
+  "official_name": "YMCA",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.ymca.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/ymca",
+  "my_plates_id": 2070
+ },
+ {
+  "design": "Young Lawyers",
+  "official_name": "Young Lawyers",
+  "category": "State Sponsored - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.yglawyer.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/young-lawyers",
+  "my_plates_id": 2065
+ },
+ {
+  "design": "Big Bend Fossil",
+  "official_name": "Big Bend Fossil",
+  "category": "State Sponsored - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.bbfossil.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/big-bend-fossil",
+  "my_plates_id": 2371
+ },
+ {
+  "design": "Houston Astros",
+  "official_name": "Houston Astros",
+  "category": "State Sponsored - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.sport0252.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-astros",
+  "my_plates_id": 2093
+ },
+ {
+  "design": "Love Honey Bees",
+  "official_name": "Love Honey Bees",
+  "category": "State Sponsored - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.hbee.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/love-honey-bees",
+  "my_plates_id": 2117
+ },
+ {
+  "design": "Olympic Committee",
+  "official_name": "Oympic Committee",
+  "category": "State Sponsored - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.olym.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/oympic-committee",
+  "my_plates_id": 2067
+ },
+ {
+  "design": "Special Olympics",
+  "official_name": "Special Olympics",
+  "category": "State Sponsored - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.spclolym.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/special-olympics",
+  "my_plates_id": 2052
+ },
+ {
+  "design": "Texas Master Naturalist",
+  "official_name": "Texas Master Naturalist",
+  "category": "State Sponsored - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.txmn.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-master-naturalist",
+  "my_plates_id": 2375
+ },
+ {
+  "design": "Abilene Christian University",
+  "official_name": "Abilene Christian University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0124.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/abilene-christian-university",
+  "my_plates_id": 2489
+ },
+ {
+  "design": "Angelo State University",
+  "official_name": "Angelo State University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0203.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/angelo-state-university",
+  "my_plates_id": 2100
+ },
+ {
+  "design": "Austin College",
+  "official_name": "Austin College",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0134.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/austin-college",
+  "my_plates_id": 2000
+ },
+ {
+  "design": "Houston Community College",
+  "official_name": "Houston Community College",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0303.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-community-college",
+  "my_plates_id": 2114
+ },
+ {
+  "design": "Lubbock Christian University",
+  "official_name": "Lubbock Christian University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0190.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lubbock-christian-university",
+  "my_plates_id": 2002
+ },
+ {
+  "design": "Rice University",
+  "official_name": "Rice University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0114.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/rice-university",
+  "my_plates_id": 2003
+ },
+ {
+  "design": "Schreiner University",
+  "official_name": "Schreiner University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0148.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/schreiner-university",
+  "my_plates_id": 2491
+ },
+ {
+  "design": "Southwestern University",
+  "official_name": "Southwestern University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0133.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/southwestern-university",
+  "my_plates_id": 2005
+ },
+ {
+  "design": "St. Mary's University",
+  "official_name": "St. Mary's University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0192.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/st-marys-university",
+  "my_plates_id": 2016
+ },
+ {
+  "design": "Sul Ross State University",
+  "official_name": "Sul Ross State University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0142.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sul-ross-state-university",
+  "my_plates_id": 2006
+ },
+ {
+  "design": "Texas A&M University - Texarkana",
+  "official_name": "Texas A&M University - Texarkana",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0149.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-am-university-texarkana",
+  "my_plates_id": 2568
+ },
+ {
+  "design": "Texas Southern University",
+  "official_name": "Texas Southern University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0110.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-southern-university",
+  "my_plates_id": 2008
+ },
+ {
+  "design": "Texas Tech University - State Plate",
+  "official_name": "Texas Tech University - State Plate",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0105.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-tech-university-state-plate",
+  "my_plates_id": 2009
+ },
+ {
+  "design": "University of Houston - State Plate",
+  "official_name": "University of Houston - State Plate",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0108.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-houston-state-plate",
+  "my_plates_id": 2010
+ },
+ {
+  "design": "University of Mary Hardin-Baylor",
+  "official_name": "University of Mary Hardin-Baylor",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0115.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-mary-hardin-baylor",
+  "my_plates_id": 2011
+ },
+ {
+  "design": "University of Saint Thomas",
+  "official_name": "University of Saint Thomas",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0120.v2.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-saint-thomas",
+  "my_plates_id": 2012
+ },
+ {
+  "design": "University of Texas MD Anderson Cancer Center",
+  "official_name": "University of Texas MD Anderson Cancer Center",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0146.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-texas-md-anderson-cancer-center",
+  "my_plates_id": 2014
+ },
+ {
+  "design": "University of Texas Rio Grande Valley",
+  "official_name": "University of Texas Rio Grande Valley",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0147.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-texas-rio-grande-valley",
+  "my_plates_id": 2372
+ },
+ {
+  "design": "West Texas A&M University",
+  "official_name": "West Texas A&M University",
+  "category": "State Sponsored - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.coll0128.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/west-texas-am-university",
+  "my_plates_id": 2015
+ },
+ {
+  "design": "American Legion",
+  "official_name": "American Legion",
+  "category": "Qualifying - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.amlegion.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/american-legion",
+  "my_plates_id": 2127
+ },
+ {
+  "design": "Blue Knights",
+  "official_name": "Blue Knights",
+  "category": "Qualifying - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.bluekni.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/blue-knights",
+  "my_plates_id": 2135
+ },
+ {
+  "design": "Deaf Driver Awareness",
+  "official_name": "Deaf Driver Awareness",
+  "category": "Qualifying - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.dfdrvraw.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/deaf-driver-awareness",
+  "my_plates_id": 2165
+ },
+ {
+  "design": "Omega Psi Phi",
+  "official_name": "Omega Psi Phi",
+  "category": "Qualifying - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.oppf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/omega-psi-phi",
+  "my_plates_id": 2315
+ },
+ {
+  "design": "Antarctica Service Medal",
+  "official_name": "Antarctica Service Medal",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.asm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/antarctica-service-medal",
+  "my_plates_id": 2513
+ },
+ {
+  "design": "Classroom Teachers",
+  "official_name": "Classroom Teachers",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.cteplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/classroom-teachers",
+  "my_plates_id": 2514
+ },
+ {
+  "design": "Emergency Medical Services Personnel",
+  "official_name": "Emergency Medical Services Personnel",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.ems.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/emergency-medical-services-personnel",
+  "my_plates_id": 2264
+ },
+ {
+  "design": "Fire Protection Personnel",
+  "official_name": "Fire Protection Personnel",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.fppp.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/fire-protection-personnel",
+  "my_plates_id": 2268
+ },
+ {
+  "design": "Industrial Firefighters",
+  "official_name": "Industrial Firefighters",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.iffplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/industrial-firefighters",
+  "my_plates_id": 2554
+ },
+ {
+  "design": "Peace Officer",
+  "official_name": "Peace Officer",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.protsrv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/peace-officer",
+  "my_plates_id": 2318
+ },
+ {
+  "design": "Peace Officer Purple Heart",
+  "official_name": "Peace Officer Purple Heart",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.popurht.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/peace-officer-purple-heart",
+  "my_plates_id": 2317
+ },
+ {
+  "design": "Professional Fire Fighter",
+  "official_name": "Professional Fire Fighter",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.npo.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/professional-fire-fighter",
+  "my_plates_id": 2323
+ },
+ {
+  "design": "Retired Classroom Teachers",
+  "official_name": "Retired Classroom Teachers",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.rctplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/retired-classroom-teachers",
+  "my_plates_id": 2547
+ },
+ {
+  "design": "Retired Firefighter License Plate",
+  "official_name": "Retired Firefighter License Plate",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.rffplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/retired-firefighter-license-plate",
+  "my_plates_id": 2597
+ },
+ {
+  "design": "Retired Peace Officers",
+  "official_name": "Retired Peace Officers",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.rpoplt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/retired-peace-officers",
+  "my_plates_id": 2548
+ },
+ {
+  "design": "Star of Texas",
+  "official_name": "Star of Texas",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.starotex.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/star-of-texas",
+  "my_plates_id": 2334
+ },
+ {
+  "design": "Texas Constable",
+  "official_name": "Texas Constable",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.txcstbl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-constable",
+  "my_plates_id": 2342
+ },
+ {
+  "design": "Volunteer Firefighter",
+  "official_name": "Volunteer Firefighter",
+  "category": "Qualifying - Occupational",
+  "source": "https://cdn.myplates.com/plates/auto.vffp.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/volunteer-firefighter",
+  "my_plates_id": 2361
+ },
+ {
+  "design": "Amateur Radio Operator",
+  "official_name": "Amateur Radio Operator",
+  "category": "Qualifying - Other Vehicle Types",
+  "source": "https://cdn.myplates.com/plates/auto.rop.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/amateur-radio-operator",
+  "my_plates_id": 2380
+ },
+ {
+  "design": "11th Armored Cavalry Regiment",
+  "official_name": "11th Armored Cavalry Regiment",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.11thcavy.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/11th-armored-cavalry-regiment",
+  "my_plates_id": 2119
+ },
+ {
+  "design": "173rd Airborne Brigade",
+  "official_name": "173rd Airborne Brigade",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.173ab.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/173rd-airborne-brigade",
+  "my_plates_id": 2120
+ },
+ {
+  "design": "36th Infantry Division",
+  "official_name": "36th Infantry Division",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.36thinfd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/36th-infantry-division",
+  "my_plates_id": 2121
+ },
+ {
+  "design": "75th Army Ranger Regiment",
+  "official_name": "75th Army Ranger Regiment",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.75r.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/75th-army-ranger-regiment",
+  "my_plates_id": 2588
+ },
+ {
+  "design": "Air Force Cross",
+  "official_name": "Air Force Cross",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.lvafcrs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/air-force-cross",
+  "my_plates_id": 2122
+ },
+ {
+  "design": "Air Medal",
+  "official_name": "Air Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.airmedal.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/air-medal",
+  "my_plates_id": 2123
+ },
+ {
+  "design": "Air Medal with Valor",
+  "official_name": "Air Medal with Valor",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.airmdlv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/air-medal-with-valor",
+  "my_plates_id": 2124
+ },
+ {
+  "design": "Airman's Medal",
+  "official_name": "Airman's Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.airmansm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/airmans-medal",
+  "my_plates_id": 2126
+ },
+ {
+  "design": "Armed Forces Expeditionary Medal",
+  "official_name": "Armed Forces Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.armexmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/armed-forces-expeditionary-medal",
+  "my_plates_id": 2130
+ },
+ {
+  "design": "Armed Forces Reserve",
+  "official_name": "Armed Forces Reserve",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.armres.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/armed-forces-reserve",
+  "my_plates_id": 2131
+ },
+ {
+  "design": "Armed Forces Service Medal",
+  "official_name": "Armed Forces Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.armsvmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/armed-forces-service-medal",
+  "my_plates_id": 2132
+ },
+ {
+  "design": "Army Distinguished Service Cross Medal",
+  "official_name": "Army Distinguished Service Cross Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.lvarmcrs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/army-distinguished-service-cross-medal",
+  "my_plates_id": 2133
+ },
+ {
+  "design": "Army Of Occupation Medal",
+  "official_name": "Army Of Occupation Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.armyoc.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/army-of-occupation-medal",
+  "my_plates_id": 2134
+ },
+ {
+  "design": "Army Special Forces",
+  "official_name": "Army Special Forces",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.asf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/army-special-forces",
+  "my_plates_id": 2384
+ },
+ {
+  "design": "Borinqueneers Congressional Gold Medal",
+  "official_name": "Borinqueneers Congressional Gold Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.bgm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/borinqueneers-congressional-gold-medal",
+  "my_plates_id": 2393
+ },
+ {
+  "design": "Bronze Star Medal",
+  "official_name": "Bronze Star Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.bronze.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/bronze-star-medal",
+  "my_plates_id": 2136
+ },
+ {
+  "design": "Bronze Star Medal with Valor",
+  "official_name": "Bronze Star Medal with Valor",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.bronzv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/bronze-star-medal-with-valor",
+  "my_plates_id": 2137
+ },
+ {
+  "design": "China Service Medal",
+  "official_name": "China Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.china.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/china-service-medal",
+  "my_plates_id": 2139
+ },
+ {
+  "design": "Civil Air Patrol",
+  "official_name": "Civil Air Patrol",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cvlpat.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/civil-air-patrol",
+  "my_plates_id": 2345
+ },
+ {
+  "design": "Coast Guard Auxiliary",
+  "official_name": "Coast Guard Auxiliary",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.uscga.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/coast-guard-auxiliary",
+  "my_plates_id": 2351
+ },
+ {
+  "design": "Coast Guard Medal",
+  "official_name": "Coast Guard Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.coastmd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/coast-guard-medal",
+  "my_plates_id": 2148
+ },
+ {
+  "design": "Combat Action Badge",
+  "official_name": "Combat Action Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmbacbdg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/combat-action-badge",
+  "my_plates_id": 2149
+ },
+ {
+  "design": "Combat Action Medal",
+  "official_name": "Combat Action Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmbacmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/combat-action-medal",
+  "my_plates_id": 2150
+ },
+ {
+  "design": "Combat Action Ribbon, Coast Guard",
+  "official_name": "Combat Action Ribbon, Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmbacrbg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/combat-action-ribbon,-coast-guard",
+  "my_plates_id": 2151
+ },
+ {
+  "design": "Combat Action Ribbon, Navy and Marine Corps",
+  "official_name": "Combat Action Ribbon, Navy and Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmbacrbn.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/combat-action-ribbon,-navy-and-marine-corps",
+  "my_plates_id": 2152
+ },
+ {
+  "design": "Combat Infantryman Badge",
+  "official_name": "Combat Infantryman Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmbinfbd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/combat-infantryman-badge",
+  "my_plates_id": 2153
+ },
+ {
+  "design": "Combat Medical Badge",
+  "official_name": "Combat Medical Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmbatmed.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/combat-medical-badge",
+  "my_plates_id": 2154
+ },
+ {
+  "design": "Commendation Medal Air Force",
+  "official_name": "Commendation Medal Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmdair.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-air-force",
+  "my_plates_id": 2155
+ },
+ {
+  "design": "Commendation Medal Army",
+  "official_name": "Commendation Medal Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmdarm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-army",
+  "my_plates_id": 2156
+ },
+ {
+  "design": "Commendation Medal Coast Guard",
+  "official_name": "Commendation Medal Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmdcgd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-coast-guard",
+  "my_plates_id": 2157
+ },
+ {
+  "design": "Commendation Medal for Joint Services",
+  "official_name": "Commendation Medal for Joint Services",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmdjsv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-for-joint-services",
+  "my_plates_id": 2158
+ },
+ {
+  "design": "Commendation Medal Navy and Marine Corps",
+  "official_name": "Commendation Medal Navy and Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmdnav.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-navy-and-marine-corps",
+  "my_plates_id": 2159
+ },
+ {
+  "design": "Commendation Medal with Valor, Air Force",
+  "official_name": "Commendation Medal with Valor, Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmlvaf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-with-valor,-air-force",
+  "my_plates_id": 2142
+ },
+ {
+  "design": "Commendation Medal with Valor, Army",
+  "official_name": "Commendation Medal with Valor, Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmlvar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-with-valor,-army",
+  "my_plates_id": 2143
+ },
+ {
+  "design": "Commendation Medal with Valor, Coast Guard",
+  "official_name": "Commendation Medal with Valor, Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmlvcg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-with-valor,-coast-guard",
+  "my_plates_id": 2144
+ },
+ {
+  "design": "Commendation Medal with Valor, Joint Services",
+  "official_name": "Commendation Medal with Valor, Joint Services",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmlvjs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-with-valor,-joint-services",
+  "my_plates_id": 2145
+ },
+ {
+  "design": "Commendation Medal with Valor, Navy and Marine Corps",
+  "official_name": "Commendation Medal with Valor, Navy and Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.cmdmlvnv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/commendation-medal-with-valor,-navy-and-marine-corps",
+  "my_plates_id": 2146
+ },
+ {
+  "design": "Defense Superior Service Medal",
+  "official_name": "Defense Superior Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dssmedal.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/defense-superior-service-medal",
+  "my_plates_id": 2167
+ },
+ {
+  "design": "Desert Storm National Defense Service Medal",
+  "official_name": "Desert Storm National Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ndsmddst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/desert-storm-national-defense-service-medal",
+  "my_plates_id": 2308
+ },
+ {
+  "design": "Desert Storm Southwest Asia Service Medal",
+  "official_name": "Desert Storm Southwest Asia Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.swasidst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/desert-storm-southwest-asia-service-medal",
+  "my_plates_id": 2340
+ },
+ {
+  "design": "Disabled Veteran",
+  "official_name": "Disabled Veteran",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvp.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran",
+  "my_plates_id": 2169
+ },
+ {
+  "design": "Disabled Veteran - Air Medal",
+  "official_name": "Disabled Veteran - Air Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvairmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-air-medal",
+  "my_plates_id": 2183
+ },
+ {
+  "design": "Disabled Veteran - Navy",
+  "official_name": "Disabled Veteran - Navy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvusn.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-navy",
+  "my_plates_id": 2260
+ },
+ {
+  "design": "Disabled Veteran - Surviving Spouse",
+  "official_name": "Disabled Veteran - Surviving Spouse",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.spousedv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-surviving-spouse",
+  "my_plates_id": 2339
+ },
+ {
+  "design": "Disabled Veteran - U.S. Air Force",
+  "official_name": "Disabled Veteran - U.S. Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvusaf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-air-force",
+  "my_plates_id": 2256
+ },
+ {
+  "design": "Disabled Veteran - U.S. Air Force Academy",
+  "official_name": "Disabled Veteran - U.S. Air Force Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmlacmy0260.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-air-force-academy",
+  "my_plates_id": 2234
+ },
+ {
+  "design": "Disabled Veteran - U.S. Army",
+  "official_name": "Disabled Veteran - U.S. Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvusar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-army",
+  "my_plates_id": 2257
+ },
+ {
+  "design": "Disabled Veteran - U.S. Army Ranger",
+  "official_name": "Disabled Veteran - U.S. Army Ranger",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvur.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-army-ranger",
+  "my_plates_id": 2592
+ },
+ {
+  "design": "Disabled Veteran - U.S. Coast Guard",
+  "official_name": "Disabled Veteran - U.S. Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvuscg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-coast-guard",
+  "my_plates_id": 2258
+ },
+ {
+  "design": "Disabled Veteran - U.S. Coast Guard Academy",
+  "official_name": "Disabled Veteran - U.S. Coast Guard Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmlacmy0261.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-coast-guard-academy",
+  "my_plates_id": 2235
+ },
+ {
+  "design": "Disabled Veteran - U.S. Marine Corps",
+  "official_name": "Disabled Veteran - U.S. Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvusmc.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-marine-corps",
+  "my_plates_id": 2259
+ },
+ {
+  "design": "Disabled Veteran - U.S. Merchant Marine Academy",
+  "official_name": "Disabled Veteran - U.S. Merchant Marine Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmlacmy0262.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-merchant-marine-academy",
+  "my_plates_id": 2236
+ },
+ {
+  "design": "Disabled Veteran - U.S. Military Academy",
+  "official_name": "Disabled Veteran - U.S. Military Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmlacmy0263.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-military-academy",
+  "my_plates_id": 2237
+ },
+ {
+  "design": "Disabled Veteran - U.S. Naval Academy",
+  "official_name": "Disabled Veteran - U.S. Naval Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmlacmy0264.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-us-naval-academy",
+  "my_plates_id": 2238
+ },
+ {
+  "design": "Disabled Veteran 75th Army Ranger Regiment",
+  "official_name": "Disabled Veteran 75th Army Ranger Regiment",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dv75r.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-75th-army-ranger-regiment",
+  "my_plates_id": 2589
+ },
+ {
+  "design": "Disabled Veteran with Air Medal with Valor",
+  "official_name": "Disabled Veteran with Air Medal with Valor",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvairv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-air-medal-with-valor",
+  "my_plates_id": 2184
+ },
+ {
+  "design": "Disabled Veteran with Airman's Medal",
+  "official_name": "Disabled Veteran with Airman's Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvairmns.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-airmans-medal",
+  "my_plates_id": 2185
+ },
+ {
+  "design": "Disabled Veteran with Armed Forces Expeditionary Medal",
+  "official_name": "Disabled Veteran with Armed Forces Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvaexmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-armed-forces-expeditionary-medal",
+  "my_plates_id": 2186
+ },
+ {
+  "design": "Disabled Veteran with Armed Forces Service Medal",
+  "official_name": "Disabled Veteran with Armed Forces Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvasvmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-armed-forces-service-medal",
+  "my_plates_id": 2187
+ },
+ {
+  "design": "Disabled Veteran with Army of Occupation Medal",
+  "official_name": "Disabled Veteran with Army of Occupation Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvaoc.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-army-of-occupation-medal",
+  "my_plates_id": 2189
+ },
+ {
+  "design": "Disabled Veteran with Bronze Star Medal",
+  "official_name": "Disabled Veteran with Bronze Star Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvbrst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-bronze-star-medal",
+  "my_plates_id": 2190
+ },
+ {
+  "design": "Disabled Veteran with Bronze Star Medal with Valor",
+  "official_name": "Disabled Veteran with Bronze Star Medal with Valor",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvbrsv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-bronze-star-medal-with-valor",
+  "my_plates_id": 2191
+ },
+ {
+  "design": "Disabled Veteran with China Service Medal",
+  "official_name": "Disabled Veteran with China Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvchina.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-china-service-medal",
+  "my_plates_id": 2192
+ },
+ {
+  "design": "Disabled Veteran with Coast Guard Medal",
+  "official_name": "Disabled Veteran with Coast Guard Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcoastg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-coast-guard-medal",
+  "my_plates_id": 2201
+ },
+ {
+  "design": "Disabled Veteran with Combat Action Badge",
+  "official_name": "Disabled Veteran with Combat Action Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcombat.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-combat-action-badge",
+  "my_plates_id": 2202
+ },
+ {
+  "design": "Disabled Veteran with Combat Action Medal",
+  "official_name": "Disabled Veteran with Combat Action Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcombam.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-combat-action-medal",
+  "my_plates_id": 2203
+ },
+ {
+  "design": "Disabled Veteran with Combat Action Ribbon, Coast Guard",
+  "official_name": "Disabled Veteran with Combat Action Ribbon, Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcombar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-combat-action-ribbon,-coast-guard",
+  "my_plates_id": 2204
+ },
+ {
+  "design": "Disabled Veteran with Combat Action Ribbon, Navy and Marine Corps",
+  "official_name": "Disabled Veteran with Combat Action Ribbon, Navy and Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmrbnm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-combat-action-ribbon,-navy-and-marine-corps",
+  "my_plates_id": 2205
+ },
+ {
+  "design": "Disabled Veteran with Combat Infantryman Badge",
+  "official_name": "Disabled Veteran with Combat Infantryman Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmbtib.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-combat-infantryman-badge",
+  "my_plates_id": 2206
+ },
+ {
+  "design": "Disabled Veteran with Combat Medical Badge",
+  "official_name": "Disabled Veteran with Combat Medical Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmbmed.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-combat-medical-badge",
+  "my_plates_id": 2207
+ },
+ {
+  "design": "Disabled Veteran with Commendation Medal with Valor Joint Services",
+  "official_name": "Disabled Veteran with Commendation Medal with Valor Joint Services",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmdljs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-commendation-medal-with-valor-joint-services",
+  "my_plates_id": 2196
+ },
+ {
+  "design": "Disabled Veteran with Commendation Medal with Valor, Air Force",
+  "official_name": "Disabled Veteran with Commendation Medal with Valor, Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmvafe.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-commendation-medal-with-valor,-air-force",
+  "my_plates_id": 2193
+ },
+ {
+  "design": "Disabled Veteran with Commendation Medal with Valor, Army",
+  "official_name": "Disabled Veteran with Commendation Medal with Valor, Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmvary.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-commendation-medal-with-valor,-army",
+  "my_plates_id": 2194
+ },
+ {
+  "design": "Disabled Veteran with Commendation Medal with Valor, Coast Guard",
+  "official_name": "Disabled Veteran with Commendation Medal with Valor, Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmvcg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-commendation-medal-with-valor,-coast-guard",
+  "my_plates_id": 2195
+ },
+ {
+  "design": "Disabled Veteran with Commendation Medal with Valor, Navy and Marine Corps",
+  "official_name": "Disabled Veteran with Commendation Medal with Valor, Navy and Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmvnvy.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-commendation-medal-with-valor,-navy-and-marine-corps",
+  "my_plates_id": 2197
+ },
+ {
+  "design": "Disabled Veteran with Defense Superior Service Medal",
+  "official_name": "Disabled Veteran with Defense Superior Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdss.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-defense-superior-service-medal",
+  "my_plates_id": 2213
+ },
+ {
+  "design": "Disabled Veteran with Desert Storm National Defense Service Medal",
+  "official_name": "Disabled Veteran with Desert Storm National Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvndsmds.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-desert-storm-national-defense-service-medal",
+  "my_plates_id": 2243
+ },
+ {
+  "design": "Disabled Veteran with Desert Storm Southwest Asia Service Medal",
+  "official_name": "Disabled Veteran with Desert Storm Southwest Asia Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvswamdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-desert-storm-southwest-asia-service-medal",
+  "my_plates_id": 2254
+ },
+ {
+  "design": "Disabled Veteran with Distinguised Flying Cross Medal",
+  "official_name": "Disabled Veteran with Distinguised Flying Cross Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvflycrs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguised-flying-cross-medal",
+  "my_plates_id": 2216
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Flying Cross Medal with Valor",
+  "official_name": "Disabled Veteran with Distinguished Flying Cross Medal with Valor",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvflycvr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-flying-cross-medal-with-valor",
+  "my_plates_id": 2215
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Service Medal, Air Force",
+  "official_name": "Disabled Veteran with Distinguished Service Medal, Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdsaf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-service-medal,-air-force",
+  "my_plates_id": 2217
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Service Medal, Army",
+  "official_name": "Disabled Veteran with Distinguished Service Medal, Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdsar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-service-medal,-army",
+  "my_plates_id": 2218
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Service Medal, Coast Guard",
+  "official_name": "Disabled Veteran with Distinguished Service Medal, Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdscg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-service-medal,-coast-guard",
+  "my_plates_id": 2219
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Service Medal, Department of Defense",
+  "official_name": "Disabled Veteran with Distinguished Service Medal, Department of Defense",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdsdod.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-service-medal,-department-of-defense",
+  "my_plates_id": 2220
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Service Medal, Department of Homeland Security",
+  "official_name": "Disabled Veteran with Distinguished Service Medal, Department of Homeland Security",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdsmdhs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-service-medal,-department-of-homeland-security",
+  "my_plates_id": 2221
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Service Medal, Department of Transportation",
+  "official_name": "Disabled Veteran with Distinguished Service Medal, Department of Transportation",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdsdot.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-service-medal,-department-of-transportation",
+  "my_plates_id": 2222
+ },
+ {
+  "design": "Disabled Veteran with Distinguished Service Medal, Navy",
+  "official_name": "Disabled Veteran with Distinguished Service Medal, Navy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdsnv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-distinguished-service-medal,-navy",
+  "my_plates_id": 2223
+ },
+ {
+  "design": "Disabled Veteran with Global War on Terrorism Expeditionary Medal",
+  "official_name": "Disabled Veteran with Global War on Terrorism Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvgwtmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-global-war-on-terrorism-expeditionary-medal",
+  "my_plates_id": 2224
+ },
+ {
+  "design": "Disabled Veteran with Global War on Terrorism Service Medal",
+  "official_name": "Disabled Veteran with Global War on Terrorism Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvgwtsml.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-global-war-on-terrorism-service-medal",
+  "my_plates_id": 2225
+ },
+ {
+  "design": "Disabled Veteran with Inherent Resolve Campaign Medal",
+  "official_name": "Disabled Veteran with Inherent Resolve Campaign Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvinrmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-inherent-resolve-campaign-medal",
+  "my_plates_id": 2226
+ },
+ {
+  "design": "Disabled Veteran with Korean Defense Service Medal",
+  "official_name": "Disabled Veteran with Korean Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvkrdsmd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-korean-defense-service-medal",
+  "my_plates_id": 2227
+ },
+ {
+  "design": "Disabled Veteran with Korean Service Medal",
+  "official_name": "Disabled Veteran with Korean Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvkorsmd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-korean-service-medal",
+  "my_plates_id": 2228
+ },
+ {
+  "design": "Disabled Veteran with Korean War National Defense Service Medal",
+  "official_name": "Disabled Veteran with Korean War National Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvndskwr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-korean-war-national-defense-service-medal",
+  "my_plates_id": 2241
+ },
+ {
+  "design": "Disabled Veteran with Kosovo Campaign Medal",
+  "official_name": "Disabled Veteran with Kosovo Campaign Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvkocmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-kosovo-campaign-medal",
+  "my_plates_id": 2229
+ },
+ {
+  "design": "Disabled Veteran with Legion of Merit Medal",
+  "official_name": "Disabled Veteran with Legion of Merit Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvlgnmrt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-legion-of-merit-medal",
+  "my_plates_id": 2230
+ },
+ {
+  "design": "Disabled Veteran with Legion of Valor - Air Force Cross Medal",
+  "official_name": "Disabled Veteran with Legion of Valor - Air Force Cross Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvafcrs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-legion-of-valor-air-force-cross-medal",
+  "my_plates_id": 2182
+ },
+ {
+  "design": "Disabled Veteran with Legion of Valor - Army Distinguished Service Cross",
+  "official_name": "Disabled Veteran with Legion of Valor - Army Distinguished Service Cross",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvarmycr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-legion-of-valor-army-distinguished-service-cross",
+  "my_plates_id": 2188
+ },
+ {
+  "design": "Disabled Veteran with Legion of Valor - Navy Cross Medal",
+  "official_name": "Disabled Veteran with Legion of Valor - Navy Cross Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvnavycr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-legion-of-valor-navy-cross-medal",
+  "my_plates_id": 2244
+ },
+ {
+  "design": "Disabled Veteran with Marine Corps Expeditionary Medal",
+  "official_name": "Disabled Veteran with Marine Corps Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmcexdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-marine-corps-expeditionary-medal",
+  "my_plates_id": 2231
+ },
+ {
+  "design": "Disabled Veteran with Master Army Aviator Badge",
+  "official_name": "Disabled Veteran with Master Army Aviator Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmstaa.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-master-army-aviator-badge",
+  "my_plates_id": 2232
+ },
+ {
+  "design": "Disabled Veteran with Medal of Honor - Air Force",
+  "official_name": "Disabled Veteran with Medal of Honor - Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmhair.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-medal-of-honor-air-force",
+  "my_plates_id": 2198
+ },
+ {
+  "design": "Disabled Veteran with Medal of Honor - Army",
+  "official_name": "Disabled Veteran with Medal of Honor - Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmhar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-medal-of-honor-army",
+  "my_plates_id": 2199
+ },
+ {
+  "design": "Disabled Veteran with Medal of Honor - Navy",
+  "official_name": "Disabled Veteran with Medal of Honor - Navy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvcmhnav.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-medal-of-honor-navy",
+  "my_plates_id": 2200
+ },
+ {
+  "design": "Disabled Veteran with Merchant Marine Expeditionary Medal",
+  "official_name": "Disabled Veteran with Merchant Marine Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmmexdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-merchant-marine-expeditionary-medal",
+  "my_plates_id": 2240
+ },
+ {
+  "design": "Disabled Veteran with Meritorious Service Medal",
+  "official_name": "Disabled Veteran with Meritorious Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmersvm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-meritorious-service-medal",
+  "my_plates_id": 2233
+ },
+ {
+  "design": "Disabled Veteran with Military Outstanding Volunteer Service Medal",
+  "official_name": "Disabled Veteran with Military Outstanding Volunteer Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmilvml.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-military-outstanding-volunteer-service-medal",
+  "my_plates_id": 2239
+ },
+ {
+  "design": "Disabled Veteran with Navy and Marine Corps Medal",
+  "official_name": "Disabled Veteran with Navy and Marine Corps Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvnavmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-navy-and-marine-corps-medal",
+  "my_plates_id": 2246
+ },
+ {
+  "design": "Disabled Veteran with Navy Expeditionary Medal",
+  "official_name": "Disabled Veteran with Navy Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvnexmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-navy-expeditionary-medal",
+  "my_plates_id": 2245
+ },
+ {
+  "design": "Disabled Veteran with Nuclear Deterrence Operations Service Medal",
+  "official_name": "Disabled Veteran with Nuclear Deterrence Operations Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvnuc.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-nuclear-deterrence-operations-service-medal",
+  "my_plates_id": 2247
+ },
+ {
+  "design": "Disabled Veteran with Operation Enduring Freedom Medal",
+  "official_name": "Disabled Veteran with Operation Enduring Freedom Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvopenfm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-operation-enduring-freedom-medal",
+  "my_plates_id": 2248
+ },
+ {
+  "design": "Disabled Veteran with Operation Iraqi Freedom Medal",
+  "official_name": "Disabled Veteran with Operation Iraqi Freedom Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvopifmd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-operation-iraqi-freedom-medal",
+  "my_plates_id": 2249
+ },
+ {
+  "design": "Disabled Veteran with Prisoner of War Medal",
+  "official_name": "Disabled Veteran with Prisoner of War Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvpowmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-prisoner-of-war-medal",
+  "my_plates_id": 2250
+ },
+ {
+  "design": "Disabled Veteran with Purple Heart Medal",
+  "official_name": "Disabled Veteran with Purple Heart Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvpurhrt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-purple-heart-medal",
+  "my_plates_id": 2251
+ },
+ {
+  "design": "Disabled Veteran with Silver Star Medal",
+  "official_name": "Disabled Veteran with Silver Star Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvsilvst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-silver-star-medal",
+  "my_plates_id": 2252
+ },
+ {
+  "design": "Disabled Veteran with Soldier's Medal",
+  "official_name": "Disabled Veteran with Soldier's Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvsoldmd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-soldiers-medal",
+  "my_plates_id": 2253
+ },
+ {
+  "design": "Disabled Veteran with Vietnam Service Medal",
+  "official_name": "Disabled Veteran with Vietnam Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvvietsm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-vietnam-service-medal",
+  "my_plates_id": 2261
+ },
+ {
+  "design": "Disabled Veteran with Vietnam War National Defense Service Medal",
+  "official_name": "Disabled Veteran with Vietnam War National Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvndsvwr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-with-vietnam-war-national-defense-service-medal",
+  "my_plates_id": 2242
+ },
+ {
+  "design": "Disabled Veteran wth Meritorious Service Medal, Defense",
+  "official_name": "Disabled Veteran wth Meritorious Service Medal, Defense",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdfmrsv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran-wth-meritorious-service-medal,-defense",
+  "my_plates_id": 2214
+ },
+ {
+  "design": "Disabled Veteran, 11th Armored Cavalry Regiment",
+  "official_name": "Disabled Veteran, 11th Armored Cavalry Regiment",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dv11thcv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-veteran,-11th-armored-cavalry-regiment",
+  "my_plates_id": 2179
+ },
+ {
+  "design": "Disabled Woman Veteran",
+  "official_name": "Disabled Woman Veteran",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvwomanv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/disabled-woman-veteran",
+  "my_plates_id": 2262
+ },
+ {
+  "design": "Distinguished Flying Cross Medal",
+  "official_name": "Distinguished Flying Cross Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dflycrs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-flying-cross-medal",
+  "my_plates_id": 2176
+ },
+ {
+  "design": "Distinguished Flying Cross Medal with Valor",
+  "official_name": "Distinguished Flying Cross Medal with Valor",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.flycrssv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-flying-cross-medal-with-valor",
+  "my_plates_id": 2170
+ },
+ {
+  "design": "Distinguished Service Medal - Air Force",
+  "official_name": "Distinguished Service Medal - Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsmairf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-service-medal-air-force",
+  "my_plates_id": 2174
+ },
+ {
+  "design": "Distinguished Service Medal - Army",
+  "official_name": "Distinguished Service Medal - Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsmarmy.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-service-medal-army",
+  "my_plates_id": 2177
+ },
+ {
+  "design": "Distinguished Service Medal - Coast Guard",
+  "official_name": "Distinguished Service Medal - Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsmcg.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-service-medal-coast-guard",
+  "my_plates_id": 2175
+ },
+ {
+  "design": "Distinguished Service Medal - Department of Defense",
+  "official_name": "Distinguished Service Medal - Department of Defense",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsmdod.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-service-medal-department-of-defense",
+  "my_plates_id": 2171
+ },
+ {
+  "design": "Distinguished Service Medal - Department of Homeland Security",
+  "official_name": "Distinguished Service Medal - Department of Homeland Security",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsmdohs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-service-medal-department-of-homeland-security",
+  "my_plates_id": 2172
+ },
+ {
+  "design": "Distinguished Service Medal - Department of Transportation",
+  "official_name": "Distinguished Service Medal - Department of Transportation",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsmdot.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-service-medal-department-of-transportation",
+  "my_plates_id": 2173
+ },
+ {
+  "design": "Distinguished Service Medal - Navy",
+  "official_name": "Distinguished Service Medal - Navy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsmnavy.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/distinguished-service-medal-navy",
+  "my_plates_id": 2178
+ },
+ {
+  "design": "DV - Borinqueneers Congressional Gold Medal",
+  "official_name": "DV - Borinqueneers Congressional Gold Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvbgm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-borinqueneers-congressional-gold-medal",
+  "my_plates_id": 2394
+ },
+ {
+  "design": "DV - Navy Submarine Services Enlisted",
+  "official_name": "DV - Navy Submarine Services Enlisted",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvnse.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-navy-submarine-services-enlisted",
+  "my_plates_id": 2397
+ },
+ {
+  "design": "DV - Navy Submarine Services Officer",
+  "official_name": "DV - Navy Submarine Services Officer",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvnso.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-navy-submarine-services-officer",
+  "my_plates_id": 2395
+ },
+ {
+  "design": "DV - Presidential Service Badge",
+  "official_name": "DV - Presidential Service Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvpsb.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-presidential-service-badge",
+  "my_plates_id": 2399
+ },
+ {
+  "design": "DV Army Special Forces",
+  "official_name": "DV Army Special Forces",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvasf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-army-special-forces",
+  "my_plates_id": 2385
+ },
+ {
+  "design": "DV Federal Humanitarian Service Medal",
+  "official_name": "DV Federal Humanitarian Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvhsm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-federal-humanitarian-service-medal",
+  "my_plates_id": 2521
+ },
+ {
+  "design": "DV Lone Star Distinguished Service Medal",
+  "official_name": "DV Lone Star Distinguished Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvdsm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-lone-star-distinguished-service-medal",
+  "my_plates_id": 2519
+ },
+ {
+  "design": "DV Operation Freedoms Sentinel",
+  "official_name": "DV Operation Freedoms Sentinel",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvofs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-operation-freedoms-sentinel",
+  "my_plates_id": 2538
+ },
+ {
+  "design": "DV Texas Homeland Defense Service Medal",
+  "official_name": "DV Texas Homeland Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvhml.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-texas-homeland-defense-service-medal",
+  "my_plates_id": 2520
+ },
+ {
+  "design": "DV Texas Humanitarian Service Medal",
+  "official_name": "DV Texas Humanitarian Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvthm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-texas-humanitarian-service-medal",
+  "my_plates_id": 2541
+ },
+ {
+  "design": "DV Texas Medal of Merit",
+  "official_name": "DV Texas Medal of Merit",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvmom.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-texas-medal-of-merit",
+  "my_plates_id": 2537
+ },
+ {
+  "design": "DV Texas Outstanding Service Medal",
+  "official_name": "DV Texas Outstanding Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvosm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-texas-outstanding-service-medal",
+  "my_plates_id": 2539
+ },
+ {
+  "design": "DV Texas Superior Service Medal",
+  "official_name": "DV Texas Superior Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvssm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-texas-superior-service-medal",
+  "my_plates_id": 2540
+ },
+ {
+  "design": "DV U.S Paratrooper",
+  "official_name": "DV U.S Paratrooper",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvair.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-us-paratrooper",
+  "my_plates_id": 2516
+ },
+ {
+  "design": "DV U.S Paratrooper Master",
+  "official_name": "DV U.S Paratrooper Master",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvarbm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-us-paratrooper-master",
+  "my_plates_id": 2517
+ },
+ {
+  "design": "DV U.S Paratrooper Senior",
+  "official_name": "DV U.S Paratrooper Senior",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvarbs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-us-paratrooper-senior",
+  "my_plates_id": 2518
+ },
+ {
+  "design": "DV U.S. Space Force",
+  "official_name": "DV U.S. Space Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dvussf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dv-us-space-force",
+  "my_plates_id": 3575
+ },
+ {
+  "design": "Federal Humanitarian Service Medal",
+  "official_name": "Federal Humanitarian Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.hsm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/federal-humanitarian-service-medal",
+  "my_plates_id": 2543
+ },
+ {
+  "design": "Global War on Terrorism Expeditionary Medal",
+  "official_name": "Global War on Terrorism Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.gwtexmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/global-war-on-terrorism-expeditionary-medal",
+  "my_plates_id": 2271
+ },
+ {
+  "design": "Global War on Terrorism Service Medal",
+  "official_name": "Global War on Terrorism Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.gwtsvmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/global-war-on-terrorism-service-medal",
+  "my_plates_id": 2272
+ },
+ {
+  "design": "Gold Star Family",
+  "official_name": "Gold Star Family",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.gldstrfm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/gold-star-family",
+  "my_plates_id": 2273
+ },
+ {
+  "design": "Gold Star Father",
+  "official_name": "Gold Star Father",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.gstrfath.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/gold-star-father",
+  "my_plates_id": 2274
+ },
+ {
+  "design": "Gold Star Mother",
+  "official_name": "Gold Star Mother",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.goldstar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/gold-star-mother",
+  "my_plates_id": 2275
+ },
+ {
+  "design": "Gold Star Spouse",
+  "official_name": "Gold Star Spouse",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.gldstrsp.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/gold-star-spouse",
+  "my_plates_id": 2276
+ },
+ {
+  "design": "Honorably Discharged U.S. Air Force",
+  "official_name": "Honorably Discharged U.S. Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.husair.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/honorably-discharged-us-air-force",
+  "my_plates_id": 2278
+ },
+ {
+  "design": "Honorably Discharged U.S. Army",
+  "official_name": "Honorably Discharged U.S. Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.husarm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/honorably-discharged-us-army",
+  "my_plates_id": 2279
+ },
+ {
+  "design": "Honorably Discharged U.S. Coast Guard",
+  "official_name": "Honorably Discharged U.S. Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.huscst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/honorably-discharged-us-coast-guard",
+  "my_plates_id": 2280
+ },
+ {
+  "design": "Honorably Discharged U.S. Marine Corps",
+  "official_name": "Honorably Discharged U.S. Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.husmrn.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/honorably-discharged-us-marine-corps",
+  "my_plates_id": 2281
+ },
+ {
+  "design": "Honorably Discharged U.S. Navy",
+  "official_name": "Honorably Discharged U.S. Navy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.husnvy.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/honorably-discharged-us-navy",
+  "my_plates_id": 2282
+ },
+ {
+  "design": "Inherent Resolve Campaign Medal",
+  "official_name": "Inherent Resolve Campaign Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.inresmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/inherent-resolve-campaign-medal",
+  "my_plates_id": 2284
+ },
+ {
+  "design": "Korean Defense Service Medal",
+  "official_name": "Korean Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.kordesvm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/korean-defense-service-medal",
+  "my_plates_id": 2287
+ },
+ {
+  "design": "Korean Service Medal",
+  "official_name": "Korean Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.korsvmed.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/korean-service-medal",
+  "my_plates_id": 2288
+ },
+ {
+  "design": "Korean War National Defense Service Medal",
+  "official_name": "Korean War National Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ndsmdkor.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/korean-war-national-defense-service-medal",
+  "my_plates_id": 2309
+ },
+ {
+  "design": "Kosovo Campaign Medal",
+  "official_name": "Kosovo Campaign Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.kocmpmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/kosovo-campaign-medal",
+  "my_plates_id": 2289
+ },
+ {
+  "design": "Legion of Merit Medal",
+  "official_name": "Legion of Merit Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.lgnmerit.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/legion-of-merit-medal",
+  "my_plates_id": 2290
+ },
+ {
+  "design": "Lone Star Distinguished Service Medal",
+  "official_name": "Lone Star Distinguished Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.dsm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-distinguished-service-medal",
+  "my_plates_id": 2515
+ },
+ {
+  "design": "Marine Corps Expeditionary Medal",
+  "official_name": "Marine Corps Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mcexpmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/marine-corps-expeditionary-medal",
+  "my_plates_id": 2293
+ },
+ {
+  "design": "Marine Corps League",
+  "official_name": "Marine Corps League",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mcl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/marine-corps-league",
+  "my_plates_id": 2294
+ },
+ {
+  "design": "Master Army Aviator",
+  "official_name": "Master Army Aviator",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mstaa.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/master-army-aviator",
+  "my_plates_id": 2295
+ },
+ {
+  "design": "Merchant Marine",
+  "official_name": "Merchant Marine",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mermarin.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/merchant-marine",
+  "my_plates_id": 2296
+ },
+ {
+  "design": "Merchant Marine Expeditionary Medal",
+  "official_name": "Merchant Marine Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mmexpmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/merchant-marine-expeditionary-medal",
+  "my_plates_id": 2297
+ },
+ {
+  "design": "Meritorious Service Medal",
+  "official_name": "Meritorious Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.meritsvc.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/meritorious-service-medal",
+  "my_plates_id": 2298
+ },
+ {
+  "design": "Meritorious Service Medal - Defense",
+  "official_name": "Meritorious Service Medal - Defense",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.meritsvcd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/meritorious-service-medal-defense",
+  "my_plates_id": 2166
+ },
+ {
+  "design": "Military Outstanding Volunteer Service Medal",
+  "official_name": "Military Outstanding Volunteer Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.milvsmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/military-outstanding-volunteer-service-medal",
+  "my_plates_id": 2299
+ },
+ {
+  "design": "Navy & Marine Corps Achievement Medal",
+  "official_name": "Navy & Marine Corps Achievement Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.nam.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/navy--marine-corps-achievement-medal",
+  "my_plates_id": 2594
+ },
+ {
+  "design": "Navy and Marine Corps Medal",
+  "official_name": "Navy and Marine Corps Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.navymedl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/navy-and-marine-corps-medal",
+  "my_plates_id": 2313
+ },
+ {
+  "design": "Navy Cross Medal",
+  "official_name": "Navy Cross Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.lvnvycrs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/navy-cross-medal",
+  "my_plates_id": 2311
+ },
+ {
+  "design": "Navy Expeditionary Medal",
+  "official_name": "Navy Expeditionary Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.nvyexmdl.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/navy-expeditionary-medal",
+  "my_plates_id": 2312
+ },
+ {
+  "design": "Navy Submarine Services Enlisted",
+  "official_name": "Navy Submarine Services Enlisted",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.nse.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/navy-submarine-services-enlisted",
+  "my_plates_id": 2398
+ },
+ {
+  "design": "Navy Submarine Services Officer",
+  "official_name": "Navy Submarine Services Officer",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.nso.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/navy-submarine-services-officer",
+  "my_plates_id": 2396
+ },
+ {
+  "design": "Nuclear Deterrence Operations Service Medal",
+  "official_name": "Nuclear Deterrence Operations Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.nucdo.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/nuclear-deterrence-operations-service-medal",
+  "my_plates_id": 2314
+ },
+ {
+  "design": "Operation Enduring Afghanistan Medal",
+  "official_name": "Operation Enduring Afghanistan Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.afghan.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/operation-enduring-afghanistan-medal",
+  "my_plates_id": 2265
+ },
+ {
+  "design": "Operation Enduring Freedom",
+  "official_name": "Operation Enduring Freedom",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.freedom.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/operation-enduring-freedom",
+  "my_plates_id": 2266
+ },
+ {
+  "design": "Operation Freedom's Sentinel",
+  "official_name": "Operation Freedom's Sentinel",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ofs.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/operation-freedoms-sentinel",
+  "my_plates_id": 2545
+ },
+ {
+  "design": "Operation Iraqi Freedom Medal",
+  "official_name": "Operation Iraqi Freedom Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.irqfrdm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/operation-iraqi-freedom-medal",
+  "my_plates_id": 2316
+ },
+ {
+  "design": "Pearl Harbor Survivor",
+  "official_name": "Pearl Harbor Survivor",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.prlhrsur.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/pearl-harbor-survivor",
+  "my_plates_id": 2320
+ },
+ {
+  "design": "Presidential Service Badge",
+  "official_name": "Presidential Service Badge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.psb.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/presidential-service-badge",
+  "my_plates_id": 2400
+ },
+ {
+  "design": "Prisoner of War Medal",
+  "official_name": "Prisoner of War Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.prisoner.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/prisoner-of-war-medal",
+  "my_plates_id": 2322
+ },
+ {
+  "design": "Purple Heart Recipient Medal",
+  "official_name": "Purple Heart Recipient Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.purhrt.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/purple-heart-recipient-medal",
+  "my_plates_id": 2324
+ },
+ {
+  "design": "Silver Star Medal",
+  "official_name": "Silver Star Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.silvrstr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/silver-star-medal",
+  "my_plates_id": 2331
+ },
+ {
+  "design": "Soldier's Medal",
+  "official_name": "Soldier's Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.soldiers.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/soldiers-medal",
+  "my_plates_id": 2332
+ },
+ {
+  "design": "Texas Homeland Defense Service Medal",
+  "official_name": "Texas Homeland Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.hml.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-homeland-defense-service-medal",
+  "my_plates_id": 2542
+ },
+ {
+  "design": "Texas Humanitarian Service Medal",
+  "official_name": "Texas Humanitarian Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.thm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-humanitarian-service-medal",
+  "my_plates_id": 2550
+ },
+ {
+  "design": "Texas Medal of Merit",
+  "official_name": "Texas Medal of Merit",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mom.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-medal-of-merit",
+  "my_plates_id": 2544
+ },
+ {
+  "design": "Texas National Guard",
+  "official_name": "Texas National Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.tgp.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-national-guard",
+  "my_plates_id": 2343
+ },
+ {
+  "design": "Texas Outstanding Service Medal",
+  "official_name": "Texas Outstanding Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.osm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-outstanding-service-medal",
+  "my_plates_id": 2546
+ },
+ {
+  "design": "Texas Superior Service Medal",
+  "official_name": "Texas Superior Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ssm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-superior-service-medal",
+  "my_plates_id": 2549
+ },
+ {
+  "design": "Tomb Guard",
+  "official_name": "Tomb Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.tombgrd3.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/tomb-guard",
+  "my_plates_id": 2346
+ },
+ {
+  "design": "U.S Master Paratrooper",
+  "official_name": "U.S Master Paratrooper",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.arbms.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-master-paratrooper",
+  "my_plates_id": 2502
+ },
+ {
+  "design": "U.S Senior Paratrooper",
+  "official_name": "U.S Senior Paratrooper",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.arbsn.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-senior-paratrooper",
+  "my_plates_id": 2501
+ },
+ {
+  "design": "U.S. Air Force",
+  "official_name": "U.S. Air Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usair.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-air-force",
+  "my_plates_id": 2347
+ },
+ {
+  "design": "U.S. Air Force - Retired",
+  "official_name": "U.S. Air Force - Retired",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usafr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-air-force-retired",
+  "my_plates_id": 2325
+ },
+ {
+  "design": "U.S. Air Force Academy",
+  "official_name": "U.S. Air Force Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mlacdmy0241.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-air-force-academy",
+  "my_plates_id": 2348
+ },
+ {
+  "design": "U.S. Army",
+  "official_name": "U.S. Army",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usarm.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-army",
+  "my_plates_id": 2349
+ },
+ {
+  "design": "U.S. Army - Retired",
+  "official_name": "U.S. Army - Retired",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usarr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-army-retired",
+  "my_plates_id": 2326
+ },
+ {
+  "design": "U.S. Army Ranger",
+  "official_name": "U.S. Army Ranger",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ur.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-army-ranger",
+  "my_plates_id": 2593
+ },
+ {
+  "design": "U.S. Coast Guard",
+  "official_name": "U.S. Coast Guard",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.uscst.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-coast-guard",
+  "my_plates_id": 2350
+ },
+ {
+  "design": "U.S. Coast Guard - Retired",
+  "official_name": "U.S. Coast Guard - Retired",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.uscgr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-coast-guard-retired",
+  "my_plates_id": 2327
+ },
+ {
+  "design": "U.S. Marine Corps",
+  "official_name": "U.S. Marine Corps",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usmrn.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-marine-corps",
+  "my_plates_id": 2354
+ },
+ {
+  "design": "U.S. Marine Corps - Retired",
+  "official_name": "U.S. Marine Corps - Retired",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usmcr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-marine-corps-retired",
+  "my_plates_id": 2329
+ },
+ {
+  "design": "U.S. Military Academy",
+  "official_name": "U.S. Military Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mlacdmy0223.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-military-academy",
+  "my_plates_id": 2355
+ },
+ {
+  "design": "U.S. Naval Academy",
+  "official_name": "U.S. Naval Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mlacdmy0242.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-naval-academy",
+  "my_plates_id": 2356
+ },
+ {
+  "design": "U.S. Navy",
+  "official_name": "U.S. Navy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usnvy.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-navy",
+  "my_plates_id": 2357
+ },
+ {
+  "design": "U.S. Navy - Retired",
+  "official_name": "U.S. Navy - Retired",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.usnr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-navy-retired",
+  "my_plates_id": 2328
+ },
+ {
+  "design": "U.S. Paratrooper",
+  "official_name": "U.S. Paratrooper",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.airbrne.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-paratrooper",
+  "my_plates_id": 2125
+ },
+ {
+  "design": "U.S. Space Force",
+  "official_name": "U.S. Space Force",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ussf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-space-force",
+  "my_plates_id": 3576
+ },
+ {
+  "design": "U.S. Space Force Honorable Discharge",
+  "official_name": "U.S. Space Force Honorable Discharge",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ussfh.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-space-force-honorable-discharge",
+  "my_plates_id": 3577
+ },
+ {
+  "design": "U.S. Space Force Retired",
+  "official_name": "U.S. Space Force Retired",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ussfr.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-space-force-retired",
+  "my_plates_id": 3578
+ },
+ {
+  "design": "US Coast Guard Academy",
+  "official_name": "US Coast Guard Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mlacdmy0258.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-coast-guard-academy",
+  "my_plates_id": 2381
+ },
+ {
+  "design": "US Merchant Marine Academy",
+  "official_name": "US Merchant Marine Academy",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.mlacdmy0259.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/us-merchant-marine-academy",
+  "my_plates_id": 2382
+ },
+ {
+  "design": "Vietnam Service Medal",
+  "official_name": "Vietnam Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.viesvcmd.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/vietnam-service-medal",
+  "my_plates_id": 2359
+ },
+ {
+  "design": "Vietnam War National Defense Service Medal",
+  "official_name": "Vietnam War National Defense Service Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.ndsmdvie.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/vietnam-war-national-defense-service-medal",
+  "my_plates_id": 2310
+ },
+ {
+  "design": "Woman Veteran",
+  "official_name": "Woman Veteran",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.womvet.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/woman-veteran",
+  "my_plates_id": 2362
+ },
+ {
+  "design": "WWII Veterans Medal",
+  "official_name": "WWII Veterans Medal",
+  "category": "Qualifying - Military & Veterans",
+  "source": "https://cdn.myplates.com/plates/auto.wwii.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/wwii-veterans-medal",
+  "my_plates_id": 2363
+ },
+ {
+  "design": "Black & Gold Premium Embossed",
+  "official_name": "Black & Gold Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/auto.Embossed_GoldBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/black-gold-premium-embossed",
+  "my_plates_id": 2560
+ },
+ {
+  "design": "Black & Yellow Premium Embossed",
+  "official_name": "Black & Yellow Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/auto.Embossed_YellowBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/black-yellow-premium-embossed",
+  "my_plates_id": 2562
+ },
+ {
+  "design": "Blue & Gold Premium Embossed",
+  "official_name": "Blue & Gold Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/auto.Embossed_GoldBlue.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/blue-gold-premium-embossed",
+  "my_plates_id": 2561
+ },
+ {
+  "design": "Carbon Fiber Premium Embossed",
+  "official_name": "Carbon Fiber Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/auto.Embossed_CarbonFiber.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/carbon-fiber-premium-embossed",
+  "my_plates_id": 2566
+ },
+ {
+  "design": "Houston Texans H-Town Embossed",
+  "official_name": "Houston Texans H-Town Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/embossed.HoustonTexansCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-texans-h-town-embossed",
+  "my_plates_id": 3561
+ },
+ {
+  "design": "Lone Star Badge Black Premium Embossed",
+  "official_name": "Lone Star Badge Black Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/embossed.LoneStarBadgeBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-badge-black-premium-embossed",
+  "my_plates_id": 2570
+ },
+ {
+  "design": "Lone Star Flag Premium Embossed",
+  "official_name": "Lone Star Flag Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/embossed.LoneStarFlag.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-flag-premium-embossed",
+  "my_plates_id": 2572
+ },
+ {
+  "design": "Sand Dollar Premium Embossed",
+  "official_name": "Sand Dollar Premium Embossed",
+  "category": "My Plates Select - Premium Embossed",
+  "source": "https://cdn.myplates.com/plates/embossed.SandDollar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sand-dollar-premium-embossed",
+  "my_plates_id": 2571
+ },
+ {
+  "design": "Classic Blue Silver",
+  "official_name": "Classic Blue Silver",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.ClassicBlueSilver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/classic-blue-silver",
+  "my_plates_id": 2486
+ },
+ {
+  "design": "Classic Pink Silver",
+  "official_name": "Classic Pink Silver",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.ClassicPinkSilver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/classic-pink-silver",
+  "my_plates_id": 2487
+ },
+ {
+  "design": "Lone Star 1836",
+  "official_name": "Lone Star 1836",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStar1836.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-1836",
+  "my_plates_id": 174
+ },
+ {
+  "design": "Lone Star Black",
+  "official_name": "Lone Star Black",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-black",
+  "my_plates_id": 3
+ },
+ {
+  "design": "Lone Star Black-Silver (State of the Arts)",
+  "official_name": "Lone Star Black-Silver (State of the Arts)",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LSBlack-Silver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-black-silver",
+  "my_plates_id": 2495
+ },
+ {
+  "design": "Lone Star Blue",
+  "official_name": "Lone Star Blue",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarBlue.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-blue",
+  "my_plates_id": 32
+ },
+ {
+  "design": "Lone Star Carbon Fiber",
+  "official_name": "Lone Star Carbon Fiber",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LSCarbonFiber.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-carbon-fiber",
+  "my_plates_id": 2364
+ },
+ {
+  "design": "Lone Star Pink",
+  "official_name": "Lone Star Pink",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LargeStarPink.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-pink",
+  "my_plates_id": 105
+ },
+ {
+  "design": "Lone Star Red",
+  "official_name": "Lone Star Red",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarRed.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-red",
+  "my_plates_id": 29
+ },
+ {
+  "design": "Lone Star Silver",
+  "official_name": "Lone Star Silver",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LargeStarSilver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-silver",
+  "my_plates_id": 83
+ },
+ {
+  "design": "Lone Star White",
+  "official_name": "Lone Star White",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LSWhite_vestas.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-white",
+  "my_plates_id": 77
+ },
+ {
+  "design": "Small Star Black",
+  "official_name": "Small Star Black",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.7ch.LoneStar.Black.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-black",
+  "my_plates_id": 36
+ },
+ {
+  "design": "Small Star Blue",
+  "official_name": "Small Star Blue",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/f7ch.auto.LoneStarBlue.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-blue",
+  "my_plates_id": 4
+ },
+ {
+  "design": "Small Star Green",
+  "official_name": "Small Star Green",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarGreen.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-green",
+  "my_plates_id": 125
+ },
+ {
+  "design": "Small Star Maroon",
+  "official_name": "Small Star Maroon",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/f7ch.auto.LoneStarMaroon.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-maroon",
+  "my_plates_id": 5
+ },
+ {
+  "design": "Small Star Orange",
+  "official_name": "Small Star Orange",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/f7ch.auto.LoneStarOrange.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-orange",
+  "my_plates_id": 6
+ },
+ {
+  "design": "Small Star Pink",
+  "official_name": "Small Star Pink",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/f7ch.auto.LoneStarPink.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-pink",
+  "my_plates_id": 7
+ },
+ {
+  "design": "Small Star Purple",
+  "official_name": "Small Star Purple",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarPurple.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-purple",
+  "my_plates_id": 126
+ },
+ {
+  "design": "Small Star Red",
+  "official_name": "Small Star Red",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/f7ch.auto.LoneStarRed.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-red",
+  "my_plates_id": 8
+ },
+ {
+  "design": "Small Star Silver",
+  "official_name": "Small Star Silver",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarSilver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/small-star-silver",
+  "my_plates_id": 127
+ },
+ {
+  "design": "Texas Black 1845",
+  "official_name": "Texas Black 1845",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.TexasBlack1845.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-black-1845",
+  "my_plates_id": 135
+ },
+ {
+  "design": "Texas White",
+  "official_name": "Texas White",
+  "category": "My Plates Select - Lone Star Colors",
+  "source": "https://cdn.myplates.com/plates/auto.White.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-white",
+  "my_plates_id": 26
+ },
+ {
+  "design": "Brushed Metal Grill",
+  "official_name": "Brushed Metal Grill",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.BrushedMetalGrill.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/brushed-metal-grill",
+  "my_plates_id": 2505
+ },
+ {
+  "design": "Carbon Fiber",
+  "official_name": "Carbon Fiber",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.CarbonFiber.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/carbon-fiber",
+  "my_plates_id": 181
+ },
+ {
+  "design": "Come And Take It Flag",
+  "official_name": "Come And Take It Flag",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.Gonzales.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/come-and-take-it-flag",
+  "my_plates_id": 78
+ },
+ {
+  "design": "Deep in the Heart Flag",
+  "official_name": "Deep in the Heart Flag",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.Deepintheheart.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/deep-in-the-heart-flag",
+  "my_plates_id": 100
+ },
+ {
+  "design": "Don't Tread on Me Flag",
+  "official_name": "Don't Tread on Me Flag",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.Gadsden.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dont-tread-on-me-flag",
+  "my_plates_id": 79
+ },
+ {
+  "design": "Lone Star Badge",
+  "official_name": "Lone Star Badge",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarBadge.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-badge",
+  "my_plates_id": 2
+ },
+ {
+  "design": "Lone Star Badge Black",
+  "official_name": "Lone Star Badge Black",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarBadgeBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-badge-black",
+  "my_plates_id": 2575
+ },
+ {
+  "design": "Lone Star Flag",
+  "official_name": "Lone Star Flag",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.LoneStarFlag.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/lone-star-flag",
+  "my_plates_id": 2573
+ },
+ {
+  "design": "Love Heart Black",
+  "official_name": "Love Heart Black",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.LoveHeartBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/love-heart-black",
+  "my_plates_id": 2388
+ },
+ {
+  "design": "Natural Texas",
+  "official_name": "Natural Texas",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.naturaltexas2.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/natural-texas",
+  "my_plates_id": 10
+ },
+ {
+  "design": "New Texas",
+  "official_name": "New Texas",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.NewTexas2.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/new-texas",
+  "my_plates_id": 11
+ },
+ {
+  "design": "Sand Dollar",
+  "official_name": "Sand Dollar",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.SandDollar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sand-dollar",
+  "my_plates_id": 2574
+ },
+ {
+  "design": "Sunflower",
+  "official_name": "Sunflower",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.Sunflower.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sunflower",
+  "my_plates_id": 71
+ },
+ {
+  "design": "Texas 2000",
+  "official_name": "Texas 2000",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.Texas2000.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-2000",
+  "my_plates_id": 183
+ },
+ {
+  "design": "Texas 4 Ever",
+  "official_name": "Texas 4 Ever",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.Texas4Ever.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-4-ever",
+  "my_plates_id": 15
+ },
+ {
+  "design": "Texas Barbed Wire - Black",
+  "official_name": "Texas Barbed Wire - Black",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.BarbWireBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-barbed-wire-black",
+  "my_plates_id": 145
+ },
+ {
+  "design": "Texas Barbed Wire - White",
+  "official_name": "Texas Barbed Wire - White",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.BarbWireWhite.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-barbed-wire-white",
+  "my_plates_id": 146
+ },
+ {
+  "design": "Texas Black 1836",
+  "official_name": "Texas Black 1836",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.T_Black.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-black-1836",
+  "my_plates_id": 19
+ },
+ {
+  "design": "Texas Blue 1836",
+  "official_name": "Texas Blue 1836",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.T_Blue.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-blue-1836",
+  "my_plates_id": 131
+ },
+ {
+  "design": "Texas Oil and Gas",
+  "official_name": "Texas Oil and Gas",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.TXOGA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-oil-and-gas",
+  "my_plates_id": 175
+ },
+ {
+  "design": "Texas Pink 1836",
+  "official_name": "Texas Pink 1836",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.T_Pink.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-pink-1836",
+  "my_plates_id": 22
+ },
+ {
+  "design": "Texas Pride",
+  "official_name": "Texas Pride",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.TexasPride.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-pride",
+  "my_plates_id": 17
+ },
+ {
+  "design": "Texas Red 1836",
+  "official_name": "Texas Red 1836",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.T_Red.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-red-1836",
+  "my_plates_id": 132
+ },
+ {
+  "design": "Texas Silver 1836",
+  "official_name": "Texas Silver 1836",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.T_Silver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-silver-1836",
+  "my_plates_id": 133
+ },
+ {
+  "design": "Texas Tough",
+  "official_name": "Texas Tough",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.TexasTough.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-tough",
+  "my_plates_id": 18
+ },
+ {
+  "design": "Texas Tough Black",
+  "official_name": "Texas Tough Black",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.TexasToughDiamondBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-tough-black",
+  "my_plates_id": 179
+ },
+ {
+  "design": "Texas Vintage Black",
+  "official_name": "Texas Vintage Black",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/f7ch.auto.VintageBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-vintage-black",
+  "my_plates_id": 23
+ },
+ {
+  "design": "Texas Vintage Blue",
+  "official_name": "Texas Vintage Blue",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.TexasVintageBlue.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-vintage-blue",
+  "my_plates_id": 137
+ },
+ {
+  "design": "Texas Vintage Pink",
+  "official_name": "Texas Vintage Pink",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.TexasVintagePink.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-vintage-pink",
+  "my_plates_id": 138
+ },
+ {
+  "design": "Texas Vintage White",
+  "official_name": "Texas Vintage White",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/f7ch.auto.VintageWhite.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-vintage-white",
+  "my_plates_id": 24
+ },
+ {
+  "design": "Texas White 1836",
+  "official_name": "Texas White 1836",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.T_Original.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-white-1836",
+  "my_plates_id": 20
+ },
+ {
+  "design": "USA Pride",
+  "official_name": "USA Pride",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.USAPride.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/usa-pride",
+  "my_plates_id": 111
+ },
+ {
+  "design": "Western Yoke - Black",
+  "official_name": "Western Yoke - Black",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.WesternYokeBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/western-yoke-black",
+  "my_plates_id": 148
+ },
+ {
+  "design": "Western Yoke White",
+  "official_name": "Western Yoke White",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.WesternYoke.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/western-yoke-white",
+  "my_plates_id": 25
+ },
+ {
+  "design": "Yellow Rose of Texas",
+  "official_name": "Yellow Rose of Texas",
+  "category": "My Plates Select - Texas Themes",
+  "source": "https://cdn.myplates.com/plates/auto.YellowRose.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/yellow-rose-of-texas",
+  "my_plates_id": 163
+ },
+ {
+  "design": "Arizona State University",
+  "official_name": "Arizona State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.ASURedesign.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/arizona-state-university",
+  "my_plates_id": 159
+ },
+ {
+  "design": "Auburn University",
+  "official_name": "Auburn University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.AuburnUniversityRedesign.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/auburn-university",
+  "my_plates_id": 28
+ },
+ {
+  "design": "Baylor Bears",
+  "official_name": "Baylor Bears",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.BaylorCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/baylor-bears",
+  "my_plates_id": 2378
+ },
+ {
+  "design": "Baylor University",
+  "official_name": "Baylor University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.BaylorUniversity.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/baylor-university",
+  "my_plates_id": 56
+ },
+ {
+  "design": "Brigham Young University",
+  "official_name": "Brigham Young University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.BYU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/brigham-young-university",
+  "my_plates_id": 99
+ },
+ {
+  "design": "Clemson University",
+  "official_name": "Clemson University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.ClemsonAlumni.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/clemson-university",
+  "my_plates_id": 2503
+ },
+ {
+  "design": "Colorado School of Mines",
+  "official_name": "Colorado School of Mines",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.COSchoolofMines.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/colorado-school-of-mines",
+  "my_plates_id": 180
+ },
+ {
+  "design": "East Texas A&M University",
+  "official_name": "East Texas A&M University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.EastTexasAMU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/east-texas-am-university",
+  "my_plates_id": 2507
+ },
+ {
+  "design": "Florida A&M University",
+  "official_name": "Florida A&M University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.FAMU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/florida-am-university",
+  "my_plates_id": 2559
+ },
+ {
+  "design": "Florida State University",
+  "official_name": "Florida State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.FSURedesign.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/florida-state-university",
+  "my_plates_id": 141
+ },
+ {
+  "design": "Iowa State University",
+  "official_name": "Iowa State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.IowaState.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/iowa-state-university",
+  "my_plates_id": 172
+ },
+ {
+  "design": "Jackson State University",
+  "official_name": "Jackson State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.JacksonStateUniversity.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/jackson-state-university",
+  "my_plates_id": 189
+ },
+ {
+  "design": "Kansas State University",
+  "official_name": "Kansas State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.KState.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/kansas-state-university",
+  "my_plates_id": 42
+ },
+ {
+  "design": "Kilgore College Rangerettes",
+  "official_name": "Kilgore College Rangerettes",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.KilgoreRangerettes.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/kilgore-college-rangerettes",
+  "my_plates_id": 82
+ },
+ {
+  "design": "Louisiana State University",
+  "official_name": "Louisiana State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.LSU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/louisiana-state-university",
+  "my_plates_id": 44
+ },
+ {
+  "design": "Louisiana State University - Purple",
+  "official_name": "Louisiana State University - Purple",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.LSUCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/louisiana-state-university-purple",
+  "my_plates_id": 2386
+ },
+ {
+  "design": "Louisiana Tech University",
+  "official_name": "Louisiana Tech University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.LATechRedesign.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/louisiana-tech-university",
+  "my_plates_id": 142
+ },
+ {
+  "design": "Michigan State University",
+  "official_name": "Michigan State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.MichiganState.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/michigan-state-university",
+  "my_plates_id": 151
+ },
+ {
+  "design": "Mississippi State University",
+  "official_name": "Mississippi State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.MississippiStateUniversity.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/mississippi-state-university",
+  "my_plates_id": 128
+ },
+ {
+  "design": "Oklahoma State University",
+  "official_name": "Oklahoma State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.OSU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/oklahoma-state-university",
+  "my_plates_id": 30
+ },
+ {
+  "design": "Penn State University",
+  "official_name": "Penn State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.PennState.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/penn-state-university",
+  "my_plates_id": 2367
+ },
+ {
+  "design": "Prairie View A&M University",
+  "official_name": "Prairie View A&M University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.PVAMU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/prairie-view-am-university",
+  "my_plates_id": 143
+ },
+ {
+  "design": "Purdue University",
+  "official_name": "Purdue University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.Purdue.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/purdue-university",
+  "my_plates_id": 106
+ },
+ {
+  "design": "Sam Houston State University",
+  "official_name": "Sam Houston State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.SamHoustonStateUniv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sam-houston-state-univ",
+  "my_plates_id": 2504
+ },
+ {
+  "design": "Southern Methodist University",
+  "official_name": "Southern Methodist University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.SMUCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/southern-methodist-university",
+  "my_plates_id": 169
+ },
+ {
+  "design": "Southern University",
+  "official_name": "Southern University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.SouthernUniv.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/southern-university",
+  "my_plates_id": 48
+ },
+ {
+  "design": "Stephen F Austin State University",
+  "official_name": "Stephen F Austin State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.SFA.v2.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/stephen-f-austin-state-university",
+  "my_plates_id": 87
+ },
+ {
+  "design": "Tarleton State University",
+  "official_name": "Tarleton State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TarletonState.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/tarleton-state-university",
+  "my_plates_id": 2496
+ },
+ {
+  "design": "Texas A&M University - Black",
+  "official_name": "Texas A&M University - Black",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TAMU_Black.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-am-university-black",
+  "my_plates_id": 88
+ },
+ {
+  "design": "Texas A&M University - Mascot",
+  "official_name": "Texas A&M University - Mascot",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TAMU-Mascot.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-am-university-mascot",
+  "my_plates_id": 50
+ },
+ {
+  "design": "Texas Christian University",
+  "official_name": "Texas Christian University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TCU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-christian-university",
+  "my_plates_id": 89
+ },
+ {
+  "design": "Texas Exes",
+  "official_name": "Texas Exes",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TexasExes.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-exes",
+  "my_plates_id": 16
+ },
+ {
+  "design": "Texas State University",
+  "official_name": "Texas State University",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.TexasState.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-state-university",
+  "my_plates_id": 90
+ },
+ {
+  "design": "The University of Texas at Dallas",
+  "official_name": "The University of Texas at Dallas",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UTDallasCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/the-university-of-texas-at-dallas",
+  "my_plates_id": 2488
+ },
+ {
+  "design": "The University of Texas at El Paso",
+  "official_name": "The University of Texas at El Paso",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UTEP.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/the-university-of-texas-at-el-paso",
+  "my_plates_id": 2484
+ },
+ {
+  "design": "University of Alabama",
+  "official_name": "University of Alabama",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UnivAlabama.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-alabama",
+  "my_plates_id": 51
+ },
+ {
+  "design": "University of Arkansas",
+  "official_name": "University of Arkansas",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UofArk.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-arkansas",
+  "my_plates_id": 54
+ },
+ {
+  "design": "University of Colorado",
+  "official_name": "University of Colorado",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UniversityofColorado.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-colorado",
+  "my_plates_id": 177
+ },
+ {
+  "design": "University of Florida",
+  "official_name": "University of Florida",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UFCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-florida",
+  "my_plates_id": 2483
+ },
+ {
+  "design": "University of Georgia",
+  "official_name": "University of Georgia",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UGARedesign.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-georgia",
+  "my_plates_id": 52
+ },
+ {
+  "design": "University of Houston",
+  "official_name": "University of Houston",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UH.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-houston",
+  "my_plates_id": 53
+ },
+ {
+  "design": "University of Iowa",
+  "official_name": "University of Iowa",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.Iowa.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-iowa",
+  "my_plates_id": 178
+ },
+ {
+  "design": "University of Kansas",
+  "official_name": "University of Kansas",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.Kansas.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-kansas",
+  "my_plates_id": 121
+ },
+ {
+  "design": "University of Louisiana",
+  "official_name": "University of Louisiana",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.ULL.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-louisiana",
+  "my_plates_id": 152
+ },
+ {
+  "design": "University of Michigan",
+  "official_name": "University of Michigan",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UniversityofMichigan.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-michigan",
+  "my_plates_id": 14
+ },
+ {
+  "design": "University of Mississippi",
+  "official_name": "University of Mississippi",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.OleMiss.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-mississippi",
+  "my_plates_id": 113
+ },
+ {
+  "design": "University of Nebraska",
+  "official_name": "University of Nebraska",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UnivNebraska22.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-nebraska",
+  "my_plates_id": 45
+ },
+ {
+  "design": "University of North Texas",
+  "official_name": "University of North Texas",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UNTGreen.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-north-texas",
+  "my_plates_id": 91
+ },
+ {
+  "design": "University of Notre Dame",
+  "official_name": "University of Notre Dame",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.NotreDame.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-notre-dame",
+  "my_plates_id": 147
+ },
+ {
+  "design": "University of Oklahoma",
+  "official_name": "University of Oklahoma",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.OU.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-oklahoma",
+  "my_plates_id": 74
+ },
+ {
+  "design": "University of Texas at Arlington",
+  "official_name": "University of Texas at Arlington",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UTA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-texas-at-arlington",
+  "my_plates_id": 92
+ },
+ {
+  "design": "University of Texas at San Antonio",
+  "official_name": "University of Texas at San Antonio",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UTSA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-texas-at-san-antonio",
+  "my_plates_id": 2387
+ },
+ {
+  "design": "University of Virginia",
+  "official_name": "University of Virginia",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UVA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/university-of-virginia",
+  "my_plates_id": 190
+ },
+ {
+  "design": "UT Longhorns Black",
+  "official_name": "UT Longhorns Black",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UTLonghornsBlack.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/ut-longhorns-black",
+  "my_plates_id": 107
+ },
+ {
+  "design": "UT Tower",
+  "official_name": "UT Tower",
+  "category": "My Plates Select - Colleges & Universities",
+  "source": "https://cdn.myplates.com/plates/auto.UTTower.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/ut-tower",
+  "my_plates_id": 9
+ },
+ {
+  "design": "Alpha Kappa Alpha",
+  "official_name": "Alpha Kappa Alpha",
+  "category": "My Plates Select - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.AKA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/alpha-kappa-alpha",
+  "my_plates_id": 37
+ },
+ {
+  "design": "Alpha Phi Alpha",
+  "official_name": "Alpha Phi Alpha",
+  "category": "My Plates Select - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.APA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/alpha-phi-alpha",
+  "my_plates_id": 27
+ },
+ {
+  "design": "Delta Sigma Theta",
+  "official_name": "Delta Sigma Theta",
+  "category": "My Plates Select - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.DeltaSigmaTheta.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/delta-sigma-theta",
+  "my_plates_id": 158
+ },
+ {
+  "design": "Kappa Alpha Psi",
+  "official_name": "Kappa Alpha Psi",
+  "category": "My Plates Select - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.KAP.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/kappa-alpha-psi",
+  "my_plates_id": 41
+ },
+ {
+  "design": "Phi Beta Sigma",
+  "official_name": "Phi Beta Sigma",
+  "category": "My Plates Select - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.PhiBetaSigma.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/phi-beta-sigma",
+  "my_plates_id": 2563
+ },
+ {
+  "design": "Sigma Gamma Rho",
+  "official_name": "Sigma Gamma Rho",
+  "category": "My Plates Select - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.SigmaGammaRho.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/sigma-gamma-rho",
+  "my_plates_id": 2581
+ },
+ {
+  "design": "Zeta Phi Beta",
+  "official_name": "Zeta Phi Beta",
+  "category": "My Plates Select - Fraternities & Sororities",
+  "source": "https://cdn.myplates.com/plates/auto.ZPB.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/zeta-phi-beta",
+  "my_plates_id": 2365
+ },
+ {
+  "design": "Carroll ISD",
+  "official_name": "Carroll ISD",
+  "category": "My Plates Select - High Schools",
+  "source": "https://cdn.myplates.com/plates/auto.CarollDragons.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/carroll-isd",
+  "my_plates_id": 39
+ },
+ {
+  "design": "Austin FC",
+  "official_name": "Austin FC",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.AustinFC.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/austin-fc",
+  "my_plates_id": 2499
+ },
+ {
+  "design": "Dallas Cowboys - Silver",
+  "official_name": "Dallas Cowboys - Silver",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.CowboysCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dallas-cowboys-silver",
+  "my_plates_id": 192
+ },
+ {
+  "design": "Dallas Cowboys - Star",
+  "official_name": "Dallas Cowboys - Star",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.CowboysStar.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dallas-cowboys-star",
+  "my_plates_id": 58
+ },
+ {
+  "design": "Dallas Mavericks",
+  "official_name": "Dallas Mavericks",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.DallasMavericksRedesign.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dallas-mavericks",
+  "my_plates_id": 115
+ },
+ {
+  "design": "Dallas Mavericks Crossover",
+  "official_name": "Dallas Mavericks Crossover",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.DallasMavericksCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dallas-mavericks-crossover",
+  "my_plates_id": 173
+ },
+ {
+  "design": "Ducks Unlimited",
+  "official_name": "Ducks Unlimited",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.DucksUnlimited.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/ducks-unlimited",
+  "my_plates_id": 2577
+ },
+ {
+  "design": "Houston Rockets",
+  "official_name": "Houston Rockets",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.HoustonRockets.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-rockets",
+  "my_plates_id": 98
+ },
+ {
+  "design": "Houston Texans H-Town",
+  "official_name": "Houston Texans H-Town",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.HoustonTexansCrossover.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/houston-texans-h-town",
+  "my_plates_id": 3562
+ },
+ {
+  "design": "I'd Rather Be Golfing",
+  "official_name": "I'd Rather Be Golfing",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.Golf.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/id-rather-be-golfing",
+  "my_plates_id": 104
+ },
+ {
+  "design": "San Antonio Spurs",
+  "official_name": "San Antonio Spurs",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.SpursFiesta.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/san-antonio-spurs",
+  "my_plates_id": 118
+ },
+ {
+  "design": "Texas Diver",
+  "official_name": "Texas Diver",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.CHUMDiver.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-diver",
+  "my_plates_id": 2368
+ },
+ {
+  "design": "Texas Rangers",
+  "official_name": "Texas Rangers",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.TexasRangers.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-rangers",
+  "my_plates_id": 2551
+ },
+ {
+  "design": "Texas Trophy Hunters Association",
+  "official_name": "Texas Trophy Hunters Association",
+  "category": "My Plates Select - Sports & Outdoors",
+  "source": "https://cdn.myplates.com/plates/auto.TrophyHunters.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-trophy-hunters-association",
+  "my_plates_id": 73
+ },
+ {
+  "design": "Breast Cancer Ribbon",
+  "official_name": "Breast Cancer Ribbon",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.BreastCancer.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/breast-cancer-ribbon",
+  "my_plates_id": 1
+ },
+ {
+  "design": "Breast Cancer Ribbons",
+  "official_name": "Breast Cancer Ribbons",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.T_BreastCancer.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/breast-cancer-ribbons",
+  "my_plates_id": 13
+ },
+ {
+  "design": "Calvary Hill",
+  "official_name": "Calvary Hill",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.Calvary.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/calvary-hill",
+  "my_plates_id": 149
+ },
+ {
+  "design": "DPS Troopers Foundation",
+  "official_name": "DPS Troopers Foundation",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.DPSTroopersFoundation.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/dps-troopers-foundation",
+  "my_plates_id": 2506
+ },
+ {
+  "design": "Peace Officer's Memorial Foundation",
+  "official_name": "Peace Officer's Memorial Foundation",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.POMF.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/peace-officers-memorial-foundation",
+  "my_plates_id": 85
+ },
+ {
+  "design": "Porsche Club of America",
+  "official_name": "Porsche Club of America",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.PCA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/porsche-club-of-america",
+  "my_plates_id": 182
+ },
+ {
+  "design": "Protect Wild Animals",
+  "official_name": "Protect Wild Animals",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.wild.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/protect-wild-animals",
+  "my_plates_id": 55
+ },
+ {
+  "design": "Support Adoption",
+  "official_name": "Support Adoption",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.SupportAdoption.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/support-adoption",
+  "my_plates_id": 2556
+ },
+ {
+  "design": "Texas Elks",
+  "official_name": "Texas Elks",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.TexasElks.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-elks",
+  "my_plates_id": 2497
+ },
+ {
+  "design": "Texas State Rifle Association",
+  "official_name": "Texas State Rifle Association",
+  "category": "My Plates Select - Charities & Organizations",
+  "source": "https://cdn.myplates.com/plates/auto.TSRA.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/texas-state-rifle-association",
+  "my_plates_id": 188
+ },
+ {
+  "design": "Mighty Fine Burgers",
+  "official_name": "Mighty Fine Burgers",
+  "category": "My Plates Select - Businesses",
+  "source": "https://cdn.myplates.com/plates/auto.MightyFineBurgers.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/mighty-fine-burgers",
+  "my_plates_id": 65
+ },
+ {
+  "design": "Remax",
+  "official_name": "Remax",
+  "category": "My Plates Select - Businesses",
+  "source": "https://cdn.myplates.com/plates/auto.Remax2.png",
+  "page": "https://www.myplates.com/design/specialty/passenger/remax",
+  "my_plates_id": 12
+ }
+]

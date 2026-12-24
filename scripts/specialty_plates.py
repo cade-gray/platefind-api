@@ -39,8 +39,13 @@ def slugify(value):
     return value
 
 
+# States whose plate names only differ after the usual 36 characters
+# ("Distinguished Flying Cross with Valor - Air Force" / "... - Army").
+LONG_SLUGS = {"Texas": 80}
+
+
 def plate_slug(state, design):
-    design_slug = slugify(design)[:36].strip("-")
+    design_slug = slugify(design)[:LONG_SLUGS.get(state, 36)].strip("-")
     return f"{slugify(state)}-{design_slug}"
 
 
@@ -1044,9 +1049,23 @@ def drawn_spec(state, design):
     import nc_flight  # noqa: F401  (registers North Carolina plates on the First in Flight base)
     import nc_full  # noqa: F401  (registers North Carolina full-colour and NASCAR plates)
     import ky  # noqa: F401  (registers Kentucky)
-    import ky_causes  # noqa: F401  (registers Kentucky's other special plates)
+    import ky_special  # noqa: F401  (registers the first part of Kentucky's special plates)
+    import ky_causes  # noqa: F401  (registers Kentucky farm, safety and trade group plates)
+    import ky_wild  # noqa: F401  (registers Kentucky wildlife, health and club plates)
     import ky_college  # noqa: F401  (registers Kentucky college and university plates)
     import ky_military  # noqa: F401  (registers Kentucky military plates)
+    import tx  # noqa: F401  (registers Texas)
+    import tx_military  # noqa: F401
+    import tx_causes  # noqa: F401
+    import tx_service  # noqa: F401
+    import tx_wild  # noqa: F401
+    import tx_groups  # noqa: F401
+    import tx_trades  # noqa: F401
+    import tx_college  # noqa: F401
+    import tx_campus  # noqa: F401
+    import tx_campus2  # noqa: F401
+    import tx_myplates  # noqa: F401
+    import tx_teams  # noqa: F401
     import nm  # noqa: F401  (registers New Mexico)
     import pa  # noqa: F401  (registers Pennsylvania)
     import pa_military  # noqa: F401  (registers Pennsylvania military, fund and specialty plates)

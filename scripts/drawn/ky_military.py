@@ -1,456 +1,264 @@
-"""Kentucky's Military License Plates, in the KYTC list's order, and the
-existing Disabled Veteran row. Frame is in `ky.py`.
-
-Two shared bases: most plates print a flag swoosh down the left edge (blue
-canton with white stars at the top left, red and white stripes curving out
-along the bottom) with KENTUCKY in red; the Army unit plates print a blue
-band of stars across the top with KENTUCKY in white and a red band at the
-bottom carrying the unit's name. Medals, insignia and seals are drawn as
-generic shapes in their colours: a striped ribbon and a plain pendant, a
-ring seal, a shield."""
+"""Kentucky's military and veteran plates, against the KYTC Plate List images.
+Two bases carry most of them: the flag sweep down the left edge under a red
+KENTUCKY, and the blue star band over a red band the Army units use. Emblems
+come from the shared insignia.py and honors.py so a medal looks the same in
+every state."""
 
 import math
 
-from kit import OLDSERIF, SANS, SERIF, circle, ellipse, g, line, path, poly, rect, star, text
-import shapes as sh
-from ky import INK, frame, ky, num, seal, shield, tag
-from shapes import medal
+import honors as hn
+import insignia as ins
+from kit import OLDSERIF, SANS, circle, ellipse, g, line, path, poly, rect, star, text
+from ky import COOPER, INK, WHITE, blob, clip, ky_shape, lab, panel, pen, plate
+from al_college import sm
 
-RED = "#d8203a"
-FLAGBLUE = "#1f3a8a"
-VALOR = "#1f45a0"
-GOLD = "#c9a23a"
-BRONZE = "#b08a4a"
-
-
-# ------------------------------------------------------------------ bases
+OPT = "Optima,Candara,'Gill Sans','Trebuchet MS',sans-serif"
+FLAG_BLUE = "#1c469e"
+FLAG_RED = "#de1f35"
+SWEEP = "M7 7 L72 7 C56 20 41 44 40.4 74 C40 104 54 130 73 143 L7 143 Z"
 
-def flag_base(k, head=RED):
-    """White face with the flag swoosh down the left edge."""
-    clip = k.id("flag")
-    edge = "M0 0 L84 0 C60 14 44 30 36 52 C30 72 30 98 46 118 C60 134 82 144 104 150 L0 150 Z"
-    k.defs.append(f'<clipPath id="{clip}"><path d="{edge}"/></clipPath>')
-    stripes = "".join(rect(0, 64 + i * 13, 120, 6.5, RED) for i in range(7))
-    k.add(f'<g clip-path="url(#{clip})">{rect(0, 0, 120, 150, "#ffffff")}{stripes}'
-          f'{path("M0 0 L84 0 C64 12 50 26 42 44 L0 64 Z", FLAGBLUE)}</g>',
-          path("M84 0 C60 14 44 30 36 52", "none", stroke="#ffffff", sw=3))
-    for x, y in ((10, 10), (26, 10), (42, 10), (58, 8), (10, 26), (26, 26), (10, 42), (24, 44)):
-        k.add(star(x, y, 5.4, "#ffffff"))
-    frame(k, "#ffffff", head)
-
-
-def unit_base(k, unit, size=8.6):
-    """Blue star band at the top, red band with the unit's name at the bottom."""
-    k.face = "#ffffff"
-    k.add(rect(0, 0, 300, 40, FLAGBLUE), rect(6, 118, 288, 24, RED, rx=4))
-    for x in (12, 30, 48, 238, 256, 274, 290):
-        k.add(star(x, 12 + (x % 3) * 8, 4.4, "#ffffff"))
-    frame(k, k.face, "#ffffff", holes="dot")
-    lines = unit if isinstance(unit, tuple) else (unit,)
-    for i, body in enumerate(lines):
-        k.over(text(150, 130 + i * 8 - (len(lines) - 1) * 4, body, size, "#ffffff", "700", SERIF))
 
+def sweep(k):
+    """The flag down the left edge, its right side cut on a curve."""
+    body = rect(0, 0, 90, 74, FLAG_BLUE) + rect(0, 80.6, 90, 17, FLAG_RED) + rect(0, 108, 90, 13, FLAG_RED) + rect(0, 132.6, 90, 12, FLAG_RED)
+    body += "".join(star(x, y, 6.6, WHITE) for x, y in ((28, 19.4), (45.6, 19.4), (18.4, 32), (38.4, 32), (28, 46.4), (18, 60.6), (37, 60.6)))
+    k.add(panel(k, body, SWEEP))
 
-def label(k, body, size=8.4, x=160, y=131, fill=INK, family=SANS, weight="700", ls=.8):
-    k.over(text(x, y, body, size, fill, weight, family, ls=ls))
-
-
-def valor_bar(k, x=160, y=124):
-    k.over(rect(x - 48, y - 4, 96, 13, VALOR), text(x, y + 6.6, "VALOR", 11, "#ffffff", "700", SERIF, ls=1.6))
-
 
-def red_bar(k, body, x=160, y=124):
-    k.over(rect(x - 52, y - 4, 104, 13, RED), text(x, y + 5.8, body, 7.2, "#ffffff", "700", SANS, ls=.6))
-
-
-def gold_star(k, body):
-    flag_base(k)
-    k.add(star(34, 88, 34, GOLD, .42, stroke="#141414", sw=2.6))
-    num(k, INK, 190, 92)
-    red_bar(k, body)
-
-
-# ------------------------------------------------------------------ plates
-
-@ky("101st Airborne Division (Air Assault)")
-def airborne_101(k):
-    unit_base(k, ("101st Airborne Division", "(Air Assault)"))
-    k.add(rect(10, 34, 52, 12, "#141414", rx=3), text(36, 43, "AIRBORNE", 8.4, "#f2c230", "900", SANS),
-          shield(10, 48, 52, 62, "#141414", "#141414", 1), g(sh.eagle_head("#141414", "#ffffff", "#f2c230"), 12, 54, .78))
-    num(k, INK, 186, 92)
-
-
-@ky("160th Special Operations Aviation Regiment")
-def soar_160(k):
-    unit_base(k, ("160th Special Operations", "Aviation Regiment"))
-    k.add(shield(16, 36, 56, 62, "#1f3a7a", "#9aa0a8", 2.4), path("M30 76 C34 60 50 50 62 52 C54 58 50 66 48 78 Z", "#ffffff"),
-          circle(58, 46, 7, "#f2d23a"), circle(61, 44, 6, "#1f3a7a"),
-          path("M8 98 C26 106 62 106 80 98 L82 106 C62 114 26 114 6 106 Z", "#c8ccd0"), text(44, 108, "NIGHT STALKERS", 6, "#1f3a7a", "800", SANS))
-    num(k, INK, 186, 92)
-
-
-@ky("5th Special Forces Group (Airborne)")
-def sfg_5(k):
-    unit_base(k, "5th Special Forces Group (Airborne)", 8)
-    k.add(shield(18, 38, 50, 72, "#141414", "#ffffff", 1.6), path("M22 44 L62 44 L40 96 Z", "#f2c230"),
-          "".join(line(24 + i * 8, 44, 40 + i * 2, 90, "#d8202a", 2) for i in range(5)), circle(42, 68, 6, "#ffffff"))
-    num(k, INK, 186, 92)
-
-
-@ky("Aerial Achievement Medal")
-def aerial_achievement(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#f2c230", "#5aa0d8", "#f2c230", "#5aa0d8", "#f2c230"), "compass", BRONZE, 1.3))
-    num(k, INK, 196, 92)
-    label(k, "AERIAL ACHIEVEMENT MEDAL")
-
-
-@ky("Air Force Academy")
-def af_academy(k):
-    flag_base(k)
-    k.add(circle(42, 74, 32, "#ffffff"), "".join(star(42 + 30 * math.cos(math.radians(a)), 74 + 30 * math.sin(math.radians(a)), 2.2, "none", stroke="#8a8a8a", sw=.5)
-                                               for a in range(0, 360, 20)),
-          shield(28, 64, 28, 30, "#1f3a8a", "#141414", 1), rect(28, 64, 28, 8, "#ffffff"),
-          path("M24 54 C32 48 52 48 60 54 L42 62 Z", "#6a4a2a"), ellipse(42, 98, 18, 5, "#f2e8c0", ))
-    num(k, INK, 196, 92)
-    label(k, "U.S. AIR FORCE ACADEMY")
-
-
-@ky("Air Force Cross")
-def af_cross(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#d8202a", "#ffffff", "#6aa8e0", "#6aa8e0", "#6aa8e0", "#ffffff", "#d8202a"), "cross", GOLD, 1.3))
-    num(k, INK, 196, 90)
-    valor_bar(k)
-
-
-@ky("Air Force Veteran")
-def af_veteran(k):
-    flag_base(k)
-    k.add(seal(42, 78, 30, "#1f3a8a", "#ffffff", inner=circle(42, 78, 20, "#1f3a8a") + star(42, 80, 9, "#ffffff"), dots="#f2c230"),
-          circle(42, 78, 30, "none", stroke="#f2c230", sw=2))
-    num(k, INK, 196, 92)
-    label(k, "VETERAN")
-
-
-@ky("Air Medal")
-def air_medal(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#1f3a8a", "#f2a52a", "#1f3a8a", "#f2a52a", "#1f3a8a"), "compass", GOLD, 1.3))
-    num(k, INK, 196, 92)
-    label(k, "AIR MEDAL")
-
-
-@ky("Army Cadet Command")
-def cadet_command(k):
-    unit_base(k, "U.S. Army Cadet Command")
-    k.add(rect(12, 34, 52, 82, "#141414", rx=3), rect(15, 46, 46, 58, "#f2c230"), path("M15 46 L61 104 M61 46 L15 104", "none", stroke="#141414", sw=4),
-          text(38, 43, "LEADERSHIP", 7, "#f2c230", "900", SANS), text(38, 113, "EXCELLENCE", 7, "#f2c230", "900", SANS))
-    num(k, INK, 186, 92)
-
-
-@ky("Army Combat Action Badge")
-def combat_action(k):
-    flag_base(k)
-    k.add(path("M10 92 C20 104 60 104 72 92 C60 112 20 112 10 92 Z", "#9aa0a6"), rect(14, 70, 56, 18, "#c8ccd0", stroke="#5a5a5a", sw=.8),
-          path("M18 78 L52 74 L66 78 L52 82 Z", "#6a6a6a"), "".join(line(16 + i * 6, 102, 18 + i * 6, 94, "#6a6a6a", 1) for i in range(10)))
-    num(k, INK, 196, 92)
-    label(k, "ARMY COMBAT ACTION")
-
-
-@ky("Army Combat Infantry Badge")
-def combat_infantry(k):
-    flag_base(k)
-    k.add(path("M8 92 C20 104 66 104 78 92 C66 112 20 112 8 92 Z", "#9aa0a6"), rect(8, 72, 72, 10, "#4a9ad8", stroke="#9aa0a6", sw=1.4),
-          path("M12 77 L66 77 L74 75", "none", stroke="#e8e8e8", sw=1.4))
-    num(k, INK, 196, 92)
-    label(k, "ARMY COMBAT INFANTRYMAN")
-
-
-@ky("Army Cross - Distinguished Service Cross")
-def army_cross(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#d8202a", "#ffffff", "#2a5ab8", "#2a5ab8", "#2a5ab8", "#ffffff", "#d8202a"), "cross", BRONZE, 1.3))
-    num(k, INK, 196, 90)
-    valor_bar(k)
-
-
-@ky("Army Human Resources Command")
-def hrc(k):
-    unit_base(k, ("U.S. Army Human", "Resources Command"))
-    k.add(poly([(42, 34), (74, 58), (64, 104), (20, 104), (10, 58)], "#141414"), poly([(42, 40), (68, 60), (60, 100), (24, 100), (16, 60)], "#9aa0a8"),
-          path("M38 52 C44 52 46 58 44 62 L48 74 L46 98 L40 98 L38 82 L34 98 L28 98 L30 74 L32 62 C30 58 32 52 38 52 Z", "#141414"))
-    num(k, INK, 186, 92)
-
-
-@ky("Army Recruiting Command")
-def recruiting(k):
-    unit_base(k, "U.S. Army Recruiting Command")
-    k.add(circle(44, 80, 30, "#d8202a"), circle(44, 82, 22, "#1f3a8a"), "".join(star(44 + 17 * math.cos(math.radians(a)), 82 + 17 * math.sin(math.radians(a)), 2.4, "#ffffff")
-                                                                                 for a in range(0, 360, 30)),
-          path("M38 74 C38 70 50 70 50 74 L52 92 L36 92 Z", "#ffffff"),
-          path("M14 58 C26 40 62 40 74 58 L66 64 C56 52 32 52 22 64 Z", "#d8202a"), text(44, 56, "RECRUITING", 6.6, "#ffffff", "800", SANS))
-    num(k, INK, 186, 92)
-
-
-@ky("Army V Corps")
-def v_corps(k):
-    unit_base(k, "U.S. Army V Corps")
-    k.add(circle(40, 76, 32, "#e8e8e8", stroke="#5a5a5a", sw=1.2), poly([(40, 52), (62, 66), (56, 92), (24, 92), (18, 66)], "#1f3a8a", stroke="#ffffff", sw=1.6),
-          star(40, 74, 10, "#ffffff"), text(40, 104, "IT WILL BE DONE", 5.4, "#1f3a8a", "800", SANS, style="italic"))
-    num(k, INK, 186, 92)
-
-
-@ky("Army Veteran")
-def army_veteran(k):
-    flag_base(k)
-    k.add(seal(44, 70, 30, "#c9a23a", "#ffffff", inner=circle(44, 70, 20, "#ffffff") + shield(34, 58, 20, 22, "#1f3a8a", "#c9a23a", 1),
-               dots="#1f3a8a"), text(44, 50, "DEPT. OF THE ARMY", 3.6, "#1f3a8a", "800", SANS))
-    num(k, INK, 196, 92)
-    label(k, "VETERAN", y=124)
+def halo_medal(k, name, x, y, s, w=30, h=27, r=17, cy=46, ribbon=None):
+    """A medal with the white edge Kentucky prints between it and the flag."""
+    m = hn.medal(name, x, y, s, ribbon) if name in hn.MEDALS or ribbon else ins.medal(name, x, y, s)
+    k.add(g(rect(-w / 2 - 2.4, -2.4, w + 4.8, h + 3, WHITE, 1) + path(f"M{-w / 2 - 2.4} {h - 4} L{w / 2 + 2.4} {h - 4} L6 {h + 8} L-6 {h + 8} Z", WHITE) + circle(0, cy, r + 2.6, WHITE), x, y, s), m)
 
 
-@ky("Bronze Star Medal")
-def bronze_star(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#d8202a", "#d8202a", "#ffffff", "#1f3a8a", "#ffffff", "#d8202a", "#d8202a"), "star", BRONZE, 1.3))
-    num(k, INK, 196, 90)
-
-
-@ky("Civil Air Patrol")
-def civil_air_patrol(k):
-    frame(k, "#b4e2f8", "#1f3a6a")
-    k.add(seal(40, 76, 30, "#ffffff", "#ffffff", inner=shield(28, 62, 24, 28, "#1f3a8a", "#ffffff", 1) + poly([(40, 68), (48, 84), (32, 84)], "#d8202a"),
-               dots="#1f3a6a"), circle(40, 76, 30, "none", stroke="#1f3a6a", sw=1.4), circle(40, 76, 22, "none", stroke="#1f3a6a", sw=.8))
-    num(k, "#1f3a6a", 180)
-    tag(k, "CIVIL AIR PATROL", "#1f3a6a", 13, SANS, "800", y=137)
-
-
-@ky("Coast Guard Academy")
-def cg_academy(k):
-    flag_base(k)
-    k.add(seal(40, 74, 30, "#1f3a8a", "#ffffff", inner=circle(40, 74, 20, "#ffffff") + shield(30, 62, 20, 22, "#1f3a8a", "#c9a23a", 1),
-               dots="#f2c230"), circle(40, 74, 30, "none", stroke="#c9a23a", sw=1.6))
-    num(k, INK, 196, 92)
-    label(k, "U.S. COAST GUARD ACADEMY", y=124)
-
-
-@ky("Coast Guard Veteran")
-def cg_veteran(k):
-    flag_base(k)
-    for sx in (1, -1):
-        k.add(g(path("M0 0 L0 24 M-8 22 C-6 30 6 30 8 22 M-6 4 L6 4", "none", stroke="#141414", sw=2.2) + circle(0, -3, 3, "none", stroke="#141414", sw=1.6),
-                44 + sx * 20, 60, 1, rotate=sx * 35))
-    k.add(circle(44, 76, 20, "#ffffff", stroke="#141414", sw=1.6), shield(36, 66, 16, 18, "#ffffff", "#141414", .8),
-          "".join(rect(37 + i * 2.6, 72, 1.3, 10, "#d8202a") for i in range(6)), rect(36, 66, 16, 6, "#1f3a8a"))
-    num(k, INK, 196, 92)
-    label(k, "VETERAN", y=124)
-
-
-@ky("Congressional Medal of Honor")
-def medal_of_honor(k):
-    frame(k, "#ffffff", INK, x=166)
-    k.add(path("M0 0 L18 0 L36 28 L54 0 L72 0 L46 44 L26 44 Z", "#5ab4e8"), rect(24, 38, 24, 16, "#4aa4dc"),
-          "".join(star(28 + (i % 3) * 8, 42 + (i // 3) * 6, 1.6, "#ffffff") for i in range(6)),
-          rect(30, 56, 12, 8, GOLD), star(36, 92, 24, "#3a8a6a", .5, stroke=GOLD, sw=2.4), circle(36, 92, 7, GOLD))
-    num(k, INK, 186, 92)
-    tag(k, "Medal of Honor", INK, 13, OLDSERIF, "700", y=139, x=150, style="italic")
-
-
-@ky("Distinguished Flying Cross")
-def dfc(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#d8202a", "#ffffff", "#1f3a8a", "#1f3a8a", "#ffffff", "#1f3a8a", "#1f3a8a", "#ffffff", "#d8202a"), "flycross", GOLD, 1.3))
-    num(k, INK, 196, 90)
-    label(k, "DISTINGUISHED FLYING CROSS", 8)
-
-
-@ky("Former Prisoner of War")
-def former_pow(k):
-    frame(k, "#ffffff", RED)
-    k.add(path("M14 36 L70 36 L70 60 C70 80 56 92 42 100 C28 92 14 80 14 60 Z", "none", stroke="#5ab4e8", sw=3),
-          line(42, 40, 42, 92, "#5ab4e8", 3), line(24, 50, 60, 50, "#5ab4e8", 2.4),
-          text(22, 48, "A", 8, "#5ab4e8", "900", SANS), text(62, 48, "X", 8, "#5ab4e8", "900", SANS),
-          text(30, 72, "P", 8, "#5ab4e8", "900", SANS), text(54, 72, "W", 8, "#5ab4e8", "900", SANS),
-          path("M10 92 C24 108 60 108 74 92", "none", stroke="#5ab4e8", sw=.1),
-          text(42, 114, "NON SOLUM ARMIS", 6.4, "#5ab4e8", "700", SANS))
-    num(k, RED, 186)
-    tag(k, "FORMER P.O.W.", RED, 15, SERIF, "400", y=138, x=150)
-
-
-@ky("Gold Star Daughters")
-def gs_daughters(k):
-    gold_star(k, "GOLD STAR DAUGHTER")
-
-
-@ky("Gold Star Fathers")
-def gs_fathers(k):
-    gold_star(k, "GOLD STAR FATHER")
-
-
-@ky("Gold Star Mothers")
-def gs_mothers(k):
-    gold_star(k, "GOLD STAR MOTHER")
-
-
-@ky("Gold Star Siblings")
-def gs_siblings(k):
-    gold_star(k, "GOLD STAR SIBLING")
-
-
-@ky("Gold Star Sons")
-def gs_sons(k):
-    gold_star(k, "GOLD STAR SON")
-
-
-@ky("Gold Star Spouses")
-def gs_spouses(k):
-    gold_star(k, "GOLD STAR SPOUSE")
-
-
-@ky("Legion of Merit Medal")
-def legion_merit(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#ffffff", "#8a1a3a", "#8a1a3a", "#8a1a3a", "#8a1a3a", "#ffffff"), "legion", GOLD, 1.3),
-          path("M22 96 C30 106 50 106 58 96", "none", stroke="#2a7a3a", sw=3))
-    num(k, INK, 196, 90)
-    label(k, "LEGION OF MERIT MEDAL", 9.4, family=SERIF, weight="400", ls=1.4, y=133)
-
-
-@ky("Marine Veteran")
-def marine_veteran(k):
-    flag_base(k)
-    k.add(circle(40, 80, 32, "#c8a23a"), circle(40, 80, 29, "#141414"), circle(40, 80, 20, "#d8202a"),
-          circle(40, 80, 10, "#c8a23a"), path("M26 76 L54 70 L52 74 L28 80 Z", "#c8a23a"), line(40, 62, 40, 98, "#c8a23a", 2),
-          text(40, 58, "UNITED STATES", 4.2, "#ffffff", "800", SERIF), text(40, 107, "MARINE CORPS", 4.2, "#ffffff", "800", SERIF))
-    num(k, INK, 196, 92)
-    label(k, "VETERAN")
-
-
-@ky("Merchant Marine Academy")
-def merchant_marine(k):
-    flag_base(k)
-    k.add(seal(42, 76, 30, "#1f3a8a", "#ffffff", inner=circle(42, 76, 20, "#ffffff") + shield(32, 64, 20, 22, "#ffffff", "#c9a23a", 1.2) +
-               "".join(rect(33 + i * 3, 70, 1.5, 12, "#d8202a") for i in range(6)) + rect(32, 64, 20, 6, "#1f3a8a"),
-               dots="#ffffff"), text(42, 102, "1943", 4, "#1f3a8a", "800", SANS))
-    num(k, INK, 196, 92)
-    label(k, "U.S. MERCHANT MARINE ACADEMY", 8, y=124)
-
-
-@ky("Military Academy")
-def military_academy(k):
-    flag_base(k)
-    k.add(shield(26, 58, 34, 40, "#ffffff", "#c9a23a", 1.6), "".join(rect(28 + i * 4.4, 72, 2.2, 22, "#d8202a") for i in range(7)),
-          rect(26, 58, 34, 14, "#1f3a8a"), path("M28 70 C30 62 40 60 46 64 L52 70 Z", "#c9a23a"),
-          path("M14 50 C26 34 46 32 66 46 L58 54 C46 44 30 46 22 56 Z", "#2a3a2a"), path("M60 40 C70 44 76 52 74 60 L64 54 Z", "#d8202a"))
-    num(k, INK, 196, 92)
-    label(k, "U.S. MILITARY ACADEMY", y=124)
-
-
-@ky("National Guard")
-def national_guard(k):
-    frame(k, "#ffffff", RED)
-    for a in range(100, 440, 22):
-        r = math.radians(a)
-        k.add(star(46 + 32 * math.cos(r), 72 + 32 * math.sin(r), 3.2, "#1f3a8a"))
-    k.add(path("M40 50 C36 50 36 58 40 60 L36 66 L34 90 L38 90 L40 116 L44 116 L46 92 L50 116 L54 116 L52 90 L54 66 L48 60 C52 58 52 50 46 50 Z", "#2a4a6a"),
-          circle(43, 46, 4, "#c88a5a"), rect(36, 40, 14, 4, "#141414"), line(60, 50, 54, 118, "#5a3a1a", 1.8),
-          path("M18 60 L30 40 L34 44 Z M66 60 L76 40 L72 62 Z", "#3a6ad8"), line(70, 120, 260, 120, "#141414", 1.4))
-    num(k, "#1f3a8a", 186)
-    tag(k, "NATIONAL GUARD", "#1f3a8a", 14, SANS, "800", y=138)
-
-
-@ky("Naval Academy")
+def words(k, body, y=127, size=11, w=None, x=150, fill=INK):
+    k.over(lab(x, y, body, size, fill, w, OPT, "800"))
+
+
+def flagged(design, tag=None, w=None, **kw):
+    kw.setdefault("sx", (97, 284))
+    """A plate on the flag sweep; the function under it adds the emblem."""
+    def deco(fn):
+        @plate(design, head=FLAG_RED, **kw)
+        def paint(k):
+            sweep(k)
+            fn(k)
+            if tag:
+                words(k, tag, w=w)
+        return paint
+    return deco
+
+
+def medal_plate(design, name, tag, tw, x=48, y=38, s=1.32, ribbon=None, bar=None, **kw):
+    @flagged(design, None if bar else tag, tw)
+    def fn(k):
+        halo_medal(k, name, x, y, s, ribbon=ribbon, **kw)
+        if bar:
+            k.over(rect(82, 125, 136, 17, FLAG_BLUE), lab(150, 138.4, bar, 14.4, WHITE, 52, OPT, "800"))
+
+
+medal_plate("Aerial Achievement Medal", "aerial_achievement", "AERIAL ACHIEVEMENT MEDAL", 132)
+medal_plate("Air Force Cross", "af_cross", None, 0, x=46, y=36.6, s=1.36, w=25, bar="VALOR")
+medal_plate("Air Medal", "air", "AIR MEDAL", 49, x=46, y=36, s=1.48, w=25, r=14)
+medal_plate("Army Cross - Distinguished Service Cross", "dsc", None, 0, x=46, y=39.4, s=1.36, w=25, bar="VALOR")
+medal_plate("Bronze Star Medal", "bronze_star", None, 0, x=44, y=39, s=1.5, w=27, r=16, cy=42)
+medal_plate("Distinguished Flying Cross", "dfc", "DISTINGUISHED FLYING CROSS", 138, x=46, y=39, s=1.4, w=27, h=22, r=15)
+medal_plate("Legion of Merit Medal", "legion_of_merit", "LEGION OF MERIT MEDAL", 143, x=44, y=40.4, s=1.36, w=24, r=17)
+medal_plate("Silver Star Medal", "silver_star", None, 0, x=44, y=39, s=1.4, w=27, r=16, cy=42, bar="VALOR")
+medal_plate("Navy Cross", "navy_cross", None, 0, x=46, y=38, s=1.36, w=29, bar="VALOR")
+
+
+def seal_plate(design, kind, tag, w, x=48.6, y=74, r=39):
+    @flagged(design, tag, w)
+    def fn(k):
+        k.add(circle(x, y, r + 3, WHITE))
+        k.add(ins.seal(kind, x, y, r) if isinstance(kind, str) else g(kind(), x, y, r / 40))
+
+
+seal_plate("Air Force Veteran", "air", "VETERAN", 42)
+seal_plate("Army Veteran", "army", "VETERAN", 42)
+seal_plate("Marine Veteran", "marine", "VETERAN", 42)
+seal_plate("Navy Veteran", "navy", "VETERAN", 42)
+seal_plate("Space Force", "space", "VETERAN", 42)
+seal_plate("Coast Guard Academy", hn.uscga, "U.S. COAST GUARD ACADEMY", 141)
+seal_plate("Merchant Marine Academy", hn.usmma, "U.S. MERCHANT MARINE ACADEMY", 168)
+
+
+@flagged("Coast Guard Veteran", "VETERAN", 42)
+def coast_guard(k):
+    k.add(circle(48.6, 76, 34, WHITE), g(hn.crossed_anchors(), 48.6, 77, 1))
+
+
+@flagged("Air Force Academy", "U.S. AIR FORCE ACADEMY", 121)
+def air_academy(k):
+    k.add(circle(48.6, 76, 42, WHITE), g(hn.usafa(), 48.6, 77))
+
+
+@flagged("Military Academy", "U.S. MILITARY ACADEMY", 115)
+def west_point(k):
+    k.add(path("M8 44 L88 44 L88 82 L74 100 L49 113 L24 100 L10 84 Z", WHITE), g(hn.usma(), 49, 77, .92))
+
+
+@flagged("Naval Academy", "U.S. NAVAL ACADEMY", 101)
 def naval_academy(k):
-    flag_base(k)
-    k.add(circle(42, 78, 26, "#c9a23a"), circle(42, 78, 22, "#ffffff"), shield(30, 64, 24, 30, "#1f3a8a", "#c9a23a", 1.2),
-          path("M42 30 L42 50 M34 36 L42 30 L50 36", "none", stroke="#c9a23a", sw=2), rect(34, 72, 16, 8, "#ffffff"))
-    num(k, INK, 196, 92)
-    label(k, "U.S. NAVAL ACADEMY", y=124)
+    k.add(ellipse(48.6, 77, 32, 43, WHITE), g(hn.usna(), 48.6, 77, 1.03))
 
 
-@ky("Navy Cross")
-def navy_cross(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#1f2a5a", "#1f2a5a", "#1f2a5a", "#ffffff", "#1f2a5a", "#1f2a5a", "#1f2a5a"), "navycross", BRONZE, 1.3))
-    num(k, INK, 196, 90)
-    valor_bar(k)
+@flagged("Army Combat Action Badge", "ARMY COMBAT ACTION", 106)
+def combat_action(k):
+    from ok_art import cab
+    k.add(ellipse(48.6, 75, 37, 21, WHITE), g(cab(), 48.6, 75, 1.02))
 
 
-@ky("Navy Veteran")
-def navy_veteran(k):
-    flag_base(k)
-    k.add(circle(40, 82, 30, "#1f3a8a"), circle(40, 82, 22, "#ffffff"), "".join(star(40 + 26 * math.cos(math.radians(a)), 82 + 26 * math.sin(math.radians(a)), 1.8, "#ffffff")
-                                                                                for a in range(200, 340, 20)),
-          path("M28 74 C34 68 46 68 52 74 L40 80 Z", "#1f3a8a"), shield(34, 78, 12, 14, "#ffffff", "#1f3a8a", .8),
-          text(40, 64, "UNITED STATES", 4, "#ffffff", "800", SERIF), text(40, 108, "NAVY", 5, "#ffffff", "800", SERIF, ls=2))
-    num(k, INK, 196, 92)
-    label(k, "VETERAN")
+@flagged("Army Combat Infantry Badge", "ARMY COMBAT INFANTRYMAN", 136)
+def combat_infantry(k):
+    from ok_art import cib
+    k.add(ellipse(48.6, 75, 38, 18, WHITE), g(cib(), 48.6, 75, 1.18))
 
 
-@ky("Pearl Harbor Survivor")
+# ------------------------------------------------------------------ Army units: the star band base
+
+def unit(design, emblem, lines, x=48.6, y=75, s=1.0, back=None):
+    @plate(design, head=WHITE)
+    def fn(k):
+        band_ = rect(0, 0, 300, 35, FLAG_BLUE) + rect(0, 115, 300, 40, FLAG_RED)
+        band_ += "".join(star(a, b, 5.6, "#cfd6ea") for a, b in ((17, 13.6), (37, 13.6), (10.4, 27.6), (28, 27.6), (45, 27.6), (55, 13.6),
+                                                                 (263, 13.6), (283, 13.6), (254, 27.6), (272, 27.6), (290, 27.6), (245, 13.6)))
+        k.add(panel(k, band_), back or "", g(emblem(), x, y, s))
+        for i, (body, w) in enumerate(lines):
+            k.over(lab(150, (131 if len(lines) == 1 else 127.6 + i * 9.2), body, 8.8, WHITE, w, COOPER, "900"))
+
+
+unit("101st Airborne Division (Air Assault)", hn.eagle_patch, (("101st Airborne Division", 100), ("(Air Assault)", 53)),
+     back=path("M17 40 C38 31 65 31 86 40 L86 64 L81 64 L81 108 C81 114 62 114 53.6 124 L51 132 L48.4 124 C40 114 21 114 21 108 L21 64 L16 64 Z", WHITE), x=51, y=79)
+unit("160th Special Operations Aviation Regiment", hn.winged_rider, (("160th Special Operations", 105), ("Aviation Regiment", 80)), x=50, y=75,
+     back=rect(20.4, 32.4, 60, 70, WHITE, 1) + path("M10 78 L91 78 L91 108 C64 121 38 121 10 108 Z", WHITE))
+unit("5th Special Forces Group (Airborne)", hn.flash, (("5th Special Forces Group (Airborne)", 154),), x=48.6, y=83,
+     back=path("M13.6 39 L84 39 L84 98 C84 117 69 126 48.6 129 C28 126 13.6 117 13.6 98 Z", WHITE))
+unit("Army Cadet Command", hn.cadet_command, (("U.S. Army Cadet Command", 115),), x=48, y=75,
+     back=path("M14.4 38 C36 30.6 60 30.6 81.6 38 L81.6 113 C60 120.4 36 120.4 14.4 113 Z", WHITE))
+unit("Army Human Resources Command", hn.pentagon_soldier, (("U.S. Army Human", 78), ("Resources Command", 90)), x=48.6, y=76,
+     back=poly([(48.6, 31.4), (94, 65.6), (77.6, 117.4), (19.6, 117.4), (3.6, 65.6)], WHITE))
+unit("Army Recruiting Command", hn.recruiting, (("U.S. Army Recruiting Command", 138),), x=48.6, y=78,
+     back=circle(48.6, 82, 37, WHITE) + path("M6 52 C32 28 65 28 91 52 L80 76 L16 76 Z", WHITE))
+unit("Army V Corps", hn.star_pentagon, (("U.S. Army V Corps", 78),), x=48.6, y=75, back=circle(48.6, 75, 42, WHITE))
+
+
+# ------------------------------------------------------------------ Gold Star family
+
+def gold_star(design, who):
+    @flagged(design)
+    def fn(k):
+        k.add(star(48.4, 80, 46, WHITE, .42), star(48.4, 80, 40.4, INK, .4), star(48.4, 80, 35, "#c4a13a", .4))
+        k.over(rect(78.6, 125.4, 143, 17.2, FLAG_RED, 1.2), lab(150, 137.4, "GOLD STAR " + who, 10, WHITE, 70 + 6.4 * len(who) - 9, OPT, "800"))
+
+
+for design_, who_ in (("Gold Star Daughters", "DAUGHTER"), ("Gold Star Fathers", "FATHER"), ("Gold Star Mothers", "MOTHER"),
+                      ("Gold Star Siblings", "SIBLING"), ("Gold Star Sons", "SON"), ("Gold Star Spouses", "SPOUSE")):
+    gold_star(design_, who_)
+
+
+# ------------------------------------------------------------------ single designs
+
+@plate("Civil Air Patrol", "#b3e4f8", head="#1d3a70")
+def civil_air(k):
+    b = "#1d3a70"
+    k.add(circle(51, 75, 40, b), circle(51, 75, 38.6, WHITE), circle(51, 75, 29, "#b3b9c2", stroke=b, sw=1.6),
+          ins.arc_text("UNITED STATES AIR FORCE AUXILIARY", 31.6, 0, 6, b, span=214, family=SANS, weight="700", cx=51, cy=75),
+          ins.arc_text("CIVIL AIR PATROL", 31.4, 180, 6, b, span=96, family=SANS, weight="700", inside=True, cx=51, cy=75))
+    for i in range(12):
+        a = math.radians(-90 + 30 * i + 15)
+        k.add(star(round(51 + 24.4 * math.cos(a), 1), round(75 + 24.4 * math.sin(a), 1), 2, WHITE))
+    k.add(g(ins.eagle_up("#e9edf2", "#4a5462", WHITE, "#d8b04a", shield=False), 51, 63.4, .42),
+          path("M38 71 L64 71 L64 86 C64 93 57 96 51 100 C45 96 38 93 38 86 Z", b), circle(51, 83.6, 9.6, WHITE))
+    for a in (0, 120, 240):
+        k.add(g(path("M0 0 C-3 -3 -3 -7 0 -9 C3 -7 3 -3 0 0 Z", "#d8203a"), 51, 83.6, 1, rotate=a))
+    words(k, "CIVIL AIR PATROL", 138, 14, 109, fill=b)
+
+
+@plate("Congressional Medal of Honor")
+def medal_of_honor(k):
+    c = "#2fb0ee"
+    k.add(panel(k, path("M7 12 L15 8 L33 48 L22 62 Z", c) + path("M76 7 L56 7 L40 48 L52 64 Z", c) + path("M56 7 L40 48 L46 56 L66 7 Z", "#1f9ade", .5)))
+    k.add(poly([(25, 37), (51, 37), (54, 40), (54, 62), (49, 66), (26, 66), (21.6, 62), (21.6, 40)], "#2aa8ea", stroke="#1684c4", sw=.6))
+    for x, y in ((38, 41), (32, 45), (44, 45), (27, 49.6), (38, 49.6), (49, 49.6), (32, 54), (44, 54), (27, 58.6), (38, 58.6), (49, 58.6), (32, 63), (44, 63)):
+        k.add(star(x, y, 2, WHITE))
+    k.add(g(ins.eagle_up("#b69a72", "#2a2018", "#d8c8a8", "#b69a72", shield=False), 38, 72.6, .28), rect(25, 80, 26, 4.4, "#cdb48c", stroke="#2a2018", sw=.6),
+          text(38, 83.4, "VALOR", 3.4, "#2a2018", "800", OLDSERIF, ls=1))
+    k.add(circle(38, 103, 15.6, "none", stroke="#1f8a80", sw=4), circle(38, 103, 15.6, "none", stroke="#0f3a36", sw=.5))
+    k.add("".join(ellipse(round(38 + 15.6 * math.cos(math.radians(i * 20)), 1), round(103 + 15.6 * math.sin(math.radians(i * 20)), 1), 2.8, 1.6, "#3fc0b0", rotate=i * 20 + 60) for i in range(18)))
+    k.add(star(38, 104, 20.6, "#cdb48c", .46, rot=90, stroke="#2a2018", sw=.8), circle(38, 104, 9, "#b69a72", stroke="#2a2018", sw=.8), circle(38, 104, 6, "#d8c8a8", stroke="#2a2018", sw=.5),
+          path("M36 107.6 C34.6 104 36 100 39 100 C41 100.4 41.4 102 41 104 L42 105 L41 106 L40 109 Z", "#8a6c44"))
+    k.over(lab(150, 140, "Medal of Honor", 14, INK, 92, "'Century Gothic',Futura,Optima," + SANS, "700", style="italic"))
+
+
+@plate("Former Prisoner of War", head=FLAG_RED, decal_ink=FLAG_RED, ink=FLAG_RED)
+def ex_pow(k):
+    c = "#3ab8ea"
+    k.add(path("M12 40 C24 42 38 42 47.6 38.6 C57 42 71 42 83 40 C84 62 80 88 47.6 105 C15 88 11 62 12 40 Z", "none", stroke=c, sw=2.4),
+          rect(44.6, 52, 6, 38, c), path("M22 50 C30 47 40 52 47.6 47 C55 52 66 47 74 50 L74 53.4 C64 51 56 55.4 47.6 52 C39 55.4 31 51 22 53.4 Z", c),
+          path("M47.6 86 L54 95 L47.6 102.6 L41.2 95 Z", c))
+    for x in (28, 67.4):
+        k.add(line(x, 51, x - 6.6, 64, c, 1), line(x, 51, x + 6.6, 64, c, 1), path(f"M{x - 8} 64 L{x + 8} 64 C{x + 6} 70 {x - 6} 70 {x - 8} 64 Z", "none", stroke=c, sw=1.4))
+    for ch, x, y in (("A", 18.6, 55), ("X", 77, 55), ("P", 34.6, 82), ("W", 61.4, 82)):
+        k.add(text(x, y, ch, 11, c, "900", "'Arial Black'," + SANS))
+    k.add(ins.arc_text("NON SOLU MARMIS", 39.6, 180, 8, c, span=126, family=SANS, weight="500", inside=True, cx=47.6, cy=68))
+    k.over(lab(150, 139.6, "FORMER P.O.W.", 17, FLAG_RED, 127, OPT, "800"))
+
+
+@plate("National Guard", head=FLAG_RED, sx=(96, 284))
+def national_guard(k):
+    b = "#1d459c"
+    for x, y in ((25.4, 43), (34.6, 39.4), (45, 38), (55.4, 39.4), (64.6, 43.6), (73, 50), (78.4, 58.6), (81.4, 68), (82.4, 78.6), (81, 89), (76.6, 98.4), (70.4, 107)):
+        k.add(star(x, y - 5, 3.3, b))
+    for x, y, s in ((23, 52, 1), (64.6, 70, .86)):
+        k.add(g(path("M11 -17.6 L5.4 1 L5 7 L3.4 10 L-1 6.4 L-2.4 13.6 L-4 17 L-5.6 13.4 L-10 13 L-7 9.4 L-3.6 2.4 L-8 4 L-3 -4 L3 -6 Z", b) +
+                path("M-6 13.6 C-5 18 -9 23 -15.6 30 C-13 22 -10 16 -6 13.6 Z", "#e8242a"), x, y, s))
+    k.add(g(hn.minuteman(), 41, 76, .98), path("M16 117.4 L228 116 L228 117.4 Z", INK))
+    k.over(lab(150, 137, "NATIONAL GUARD", 16, b, 150, "'Helvetica Neue'," + SANS, "800"))
+
+
+@plate("Pearl Harbor Survivor", head="#e01f26", ink="#e01f26", decal_ink="#e01f26")
 def pearl_harbor(k):
-    frame(k, "#ffffff", RED)
-    k.add(text(48, 58, "PEARL", 15, RED, "400", SERIF), text(48, 80, "HARBOR", 15, RED, "400", SERIF), text(48, 102, "SURVIVOR", 15, RED, "400", SERIF))
-    num(k, RED, 196)
+    for i, (w, x) in enumerate((("PEARL", 53), ("HARBOR", 69), ("SURVIVOR", 83))):
+        k.add(lab(48.4, 58.6 + i * 21.8, w, 16, "#e01f26", x, OLDSERIF, "400"))
 
 
-@ky("Purple Heart")
+@plate("Purple Heart", head="#5b2d8e")
 def purple_heart(k):
-    frame(k, "#ffffff", "#6a2a9a")
-    k.add(path("M26 30 L54 30 L54 52 L26 52 Z", "#6a2a9a"), rect(26, 30, 3, 22, "#ffffff"), rect(51, 30, 3, 22, "#ffffff"),
-          path("M40 56 C30 50 18 56 20 70 C22 84 34 94 40 102 C46 94 58 84 60 70 C62 56 50 50 40 56 Z", GOLD),
-          path("M40 62 C32 58 25 62 26 72 C28 82 35 88 40 94 C45 88 52 82 54 72 C55 62 48 58 40 62 Z", "#7a3aa8"),
-          path("M36 68 C38 64 44 66 44 72 L42 84 L36 84 Z", GOLD))
-    num(k, "#6a2a9a", 186)
-    tag(k, "COMBAT WOUNDED", "#6a2a9a", 13, SANS, "900", y=137)
+    p, y = "#5b2d8e", "#f6c30e"
+    k.add(path("M32 36.6 L32 47 C32 55 42 56 45 65.6 L55 65.6 C58 56 68 55 68 47 L68 36.6 C62 33 38 33 32 36.6 Z", p), path("M28.6 38.4 L28.6 47 C29 51 32 53 36 56", "none", stroke=p, sw=1),
+          path("M71.4 38.4 L71.4 47 C71 51 68 53 64 56", "none", stroke=p, sw=1), path("M41 66 L59 66 L58 77 L42 77 Z", y, stroke=p, sw=1),
+          path("M43 69.6 L57 69.6 M43 73.4 L57 73.4", "none", stroke=p, sw=1.4), path("M46.6 66 L46.6 77 M53.4 66 L53.4 77", "none", stroke=p, sw=.7))
+    h = "M0 13.6 C-2.6 6 -8 3.4 -12.4 4.6 C-19 6.4 -21.4 13 -20 20 C-17.6 31 -7 38 0 44.6 C7 38 17.6 31 20 20 C21.4 13 19 6.4 12.4 4.6 C8 3.4 2.6 6 0 13.6 Z"
+    k.add(g(path(h, y), 50, 72.6, 1.06), g(path(h, p), 50, 78.6, .8),
+          path("M45 109 C43 105 44 101 42.4 97 C40.6 91 44 85.4 50 85 C55.6 85 57.4 88.6 57 92 L58.4 96 L56.6 97 L56.6 101 L53 101.4 L54 109 Z", y),
+          path("M44.6 90 C47 92 46 96 48 99 M48 88 C50 91 48.6 94 50.6 97 M46 102 L50 106 M53 93 L55 93", "none", stroke=p, sw=1))
+    k.over(lab(150, 138, "COMBAT WOUNDED", 13.4, p, 144, "'Arial Black'," + SANS, "900"))
 
 
-@ky("Silver Star Medal")
-def silver_star(k):
-    flag_base(k)
-    k.add(medal(18, 18, ("#1f3a8a", "#ffffff", "#1f3a8a", "#ffffff", "#d8202a", "#ffffff", "#1f3a8a", "#ffffff", "#1f3a8a"), "star", GOLD, 1.3))
-    num(k, INK, 196, 90)
-    valor_bar(k)
-
-
-@ky("Space Force")
-def space_force(k):
-    flag_base(k)
-    k.add(circle(42, 78, 32, "#1f2a4a"), circle(42, 78, 24, "#14203a", stroke="#c8ccd0", sw=.8),
-          path("M42 58 L54 92 L42 84 L30 92 Z", "#e8e8e8"), ellipse(42, 80, 22, 6, "none"),
-          path("M20 84 C30 74 54 74 64 84", "none", stroke="#c8ccd0", sw=.8))
-    num(k, INK, 196, 92)
-    label(k, "VETERAN")
-
-
-@ky("Woman Veteran")
+@plate("Woman Veteran", lambda k: k.lin([(0, "#cfdcec"), (.5, "#dfe6ee"), (1, "#e9e6e0")]), "#6a5fae", decal=True, edge="#eef2f6")
 def woman_veteran(k):
-    k.face = k.lin([(0, "#dfe6f0"), (1, "#f2f2f4")])
-    k.add(path("M150 120 L150 70 C150 50 200 40 220 40 C240 40 290 50 290 70 L290 120 Z", "#c8ccd4", .7), rect(196, 30, 48, 20, "#c8ccd4", .7),
-          ellipse(220, 30, 18, 14, "#c8ccd4", .7), "".join(rect(160 + i * 12, 80, 5, 40, "#e8eaee", .8) for i in range(11)))
-    clip = k.id("flag")
-    k.defs.append(f'<clipPath id="{clip}"><path d="M0 0 L90 0 L60 150 L0 150 Z"/></clipPath>')
-    k.add(f'<g clip-path="url(#{clip})">' + "".join(rect(0, 30 + i * 12, 90, 6, RED) for i in range(10)) + rect(0, 0, 90, 30, FLAGBLUE) + "</g>",
-          "".join(star(8 + i * 13, 10 + (i % 2) * 10, 4, "#ffffff") for i in range(7)),
-          path("M40 150 C34 130 34 110 44 100 C34 94 30 80 36 66 C38 54 46 48 56 48 L72 44 L80 50 L60 54 C64 60 66 68 64 76 "
-               "C70 82 76 96 76 110 L84 150 Z", "#141414"), path("M30 54 C40 40 70 38 86 46 L80 50 L36 56 Z", "#141414"))
-    for a in range(0, 360, 72):
-        r = math.radians(a)
-        k.add(ellipse(22 + 7 * math.cos(r), 124 + 7 * math.sin(r), 6, 4.6, "#7a5ac8", rotate=a))
-    k.add(circle(22, 124, 3, "#f2c230"), rect(4, 132, 292, 14, "#1a2a5a"),
-          g(path("M0 6 L4 0 L20 2 L30 0 L40 6 L44 14 L30 16 L0 16 Z", "#6a5ac8"), 256, 12, 1),
-          text(278, 22, "She", 5, "#3aa84a", "700", SANS), text(278, 28, "Served", 5, "#3aa84a", "700", SANS))
-    frame(k, k.face, "#6a5ac8", holes=None, stroke="#ffffff", sw=.6)
-    k.over(circle(62, 139, 2.6, "#ffffff"), circle(238, 139, 2.6, "#ffffff"))
-    num(k, "#1a2a5a", 196, 96)
-    tag(k, "★ WOMAN VETERAN ★", "#ffffff", 11.5, SANS, "800", y=143)
-
-
-@ky("Disabled Veteran")
-def disabled_veteran(k):
-    flag_base(k, INK)
-    k.add(circle(40, 48, 6, "#1f3a8a"), path("M34 58 L40 58 L42 78 L58 78 L66 98 L60 100 L54 86 L38 86 Z", "#1f3a8a"),
-          path("M30 70 C18 76 18 100 34 106 C46 110 56 100 56 92", "none", stroke="#1f3a8a", sw=4))
-    num(k, INK, 196, 92)
-    tag(k, "DISABLED VETERAN", INK, 13, SANS, "900", y=136, x=160)
+    c, d = "#ccd0d6", "#aeb5bf"
+    dome = path("M166 122 L166 60 C166 40 176 29 193 26 L193 20 L197 16 L201 20 L201 26 C216 29 226 40 226 60 L226 122 Z", c)
+    dome += path("M166 60 C182 55 210 55 226 60 M168 52 C184 47 208 47 224 52 M163 63 L229 63 M160 88 L232 88 M160 92 L232 92", "none", stroke=d, sw=1.4)
+    dome += "".join(rect(166 + i * 7.6, 65, 3, 22, "#e6e8ea") + line(170.4 + i * 7.6, 65, 170.4 + i * 7.6, 87, d, .8) for i in range(9))
+    dome += "".join(path(f"M{196 + i * 6} 28 C{196 + i * 11} 38 {196 + i * 13} 48 {196 + i * 14} 56", "none", stroke=d, sw=.8) for i in (-2, -1, 0, 1, 2))
+    dome += path("M104 122 L150 98 L300 70 L300 122 Z", "#d7d9db") + path("M150 98 L300 70 M150 102 L300 76", "none", stroke=d, sw=1.4)
+    dome += "".join(line(158 + i * 12, 102 - i * 2, 158 + i * 12, 122, d, 2.2) for i in range(12))
+    k.add(panel(k, g(dome, opacity=.62)))
+    canton = rect(0, 0, 80, 64, "#2b3a86") + "".join(star(9.6 + c * 18.4 + (9.2 if r % 2 else 0), 12 + r * 7.6, 3.6, WHITE) for r in range(8) for c in range(4))
+    stripes = "".join(rect(0, 64 + i * 9, 34, 4.6, "#e0343c") for i in range(6))
+    k.add(panel(k, clip(k, sm("0,0! 62,0! 74,9 62,12 75,20 64,24 76,32 62,36 70,42 50,52 40,66 0,70!"), g(canton, rotate=-6))), panel(k, g(stripes, 0, 12, 1, rotate=-14)))
+    k.add(panel(k, "".join(blob(f"58,{y} 70,{y - 2} 80,{y - 1} 72,{y + 1} 78,{y + 3} 60,{y + 4}", "#f0a6a8", opacity=.75) for y in (52, 57, 68, 73))))
+    k.add(panel(k, path("M0 124 L300 124 L300 150 L0 150 Z", "#0e1a4a")))
+    k.add(panel(k, blob("17.4,46! 17.4,36 19,31 26,28 38,25.8 50,25 58,26.4 61.6,30.4 63,36 64.4,39.4! 72,41.6 78,44 77.4,46 72,47.6 65,47.8! 64.6,52! 66,54 69.8,61 66.6,63.6! 68,66.6 66.6,68.4 67.4,71 "
+                                "65,73.6 65.6,77 63,79 54,78.4 51,83! 54.4,86 54,90.4! 56,91 57,97! 63,106 74,125! 26,125! 21,100 24,82! 25.2,74.6! 29,74 29,70 25.4,65.4! 24,67.6 17,68.6 12,64 9,59 10,52 13.6,47", "#0b0b10")))
+    for i in range(5):
+        k.add(panel(k, g(blob("0,-3 -9,-10 -9.6,-22 0,-28 9.6,-22 9,-10", "#7a72c4", stroke="#5a529c", sw=.7) + pen("0,-5 0,-16", "#e4e2f6", 1.1) + pen("0,-14 -4,-22", "#a7a1da", .6) + pen("0,-14 4,-22", "#a7a1da", .6), 17.6, 115.6, 1, rotate=i * 72 + 8)))
+    k.add(circle(17.6, 115.6, 5, "#e6de3a"), circle(17.6, 115.6, 2.3, "#2e3a1a"),
+          pen("31,104 33,109 37,112.6 39.6,109 39,104", "#8d9096", .9))
+    for x, y, r, h in ((34, 121, 14, 0), (38, 121.6, -14, 1)):
+        k.add(g(rect(-6.4, -9.8, 12.8, 20, "#b9bcc0", 5.8, stroke="#5c6066", sw=.8) + (path("M0 6.4 C-6 1.4 -3.4 -3 0 -.6 C3.4 -3 6 1.4 0 6.4 Z", "#3fae49") if h else ""), x, y, 1, rotate=r))
+    k.add(ky_shape(232.6, 11, 55, "#6a5fae"), text(271, 20.6, "She", 6, "#4caf50", "800", SANS), text(266, 27.6, "Served", 6, "#4caf50", "800", SANS))
+    k.over(lab(150, 137.6, "WOMAN VETERAN", 15, WHITE, 128, SANS, "800"), star(78, 132.4, 5, "#8a7fd0"), star(222, 132.4, 5, "#8a7fd0"))
