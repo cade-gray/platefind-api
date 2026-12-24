@@ -115,12 +115,12 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Nebraska | https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf | Text only, no images; find each plate's image on dmv.nebraska.gov |
 | Nevada | https://dmv.nv.gov/platescharitable.htm | Charitable and collegiate plates; index https://dmv.nv.gov/platesmain.htm |
 | New Hampshire | https://dmv.nh.gov/vehicles-boats-or-titles/plate-types | Moose and State Parks plates; Moose Plate program https://www.dncr.nh.gov/about-us/moose-plate-program |
-| New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | Plus https://www.nj.gov/mvc/vehicles/organizational.htm |
+| New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | All 113 drawn. Static HTML; plus https://www.nj.gov/mvc/vehicles/organizational.htm and the sport, military and professional pages, see `scripts/drawn/README.md` |
 | New Mexico | https://www.mvd.newmexico.gov/vehicles/license-plates/ (category pages) and https://www.mvd.newmexico.gov/chapter-7-special-plates/ | All 62 drawn. Images inline, static HTML |
 | New York | https://dmv.ny.gov/plates/picture-plates?page=0 | Images, paged `?page=N` (0 to ~15) |
 | North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov/documents/mvr-33a-and-special-plates-guidebook/open, Mar 2025) | 209 listed, 207 drawn (CCA and Acrocanthosaurus aren't in the guidebook). No public web gallery; fee recipients in G.S. 20-81.12 |
 | North Dakota | https://www.dot.nd.gov/forms/sfn54397.pdf | Organization/patriotic plate application; few plates, find images on dot.nd.gov |
-| Ohio | https://bmvonline.dps.ohio.gov/bmvonline/oplates/specializedplates | OPlates app (JavaScript; use a browser) |
+| Ohio | https://www.bmv.ohio.gov/vr-sp-geninfo.aspx | All 367 drawn. BMV gallery with images, fees and code sections; military plates at https://www.bmv.ohio.gov/military-license-plates.aspx, see `scripts/drawn/README.md` |
 | Oklahoma | https://oklahoma.gov/content/dam/service-oklahoma/Documents/mv-forms/SpecialtyPlatesCatalog.pdf | All 256 drawn. Service Oklahoma catalog PDF; page https://oklahoma.gov/service/all-services/auto-vehicle/specialty-plates.html |
 | Oregon | https://www.oregon.gov/odot/dmv/pages/vehicle/plates.aspx | No images there; plate manual PDF https://www.oregon.gov/odot/Forms/DMV/6726.pdf has drawings only. Use a browser |
 | Pennsylvania | https://www.pa.gov/services/dmv/apply-for-specialty-registration-plates | 425 drawn; 27 organization plates await images. Coveo search widget; POST recipe in `scripts/drawn/README.md` |
@@ -257,7 +257,8 @@ def virginia_tech(k):
   noted on the function; place it with `g(sh.bear(), x, y, scale)`. Add a new
   silhouette there when a second plate could use it. College marks and military
   medals repeat from state to state: reuse the drawing in `honors.py`,
-  `medals.py`, `insignia.py`, `varsity.py` or `mascots.py` unless the state's
+  `medals.py`, `insignia.py`, `varsity.py`, `mascots.py`, `clubs.py` (veterans'
+  groups, service clubs, lodges), `sports.py` or `flora.py` unless the state's
   image is clearly different.
 - The frame is 300x150. Gradient and clip ids come from `k.lin`/`k.rad`/`k.id`,
   which prefix the plate slug; never hand-write an id.
