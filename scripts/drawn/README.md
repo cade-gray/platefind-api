@@ -33,7 +33,8 @@ like the real plates, so this folder replaces them state by state.
 
 Reference images are in `reference-images/<state>/` at the top of the repo,
 numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
-New Jersey, West Virginia, New York and Maryland so far; add each state you draw).
+New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
+the District of Columbia so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -222,6 +223,20 @@ New Jersey, West Virginia, New York and Maryland so far; add each state you draw
     belong to strangers. `md.py` holds the sheet, the emblem builders and `ROWS`, the wording the descriptions were built
     from; plates are in `md_fire.py`, `md_service.py`, `md_schools.py`, `md_groups.py`, `md_life.py` and `md_state.py`.
     Maryland file names keep 90 characters (`LONG_SLUGS`).
+  - New England, Delaware and DC (migration 031): `newengland.py` holds the helpers the eight share (`put` fits a drawing
+    into a place by its box, plus moose, loon, firs, ribbon, hockey and ball drawings).
+    - Connecticut: `portal.ct.gov/dmv/vehicle-services/get-vanity-special-plates` and its plate pages, static HTML with
+      an image and, for cause plates, the fund. `ct.py` has the sheet and picture plates, `ct_orgs.py` the rest.
+    - Delaware: `citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/`. The background plates say where the fee goes;
+      the organizational, educational and military galleries only name each plate. `de.py` has the frame (`org()`),
+      `de_orgs.py`, `de_schools.py` and `de_military.py` the plates. `delawarenationalguard.com` now belongs to a
+      gambling site; don't link it. Connecticut and Delaware file names keep 80 characters (`LONG_SLUGS`).
+    - DC (`dc.py`), Maine (`me.py`) and Vermont (`vt.py`): static HTML, nothing blocked. Vermont's page cuts several
+      sentences short; 23 V.S.A. 304b and 304c say where the conservation and Building Bright Futures fees go.
+    - Massachusetts (`ma.py`, `ma_military.py`), Rhode Island (`ri.py`, `ri_state.py`) and New Hampshire (`nh.py`): the
+      state sites answer 403 to scripts, so images are browser screenshots. The source for Massachusetts is the Passenger
+      Plates Manual (`mass.gov/doc/passenger-plates-manual-0/download`), which names every beneficiary. Rhode Island's
+      statutes (`webserver.rilegislature.gov`, Title 31 ch. 3) aren't blocked and cover every charity plate.
   - Ohio: the BMV's gallery (`bmv.ohio.gov/vr-sp-geninfo.aspx`, and `military-license-plates.aspx` and
     `military-veteran-license-plates.aspx`) lists every plate with an image, fees, eligibility and its Revised Code
     section. The images are small, so tiny lettering was read from the plate's caption where possible. `codes.ohio.gov`
