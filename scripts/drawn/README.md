@@ -34,7 +34,7 @@ like the real plates, so this folder replaces them state by state.
 Reference images are in `reference-images/<state>/` at the top of the repo,
 numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
-the District of Columbia so far; add each state you draw).
+the District of Columbia, Indiana, Wisconsin, Illinois and Michigan so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -237,6 +237,23 @@ the District of Columbia so far; add each state you draw).
       state sites answer 403 to scripts, so images are browser screenshots. The source for Massachusetts is the Passenger
       Plates Manual (`mass.gov/doc/passenger-plates-manual-0/download`), which names every beneficiary. Rhode Island's
       statutes (`webserver.rilegislature.gov`, Title 31 ch. 3) aren't blocked and cover every charity plate.
+  - Indiana, Wisconsin, Illinois and Michigan (migration 032): `greatlakes.py` holds the helpers the four share (state
+    outlines, spread numbers, lettered rings, small emblems). `fitted.py` lists the shared emblems with their measured
+    boxes: `fit("clubs.lions", 48, 74, h=64)` centres any of them at a size, in any state.
+    - Indiana: the BMV's gallery (`in.gov/bmv/registration-plates/license-plates-overview/license-plate-designs/`), the
+      plate list and the military page beside it, all static HTML. The list says who gets each group fee, rarely what it
+      pays for. `ind.py` (`in` is a Python keyword) has the frame and military plates, `ind_college.py` and `ind_orgs.py`
+      the rest. Don't link infop.org (domain for sale), ionl.org or isrc.org (both Illinois groups).
+    - Wisconsin: `wisconsindot.gov/pages/dmv/vehicles/title-plates/special-list.aspx` links a page per plate with an image
+      and the donation's use. Campus plates other than Madison show only a logo, so their layout follows UW-Madison's.
+      `wi.py` has the frame, `wi_scenes.py` the full-picture plates.
+    - Illinois: ilsos.gov disallows scripts, so pages and images were read in a browser from
+      `ilsos.gov/departments/vehicles/license-plate-guide/licenseplates.html` and its `collegiate`, `military`,
+      `pan-hellenic` and `sporting-series` pages. Eligibility the guide leaves out is in 625 ILCS 5/3-600 onwards.
+      `il.py` has the frame, teams and causes; then `il_scenes.py`, `il_college.py` and `il_military.py`.
+    - Michigan: `michigan.gov/sos/vehicle/license-plates/` (standard, legacy, fundraising, university, organization and
+      military pages), nothing blocked. Fundraising pages name the fund. `mi.py` has the frame, `mi_military.py` the
+      service plates. Don't link michiganlighthouse.org: a gambling site has it now.
   - Ohio: the BMV's gallery (`bmv.ohio.gov/vr-sp-geninfo.aspx`, and `military-license-plates.aspx` and
     `military-veteran-license-plates.aspx`) lists every plate with an image, fees, eligibility and its Revised Code
     section. The images are small, so tiny lettering was read from the plate's caption where possible. `codes.ohio.gov`
