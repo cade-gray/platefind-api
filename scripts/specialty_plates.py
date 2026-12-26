@@ -1156,6 +1156,13 @@ def drawn_spec(state, design):
     import il_scenes  # noqa: F401  (registers Illinois: picture plates and the Sporting Series)
     import il_college  # noqa: F401  (registers Illinois: colleges and Pan-Hellenic)
     import il_military  # noqa: F401  (registers Illinois: service and veteran plates)
+    import ia  # noqa: F401  (registers Iowa)
+    import ia_college  # noqa: F401  (registers Iowa college plates)
+    import mn  # noqa: F401  (registers Minnesota)
+    import mn_college  # noqa: F401  (registers Minnesota college plates)
+    import mn_military  # noqa: F401  (registers Minnesota military and first responder plates)
+    import nd  # noqa: F401  (registers North Dakota)
+    import sd  # noqa: F401  (registers South Dakota)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None

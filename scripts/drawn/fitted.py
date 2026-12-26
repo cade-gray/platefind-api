@@ -99,6 +99,11 @@ BOX = {
     37.7, 76), "motifs.wheat": (1, 2.2, 17, 59.8), "motifs.whitetail": (1, 0, 64.1, 88), "newengland.baseball": (-19, -19, 38, 38),
     "newengland.basketball": (-19, -19, 38, 38), "newengland.hockey": (-29, -28, 58, 52), "newengland.loon_bust": (1, 0.9, 69, 77.1),
     "newengland.loon_swimming": (1.2, 0, 70.8, 48.8), "newengland.moose": (3.3, 9, 81.7, 76),
+    "ok_general.bison": (0, 2.2, 97.6, 75.8), "ok_college.viking_profile": (2, -2, 64, 92), "il_scenes.pheasant": (15.7, 40, 128.3, 95),
+    "va_military.bald_eagle": (-0.6, 0, 67.7, 63.5), "la_military._swoop": (1, 0, 52, 56), "insignia._m_purple": (-13.8, 26.6, 27.5, 35.7),
+    "ky_causes.buck_head": (10.3, 43.4, 84, 95.2), "ok_college.viking_bust": (-0.6, -8, 50.6, 52), "insignia._m_moh_air": (-16.6, 20, 33.1, 41.6),
+    "insignia._m_moh_army": (-14.8, 17.7, 29.3, 42.7), "insignia._m_moh_navy": (-17.5, 24.7, 35, 37), "oh_schools.horse_flat": (2, 0, 125.3, 92),
+    "ky_causes.foal_portrait": (-1.1, 18.6, 141.1, 127.4),
 }
 
 
