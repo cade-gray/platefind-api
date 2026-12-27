@@ -90,7 +90,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Arizona | https://azmvdnow.gov/plates | 20 drawn. azdot.gov is Cloudflare-blocked; images via browser |
 | Arkansas | https://www.dfa.arkansas.gov/office/motor-vehicle/specialty-plates-placards/ | 20 drawn. Cloudflare-blocked; browser screenshots only |
 | California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | All 22 drawn. Static HTML, small images; eligibility in REG 17A |
-| Colorado | https://dmv.colorado.gov/group-special-license-plates-new | Images, ~54 group plates; also https://dmv.colorado.gov/other-license-plates. |
+| Colorado | https://dmv.colorado.gov/group-special-license-plates-new | All 119 drawn. Images; plus `/license-plates-military`, `/license-plates-alumni`, `/other-license-plates` and `/standard-license-plates`. Cloudflare-blocked to scripts, use a browser |
 | Connecticut | https://portal.ct.gov/dmv/vehicle-services/get-vanity-special-plates | All 68 drawn. Static HTML, one page per plate with images |
 | Delaware | https://citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/index.shtml | All 153 drawn. Background, organizational, educational and military galleries |
 | District of Columbia | https://dmv.dc.gov/service/specialty-vehicle-tags | All 18 drawn. Images and fund for each tag |
@@ -101,7 +101,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Illinois | https://www.ilsos.gov/departments/vehicles/license-plate-guide.html | All 127 drawn. robots.txt blocks scripts; use a browser. One page per plate, plus collegiate, military, Pan-Hellenic and sporting series pages |
 | Indiana | https://www.in.gov/bmv/registration-plates/license-plates-overview/license-plate-designs/ | All 136 drawn. Gallery with images; the plate list and military pages beside it give fees and eligibility |
 | Iowa | https://iowadot.gov/registration-plates/license-plates/personalized-specialty-plates | All 84 drawn. Links each plate's page on ia.iowadot.gov |
-| Kansas | https://ksrevenue.gov/dovplates.html | List of ~69 distinctive plates, no images on the list; each links its own page |
+| Kansas | https://ksrevenue.gov/dovplates.html | 71 drawn; Bronze Star, Silver Star and Chiefs await images. No images on the list; each plate links its own page. Wildlife plates: https://www.ksoutdoors.gov/about-kdwp/distinctive-license-plates (browser only) |
 | Kentucky | https://secure2.kentucky.gov/kytc/plates/web/ | All 151 drawn. KYTC Plate List app; JSON endpoints in `scripts/drawn/README.md` |
 | Louisiana | https://expresslane.dps.louisiana.gov/SpecialPlatesPublic/SpecialPlates1.aspx | All 228 drawn. OMV special plates list; overview at https://expresslane.la.gov/omv/vehicles/plates/special-personalized-plates |
 | Maine | https://www.maine.gov/sos/bmv/vehicles/specialty-plates | All 20 drawn. One page per plate, plus the veteran plate page |
@@ -112,7 +112,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Mississippi | https://www.dor.ms.gov/motor-vehicle/available-license-plates/specialty-license-plates | All 230 drawn. DOR specialty plate list; see `scripts/drawn/README.md` |
 | Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | 154 of 158 drawn (owner marked complete). Plate chart PDF: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf; images from the page's preview widget, see `scripts/drawn/README.md` |
 | Montana | https://mvdmt.gov/license-plate-lookup/type-plate-sponsored/ | Images, paged (`/page/N`) |
-| Nebraska | https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf | Text only, no images; find each plate's image on dmv.nebraska.gov |
+| Nebraska | https://dmv.nebraska.gov/dvr/specialty-plates | 65 drawn; three Military Honor plates await images. One page per plate with its image and fund; list PDF https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf |
 | Nevada | https://dmv.nv.gov/platescharitable.htm | Charitable and collegiate plates; index https://dmv.nv.gov/platesmain.htm |
 | New Hampshire | https://www.dmv.nh.gov/vehicles-boats-and-titles/plate-types | 9 drawn; Decal Plate awaits an image. 403 to scripts, use a browser. Moose Plate program https://www.mooseplate.com/ |
 | New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | All 113 drawn. Static HTML; plus https://www.nj.gov/mvc/vehicles/organizational.htm and the sport, military and professional pages, see `scripts/drawn/README.md` |
@@ -135,7 +135,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Washington | https://dol.wa.gov/vehicles-and-boats/vehicles/license-plates/get-custom-plates/special-design-plates | One page per plate |
 | West Virginia | https://dmv.wv.gov/license-plate-collection-special-plates | All 96 drawn. Four collection pages (associations, colleges, general interest, military), one page per plate; see `scripts/drawn/README.md` |
 | Wisconsin | https://wisconsindot.gov/pages/dmv/vehicles/title-plates/special-list.aspx | All 68 drawn. One page per plate; campus and military plates show only the logo or decal |
-| Wyoming | https://dot.state.wy.us/home/titles_plates_registration/specialty_plates.html | Few plates, one page each |
+| Wyoming | https://dot.state.wy.us/home/titles_plates_registration/specialty_plates.html | 22 drawn. Did not load in Dec 2026; images at https://www.uwyo.edu/transportation/parking/licenseplateformat-wyspec.html, text at https://www.plattecountywyoming.com/specialty-plates |
 
 Other U.S. stack (D.C. standard, territories, federal, diplomatic, tribal):
 each issuer's own DMV page where one exists, the Wikipedia "Vehicle

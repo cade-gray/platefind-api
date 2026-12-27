@@ -34,7 +34,8 @@ like the real plates, so this folder replaces them state by state.
 Reference images are in `reference-images/<state>/` at the top of the repo,
 numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
-the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota and South Dakota so far; add each state you draw).
+the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota, South
+Dakota, Colorado, Kansas, Nebraska and Wyoming so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -249,6 +250,18 @@ the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iow
       military). Some tribal veteran images are tiny. No image for Yankton Sioux Tribe Veteran or the organization plate.
     - Check a link's page title, not only its status: `oglalalakotanation.net` and `cheyenneriversiouxtribe.org` still
       load but now belong to someone else. The tribes use `oglala.gov` and `cheyenneriversioux.com`.
+  - Colorado, Kansas, Nebraska and Wyoming (migration 034): `co.py` has the shared mountain frame, `ks.py` and `ne.py` the
+    shared sheets.
+    - Colorado: every `dmv.colorado.gov` plate page has images, donation and eligibility, but Cloudflare refuses scripts, so
+      they were read and screenshotted in a browser (`/group-special-license-plates-new`, `/license-plates-military`,
+      `/license-plates-alumni`, `/other-license-plates`, `/standard-license-plates`).
+    - Kansas: `ksrevenue.gov/dovplates.html` links each plate's page; state plates have an image and rules there, sponsored
+      ones only on the sponsor's site. The 2022 Kansas License Plate Guide hosted by Leavenworth County
+      (`files.leavenworthcounty.gov`) shows many of the rest. The wildlife plates' page (`ksoutdoors.gov`) needs a browser.
+    - Nebraska: one static page per plate under `dmv.nebraska.gov/dvr/` with the image and the exact fee split. Fees for
+      organizational plates go to the DMV and highway funds, not to the organization. Nothing blocked.
+    - Wyoming: WYDOT's site did not answer. The University of Wyoming's parking office shows the whole 2025 series on
+      `uwyo.edu/transportation/parking/licenseplateformat-wyspec.html`; Platte and Fremont counties explain who qualifies.
   - Indiana, Wisconsin, Illinois and Michigan (migration 032): `greatlakes.py` holds the helpers the four share (state
     outlines, spread numbers, lettered rings, small emblems). `fitted.py` lists the shared emblems with their measured
     boxes: `fit("clubs.lions", 48, 74, h=64)` centres any of them at a size, in any state.
