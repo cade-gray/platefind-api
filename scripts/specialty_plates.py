@@ -1030,6 +1030,9 @@ def drawn_spec(state, design):
     import al_generic  # noqa: F401  (registers Alabama generic distinctive plates)
     import al_college  # noqa: F401  (registers Alabama college plates)
     import az  # noqa: F401  (registers Arizona)
+    import az_causes  # noqa: F401
+    import az_clubs  # noqa: F401
+    import az_service  # noqa: F401
     import ca  # noqa: F401  (registers California)
     import fl  # noqa: F401  (registers Florida)
     import fl_college  # noqa: F401  (registers Florida collegiate plates)
@@ -1067,6 +1070,7 @@ def drawn_spec(state, design):
     import tx_myplates  # noqa: F401
     import tx_teams  # noqa: F401
     import nm  # noqa: F401  (registers New Mexico)
+    import nm_service  # noqa: F401
     import pa  # noqa: F401  (registers Pennsylvania)
     import pa_military  # noqa: F401  (registers Pennsylvania military, fund and specialty plates)
     import pa_orgs  # noqa: F401  (registers Pennsylvania special organization plates)
@@ -1079,6 +1083,11 @@ def drawn_spec(state, design):
     import sc_military  # noqa: F401  (registers South Carolina military plates)
     import sc_college  # noqa: F401  (registers South Carolina college plates)
     import sc_orgs  # noqa: F401  (registers South Carolina organisation and cause plates)
+    import nv  # noqa: F401  (registers Nevada)
+    import nv_causes  # noqa: F401
+    import nv_service  # noqa: F401
+    import ut  # noqa: F401  (registers Utah)
+    import ut_groups  # noqa: F401
     import va  # noqa: F401  (registers Virginia)
     import va_military  # noqa: F401  (registers Virginia military and other plates)
     import va_college  # noqa: F401  (registers Virginia college plates)
