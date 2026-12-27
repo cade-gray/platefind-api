@@ -21,10 +21,24 @@ Progress on hand-drawing every state's specialty plates is tracked in
 
 | Method | Path          | Description                     |
 | ------ | ------------- | ------------------------------- |
-| `GET`  | `/plates`     | List all plates                 |
+| `GET`  | `/plates`     | List all plates (gzipped; `?version=` skips an unchanged list) |
 | `GET`  | `/plates/:id` | Get a single plate by ID        |
 | `GET`  | `/health`     | Liveness check (`{"status":"ok"}`) |
 | `POST` | `/sync`       | Sync a signed-in player's trips and passport (bearer token) |
+
+### The plate list
+
+The full list is tens of megabytes of JSON, nearly all artwork, so `GET /plates`
+sends it gzipped and avoids sending it at all when it can:
+
+- `X-Plates-Version` is a hash of the list. Send it back as
+  `GET /plates?version=<hash>` and the reply is an empty `204` if nothing has
+  changed, or the whole list with its new version if something has.
+- `X-Total-Count` is the number of plates, for a progress indicator.
+
+The compressed list is kept in memory (`routes/platelist.go`). Each request
+compares a fingerprint of the table's row versions (`xmin`), so a migration run
+with `psql` shows up on the next request without a restart.
 
 ### Sync
 
@@ -427,6 +441,7 @@ Verify with `docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' <container>`
 ```text
 main.go                 # Entry point, DB connection, route registration
 routes/plates.go        # Plate model and /plates handlers
+routes/platelist.go     # Builds and caches the compressed plate list
 migrations/             # Incremental SQL migrations
 scripts/build_plate_svgs.py # Draws every plate; emits the SVGs and the generated migrations
 scripts/specialty_plates.py # Theme-composed stand-ins; loads the drawn plates
