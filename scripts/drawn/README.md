@@ -35,7 +35,7 @@ Reference images are in `reference-images/<state>/` at the top of the repo,
 numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
 the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota, South
-Dakota, Colorado, Kansas, Nebraska and Wyoming so far; add each state you draw).
+Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah and Nevada so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -181,11 +181,13 @@ Dakota, Colorado, Kansas, Nebraska and Wyoming so far; add each state you draw).
     static WordPress HTML with every plate's image in `/wp-content/uploads/` and the statute's fee split, which
     names what the money funds. The Chapter 7 Special Plates manual (`/chapter-7-special-plates/`, rev. Nov 2017)
     still lists a few plates the category pages dropped (Mounted Patrol, Ranger, Blood Donor, Amigos, Active
-    Duty, 4-H, POW, MOH, Purple Heart). Nothing was blocked. The discontinued Santa Fe 400th plate has no
-    official image anywhere found.
+    Duty, 4-H, POW, MOH, Purple Heart). Nothing was blocked. The discontinued Santa Fe 400th plate is shown only
+    on the index page (`/vehicles/license-plates/`).
   - Arizona: azdot.gov is behind Cloudflare and refuses automated downloads (the top-10 blog posts
     and the plate pages). The official gallery is ADOT's MVD Now app (`azmvdnow.gov/plates`); its
     images were captured in a real browser. The blog posts give rank order only, never counts.
+    Each plate's detail names the fund and its recipient. Don't link sancarlosapache.com: a gambling site has it
+    now (the tribe is at scat-nsn.gov). The White Mountain Apache Tribe's site did not load.
   - Kentucky: the KYTC Plate List (`secure2.kentucky.gov/kytc/plates/web/`) is a Knockout app over plain JSON, and
     nothing was blocked. `LicensePlate/GetCategories` lists the categories; `LicensePlate/GetLicensePlates?categoryId=
     00000000-0000-0000-0000-000000000000&renewableOnly=false` returns all 367 plates with `Active`, `Eligibility`, `KRS`
@@ -287,6 +289,14 @@ Dakota, Colorado, Kansas, Nebraska and Wyoming so far; add each state you draw).
     4503.582). `oh.py` holds the frame and tagline, `oh_layout.py` the measured tagline boxes, and plates are split into
     `oh_military.py`, `oh_college.py`, `oh_schools.py`, `oh_orgs.py`, `oh_causes.py` and `oh_nature.py`. Don't link
     buckeyecorvettes.com or ohiocitizensforthearts.org: both now belong to other sites.
+  - New Mexico, Arizona, Utah and Nevada (migration 035): `nm.py`, `az.py`, `ut.py` and `nv.py` hold the frames and
+    state designs; `nm_service.py`, `az_causes.py`, `az_clubs.py`, `az_service.py`, `ut_groups.py`, `nv_causes.py` and
+    `nv_service.py` the rest. New Mexico and Arizona are described above.
+    - Utah: `dmv.utah.gov/plates/license-plates/` links a page per plate with the image, contribution and who
+      qualifies. It answers scripts with 403, so read it in a browser; robots.txt asks for 10 seconds between pages.
+    - Nevada: everything is in the plate list at `dmv.nv.gov/platesmain.htm`, with a details panel per plate. Its
+      robots.txt disallows Claude's crawlers, so don't script it. The references print SAMPLE down the right side; the
+      drawings leave it off. The Pyramid Lake Paiute Tribe's site fails its TLS handshake, so that plate links the DMV.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate

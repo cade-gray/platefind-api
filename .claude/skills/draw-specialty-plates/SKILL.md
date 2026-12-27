@@ -87,7 +87,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | --- | --- | --- |
 | Alabama | https://www.revenue.alabama.gov/license-plates/ (paged `/page/N/`; WP API `/wp-json/wp/v2/license-plates?per_page=100`) | 20 drawn. Images on each plate page; `/media` API is 403 |
 | Alaska | https://dmv.alaska.gov/vehicle-services/sample-license-plates | Images (only a few special plates); also https://dmv.alaska.gov/vehicle-services/license-plates |
-| Arizona | https://azmvdnow.gov/plates | 20 drawn. azdot.gov is Cloudflare-blocked; images via browser |
+| Arizona | https://azmvdnow.gov/plates | All 101 drawn. azdot.gov is Cloudflare-blocked; images via browser |
 | Arkansas | https://www.dfa.arkansas.gov/office/motor-vehicle/specialty-plates-placards/ | 20 drawn. Cloudflare-blocked; browser screenshots only |
 | California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | All 22 drawn. Static HTML, small images; eligibility in REG 17A |
 | Colorado | https://dmv.colorado.gov/group-special-license-plates-new | All 119 drawn. Images; plus `/license-plates-military`, `/license-plates-alumni`, `/other-license-plates` and `/standard-license-plates`. Cloudflare-blocked to scripts, use a browser |
@@ -113,10 +113,10 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Missouri | https://dor.mo.gov/motor-vehicle/plates/personalized-specialty.html | 154 of 158 drawn (owner marked complete). Plate chart PDF: https://dor.mo.gov/motor-vehicle/plates/documents/SpecialtyPlateChart.pdf; images from the page's preview widget, see `scripts/drawn/README.md` |
 | Montana | https://mvdmt.gov/license-plate-lookup/type-plate-sponsored/ | Images, paged (`/page/N`) |
 | Nebraska | https://dmv.nebraska.gov/dvr/specialty-plates | 65 drawn; three Military Honor plates await images. One page per plate with its image and fund; list PDF https://dmv.nebraska.gov/sites/dmv.nebraska.gov/files/doc/dvr/plates/2023_Series_Plates.pdf |
-| Nevada | https://dmv.nv.gov/platescharitable.htm | Charitable and collegiate plates; index https://dmv.nv.gov/platesmain.htm |
+| Nevada | https://dmv.nv.gov/platesmain.htm | All 74 drawn. One list with images and a details panel per plate; robots.txt disallows Claude's crawlers, don't script it |
 | New Hampshire | https://www.dmv.nh.gov/vehicles-boats-and-titles/plate-types | 9 drawn; Decal Plate awaits an image. 403 to scripts, use a browser. Moose Plate program https://www.mooseplate.com/ |
 | New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | All 113 drawn. Static HTML; plus https://www.nj.gov/mvc/vehicles/organizational.htm and the sport, military and professional pages, see `scripts/drawn/README.md` |
-| New Mexico | https://www.mvd.newmexico.gov/vehicles/license-plates/ (category pages) and https://www.mvd.newmexico.gov/chapter-7-special-plates/ | All 62 drawn. Images inline, static HTML |
+| New Mexico | https://www.mvd.newmexico.gov/vehicles/license-plates/ (category pages) and https://www.mvd.newmexico.gov/chapter-7-special-plates/ | All 63 drawn. Images inline, static HTML |
 | New York | https://dmv.ny.gov/plates/picture-plates?page=0 | All 213 drawn. Images, paged `?page=N` (0 to ~15); plus https://dmv.ny.gov/plates/professional-custom-plates |
 | North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov/documents/mvr-33a-and-special-plates-guidebook/open, Mar 2025) | 209 listed, 207 drawn (CCA and Acrocanthosaurus aren't in the guidebook). No public web gallery; fee recipients in G.S. 20-81.12 |
 | North Dakota | https://apps.nd.gov/dot/mv/mvrenewal/plateSearch.htm | All 44 drawn. Plate search with an image of every plate; also https://www.dot.nd.gov/motor-vehicle/license-plates and N.D.C.C. 39-04 |
@@ -129,7 +129,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | South Dakota | https://dor.sd.gov/individuals/motor-vehicle/cars-trucks-vans/personalized-specialty-plates/ | 56 drawn; Yankton Sioux Tribe Veteran and the organization decal plate await images. Plus the veteran/tribal/active duty and specialty military pages beside it |
 | Tennessee | https://www.tn.gov/revenue/title-and-registration/license-plates/available-license-plates.html (one page per plate) | All 206 drawn. List is plain JSON (`plates-gallery-search/plates.json`); see `scripts/drawn/README.md` |
 | Texas | https://www.myplates.com/design/personalized/passenger/black-white-premium-embossed | 531 of 535 drawn (4 have no image yet). My Plates, TxDMV's official specialty plate vendor ("View all Designs"), see `scripts/drawn/README.md`; TxDMV: https://www.txdmv.gov/motorists/license-plates |
-| Utah | https://dmv.utah.gov/plates/license-plates/utah-special-group-plate-program | Special group plates, one page each |
+| Utah | https://dmv.utah.gov/plates/license-plates/ | All 71 drawn. One page per plate with image and contribution; 403 to scripts, use a browser |
 | Vermont | https://dmv.vermont.gov/registrations/license-plates/specialty-plates | All 30 drawn. Static HTML; plus the military and veteran plate page |
 | Virginia | https://www.dmv.virginia.gov/vehicles/license-plates/search?page=N | All 258 drawn. Static HTML, 35 pages; category filter in `scripts/drawn/README.md` |
 | Washington | https://dol.wa.gov/vehicles-and-boats/vehicles/license-plates/get-custom-plates/special-design-plates | One page per plate |
