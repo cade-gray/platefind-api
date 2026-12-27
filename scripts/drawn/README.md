@@ -34,7 +34,7 @@ like the real plates, so this folder replaces them state by state.
 Reference images are in `reference-images/<state>/` at the top of the repo,
 numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
-the District of Columbia, Indiana, Wisconsin, Illinois and Michigan so far; add each state you draw).
+the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota and South Dakota so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -237,6 +237,18 @@ the District of Columbia, Indiana, Wisconsin, Illinois and Michigan so far; add 
       state sites answer 403 to scripts, so images are browser screenshots. The source for Massachusetts is the Passenger
       Plates Manual (`mass.gov/doc/passenger-plates-manual-0/download`), which names every beneficiary. Rhode Island's
       statutes (`webserver.rilegislature.gov`, Title 31 ch. 3) aren't blocked and cover every charity plate.
+  - Minnesota, Iowa, North Dakota and South Dakota (migration 033): the helpers in `greatlakes.py` serve these too.
+    - Minnesota: DVS's `dps.mn.gov/.../license-plates/specialized-license-plates` links a page per group with 1500 px
+      images; the brochure PDF (`assets.dps.mn.gov`) has eligibility and who gets each contribution. Plain curl works.
+    - Iowa: `iowadot.gov/registration-plates/license-plates/personalized-specialty-plates` has small images and links
+      each plate's page on `ia.iowadot.gov` for fees and funds; Iowa Code 321.34 says what each fund pays for.
+    - North Dakota: the plate search at `apps.nd.gov/dot/mv/mvrenewal/plateSearch.htm` has every plate's image, with no
+      number on it. N.D.C.C. 39-04-10.8 to 10.18 gives eligibility, and 10.13 sends $15 of an organization plate's $25
+      to the group. `dot.nd.gov` needs `curl -4`.
+    - South Dakota: three pages on `dor.sd.gov` (personalized and specialty, veteran/tribal/active duty, specialty
+      military). Some tribal veteran images are tiny. No image for Yankton Sioux Tribe Veteran or the organization plate.
+    - Check a link's page title, not only its status: `oglalalakotanation.net` and `cheyenneriversiouxtribe.org` still
+      load but now belong to someone else. The tribes use `oglala.gov` and `cheyenneriversioux.com`.
   - Indiana, Wisconsin, Illinois and Michigan (migration 032): `greatlakes.py` holds the helpers the four share (state
     outlines, spread numbers, lettered rings, small emblems). `fitted.py` lists the shared emblems with their measured
     boxes: `fit("clubs.lions", 48, 74, h=64)` centres any of them at a size, in any state.
