@@ -629,3 +629,11 @@ def medal(x, y, stripes, pendant="star", metal="#c9a23a", s=1.0):
                      f"C{cx + r * .2} {cy - r * 1.1} {cx + r * 1.1} {cy - r * .8} {cx + r * .9} {cy - r * .1} Z", "#5a2a8a", stroke=metal, sw=2 * s) +
                 ellipse(cx, cy - r * .1, r * .3, r * .42, metal))
     return out
+
+
+def canter(cx, cy, s, c, dk):
+    """A horse cantering to the left, neck arched, mane and tail flying; about 84 square."""
+    legs = path("M-24 8L-30 22L-22 32L-26 40H-19L-14 31L-19 23L-12 12ZM-14 12L-16 26L-26 34L-30 31L-22 24L-22 10ZM18 8L26 20L20 32L24 42H16L12 32L16 22L8 12ZM24 4L34 16L36 28L42 36L36 39L29 29L26 19L16 10Z", c)
+    body = path("M-26 12C-30 2 -28 -8 -24 -14C-26 -20 -26 -26 -24 -30L-34 -20C-38 -17 -42 -19 -41 -23L-34 -38C-32 -43 -28 -45 -24 -45L-23 -50L-19 -45C-10 -42 -6 -32 -4 -20C4 -14 16 -16 24 -14C33 -11 34 0 30 8C24 16 14 13 6 12C-6 14 -18 18 -26 12Z", c)
+    mane = path("M-20 -46C-8 -46 2 -36 6 -20C2 -24 -2 -25 -4 -20C-6 -32 -12 -41 -22 -44Z", dk) + path("M27 -13C36 -20 46 -16 44 -2C43 8 46 12 50 14C40 16 34 8 35 -2C35 -8 32 -9 28 -8Z", dk)
+    return g(legs + body + mane + circle(-30, -36, 1.2, "#f0e6d8"), cx, cy, s)

@@ -1163,6 +1163,15 @@ def drawn_spec(state, design):
     import mn_military  # noqa: F401  (registers Minnesota military and first responder plates)
     import nd  # noqa: F401  (registers North Dakota)
     import sd  # noqa: F401  (registers South Dakota)
+    import co  # noqa: F401  (registers Colorado)
+    import co_groups  # noqa: F401
+    import co_military  # noqa: F401
+    import ks  # noqa: F401  (registers Kansas)
+    import ks_causes  # noqa: F401
+    import ks_service  # noqa: F401
+    import ne  # noqa: F401  (registers Nebraska)
+    import ne_scenes  # noqa: F401
+    import wy  # noqa: F401  (registers Wyoming)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None
