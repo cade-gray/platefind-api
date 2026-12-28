@@ -1190,6 +1190,9 @@ def drawn_spec(state, design):
     import mt_military  # noqa: F401  (registers Montana: service plates and amateur radio)
     import idaho  # noqa: F401  (registers Idaho)
     import washington  # noqa: F401  (registers Washington)
+    import ak  # noqa: F401  (registers Alaska)
+    import hi  # noqa: F401  (registers Hawaii)
+    import oregon  # noqa: F401  (registers Oregon)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None
