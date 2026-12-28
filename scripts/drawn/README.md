@@ -35,7 +35,8 @@ Reference images are in `reference-images/<state>/` at the top of the repo,
 numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
 the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota, South
-Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah and Nevada so far; add each state you draw).
+Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah, Nevada,
+Montana, Idaho, Washington, Alaska, Hawaii, Oregon and California so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -309,6 +310,17 @@ Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah and Nevad
       itd.idaho.gov names the organization that gets each fee and is clearer than the guide. `idaho.py` has them all.
     - Washington: static HTML at `dol.wa.gov/vehicles-and-boats/license-plates/get-custom-plates/special-design-plates/`,
       nothing blocked. `washington.py` has them all.
+  - Alaska, Hawaii, Oregon and California (migration 037):
+    - Alaska: `dmv.alaska.gov/vehicle-services/license-plates` has every plate with its picture, eligibility and
+      beneficiary on one page. It answers scripts with 403, so read it in a browser. `ak.py` has them all.
+    - Hawaii: `honolulu.gov/csd/special-plates/` has pictures of the four full designs and of each organization's decal,
+      but not of a decal on a plate. The Office of Veterans' Services has one picture of the veteran plates
+      (`dod.hawaii.gov/ovs/files/2018/10/HI-Veteran-Plates.jpg`). `hi.py` has them all.
+    - Oregon: the License Plate Manual PDF (Form 735-6726) has every design, including ones no longer issued, and page
+      20 the veteran insignia and medals. The DMV's special background plate fee chart names who gets each surcharge.
+      `oregon.py` has them all. Don't link oregonpva.org: it now redirects to an unrelated site.
+    - California: the DMV's plate pages have small pictures. Chapter 21 and Appendix 1E of its Vehicle Industry
+      Registration Procedures Manual cover the older designs. `ca.py` has them all.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate

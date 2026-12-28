@@ -86,17 +86,17 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | State | Official source | Notes |
 | --- | --- | --- |
 | Alabama | https://www.revenue.alabama.gov/license-plates/ (paged `/page/N/`; WP API `/wp-json/wp/v2/license-plates?per_page=100`) | 20 drawn. Images on each plate page; `/media` API is 403 |
-| Alaska | https://dmv.alaska.gov/vehicle-services/sample-license-plates | Images (only a few special plates); also https://dmv.alaska.gov/vehicle-services/license-plates |
+| Alaska | https://dmv.alaska.gov/vehicle-services/license-plates | All 40 drawn. Images and eligibility on one page; 403 to scripts, use a browser |
 | Arizona | https://azmvdnow.gov/plates | All 101 drawn. azdot.gov is Cloudflare-blocked; images via browser |
 | Arkansas | https://www.dfa.arkansas.gov/office/motor-vehicle/specialty-plates-placards/ | 20 drawn. Cloudflare-blocked; browser screenshots only |
-| California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | All 22 drawn. Static HTML, small images; eligibility in REG 17A |
+| California | https://www.dmv.ca.gov/portal/vehicle-registration/license-plates-decals-and-placards/license-plates/special-interest-special-license-plates/ | All 28 drawn, six of them older designs still on the road. Static HTML, small images; eligibility in REG 17A and chapter 21 of the DMV's procedures manual |
 | Colorado | https://dmv.colorado.gov/group-special-license-plates-new | All 119 drawn. Images; plus `/license-plates-military`, `/license-plates-alumni`, `/other-license-plates` and `/standard-license-plates`. Cloudflare-blocked to scripts, use a browser |
 | Connecticut | https://portal.ct.gov/dmv/vehicle-services/get-vanity-special-plates | All 68 drawn. Static HTML, one page per plate with images |
 | Delaware | https://citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/index.shtml | All 153 drawn. Background, organizational, educational and military galleries |
 | District of Columbia | https://dmv.dc.gov/service/specialty-vehicle-tags | All 18 drawn. Images and fund for each tag |
 | Florida | FLHSMV license plate brochure PDF (rev. Oct 2026); https://services.flhsmv.gov/specialtyplates/ | 150 drawn; military plates (brochure pp. 15-23) to do. services.flhsmv.gov blocked from the cloud |
 | Georgia | https://mvd.dor.ga.gov/motor/plates/PlateSelection.aspx | All 246 drawn. Static HTML, `PlateDetails.aspx?PlateCode=XX` |
-| Hawaii | https://vrl.hawaiicounty.gov/motor-vehicle-registration/specialty-license-plates and https://www.honolulu.gov/csd/license-plates/ | Plates are issued by the counties; take only designs offered in every county. Honolulu's page has no specialty images |
+| Hawaii | https://www.honolulu.gov/csd/special-plates/ and https://vrl.hawaiicounty.gov/motor-vehicle-registration/specialty-license-plates | All 25 drawn. Plates are issued by the counties; take only designs offered in every county. Organization plates are shown as the decal alone |
 | Idaho | https://apps.itd.idaho.gov/Apps/Fund/Dealer/InteractivePlateProgramsGuide/LaunchPlateGuide.html | All 62 drawn. ITD's interactive special plate guide, linked from https://itd.idaho.gov/dmv/registrations-plates-titles/license-plates/ |
 | Illinois | https://www.ilsos.gov/departments/vehicles/license-plate-guide.html | All 127 drawn. robots.txt blocks scripts; use a browser. One page per plate, plus collegiate, military, Pan-Hellenic and sporting series pages |
 | Indiana | https://www.in.gov/bmv/registration-plates/license-plates-overview/license-plate-designs/ | All 136 drawn. Gallery with images; the plate list and military pages beside it give fees and eligibility |
@@ -122,7 +122,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | North Dakota | https://apps.nd.gov/dot/mv/mvrenewal/plateSearch.htm | All 44 drawn. Plate search with an image of every plate; also https://www.dot.nd.gov/motor-vehicle/license-plates and N.D.C.C. 39-04 |
 | Ohio | https://www.bmv.ohio.gov/vr-sp-geninfo.aspx | All 367 drawn. BMV gallery with images, fees and code sections; military plates at https://www.bmv.ohio.gov/military-license-plates.aspx, see `scripts/drawn/README.md` |
 | Oklahoma | https://oklahoma.gov/content/dam/service-oklahoma/Documents/mv-forms/SpecialtyPlatesCatalog.pdf | All 256 drawn. Service Oklahoma catalog PDF; page https://oklahoma.gov/service/all-services/auto-vehicle/specialty-plates.html |
-| Oregon | https://www.oregon.gov/odot/dmv/pages/vehicle/plates.aspx | No images there; plate manual PDF https://www.oregon.gov/odot/Forms/DMV/6726.pdf has drawings only. Use a browser |
+| Oregon | https://www.oregon.gov/odot/dmv/pages/vehicle/plates.aspx | All 52 drawn. Images are in the plate manual PDF https://www.oregon.gov/odot/Forms/DMV/6726.pdf |
 | Pennsylvania | https://www.pa.gov/services/dmv/apply-for-specialty-registration-plates | 425 drawn; 27 organization plates await images. Coveo search widget; POST recipe in `scripts/drawn/README.md` |
 | Rhode Island | https://dmv.ri.gov/registrations-plates-titles/license-plates/charity-plates/currently-production | All 29 drawn. 403 to scripts, use a browser; plus the state and military plate pages |
 | South Carolina | https://dmv.sc.gov/vehicle-owners/registration/plate-gallery | All 233 drawn. SCDMV plate gallery, static HTML with images and fee text; see `scripts/drawn/README.md` |
