@@ -1,6 +1,6 @@
 ---
 name: draw-specialty-plates
-description: Add or redraw a US state's specialty license plates in platefind-api (roster, CSV rows, reference images, hand-drawn SVG, compare sheet, new migration, PR). Use for any "draw/add/redo <State> plates" request.
+description: Add or redraw a US state's or Canadian province's specialty license plates in platefind-api (roster, CSV rows, reference images, hand-drawn SVG, compare sheet, new migration, PR). Use for any "draw/add/redo <State> plates" request.
 ---
 
 # Draw a state's specialty plates
@@ -146,13 +146,33 @@ plate guide and each nation's tag office, all listed in
 `scripts/drawn/README.md`. The territories have no galleries, so use the
 Wikipedia "Vehicle registration plates of <issuer>" article and its photos.
 
+Canada: 145 drawn. Rows are in `ca-specialty-plates-imp.csv`, with the same
+columns and `country` set to `Canada`; everything else in this procedure is
+the same. Nunavut offers no specialty plates.
+
+| Province or territory | Official source | Notes |
+| --- | --- | --- |
+| Alberta | https://www.alberta.ca/licence-plates | All 6 drawn. One page per plate with its image |
+| British Columbia | https://www.icbc.com/vehicle-registration/licence-plates | All 6 drawn |
+| Manitoba | https://www.mpi.mb.ca/specialty-plates-member/ | All 19 drawn. Manitoba Parks loon plate due spring 2027 |
+| New Brunswick | https://nbwtf.ca/ | 5 drawn; Firefighter awaits an image |
+| Newfoundland and Labrador | https://www.gov.nl.ca/motorregistration/vehicle-ownership/plates/ | Veteran drawn; Fire Fighter awaits an image |
+| Northwest Territories | https://www.idmv.inf.gov.nt.ca/Vehicles/Licence-Plate/Order-a-veteran-licence-plate | Veteran, the only one, drawn |
+| Nova Scotia | https://novascotia.ca/sns/access/drivers/support-our-troops-licence-plate.asp | All 12 drawn. One page per plate; three have no image, see `scripts/drawn/README.md` |
+| Ontario | https://www.ontario.ca/page/choose-licence-plate-graphic | All 70 drawn, with the Green Licence Plate from its own page |
+| Prince Edward Island | https://www.princeedwardisland.ca/en/publication/types-of-pei-license-plates | All 14 drawn. Every design on one page |
+| Quebec | https://saaq.gouv.qc.ca/en/vehicle-registration/registering-vehicle/veterans-licence-plate | Both drawn, with the electric vehicle plate from the page beside it |
+| Saskatchewan | https://sgi.sk.ca/personalized-plates | All 8 drawn |
+| Yukon | https://yukon.ca/en/veteran-plate-eligibility-application | Veteran, the only one, drawn |
+
 ## 1. Roster
 
 The roster is every specialty plate on the state's official list (see "What
 counts as a specialty plate" above), in the order the official source lists
 them:
 
-- Start from the state's existing rows (`grep '^<State>,' us-specialty-plates-imp.csv`).
+- Start from the state's existing rows (`grep '^<State>,' us-specialty-plates-imp.csv`,
+  or `ca-specialty-plates-imp.csv` for a province).
   Keep every one of them; redraw any stand-ins and add the missing plates.
 - Note the list's total and its date in the progress line, so the next session
   knows what is left.

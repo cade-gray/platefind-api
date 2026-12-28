@@ -202,6 +202,9 @@ psql -U gorm -d platefind_db -f migrations/001_add_svg_code_to_plates.sql
   so the next migration is 010.
 - `039_plate_categories.sql` — adds `category` and fills it in for every
   specialty plate. Written once from the CSV; later batches carry their own.
+- `040_canada_specialty_plates.sql` — inserts the provinces' and territories'
+  specialty plates (`ca-specialty-plates-imp.csv`) with their artwork. Run it
+  after 039. Generated.
 
 ## Plate artwork
 
@@ -234,7 +237,8 @@ every run. The script fails if the set of designs drifts from the rows in
 
 ### Specialty plates
 
-`us-specialty-plates-imp.csv` lists the specialty plates, each with a
+`us-specialty-plates-imp.csv` and `ca-specialty-plates-imp.csv` list the
+specialty plates, each with a
 description of its design and what it supports, an `info_url` to the
 organization's official page, and a `category` (the build stops on a plate
 without one). The first rows came from the "Top License Plates
@@ -287,7 +291,7 @@ plate into one document, and duplicate ids would cross-wire the fills.
 
 ## Specialty plate progress
 
-Each US state's stack should hold every specialty plate the state offers
+Each US state's and Canadian province's stack should hold every specialty plate it offers
 (county plates excluded), each drawn by hand against an official reference
 image and described to the standard in the `draw-specialty-plates` skill (see
 [Specialty plates](#specialty-plates)). There is no top 20 and no ranking.
@@ -357,6 +361,19 @@ Two columns track each state, and each state's PR updates its row:
 | Wisconsin | ✅ | ✅ | All 68 passenger plates on WisDOT's special plates list drawn and described from its images and text (Dec 2026), in migration 032: 58 new, and the 10 earlier rows redrawn and rewritten. Military group is one row for its 50-plus decals. To add when WisDOT releases it: Wild Turkey Federation ("coming early 2027"). Left out: Antique, Disabled, Historic Military Vehicle, Scouting Alumni, Special Designed Vehicle, U.S. Veteran Motorcycle and tribal plates. |
 | Wyoming | ⬜ | ✅ | 22 plates drawn from the 2025 series images on uwyo.edu and described from the county treasurers' pages, the statutes and the sponsors (Dec 2026; WYDOT's site did not load), in migration 034: 12 new, and the 10 earlier rows redrawn and rewritten. Veterans shows the Army version and Tribal the Eastern Shoshone one; the other branches and the Northern Arapaho have their own rows. To draw when an image turns up: Pearl Harbor Survivor. Left out: Antique, Custom Vehicle, Embossed, Pioneer, Prestige, Street Rod and disability plates. |
 | Other U.S. stack (`us-other-issuers-imp.csv`, D.C. has its own row) | ⬜ | ✅ | 61 plates of the territories, federal fleet, diplomatic corps and tribal nations drawn and described from the issuers' own pages and photos (Dec 2026), in migration 038: 53 new, and the 8 standard plates redrawn and rewritten. Tribal has 47 plates from 15 nations, plus a plain stand-in for any other nation. Awaiting an image: the veteran plates of the U.S. Virgin Islands and Northern Mariana Islands, Guam's Gold Star, firefighter and new veteran designs, the Muscogee and Citizen Potawatomi veteran plates, Oneida's redrawn veteran plate (about March 2027), and the plates of other nations (Osage, MHA, Turtle Mountain, Minnesota's bands, the rest of Oklahoma). Tribal plates that a state issues are in that state's stack. Left out: discontinued commemoratives, government, disability, elder, motorcycle and commercial plates. |
+| Alberta | ✅ | ✅ | All 6 plates on the province's licence plate pages (Dec 2026), in migration 040. Strong and Free, the new standard design issued from November 9, 2026, has its row here; the standard row is still Wild Rose Country. |
+| British Columbia | ✅ | ✅ | All 6 on ICBC's licence plate pages (Dec 2026), in migration 040; the three BC Parks scenes are a row each. Left out: Olympic (no longer sold), collector, vintage and accessible plates. |
+| Manitoba | ✅ | ✅ | All 19 passenger designs on MPI's specialty plate pages (Dec 2026), in migration 040; MMIWG2S is a row for each of its two designs. Left out: the bilingual "Bienvenue" plate, Fish Futures (trailers only) and the first gold Blue Bombers plate (discontinued). To add when MPI releases it: the Manitoba Parks loon plate (due spring 2027). |
+| New Brunswick | ⬜ | ✅ | 5 drawn: the four conservation plates and Veteran (Dec 2026), in migration 040. To draw when an image turns up: Firefighter. |
+| Newfoundland and Labrador | ⬜ | ✅ | Veteran drawn (Dec 2026), in migration 040. To draw when an image turns up: Fire Fighter. Left out: the Come Home 2022 and 75th anniversary plates (no longer issued). |
+| Northwest Territories | ✅ | ✅ | Veteran, the only one, on the polar bear shape (Dec 2026), in migration 040. |
+| Nova Scotia | ✅ | ✅ | All 12 on the Registry of Motor Vehicles' pages (Dec 2026), in migration 040. Firefighter, Volunteer Firefighter and Volunteer Ground Search and Rescue are drawn from photos of real plates. |
+| Nunavut | ✅ | ✅ | Offers none. |
+| Ontario | ✅ | ✅ | All 69 graphics on ServiceOntario's list plus the Green Licence Plate (Dec 2026), in migration 040. Left out: the French-language version of each and the motorcycle veteran plate. |
+| Prince Edward Island | ✅ | ✅ | All 14 on the province's Types of PEI License Plates page (Dec 2026), in migration 040; Conservation is a row for each of its five pictures. Left out: earlier versions of the standard and veteran plates. |
+| Quebec | ✅ | ✅ | Both SAAQ passenger designs, Veteran and Electric Vehicle (Dec 2026), in migration 040. |
+| Saskatchewan | ✅ | ✅ | All 8 on SGI's specialty and personalized plates page (Dec 2026), in migration 040. Left out: Year of Manufacture (owner's own antique plate). |
+| Yukon | ✅ | ✅ | Veteran, the only one (Dec 2026), in migration 040. |
 
 ## Deployment
 
@@ -459,6 +476,7 @@ plate-svgs/             # Generated artwork, one SVG per plate + preview.html
 CREATE_SQLS.sql         # Full schema + role setup
 us-license-plates-imp.csv  # US seed data
 ca-license-plates-imp.csv  # Canadian seed data (loaded by migration 003)
+ca-specialty-plates-imp.csv # Canadian specialty plates (loaded by migration 040)
 mx-license-plates-imp.csv  # Mexican seed data (loaded by migration 004)
 Dockerfile              # Multi-stage build
 compose.yaml            # Local Compose config
