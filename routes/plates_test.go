@@ -77,7 +77,8 @@ func decodePlates(t *testing.T, r io.Reader) []Plate {
 
 func samplePlates() []Plate {
 	svg := `<svg viewBox="0 0 300 150"><text>A & B</text></svg>`
-	return []Plate{{ID: 1, State: "Ohio", SvgCode: &svg, StackOrder: 1}, {ID: 2, State: "Ohio", StackOrder: 2}}
+	category := "military"
+	return []Plate{{ID: 1, State: "Ohio", SvgCode: &svg, StackOrder: 1}, {ID: 2, State: "Ohio", StackOrder: 2, Category: &category}}
 }
 
 func TestPlateListEncodings(t *testing.T) {
@@ -99,6 +100,9 @@ func TestPlateListEncodings(t *testing.T) {
 	} {
 		if len(plates) != 2 || *plates[0].SvgCode != *samplePlates()[0].SvgCode || plates[1].SvgCode != nil {
 			t.Errorf("%s: plates did not survive: %+v", name, plates)
+		}
+		if plates[0].Category != nil || plates[1].Category == nil || *plates[1].Category != "military" {
+			t.Errorf("%s: categories did not survive: %+v", name, plates)
 		}
 	}
 	if got := zipped.Header().Get("X-Total-Count"); got != "2" {

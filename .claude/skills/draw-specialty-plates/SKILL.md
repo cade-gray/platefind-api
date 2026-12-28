@@ -161,7 +161,7 @@ them:
 
 ## 2. CSV rows in `us-specialty-plates-imp.csv`
 
-Columns: `state,country,design_name,design_description,design_reasoning,stack_order,popularity_rank,info_url`.
+Columns: `state,country,design_name,design_description,design_reasoning,stack_order,popularity_rank,info_url,category`.
 
 | Field | Rule |
 | --- | --- |
@@ -173,6 +173,7 @@ Columns: `state,country,design_name,design_description,design_reasoning,stack_or
 | `stack_order` | 2, 3, 4, ... with no gaps or repeats (1 is the standard plate). Existing rows keep their order; new plates follow in the official list's order. |
 | `popularity_rank` | Leave empty on new rows. Don't change existing values. |
 | `info_url` | The official website of the organization or program the plate supports (`https://...`): its own page about the plate if it has one, otherwise its home page. For a plate with no beneficiary (a state design such as a 1960s Legacy plate), the state's own page for that plate. Never Wikipedia, a collector site or a link shortener. Check that it loads. |
+| `category` | The app section the plate goes in. Pick the first that fits: `military` (service, veterans, medals, families), `responders` (fire, police, EMS), `college`, `school` (K-12), `tribal` (issued for a tribal nation), `government` (officials, consuls), `sports` (teams, racing, golf), `nature` (wildlife, parks, pets, farming), `cause` (health, children, education, arts), `organization` (lodges, sororities, clubs, unions, professions, churches), `design` (state designs, places, history, colours, mottos). The build stops if it is missing. |
 
 Keep the state's rows together, in `stack_order`. The file is UTF-8; quote
 fields that contain commas.
@@ -297,7 +298,9 @@ that spells a word with a fixed `chars=`.
 ## 6. Regenerate
 
 1. In `scripts/build_plate_svgs.py`, point `STACK_SQL_PATH` at the new
-   migration (`migrations/0NN_<short_name>.sql`), set `STACK_SQL_STATES` to
+   migration (`migrations/0NN_<short_name>.sql`; it is `None` between batches
+   so a rebuild can't rewrite a migration on `main`, and goes back to `None`
+   once the batch is merged), set `STACK_SQL_STATES` to
    the states this batch changed (the migration carries only their rows, so
    it never rewrites other states), and rewrite `STACK_SQL_HEADER` for this
    batch (states, source, which plates) with the right `psql` line. The
