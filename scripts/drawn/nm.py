@@ -507,3 +507,18 @@ def santa_fe(k):
     side(k, "SF", "#c4262c", x=258, y0=36, y1=96, w=19, s=5.2)
     k.over(lab(148, 107.6, "NEW MEXICO", 10.4, "#b0522a", 82, "'Copperplate',Georgia,serif", "700"))
     slots(k)
+
+
+# ------------------------------------------------------------------ state plates
+
+@nm("Turquoise Centennial")
+def centennial(k):
+    k.face = k.lin([(0, "#27a9b1"), (.5, "#1ba0a8"), (1, "#1a9aa2")])
+    k.add(rect(3.4, 3.4, 293.2, 143.2, "none", rx=8, stroke="#e8cf4a", sw=1.2), rect(5.6, 5.6, 288.8, 138.8, "none", rx=7, stroke="#0f7f88", sw=.7))
+    gold, wide = "#f7c51c", "'Eurostile Extended','Michroma','Avenir Next Heavy','Arial Black',Arial,sans-serif"
+    ray = "".join(rect(14.4, round(-9.6 + i * 5.6, 1), 24 if 0 < i < 3 else 15, 2.4, gold) for i in range(4))
+    k.add(g("".join(g(ray, rotate=a) for a in (0, 90, 180, 270)) + circle(0, 0, 13, "#d8472a", stroke=gold, sw=2), 151, 67.4))
+    k.over(dies.fit("NM", 25.5, 91, 28.5, 78, 6.6, gold, .8, edge="#b48a10", edge_w=.6), dies.fit("100", 200, 273, 28.5, 78, 6.6, gold, .8, edge="#b48a10", edge_w=.6))
+    k.over(lab(150.5, 20.6, "CENTENNIAL 1912-2012", 10.6, WHITE, 143, wide, "700"), lab(148.6, 126.6, "NEW MEXICO", 17.4, WHITE, 150, wide, "800", stroke=WHITE, sw=.4), lab(148.6, 138, "LAND OF ENCHANTMENT", 9.8, gold, 150, wide, "700"))
+    k.over(rect(250.6, 114.4, 37, 24.6, "#1c5a66", rx=1.2), lab(273, 124, "JUN", 9, WHITE, 20), lab(269, 137.4, "NEW MEXICO", 4.6, WHITE, 33), lab(256.4, 124, "1", 7.4, WHITE), lab(256.4, 131.4, "3", 7.4, WHITE))
+    k.over("".join(rect(x - 6.6, y - 3.7, 13.2, 7.4, "#17171b", rx=3.4) for x, y in ((63, 16.4), (236, 16.4), (61, 133.6), (236, 133.6))))
