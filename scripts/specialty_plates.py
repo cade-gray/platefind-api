@@ -1181,6 +1181,15 @@ def drawn_spec(state, design):
     import ne  # noqa: F401  (registers Nebraska)
     import ne_scenes  # noqa: F401
     import wy  # noqa: F401  (registers Wyoming)
+    import mt  # noqa: F401  (registers Montana: the frame and the state's own plates)
+    import mt_groups1  # noqa: F401  (registers Montana: sponsored plates, list pages 1 and 2)
+    import mt_groups2  # noqa: F401  (registers Montana: list pages 3 and 4)
+    import mt_groups3  # noqa: F401  (registers Montana: list pages 5 and 6)
+    import mt_groups4  # noqa: F401  (registers Montana: list pages 7 and 8)
+    import mt_groups5  # noqa: F401  (registers Montana: list pages 9 and 10)
+    import mt_military  # noqa: F401  (registers Montana: service plates and amateur radio)
+    import idaho  # noqa: F401  (registers Idaho)
+    import washington  # noqa: F401  (registers Washington)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None

@@ -297,6 +297,18 @@ Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah and Nevad
     - Nevada: everything is in the plate list at `dmv.nv.gov/platesmain.htm`, with a details panel per plate. Its
       robots.txt disallows Claude's crawlers, so don't script it. The references print SAMPLE down the right side; the
       drawings leave it off. The Pyramid Lake Paiute Tribe's site fails its TLS handshake, so that plate links the DMV.
+  - Montana, Idaho and Washington (migration 036): `northwest.py` has the shared animals, flags, peaks and lettering
+    helpers.
+    - Montana: `mvdmt.gov/license-plate-lookup/` lists every plate by type, and each plate's page
+      (`/portfolio-item/<slug>/`) has the image, the sponsor and what the fee does. It answers scripts with 403, so read
+      it in a browser. `mt.py` has the frame, colleges and standard designs, `mt_groups1.py` to `mt_groups5.py` the
+      sponsored plates in list order, `mt_military.py` the service plates. Lewis and Clark is no longer listed and has
+      no reference image. Don't link eastgatefire.com: a gambling site has it now.
+    - Idaho: ITD's interactive guide (`apps.itd.idaho.gov/Apps/Fund/Dealer/InteractivePlateProgramsGuide/`) is a slide
+      deck with an image, fees and eligibility for each plate. The yearly Special License Plate Fund Information PDF on
+      itd.idaho.gov names the organization that gets each fee and is clearer than the guide. `idaho.py` has them all.
+    - Washington: static HTML at `dol.wa.gov/vehicles-and-boats/license-plates/get-custom-plates/special-design-plates/`,
+      nothing blocked. `washington.py` has them all.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate
