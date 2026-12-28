@@ -137,10 +137,14 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Wisconsin | https://wisconsindot.gov/pages/dmv/vehicles/title-plates/special-list.aspx | All 68 drawn. One page per plate; campus and military plates show only the logo or decal |
 | Wyoming | https://dot.state.wy.us/home/titles_plates_registration/specialty_plates.html | 22 drawn. Did not load in Dec 2026; images at https://www.uwyo.edu/transportation/parking/licenseplateformat-wyspec.html, text at https://www.plattecountywyoming.com/specialty-plates |
 
-Other U.S. stack (D.C. standard, territories, federal, diplomatic, tribal):
-each issuer's own DMV page where one exists, the Wikipedia "Vehicle
-registration plates of <issuer>" article for the current standard design, and
-GSA's U.S. Government license plates guide for federal plates.
+Other U.S. stack (territories, federal, diplomatic, tribal): 61 drawn. Standard
+plates are rows in `us-other-issuers-imp.csv`; the rest are in the specialty CSV
+under the same `state` value, with a tribal plate's name starting with its
+nation. Sources are GSA's U.S. Government license plates guide, the State
+Department's plate chart, WisDOT's tribal plate page, Washington State Patrol's
+plate guide and each nation's tag office, all listed in
+`scripts/drawn/README.md`. The territories have no galleries, so use the
+Wikipedia "Vehicle registration plates of <issuer>" article and its photos.
 
 ## 1. Roster
 

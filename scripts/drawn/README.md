@@ -321,6 +321,22 @@ Montana, Idaho, Washington, Alaska, Hawaii, Oregon and California so far; add ea
       `oregon.py` has them all. Don't link oregonpva.org: it now redirects to an unrelated site.
     - California: the DMV's plate pages have small pictures. Chapter 21 and Appendix 1E of its Vehicle Industry
       Registration Procedures Manual cover the older designs. `ca.py` has them all.
+  - Territories, federal, diplomatic and tribal plates (migration 038): `territories.py` has the territories, U.S.
+    Government and Diplomatic, `tribes_ok.py` the nations in Oklahoma, `tribes.py` those in Wisconsin, North Dakota and
+    Washington. Standard plates are rows in `us-other-issuers-imp.csv`, everything else in the specialty CSV.
+    - Territories: no issuer has a gallery, so the standard plates come from Commons and news photos. No photo of
+      Puerto Rico's 2023 plate turned up; it is drawn from the 1980s plate it copies. Guam's plates and who gets them are
+      in 16 GCA chapter 7 (`col.guamcourts.gov`). `dps.gov.mp` asks for a login; `dev.dps.gov.mp/bmv` loads.
+    - Federal and diplomatic: GSA's license plates guide (Figure 5 is the current plate) and the State Department's
+      chart of old and new plates.
+    - Wisconsin's nations: one WisDOT page (`wisconsindot.gov/Pages/dmv/vehicles/title-plates/tribal.aspx`) has every
+      design, small. The Oneida Nation's flyers are larger.
+    - Oklahoma's nations: `tagoffice.cherokee.gov` and `anadisgoi.com` (Cherokee), the 2022 series booklet on
+      `modocnation.com/modoc-tag-agency/`, the Muscogee tag office's personalized plate form, `potawatomi.org`. Osage
+      News is behind a CAPTCHA. The state's own Choctaw and Chickasaw plates are in Oklahoma's stack.
+    - Washington's nations: the State Patrol's plate guide PDF (Aug 2021), page 11.
+    - Commons answers scripts with 429 after a few images; open the file pages in a browser. Don't link stcciw.com (St.
+      Croix) or govguam.com: a gambling site and a domain seller have them now.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates.
 - What didn't work: image search (results ignored the plate name), plate

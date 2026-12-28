@@ -482,17 +482,6 @@ def m_globe(c):
             f'<path d="M6 32 L58 32 M10 18 L54 18 M10 46 L54 46" stroke="{c}" stroke-width="2"/>')
 
 
-def m_latte(c, flower="#c8322a"):
-    return (f'<path d="M24 60 L26 30 L38 30 L40 60 Z" fill="{c}"/><path d="M14 30 C14 20 50 20 50 30 Z" fill="{c}"/>'
-            + "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="{flower}"/>' for x, y in ((48, 44), (54, 50), (46, 54))))
-
-
-def m_rock(c):
-    return (f'<path d="M14 58 L18 30 C20 20 26 14 32 14 C38 14 42 22 44 30 L48 58 Z" fill="{c}"/>'
-            f'<path d="M0 58 Q16 52 32 58 T64 58 L64 64 L0 64 Z" fill="#2b7bd6"/>'
-            f'<circle cx="50" cy="16" r="6" fill="#f2c230"/>')
-
-
 def m_seal(c):
     inner = "".join(
         f"{32 + (11 if i % 2 == 0 else 4.6) * math.cos(math.radians(-90 + i * 36)):.1f},"
@@ -953,70 +942,12 @@ def specialty_spec(state, design, seed=None):
     )
 
 
-# The other US issuers get their own simple layouts: each is that issuer's
-# standard plate, so it leans on the description in us-other-issuers-imp.csv.
-
-def issuer_spec(state, design):
-    slug = slugify(state)
-    if state == "Puerto Rico":
-        art = ('<path d="M24 118 L24 84 L34 84 L34 78 L44 78 L44 84 L56 84 L56 74 L66 74 L66 84 L76 84 L76 118 Z" '
-               'fill="#c9b58a"/><path d="M0 118 L300 118" stroke="#8aa9c8" stroke-width="2"/>')
-        return dict(slug=slug, state=state, design=design, face="#f6f6f2", art=art,
-                    name="PUERTO RICO", name_fill="#1b1b1b", name_size=18, name_ls=2.4,
-                    serial="ABC 123", serial_fill="#1b1b1b", serial_x=196, serial_size=40,
-                    slogan="ISLA DEL ENCANTO", slogan_fill="#1b1b1b", slogan_size=12)
-    if state == "U.S. Government":
-        return dict(slug=slug, state=state, design=design, face="#f4f4f1",
-                    name="U.S. GOVERNMENT", name_fill="#1b1b1b", name_size=17, name_ls=2,
-                    serial="G12 3456", serial_fill="#1b1b1b", serial_size=44,
-                    slogan="FOR OFFICIAL USE ONLY", slogan_fill="#1b1b1b", slogan_size=12)
-    if state == "Diplomatic":
-        art = ('<path d="M0 0 L300 0 L300 30 C220 48 80 48 0 30 Z" fill="#c8202e"/>'
-               '<circle cx="150" cy="22" r="11" fill="#ffffff" stroke="#1c2f5e" stroke-width="1.5"/>')
-        return dict(slug=slug, state=state, design=design, face="#bcdcf2", art=art,
-                    serial="D 123 ABC", serial_fill="#111111", serial_size=42, serial_y=100,
-                    slogan="DIPLOMAT", slogan_fill="#111111", slogan_size=15, slogan_ls=3)
-    if state == "Native American tribes":
-        art = "".join(f'<path d="M{x} 132 l9 -10 l9 10 z" fill="{c}"/>'
-                      for x, c in zip(range(12, 290, 18), ["#b3222c", "#1f3f74", "#e2a83f"] * 6))
-        return dict(slug=slug, state=state, design=design, face="#efe4cc", art=art,
-                    name="TRIBAL NATION", name_fill="#3b2f1e", name_size=17, name_ls=2.4,
-                    serial="TR 1234", serial_fill="#3b2f1e", serial_size=46,
-                    slogan="", slogan_fill="#3b2f1e")
-    if state == "Guam":
-        return dict(slug=slug, state=state, design=design, face="#f6f6f2",
-                    art=place(18, 46, 1.05, m_latte("#9a9a94")),
-                    name="GUAM", name_fill="#1b1b1b", name_size=20, name_ls=3,
-                    serial="GU 1234", serial_fill="#1b1b1b", serial_x=192, serial_size=44,
-                    slogan="TANO Y CHAMORRO", slogan_fill="#1b1b1b", slogan_size=12)
-    if state == "U.S. Virgin Islands":
-        art = '<rect width="300" height="22" fill="#1d9a95"/><rect y="128" width="300" height="22" fill="#ef8a2a"/>'
-        return dict(slug=slug, state=state, design=design, face="#f6f8f7", art=art,
-                    name="U.S. VIRGIN ISLANDS", name_fill="#ffffff", name_size=13, name_ls=2, name_y=16,
-                    serial="TCA 123", serial_fill="#1b1b1b", serial_size=46, serial_y=96,
-                    slogan="175TH EMANCIPATION", slogan_fill="#ffffff", slogan_size=11, slogan_y=143)
-    if state == "Northern Mariana Islands":
-        art = ('<circle cx="150" cy="74" r="26" fill="none" stroke="#1b2f6b" stroke-width="2" opacity=".35"/>'
-               + place(130, 54, 0.62, m_star("#1b2f6b")).replace("<g ", '<g opacity=".35" '))
-        return dict(slug=slug, state=state, design=design, face="#f4f6fa", art=art,
-                    name="NORTHERN MARIANAS", name_fill="#1b2f6b", name_size=14, name_ls=2,
-                    serial="ABC 123", serial_fill="#1b2f6b", serial_size=44,
-                    slogan="HAFA ADAI", slogan_fill="#1b2f6b", slogan_size=13, slogan_ls=2)
-    if state == "American Samoa":
-        return dict(slug=slug, state=state, design=design, face="#e9dcc4",
-                    art=place(18, 46, 1.05, m_rock("#6b4a2a")),
-                    name="AMERICAN SAMOA", name_fill="#141414", name_size=16, name_ls=2.4,
-                    serial="1234", serial_fill="#141414", serial_x=192, serial_size=48,
-                    slogan="MOTU O FIAFIAGA", slogan_fill="#141414", slogan_size=12)
-    raise KeyError(f"no layout for issuer {state!r}")
-
-
 # Hand-drawn replacements: (state, design) -> spec keys that override the
 # composed ones. Empty for now; this is where photo-checked art goes.
 OVERRIDES = {}
 
 
-def drawn_spec(state, design):
+def drawn_spec(state, design, slug=None):
     """The hand-drawn spec for a plate in scripts/drawn, or None."""
     import os
     import sys
@@ -1193,10 +1124,13 @@ def drawn_spec(state, design):
     import ak  # noqa: F401  (registers Alaska)
     import hi  # noqa: F401  (registers Hawaii)
     import oregon  # noqa: F401  (registers Oregon)
+    import territories  # noqa: F401  (registers the territories, federal and diplomatic plates)
+    import tribes  # noqa: F401  (registers tribal plates: Wisconsin, North Dakota and Washington nations)
+    import tribes_ok  # noqa: F401  (registers tribal plates: nations in Oklahoma)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None
-    k = kit.Kit(plate_slug(state, design), state, design)
+    k = kit.Kit(slug or plate_slug(state, design), state, design)
     fn(k)
     return k.spec()
 
@@ -1208,7 +1142,9 @@ def specs(specialty_rows, issuer_rows):
         spec.update(OVERRIDES.get((row["state"], row["design_name"]), {}))
         out.append(spec)
     for row in issuer_rows:
-        spec = issuer_spec(row["state"], row["design_name"])
-        spec.update(OVERRIDES.get((row["state"], row["design_name"]), {}))
+        # an issuer's standard plate keeps the issuer's own slug: puerto-rico.svg
+        spec = drawn_spec(row["state"], row["design_name"], slugify(row["state"]))
+        if not spec:
+            raise SystemExit(f"no artwork for: {row['state']} / {row['design_name']}")
         out.append(spec)
     return out

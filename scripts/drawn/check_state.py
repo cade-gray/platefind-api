@@ -2,7 +2,8 @@
 
     python3 scripts/drawn/check_state.py . "<State>"
 
-Lists each row of the state in us-specialty-plates-imp.csv with its stack_order,
+Lists each row of the state in us-specialty-plates-imp.csv (for a territory or other
+issuer, also its standard plate in us-other-issuers-imp.csv) with its stack_order,
 rank and the serial its drawing prints (scan those for words), and reports rows
 that are still theme-composed stand-ins, gaps or repeats in stack_order, ranks
 below 2, duplicate names, empty description or reasoning, and descriptions that
@@ -15,8 +16,12 @@ import specialty_plates as SP
 rows = [r for r in csv.DictReader(open(os.path.join(repo, "us-specialty-plates-imp.csv"), newline="", encoding="utf-8")) if r["state"] == state]
 orders = [int(r["stack_order"]) for r in rows]
 problems = []
+standard = [dict(r, stack_order="1", popularity_rank="") for r in csv.DictReader(open(os.path.join(repo, "us-other-issuers-imp.csv"), newline="", encoding="utf-8")) if r["state"] == state]
 if sorted(orders) != list(range(2, 2 + len(rows))):
     problems.append(f"stack_order is not 2..{1 + len(rows)} without gaps or repeats: {sorted(orders)}")
+rows = standard + rows
+if not rows:
+    problems.append(f"no rows for {state!r}")
 names = [r["design_name"] for r in rows]
 if len(set(names)) != len(names):
     problems.append("duplicate design_name")
