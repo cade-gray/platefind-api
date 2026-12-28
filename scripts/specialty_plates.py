@@ -41,7 +41,7 @@ def slugify(value):
 
 # States whose plate names only differ after the usual 36 characters
 # ("Distinguished Flying Cross with Valor - Air Force" / "... - Army").
-LONG_SLUGS = {"Texas": 80, "Maryland": 90, "Connecticut": 80, "Delaware": 80}
+LONG_SLUGS = {"Texas": 80, "Maryland": 90, "Connecticut": 80, "Delaware": 80, "Ontario": 70, "Nova Scotia": 48}
 
 
 def plate_slug(state, design):
@@ -1127,6 +1127,11 @@ def drawn_spec(state, design, slug=None):
     import territories  # noqa: F401  (registers the territories, federal and diplomatic plates)
     import tribes  # noqa: F401  (registers tribal plates: Wisconsin, North Dakota and Washington nations)
     import tribes_ok  # noqa: F401  (registers tribal plates: nations in Oklahoma)
+    import can_on  # noqa: F401  (registers Ontario: charity, club, flag and nature plates)
+    import can_on_badges  # noqa: F401  (registers Ontario: regiments, teams and campuses)
+    import can_mb  # noqa: F401  (registers Manitoba)
+    import can_west  # noqa: F401  (registers Alberta, British Columbia, Saskatchewan, Quebec, Yukon, Northwest Territories)
+    import can_atlantic  # noqa: F401  (registers New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland and Labrador)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None

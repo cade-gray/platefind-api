@@ -2,18 +2,20 @@
 
     python3 scripts/drawn/check_state.py . "<State>"
 
-Lists each row of the state in us-specialty-plates-imp.csv (for a territory or other
-issuer, also its standard plate in us-other-issuers-imp.csv) with its stack_order,
-rank and the serial its drawing prints (scan those for words), and reports rows
-that are still theme-composed stand-ins, gaps or repeats in stack_order, ranks
-below 2, duplicate names, empty description or reasoning, and descriptions that
-miss the skill's description standard (rank or source talk, no info_url).
+Lists each row of the state or province in us-specialty-plates-imp.csv or
+ca-specialty-plates-imp.csv (for a territory or other US issuer, also its
+standard plate in us-other-issuers-imp.csv) with its stack_order, rank and the
+serial its drawing prints (scan those for words), and reports rows that are
+still theme-composed stand-ins, gaps or repeats in stack_order, ranks below 2,
+duplicate names, empty description or reasoning, and descriptions that miss the
+skill's description standard (rank or source talk, no info_url).
 """
 import csv, os, re, sys
 repo, state = sys.argv[1], sys.argv[2]
 sys.path[:0] = [os.path.join(repo, "scripts")]
 import specialty_plates as SP
-rows = [r for r in csv.DictReader(open(os.path.join(repo, "us-specialty-plates-imp.csv"), newline="", encoding="utf-8")) if r["state"] == state]
+rows = [r for name in ("us-specialty-plates-imp.csv", "ca-specialty-plates-imp.csv")
+        for r in csv.DictReader(open(os.path.join(repo, name), newline="", encoding="utf-8")) if r["state"] == state]
 orders = [int(r["stack_order"]) for r in rows]
 problems = []
 standard = [dict(r, stack_order="1", popularity_rank="") for r in csv.DictReader(open(os.path.join(repo, "us-other-issuers-imp.csv"), newline="", encoding="utf-8")) if r["state"] == state]
