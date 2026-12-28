@@ -83,7 +83,8 @@ removal is a record with `deleted: true`. Tables: `migrations/009_user_sync.sql`
   "svg_code": "<svg viewBox=\"0 0 300 150\">...</svg>",
   "stack_order": 1,
   "popularity_rank": 1,
-  "info_url": null
+  "info_url": null,
+  "category": null
 }
 ```
 
@@ -94,7 +95,11 @@ A state can have many plates. The app shows each state as a stack:
 and `popularity_rank` is the plate's place in the state's latest published
 count, or `null` when the state publishes no ranking (no new ranks are being
 added). `info_url` links the official page of the organization or program a
-specialty plate supports, or `null`. `/plates` returns them sorted by country,
+specialty plate supports, or `null`. `category` says what a specialty plate is
+for, and the app uses it to split a state's plates into sections: `design`,
+`college`, `school`, `military`, `responders`, `nature`, `sports`, `cause`,
+`organization`, `tribal` or `government`. It is `null` for standard plates.
+`/plates` returns them sorted by country,
 state and `stack_order`.
 
 Besides the 50 states and D.C., the US list includes the other US issuers:
@@ -195,6 +200,8 @@ psql -U gorm -d platefind_db -f migrations/001_add_svg_code_to_plates.sql
   files are never edited. Generated.
 - `009_user_sync.sql` — the `/sync` tables (hand-written). Two files share 009,
   so the next migration is 010.
+- `039_plate_categories.sql` — adds `category` and fills it in for every
+  specialty plate. Written once from the CSV; later batches carry their own.
 
 ## Plate artwork
 
@@ -228,8 +235,9 @@ every run. The script fails if the set of designs drifts from the rows in
 ### Specialty plates
 
 `us-specialty-plates-imp.csv` lists the specialty plates, each with a
-description of its design and what it supports, and an `info_url` to the
-organization's official page. The first rows came from the "Top License Plates
+description of its design and what it supports, an `info_url` to the
+organization's official page, and a `category` (the build stops on a plate
+without one). The first rows came from the "Top License Plates
 by State" research doc; the goal is now every specialty plate each state
 offers (county plates excluded). The rows not yet drawn by hand are not drawn
 one by one. `scripts/specialty_plates.py` composes each from a theme picked by its name

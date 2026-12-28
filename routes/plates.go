@@ -29,6 +29,9 @@ type Plate struct {
 	// InfoURL links the official page of the organization or program a specialty
 	// plate supports; null for standard plates and rows not yet linked.
 	InfoURL *string `json:"info_url" gorm:"column:info_url"`
+	// Category says what a specialty plate is for ("military", "college" and so
+	// on), so the app can group a state's plates; null for standard plates.
+	Category *string `json:"category" gorm:"column:category"`
 }
 
 func RegisterPlateRoutes(router *gin.Engine, db *gorm.DB) {
