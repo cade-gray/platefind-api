@@ -29,6 +29,7 @@ like the real plates, so this folder replaces them state by state.
 | `motifs.py`, `lettering.py`, `dies.py` | Small cause symbols, fitted lettering, embossed serial dies |
 | `<abbr>.py` | One module per state (Florida is split by theme) |
 | `can.py`, `can_*.py` | Canada: shared motifs, then Ontario (two files), Manitoba, the west with Quebec and the territories, and the Atlantic provinces |
+| `mex.py`, `mex_*.py` | Mexico: shared pieces, then the World Cup (`mex_cup.py`), ecological (`mex_eco.py`), border-zone (`mex_border.py`) and newer standard (`mex_new.py`) plates |
 | `compare.py` | Side-by-side sheets of reference images and drawings |
 | `check_state.py` | Pre-PR check of one state's CSV rows, drawings and serials |
 
@@ -37,7 +38,7 @@ numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
 the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota, South
 Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah, Nevada,
-Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California and Canada's provinces and territories so far; add each state you draw).
+Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California, Canada's provinces and territories and Puebla so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -354,6 +355,17 @@ Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California and Canada's prov
       No picture of the New Brunswick or Newfoundland and Labrador firefighter plates turned up.
     - Many of the organizations' sites refuse scripts; open their links in a browser to check them. Don't link opffa.org
       (it doesn't load); the Ontario fire fighters' association is at `ontariofirefighters.org`.
+  - Mexico (migration 041): rows are in `mx-specialty-plates-imp.csv`. The states publish no galleries.
+    - `mexicoplates.moini.net` has a page per state with a dated photo of every plate type, and one for the 2026 World Cup
+      plates. It asks for 10 seconds between requests, and its images may not be used elsewhere, so they were only looked
+      at and are not in `reference-images/`. Puebla's two are the state government's own photos.
+    - NOM-001-SCT-2-2016 on `dof.gob.mx` has the ecological leaf (5.1.6.4, figure 33), the border layout (figure 8) and
+      the number blocks for each state. Keep sample numbers inside them.
+    - World Cup plates: news releases from Mexico City, San Luis Potosí, Puebla and Nuevo León, and the press for Baja
+      California and Tlaxcala. Guerrero's is known only from the photo. The issued Mexico City and San Luis Potosí plates
+      differ from the prototypes in the news, so draw from photos of real plates.
+    - Government sites of Mexico City (`semovi`, `jefaturadegobierno`), Tlaxcala and Estado de México did not connect from the
+      US, and Sonora's blocks visitors, so their links go to pages that load.
   - Wikipedia and Commons have standard and vintage plates only, almost never
     specialty plates (Canada's service plates are an exception).
 - What didn't work: image search (results ignored the plate name), plate

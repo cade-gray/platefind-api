@@ -205,6 +205,9 @@ psql -U gorm -d platefind_db -f migrations/001_add_svg_code_to_plates.sql
 - `040_canada_specialty_plates.sql` — inserts the provinces' and territories'
   specialty plates (`ca-specialty-plates-imp.csv`) with their artwork. Run it
   after 039. Generated.
+- `041_mexico_specialty_plates.sql` — inserts the Mexican states' World Cup,
+  ecological, border-zone and newer standard plates
+  (`mx-specialty-plates-imp.csv`) with their artwork. Run it after 040. Generated.
 
 ## Plate artwork
 
@@ -237,8 +240,8 @@ every run. The script fails if the set of designs drifts from the rows in
 
 ### Specialty plates
 
-`us-specialty-plates-imp.csv` and `ca-specialty-plates-imp.csv` list the
-specialty plates, each with a
+`us-specialty-plates-imp.csv`, `ca-specialty-plates-imp.csv` and
+`mx-specialty-plates-imp.csv` list the specialty plates, each with a
 description of its design and what it supports, an `info_url` to the
 organization's official page, and a `category` (the build stops on a plate
 without one). The first rows came from the "Top License Plates
@@ -291,7 +294,7 @@ plate into one document, and duplicate ids would cross-wire the fills.
 
 ## Specialty plate progress
 
-Each US state's and Canadian province's stack should hold every specialty plate it offers
+Each US and Mexican state's and Canadian province's stack should hold every specialty plate it offers
 (county plates excluded), each drawn by hand against an official reference
 image and described to the standard in the `draw-specialty-plates` skill (see
 [Specialty plates](#specialty-plates)). There is no top 20 and no ranking.
@@ -374,6 +377,46 @@ Two columns track each state, and each state's PR updates its row:
 | Quebec | ✅ | ✅ | Both SAAQ passenger designs, Veteran and Electric Vehicle (Dec 2026), in migration 040. |
 | Saskatchewan | ✅ | ✅ | All 8 on SGI's specialty and personalized plates page (Dec 2026), in migration 040. Left out: Year of Manufacture (owner's own antique plate). |
 | Yukon | ✅ | ✅ | Veteran, the only one (Dec 2026), in migration 040. |
+
+Mexico has no plates for causes, colleges or teams. What each state adds to its
+standard plate is an ecological plate (Vehículo Ecológico), a border-zone plate
+(Fronteriza) in the north, a commemorative plate for the 2026 World Cup, and a
+newer standard design where the standard row is an older one.
+
+| State | All drawn | Described | Notes |
+| --- | --- | --- | --- |
+| Aguascalientes | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. |
+| Baja California | ✅ | ✅ | All 4 (Dec 2026), in migration 041: Vehículo Ecológico, Fronteriza and the World Cup plate in its national and border versions. |
+| Baja California Sur | ✅ | ✅ | Both, Vehículo Ecológico and Fronteriza (Dec 2026), in migration 041. |
+| Campeche | ⬜ | ✅ | None drawn. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Chiapas | ⬜ | ✅ | None drawn. To draw when a photo turns up: Vehículo Ecológico, and a Fronteriza plate if the state issues one (the norm gives it a border series). |
+| Chihuahua | ⬜ | ✅ | Fronteriza (Dec 2026), in migration 041. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Ciudad de México | ✅ | ✅ | All 7 (Dec 2026), in migration 041: the 2025 standard design, Vehículo Ecológico, and the World Cup plates (white, yellow, black, ecological yellow, ecological black). The standard row is still the 2022 design. Left out: a white ecological World Cup plate, seen only as a prototype. |
+| Coahuila | ✅ | ✅ | Both, Vehículo Ecológico and Fronteriza (Dec 2026), in migration 041. |
+| Colima | ✅ | ✅ | Vehículo Ecológico, from a sample plate (Dec 2026), in migration 041. |
+| Durango | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. |
+| Estado de México | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. |
+| Guanajuato | ⬜ | ✅ | None drawn. To draw when a photo turns up: Vehículo Ecológico in the 2025 design (only the 2020 to 2025 one was found). |
+| Guerrero | ⬜ | ✅ | México 26, the World Cup plate (Dec 2026), in migration 041. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Hidalgo | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. |
+| Jalisco | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. No World Cup plate was issued. |
+| Michoacán | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. |
+| Morelos | ⬜ | ✅ | None drawn. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Nayarit | ✅ | ✅ | Both, the 2026 standard design and Vehículo Ecológico (Dec 2026), in migration 041. The standard row is still the 2022 design. |
+| Nuevo León | ✅ | ✅ | Both, the World Cup plate and Vehículo Ecológico (Dec 2026), in migration 041. The state has no border-zone plate. |
+| Oaxaca | ⬜ | ✅ | None drawn. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Puebla | ✅ | ✅ | All 3 (Dec 2026), in migration 041: the green and red World Cup plates and Vehículo Ecológico. |
+| Querétaro | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. |
+| Quintana Roo | ⬜ | ✅ | None drawn. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| San Luis Potosí | ⬜ | ✅ | The 3 World Cup plates (Dec 2026), in migration 041. To draw when a photo of the current one turns up: Vehículo Ecológico. Left out: the personalized number plates announced in 2026 (no design or procedure published). |
+| Sinaloa | ⬜ | ✅ | None drawn. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Sonora | ⬜ | ✅ | The 2025 standard design and Vehículo Ecológico (Dec 2026), in migration 041. The standard row is still the 2017 design. To draw when a photo turns up: Fronteriza in the 2025 design (only the 2014 to 2017 one was found). |
+| Tabasco | ⬜ | ✅ | None drawn. To draw when a photo turns up: Vehículo Ecológico in the 2026 design (only the 2020 to 2025 one was found). |
+| Tamaulipas | ⬜ | ✅ | Fronteriza (Dec 2026), in migration 041. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Tlaxcala | ✅ | ✅ | Both, the World Cup plate and Vehículo Ecológico (Dec 2026), in migration 041. |
+| Veracruz | ⬜ | ✅ | The 2026 standard design (Dec 2026), in migration 041. The standard row is still the 2019 design. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Yucatán | ⬜ | ✅ | None drawn. To draw when a photo of the current one turns up: Vehículo Ecológico. |
+| Zacatecas | ✅ | ✅ | Vehículo Ecológico (Dec 2026), in migration 041. |
 
 ## Deployment
 
@@ -477,6 +520,7 @@ CREATE_SQLS.sql         # Full schema + role setup
 us-license-plates-imp.csv  # US seed data
 ca-license-plates-imp.csv  # Canadian seed data (loaded by migration 003)
 ca-specialty-plates-imp.csv # Canadian specialty plates (loaded by migration 040)
+mx-specialty-plates-imp.csv # Mexican specialty plates (loaded by migration 041)
 mx-license-plates-imp.csv  # Mexican seed data (loaded by migration 004)
 Dockerfile              # Multi-stage build
 compose.yaml            # Local Compose config
