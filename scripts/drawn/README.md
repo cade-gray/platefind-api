@@ -28,6 +28,7 @@ like the real plates, so this folder replaces them state by state.
 | `fauna.py`, `flora.py` | Wildlife and scenery; flowers, fruit, leaves and pond life |
 | `motifs.py`, `lettering.py`, `dies.py` | Small cause symbols, fitted lettering, embossed serial dies |
 | `<abbr>.py` | One module per state (Florida is split by theme) |
+| `can.py`, `can_*.py` | Canada: shared motifs, then Ontario (two files), Manitoba, the west with Quebec and the territories, and the Atlantic provinces |
 | `compare.py` | Side-by-side sheets of reference images and drawings |
 | `check_state.py` | Pre-PR check of one state's CSV rows, drawings and serials |
 
@@ -36,7 +37,7 @@ numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
 the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota, South
 Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah, Nevada,
-Montana, Idaho, Washington, Alaska, Hawaii, Oregon and California so far; add each state you draw).
+Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California and Canada's provinces and territories so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -337,8 +338,24 @@ Montana, Idaho, Washington, Alaska, Hawaii, Oregon and California so far; add ea
     - Washington's nations: the State Patrol's plate guide PDF (Aug 2021), page 11.
     - Commons answers scripts with 429 after a few images; open the file pages in a browser. Don't link stcciw.com (St.
       Croix) or govguam.com: a gambling site and a domain seller have them now.
+  - Canada (migration 040): rows are in `ca-specialty-plates-imp.csv`. `can_on.py` and `can_on_badges.py` have Ontario,
+    `can_mb.py` Manitoba, `can_west.py` Alberta, British Columbia, Saskatchewan, Quebec, Yukon and the Northwest
+    Territories, `can_atlantic.py` the rest. The registry's own page has the pictures and text unless noted.
+    - Ontario: `ontario.ca/page/choose-licence-plate-graphic` shows every graphic on a sample plate. It says who sponsors
+      a few of them but not where the fees go, so the descriptions say what each organization does.
+    - Manitoba: MPI's specialty plate pages (`mpi.mb.ca`), a picture and beneficiary for each.
+    - Alberta (`alberta.ca/licence-plates`), British Columbia (`icbc.com/vehicle-registration/licence-plates`), Quebec
+      (`saaq.gouv.qc.ca`) and Saskatchewan (`sgi.sk.ca/personalized-plates`): one page or a few, with pictures.
+    - Nova Scotia: a page per plate under `novascotia.ca/sns/`. The two active volunteer plates and the career
+      firefighter one have no page; they are drawn from Commons photos, with eligibility from the regulations and a 1999
+      news release.
+    - Prince Edward Island: the Types of PEI License Plates publication has every design on one page.
+    - New Brunswick: the Wildlife Trust Fund (`nbwtf.ca`) shows the conservation plates and the Legion the veteran one.
+      No picture of the New Brunswick or Newfoundland and Labrador firefighter plates turned up.
+    - Many of the organizations' sites refuse scripts; open their links in a browser to check them. Don't link opffa.org
+      (it doesn't load); the Ontario fire fighters' association is at `ontariofirefighters.org`.
   - Wikipedia and Commons have standard and vintage plates only, almost never
-    specialty plates.
+    specialty plates (Canada's service plates are an exception).
 - What didn't work: image search (results ignored the plate name), plate
   collector sites (serial formats only) and DMV media APIs (blocked).
 - Prefer one official gallery or brochure per state over per-plate searching.

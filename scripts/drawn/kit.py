@@ -204,6 +204,7 @@ class Kit:
         self.layers = []
         self.top = []
         self.face = "#f4f5f2"
+        self.shape = None  # an outline path for a plate that isn't a rectangle (the NWT's bear)
         self._n = 0
 
     # ---------------------------------------------------------- paint
@@ -286,5 +287,5 @@ class Kit:
             face=self.face, defs="".join(self.defs),
             art="".join(self.layers), over="".join(self.top),
             name=None, serial=None,
-            rim="rgba(0,0,0,.28)", rim_opacity=".4",
+            rim="rgba(0,0,0,.28)", rim_opacity=".4", shape=self.shape,
         )
