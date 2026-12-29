@@ -1,6 +1,6 @@
 ---
 name: draw-specialty-plates
-description: Add or redraw a US state's or Canadian province's specialty license plates in platefind-api (roster, CSV rows, reference images, hand-drawn SVG, compare sheet, new migration, PR). Use for any "draw/add/redo <State> plates" request.
+description: Add or redraw a US state's, Canadian province's or Mexican state's specialty license plates in platefind-api (roster, CSV rows, reference images, hand-drawn SVG, compare sheet, new migration, PR). Use for any "draw/add/redo <State> plates" request.
 ---
 
 # Draw a state's specialty plates
@@ -165,6 +165,17 @@ the same. Nunavut offers no specialty plates.
 | Saskatchewan | https://sgi.sk.ca/personalized-plates | All 8 drawn |
 | Yukon | https://yukon.ca/en/veteran-plate-eligibility-application | Veteran, the only one, drawn |
 
+Mexico: 42 drawn. Rows are in `mx-specialty-plates-imp.csv`, with the same
+columns and `country` set to `Mexico`. There are no cause, college or team
+plates and no state galleries. Look for four things: the ecological plate
+(Vehículo Ecológico), the border-zone plate (Fronteriza) in the northern
+states, commemorative plates, and a newer standard design. The federal norm
+NOM-001-SCT-2-2016 (dof.gob.mx) sets the layouts and gives each state its
+number blocks; https://mexicoplates.moini.net/ has a dated photo of each type
+on a page per state (honour its 10-second crawl delay). Its images may not be
+reused, so don't commit them to `reference-images/`. Which states still lack an
+ecological or border plate is in the progress table in `readme.md`.
+
 ## 1. Roster
 
 The roster is every specialty plate on the state's official list (see "What
@@ -172,7 +183,8 @@ counts as a specialty plate" above), in the order the official source lists
 them:
 
 - Start from the state's existing rows (`grep '^<State>,' us-specialty-plates-imp.csv`,
-  or `ca-specialty-plates-imp.csv` for a province).
+  `ca-specialty-plates-imp.csv` for a province, or `mx-specialty-plates-imp.csv`
+  for a Mexican state).
   Keep every one of them; redraw any stand-ins and add the missing plates.
 - Note the list's total and its date in the progress line, so the next session
   knows what is left.
