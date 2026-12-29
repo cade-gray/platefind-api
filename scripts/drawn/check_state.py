@@ -2,8 +2,8 @@
 
     python3 scripts/drawn/check_state.py . "<State>"
 
-Lists each row of the state or province in us-specialty-plates-imp.csv or
-ca-specialty-plates-imp.csv (for a territory or other US issuer, also its
+Lists each row of the state or province in us-specialty-plates-imp.csv,
+ca-specialty-plates-imp.csv or mx-specialty-plates-imp.csv (for a territory or other US issuer, also its
 standard plate in us-other-issuers-imp.csv) with its stack_order, rank and the
 serial its drawing prints (scan those for words), and reports rows that are
 still theme-composed stand-ins, gaps or repeats in stack_order, ranks below 2,
@@ -14,7 +14,7 @@ import csv, os, re, sys
 repo, state = sys.argv[1], sys.argv[2]
 sys.path[:0] = [os.path.join(repo, "scripts")]
 import specialty_plates as SP
-rows = [r for name in ("us-specialty-plates-imp.csv", "ca-specialty-plates-imp.csv")
+rows = [r for name in ("us-specialty-plates-imp.csv", "ca-specialty-plates-imp.csv", "mx-specialty-plates-imp.csv")
         for r in csv.DictReader(open(os.path.join(repo, name), newline="", encoding="utf-8")) if r["state"] == state]
 orders = [int(r["stack_order"]) for r in rows]
 problems = []

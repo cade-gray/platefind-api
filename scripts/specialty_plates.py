@@ -26,6 +26,7 @@ stack renders them into one document.
 import hashlib
 import math
 import re
+import unicodedata
 
 W, H = 300, 150
 SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -33,7 +34,14 @@ CONDENSED = "'Helvetica Neue',Arial,sans-serif"
 SERIF = "Georgia,'Times New Roman',serif"
 
 
+# Drawn before slugify() kept accented letters; its file and ids keep their name.
+OLD_SLUGS = {"Diné College Warriors": "din-college-warriors"}
+
+
 def slugify(value):
+    if value in OLD_SLUGS:
+        return OLD_SLUGS[value]
+    value = "".join(c for c in unicodedata.normalize("NFKD", value) if not unicodedata.combining(c))
     value = value.lower().replace("&", " and ").replace("ʻ", "").replace("ā", "a").replace("–", "-")
     value = re.sub(r"[^a-z0-9]+", "-", value).strip("-")
     return value
@@ -1132,6 +1140,10 @@ def drawn_spec(state, design, slug=None):
     import can_mb  # noqa: F401  (registers Manitoba)
     import can_west  # noqa: F401  (registers Alberta, British Columbia, Saskatchewan, Quebec, Yukon, Northwest Territories)
     import can_atlantic  # noqa: F401  (registers New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland and Labrador)
+    import mex_cup  # noqa: F401  (registers Mexico: the 2026 World Cup plates)
+    import mex_new  # noqa: F401  (registers Mexico: newer standard designs)
+    import mex_border  # noqa: F401  (registers Mexico: border-zone plates)
+    import mex_eco  # noqa: F401  (registers Mexico: ecological plates)
     fn = kit.REGISTRY.get((state, design))
     if not fn:
         return None
