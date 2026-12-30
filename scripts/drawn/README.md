@@ -27,7 +27,7 @@ like the real plates, so this folder replaces them state by state.
 | `mascots.py`, `varsity.py`, `sports.py` | Mascots, block-letter marks, and helmets, balls and script lines for team plates |
 | `fauna.py`, `flora.py` | Wildlife and scenery; flowers, fruit, leaves and pond life |
 | `motifs.py`, `lettering.py`, `dies.py` | Small cause symbols, fitted lettering, embossed serial dies |
-| `<abbr>.py` | One module per state (Florida is split by theme) |
+| `<abbr>.py` | One module per state (big states are split by theme, with the shared base in `<abbr>_base.py` for Florida and North Carolina) |
 | `can.py`, `can_*.py` | Canada: shared motifs, then Ontario (two files), Manitoba, the west with Quebec and the territories, and the Atlantic provinces |
 | `mex.py`, `mex_*.py` | Mexico: shared pieces, then the World Cup (`mex_cup.py`), ecological (`mex_eco.py`), border-zone (`mex_border.py`) and newer standard (`mex_new.py`) plates |
 | `compare.py` | Side-by-side sheets of reference images and drawings |
@@ -38,7 +38,7 @@ numbered in the order of the `roster.json` beside them (Kentucky, Texas, Ohio,
 New Jersey, West Virginia, New York, Maryland, the six New England states, Delaware and
 the District of Columbia, Indiana, Wisconsin, Illinois, Michigan, Minnesota, Iowa, North Dakota, South
 Dakota, Colorado, Kansas, Nebraska, Wyoming, New Mexico, Arizona, Utah, Nevada,
-Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California, Canada's provinces and territories and Puebla so far; add each state you draw).
+Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California, Florida, North Carolina, Canada's provinces and territories and Puebla so far; add each state you draw).
 
 ## Finding data and images cheaply
 
@@ -95,11 +95,17 @@ Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California, Canada's provinc
     Children's Hospital is now Dolly Parton Children's Hospital (dollychildrens.org).
   - Florida: the `services.flhsmv.gov/specialtyplates` Excel export of active
     plates (truncated after "Tampa Bay"), and the FLHSMV brochure PDF, with
-    crops cut by caption in PyMuPDF. The Oct 2026 brochure (FLORIDA LICENSE PLATES, 27 pages)
+    crops cut by caption in PyMuPDF. The brochure (FLORIDA LICENSE PLATES, HSMV 80003, rev. Dec 2026, 27 pages)
     embeds each plate as its own image, so match each 10pt SourceSansPro-Semibold
     caption to the image just above it and render that clip at 300 dpi. Its OCR
     text has typos ("Oficers", "Sherifs", "Mofitt"): fix names by hand. The
-    cloud proxy refuses services.flhsmv.gov (403).
+    cloud proxy refuses services.flhsmv.gov (403). Military plates are on pages
+    15-23; who can get them and where the money goes is in Fla. Stat. 320.089 to
+    320.0894 (flsenate.gov), and cause plates' fees are in 320.08058. "Vets of the
+    U.S. Armed Forces" is the flag plate marked VETERAN; the eagle plate is
+    "Salutes Veterans". floridavets.org, gktw.org and miccosukee.com refuse
+    scripts (403). `fl_base.py` has the shared frame; the plates are in the
+    `fl_campus`, `fl_wild`, `fl_teams`, `fl_groups` and `fl_service` modules.
   - Virginia: `dmv.virginia.gov/vehicles/license-plates/search?page=N` is static
     HTML with every plate's name and image (35 pages, 343 entries in Dec 2026; robots.txt asks for a 30 s
     crawl delay, so the listing takes ~17 minutes and the 258 images ~2 hours). Its counts report PDF
@@ -129,8 +135,14 @@ Montana, Idaho, Washington, Alaska, Hawaii, Oregon, California, Canada's provinc
     next. Each entry's "Requirements for issuance" gives the eligibility rule
     and the statute; fee recipients are in G.S. 20-81.12 and plate authority in
     G.S. 20-79.4, both plain HTML on ncleg.gov. Most plates share the First in
-    Flight base (`nc.flight_base`); `nc_flight.py` draws those from a table and
-    `nc_full.py` draws the full-colour and NASCAR plates.
+    Flight base (`nc_base.flight`). `nc_base.py` also has the state name's own
+    capitals (`wordmark`); the plates are in `nc_school.py`, `nc_service.py`,
+    `nc_orgs.py`, `nc_causes.py`, `nc_museum.py` and the four `nc_scenes*.py`.
+    Acrocanthosaurus (Dec 2025) isn't in the guidebook; its picture is the Museum
+    of Natural Sciences' own artwork, seen in a Carscoops article and so not kept in
+    `reference-images/`. Coastal
+    Conservation Association is on NCDMV's inactive list (lapsed under G.S.
+    20-79.8 for lack of applications) and has no official image.
   - Pennsylvania: pa.gov's plate search is a Coveo widget. POST to
     `/cv-pxy/rest/search/v2?organizationId=commonwealthofpennsylvaniaproductiono8jd9ckm`
     from the page with `numberOfResults: 500` to get all 462 plates, each with an
