@@ -94,7 +94,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | Connecticut | https://portal.ct.gov/dmv/vehicle-services/get-vanity-special-plates | All 68 drawn. Static HTML, one page per plate with images |
 | Delaware | https://citizen.dmv.de.gov/VehicleServices/tags/specialty-plates/index.shtml | All 153 drawn. Background, organizational, educational and military galleries |
 | District of Columbia | https://dmv.dc.gov/service/specialty-vehicle-tags | All 18 drawn. Images and fund for each tag |
-| Florida | FLHSMV license plate brochure PDF (rev. Oct 2026); https://services.flhsmv.gov/specialtyplates/ | 150 drawn; military plates (brochure pp. 15-23) to do. services.flhsmv.gov blocked from the cloud |
+| Florida | FLHSMV license plate brochure PDF (HSMV 80003, rev. Dec 2026); https://services.flhsmv.gov/specialtyplates/ | All 187 drawn. Who can get the military plates is in Fla. Stat. 320.089 to 320.0894. services.flhsmv.gov blocked from the cloud |
 | Georgia | https://mvd.dor.ga.gov/motor/plates/PlateSelection.aspx | All 246 drawn. Static HTML, `PlateDetails.aspx?PlateCode=XX` |
 | Hawaii | https://www.honolulu.gov/csd/special-plates/ and https://vrl.hawaiicounty.gov/motor-vehicle-registration/specialty-license-plates | All 25 drawn. Plates are issued by the counties; take only designs offered in every county. Organization plates are shown as the decal alone |
 | Idaho | https://apps.itd.idaho.gov/Apps/Fund/Dealer/InteractivePlateProgramsGuide/LaunchPlateGuide.html | All 62 drawn. ITD's interactive special plate guide, linked from https://itd.idaho.gov/dmv/registrations-plates-titles/license-plates/ |
@@ -118,7 +118,7 @@ proxy (CONNECT 403). Read pages with WebFetch, take images in a real browser
 | New Jersey | https://www.nj.gov/mvc/vehicles/dedicated.htm | All 113 drawn. Static HTML; plus https://www.nj.gov/mvc/vehicles/organizational.htm and the sport, military and professional pages, see `scripts/drawn/README.md` |
 | New Mexico | https://www.mvd.newmexico.gov/vehicles/license-plates/ (category pages) and https://www.mvd.newmexico.gov/chapter-7-special-plates/ | All 64 drawn, with the turquoise Centennial plate from https://www.mvd.newmexico.gov/standard-plates/. Images inline, static HTML |
 | New York | https://dmv.ny.gov/plates/picture-plates?page=0 | All 213 drawn. Images, paged `?page=N` (0 to ~15); plus https://dmv.ny.gov/plates/professional-custom-plates |
-| North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov/documents/mvr-33a-and-special-plates-guidebook/open, Mar 2025) | 209 listed, 207 drawn (CCA and Acrocanthosaurus aren't in the guidebook). No public web gallery; fee recipients in G.S. 20-81.12 |
+| North Carolina | NCDMV Special Registration Plate Guidebook PDF (milvets.nc.gov/documents/mvr-33a-and-special-plates-guidebook/open, Mar 2025) | 208 of 209 drawn; Coastal Conservation Association lapsed and has no image. No public web gallery; fee recipients in G.S. 20-81.12 |
 | North Dakota | https://apps.nd.gov/dot/mv/mvrenewal/plateSearch.htm | All 44 drawn. Plate search with an image of every plate; also https://www.dot.nd.gov/motor-vehicle/license-plates and N.D.C.C. 39-04 |
 | Ohio | https://www.bmv.ohio.gov/vr-sp-geninfo.aspx | All 367 drawn. BMV gallery with images, fees and code sections; military plates at https://www.bmv.ohio.gov/military-license-plates.aspx, see `scripts/drawn/README.md` |
 | Oklahoma | https://oklahoma.gov/content/dam/service-oklahoma/Documents/mv-forms/SpecialtyPlatesCatalog.pdf | All 256 drawn. Service Oklahoma catalog PDF; page https://oklahoma.gov/service/all-services/auto-vehicle/specialty-plates.html |
@@ -255,7 +255,7 @@ PR. Example (California, Coastal Commission Whale Tail):
 ## 4. Drawing
 
 Each state has a module `scripts/drawn/<abbr>.py` (big states split by theme:
-`fl.py`, `fl_college.py`, `fl_nature.py`, `fl_causes.py`). Copy the shape of an
+`fl_base.py` for the shared base, then `fl_campus.py`, `fl_wild.py` ...). Copy the shape of an
 existing one such as `va.py`:
 
 ```python
